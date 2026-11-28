@@ -708,14 +708,60 @@ sakuya:{ kw:[
    Six shared topics in order; the player's lines are short and natural,
    the replies (and heart gains) are per person and per choice. After the
    topics run out, each person's LOOP pool keeps the talk going. */
-var TOPICS = [
- { choices:["ありがとう！私も嬉しい","よろしくね、ちょっと緊張してる","プロフィール、すごく印象に残った"] },
- { choices:["今日は何してた？","お仕事お疲れさま","私はのんびりしてたよ"] },
- { choices:["好きな食べ物は？","エビが好きなんだよね","美味しいもの、食べに行きたいな"] },
- { choices:["休みの日は何してる？","サウナとか行く？","おすすめの場所、教えて"] },
- { choices:["お仕事、忙しい？","無理してない？大丈夫？","返信はゆっくりで大丈夫だよ"] },
- { choices:["話してて楽しいな","雰囲気、想像しちゃう","もっと知りたいな"] }
-];
+var PTOPICS = {
+/* Player choices are written per person: the same stage of the talk asks
+   different things of different people (bread for sakuya, vintage clothes
+   for riku, latte art for sion...). Replies live in FLOW[person][topic]. */
+ hiroto:[
+  { choices:["マッチありがとう！ひろって呼んでいい？","正直、ちょっと緊張してる","プロフィールの写真、笑顔が印象に残った"] },
+  { choices:["今日はレッスンやった？","お仕事お疲れさま、顔見れて嬉しい","私はのんびりしてたよ"] },
+  { choices:["好きな飲み物とかある？","エビが好きなんだよね","美味しいもの、食べに行きたいな"] },
+  { choices:["休みの日は何してる？","サウナとか行く？","大阪のおすすめ、教えて"] },
+  { choices:["レッスン忙しい？無理してない？","なんか疲れてない？大丈夫？","返信はゆっくりで大丈夫だよ"] },
+  { choices:["ひろと話してて楽しいな","ステージの姿、想像しちゃう","もっと知りたいな"] }],
+ sion:[
+  { choices:["マッチありがとうございます、嬉しいです","よろしくお願いします、ちょっと緊張してます","プロフィールの雰囲気、落ち着いてて印象に残りました"] },
+  { choices:["今日は収録でしたか？","お仕事お疲れさまです","私はのんびりしてました"] },
+  { choices:["好きな食べ物はありますか？","エビが好きなんです","落ち着ける店でごはん、行きたいです"] },
+  { choices:["休みの日はどう過ごしてますか？","サウナとか行きますか？","おすすめの場所、教えてください"] },
+  { choices:["まとめ役って大変じゃないですか？","無理してませんか？","返信はゆっくりで大丈夫ですよ"] },
+  { choices:["話してると落ち着きます","カフェで会う姿、想像しちゃいました","もっと知りたいです"] }],
+ yushi:[
+  { choices:["マッチありがとう、嬉しいな","よろしくね、ちょっと緊張してる","プロフィール、なんか印象に残った"] },
+  { choices:["今日はレッスンやった？","お仕事お疲れさま","私はのんびりしてたよ"] },
+  { choices:["好きな食べ物は？","エビが好きなんだよね","人が少ない店でごはん、行きたいな"] },
+  { choices:["休みの日はどこ行くことが多い？","サウナとか行く？","おすすめの静かな場所、教えて"] },
+  { choices:["お仕事、忙しい？","人見知りって聞いたけど、大丈夫？","返信はゆっくりで大丈夫だよ"] },
+  { choices:["話してて楽しいな","ステージの姿、想像しちゃう","もっと知りたいな"] }],
+ jaehee:[
+  { choices:["マッチありがとう！嬉しい！","よろしくね、ちょっと緊張してる","歌ってる写真、印象に残った！"] },
+  { choices:["今日はレコーディングやった？","お仕事お疲れさま！","私はのんびりしてたよ"] },
+  { choices:["好きな食べ物は？","エビが好きなんだよね","美味しいもの、食べに行きたいな"] },
+  { choices:["休みの日は何してる？","サウナとか行く？","おすすめのお店、教えて"] },
+  { choices:["ボイトレ忙しい？","元気すぎて疲れてない？","返信はゆっくりで大丈夫だよ"] },
+  { choices:["話してて楽しいな、元気出る","ステージの姿、想像しちゃう","好きな曲、もっと教えて"] }],
+ riku:[
+  { choices:["マッチありがとう、よろしく","正直、ちょっと緊張してる","ラップしてる写真、印象に残った"] },
+  { choices:["今日はスタジオやった？","お仕事お疲れさま","私はのんびりしてたよ"] },
+  { choices:["好きな食べ物は？","エビが好きなんだよね","美味しいもの、食べに行きたいな"] },
+  { choices:["休みの日は何してる？","サウナとか行く？","古着屋のおすすめ、教えて"] },
+  { choices:["収録忙しい？","無理してない？大丈夫？","返信はゆっくりで大丈夫だよ"] },
+  { choices:["話してて楽しいな","ステージの姿、想像しちゃう","服のセンス、もっと知りたい"] }],
+ ryo:[
+  { choices:["マッチありがとう！嬉しい","よろしくね、ちょっと緊張してる","プロフィール、何度も考えた感じがして印象に残った"] },
+  { choices:["今日はレッスンやった？","お仕事お疲れさま","私はのんびりしてたよ"] },
+  { choices:["好きな食べ物は？","エビが好きなんだよね","美味しいもの、食べに行きたいな"] },
+  { choices:["休みの日は何してる？","サウナとか行く？","おすすめの映画、教えて"] },
+  { choices:["レッスン忙しい？","年下って大変じゃない？無理してない？","返信はゆっくりで大丈夫だよ"] },
+  { choices:["話してて楽しいな","ステージの姿、想像しちゃう","もっと知りたいな"] }],
+ sakuya:[
+  { choices:["マッチありがとうございます、嬉しいです","よろしくお願いします、ちょっと緊張してます","プロフィールの言葉の感じ、印象に残りました"] },
+  { choices:["今日はレッスンでしたか？","お仕事お疲れさまです","私はのんびりしてました"] },
+  { choices:["好きなパンは何ですか？","エビが好きなんだよね","パン屋さん、巡ってみたいな"] },
+  { choices:["休みの日は何してますか？","サウナとか行きますか？","静かなおすすめの場所、教えてください"] },
+  { choices:["お仕事、忙しいですか？","末っ子扱い、大変じゃない？","返信はゆっくりで大丈夫ですよ"] },
+  { choices:["話してて楽しいです","ステージの姿、想像しちゃいます","言葉の選び方、もっと知りたいです"] }]
+};
 var FLOW = {
  hiroto:[
   [["言ってくれると思ってた、は嘘。俺も嬉しいわ",7],["緊張？ 俺もやで。…ほんまに",6],["印象に残った？ どの辺？ 気になるわ",7]],
@@ -1319,8 +1365,9 @@ function renderChatBody(){
 }
 function currentChoices(p, c){
   var ti=c.topic||0;
-  if(ti<TOPICS.length){
-    return TOPICS[ti].choices.map(function(t,i){ var f=FLOW[p.style][ti][i]; return { t:t, r:f[0], h:f[1] }; });
+  var mine=PTOPICS[p.style]||[];
+  if(ti<mine.length){
+    return mine[ti].choices.map(function(t,i){ var f=FLOW[p.style][ti][i]; return { t:t, r:f[0], h:f[1] }; });
   }
   var pool=LOOP[p.style]; var off=((c.loopAt||0)*3)%pool.length; var out=[];
   for(var k=0;k<3;k++){ var e=pool[(off+k)%pool.length]; out.push({ t:e[0], r:e[1], h:e[2] }); }
@@ -1343,7 +1390,7 @@ function chooseReply(i){
   c.msgs.push({from:"me", text:ch.t, time:nowTime(), read:false}); c.lastTime="今";
   c.heart=Math.min(100, c.heart + ch.h);
   [30,60,90].forEach(function(t){ if(c.heart>=t && !c["ms"+t]){ c["ms"+t]=true; c.msgs.push({from:"sys", text:"仲良し度が"+t+"%になったよ — "+p.name+"さんとの距離が縮まってきたみたい"}); } });
-  if((c.topic||0)<TOPICS.length) c.topic=(c.topic||0)+1; else c.loopAt=(c.loopAt||0)+1;
+  if((c.topic||0)<(PTOPICS[p.style]||[]).length) c.topic=(c.topic||0)+1; else c.loopAt=(c.loopAt||0)+1;
   updateHeartUI(); renderChatBody(); renderChoices();
   /* read receipt lands a beat after choosing, like a real app */
   setTimeout(function(){
