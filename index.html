@@ -944,7 +944,7 @@ var STAGE = {
    The player's own lines only ever appear as choices. */
 var EPISODES = {
  hiroto:{
-  60:{ title:"エピソード：エビの店", img:1, scenes:[
+  60:{ title:"エピソード：エビの店", img:1, imgSrc:"assets/scenes/scene-hiroto60.webp", scenes:[
     ["n","約束の日。駅前の海鮮の店で、ひろが先に着いて待っていた。"],
     ["t","お、来た来た。緊張して早く着きすぎたわ。…エビ、好きって言ってたやろ。ここ、間違いないねん"],
     ["n","カウンターに並ぶカンジャンセウ。ひろが慣れた手つきで殻を剥いて、なおの皿に置いた。"],
@@ -963,7 +963,7 @@ var EPISODES = {
     {label:"「見えてたんや」と返す", me:"見えてたんや", reply:"当たり前やん。一番に探したわ。…次も来てな", heart:5},
     {label:"お疲れさまを伝える", me:"今日はほんまにお疲れさま", reply:"…そういうの、弱いねん俺。ありがとう、なお", heart:5}]}},
  sion:{
-  60:{ title:"エピソード：静かなカフェ", img:0, scenes:[
+  60:{ title:"エピソード：静かなカフェ", img:0, imgSrc:"assets/scenes/scene-sion60.webp", scenes:[
     ["n","約束の日。路地裏の小さなカフェで、ㅇㅅㅇが窓側の席を取って待っていた。"],
     ["t","来てくれてありがとうございます。ここのラテ、練習中の僕から見ても綺麗で"],
     ["n","運ばれてきたカップには、少しだけ歪んだハートのラテアート。"],
@@ -1039,7 +1039,7 @@ var EPISODES = {
     {label:"最後のフレーズについて突っ込む", me:"最後のフレーズ、好きやった", reply:"…気づいた？ それが一番言いたかったとこやねん", heart:5},
     {label:"「かっこよかった」と伝える", me:"かっこよかった", reply:"へへ。なおに言われると一番効くわ", heart:4}]}},
  ryo:{
-  60:{ title:"エピソード：映画のあと", img:1, scenes:[
+  60:{ title:"エピソード：映画のあと", img:1, imgSrc:"assets/scenes/scene-ryo60.webp", scenes:[
     ["n","約束の日。りょが選んだ映画を観終わって、ロビーで感想戦が始まった。"],
     ["t","僕、あのシーンで泣きそうで…なおさんは平気でした？"],
     ["n","パンフレットを大事そうに抱えて、りょが目を輝かせている。"],
@@ -1058,7 +1058,7 @@ var EPISODES = {
     {label:"年下でも頼れることを伝える", me:"頼りにしてるよ", reply:"…！はい。期待に応えます。絶対に", heart:5},
     {label:"「見てるよ」と返す", me:"ちゃんと見てるよ", reply:"ありがとうございます。その言葉だけで、頑張れます", heart:5}]}},
  sakuya:{
-  60:{ title:"エピソード：朝のパン屋巡り", img:0, scenes:[
+  60:{ title:"エピソード：朝のパン屋巡り", img:0, imgSrc:"assets/scenes/scene-sakuya60.webp", scenes:[
     ["n","約束の日の朝。さくの案内で、焼きたての匂いのするパン屋を巡った。"],
     ["t","この時間の匂いが、一番好きです。なおさんにも嗅いでほしくて"],
     ["n","さくが選んでくれたクロワッサンは、まだほんのり温かかった。"],
@@ -1168,7 +1168,7 @@ function openEpisode(key){
   var p=byId(id); var ep=EPISODES[p.style] && EPISODES[p.style][key]; if(!ep) return;
   state.ep={ id:id, key:key, idx:0 };
   $("#epTitle").textContent=ep.title;
-  $("#epImg").src=p.photos[ep.img||0].src; $("#epImg").style.objectPosition=p.photos[ep.img||0].pos||"50% 20%";
+  if(ep.imgSrc){ $("#epImg").src=ep.imgSrc; $("#epImg").style.objectPosition="50% 50%"; } else { $("#epImg").src=p.photos[ep.img||0].src; $("#epImg").style.objectPosition=p.photos[ep.img||0].pos||"50% 20%"; }
   $("#epBody").innerHTML="";
   $("#episode").classList.add("open");
   stepEpisode();
