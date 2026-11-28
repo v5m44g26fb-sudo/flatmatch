@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>マチアプ体感アプリ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F4F2; --surface:#FFFFFF; --surface2:#F3ECE9; --ink:#1F1518; --ink2:#7A6A70; --ink3:#A08E95;
+  --line:#EADCD7; --accent:#FF4458; --accent2:#FF7A59; --accent-soft:#FFF0F1; --good:#00C853; --blue:#0095F6;
+  --bubble-me:#FF4458; --bubble-them:#FFFFFF; --shadow:0 14px 34px rgba(90,30,40,.14);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#141013; --surface:#221A1F; --surface2:#2C2128; --ink:#FFF4F0; --ink2:#C4ADB4; --ink3:#9A838C; --line:#3A2B33; --accent-soft:#332027; --bubble-them:#2C2128; --shadow:0 14px 34px rgba(0,0,0,.5); }
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{ background:var(--bg); color:var(--ink); font-family:"Noto Sans JP",sans-serif; min-height:100dvh; overscroll-behavior:none; touch-action:manipulation; }
+button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit}
+input{font-family:inherit}
+img{display:block}
+.app{ max-width:440px; margin:0 auto; min-height:100dvh; display:flex; flex-direction:column; background:var(--bg); position:relative; }
+@media(min-width:480px){ .app{ border-left:1px solid var(--line); border-right:1px solid var(--line); box-shadow:var(--shadow);} }
+
+/* ===== top bar (real app style) ===== */
+.topbar{ display:flex; align-items:center; justify-content:space-between; padding:10px 14px 4px; }
+.logo{ font-weight:900; font-size:23px; letter-spacing:-.02em; color:var(--accent); font-family:"M PLUS Rounded 1c",sans-serif;}
+.logo em{ font-style:normal; color:var(--ink); }
+.top-actions{ display:flex; gap:6px; align-items:center;}
+.icon-btn{ width:40px;height:40px;border-radius:50%; display:grid; place-items:center; position:relative; color:var(--ink);}
+.icon-btn:active{ background:var(--surface2);}
+.icon-btn .dot{ position:absolute; top:7px; right:8px; width:9px;height:9px;border-radius:50%;background:var(--accent); border:2px solid var(--bg);}
+.locbar{ display:flex; align-items:center; gap:6px; padding:2px 16px 6px; font-size:12px; color:var(--ink2); font-weight:500;}
+.locbar b{ color:var(--ink); }
+.locbar .chev{ margin-left:auto; font-size:11px; font-weight:700; color:var(--accent); background:var(--accent-soft); padding:4px 10px; border-radius:999px; border:none;}
+.filter-row{ display:flex; gap:7px; padding:4px 14px 10px; overflow-x:auto; scrollbar-width:none;}
+.filter-row::-webkit-scrollbar{display:none}
+.fchip{ flex:none; font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink2);}
+.fchip.on{ background:var(--ink); color:var(--bg); border-color:var(--ink);}
+.fchip.hot{ color:var(--accent); border-color:var(--accent); }
+
+/* views */
+.view{ display:none; flex:1; flex-direction:column; padding:0 12px 10px; }
+.view.active{ display:flex; animation:viewIn .22s ease; }
+@keyframes viewIn{ from{ opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+
+/* ===== profile card ===== */
+.stack-wrap{ position:relative; flex:1; min-height:480px; }
+.pcard{ position:absolute; inset:0; border-radius:20px; overflow:hidden; background:var(--surface); box-shadow:var(--shadow); border:1px solid var(--line); display:flex; flex-direction:column; }
+.pcard .photo-area{ position:relative; flex:none; height:62%; background:#111; overflow:hidden; touch-action:pan-y; user-select:none;}
+.pcard .photo-area img.main-photo{ width:100%; height:100%; object-fit:cover; -webkit-user-drag:none; opacity:0; transition:opacity .35s ease; }
+.pcard .photo-area img.main-photo.ld{ opacity:1; }
+img{ -webkit-user-drag:none; }
+.photo-bars{ position:absolute; top:8px; left:10px; right:10px; display:flex; gap:4px; z-index:6;}
+.photo-bars i{ flex:1; height:3px; border-radius:99px; background:rgba(255,255,255,.45); }
+.photo-bars i.on{ background:#fff; }
+.photo-count{ position:absolute; top:16px; right:12px; z-index:6; background:rgba(0,0,0,.55); color:#fff; font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px;}
+.tapzone{ position:absolute; top:0; bottom:0; width:38%; z-index:5; }
+.tapzone.left{ left:0 } .tapzone.right{ right:0 }
+.photo-grad{ position:absolute; left:0; right:0; bottom:0; height:46%; background:linear-gradient(180deg, transparent, rgba(0,0,0,.72)); z-index:2; pointer-events:none;}
+.photo-caption{ position:absolute; left:14px; right:14px; bottom:52px; z-index:3; color:#fff; font-size:12px; font-weight:500; text-shadow:0 1px 6px rgba(0,0,0,.5);}
+.photo-headline{ position:absolute; left:14px; right:12px; bottom:10px; z-index:3; color:#fff; display:flex; align-items:flex-end; gap:8px;}
+.photo-headline h2{ margin:0; font-size:28px; font-weight:900; line-height:1.1; text-shadow:0 2px 10px rgba(0,0,0,.45);}
+.photo-headline .age{ font-size:21px; font-weight:700; }
+.photo-headline .dist{ margin-left:auto; text-align:right; font-size:11.5px; font-weight:700; line-height:1.5; text-shadow:0 1px 6px rgba(0,0,0,.6); flex:none;}
+.online-dot{ display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--good); margin-right:4px; box-shadow:0 0 0 2px rgba(0,200,83,.25);}
+.verified{ width:21px;height:21px; flex:none; margin-bottom:4px;}
+.stamp{ position:absolute; top:44px; font-family:"M PLUS Rounded 1c"; font-weight:800; font-size:28px; padding:3px 13px; border-radius:8px; border:4px solid; opacity:0; z-index:7; letter-spacing:.05em; pointer-events:none;}
+.stamp.like{ left:14px; color:#00D68F; border-color:#00D68F; transform:rotate(-10deg); background:rgba(0,0,0,.18);}
+.stamp.nope{ right:14px; color:#FF4458; border-color:#FF4458; transform:rotate(10deg); background:rgba(0,0,0,.18);}
+.super-tag{ position:absolute; top:44px; left:50%; transform:translateX(-50%); z-index:7; background:var(--blue); color:#fff; font-weight:900; font-size:12px; padding:5px 12px; border-radius:999px; display:none;}
+.pcard .info{ flex:1; overflow-y:auto; padding:12px 16px 18px; }
+.tweet{ display:flex; gap:8px; align-items:flex-start; background:var(--accent-soft); border-radius:14px; padding:10px 12px; font-size:13.5px; line-height:1.6; font-weight:500;}
+.tweet .q{ color:var(--accent); font-weight:900; flex:none;}
+.jobline{ margin-top:10px; font-size:13px; color:var(--ink2); font-weight:500; display:flex; flex-wrap:wrap; gap:4px 10px;}
+.compat{ margin-top:10px; display:flex; align-items:center; gap:10px; background:var(--surface2); border-radius:14px; padding:10px 12px;}
+.compat .pct{ font-family:"M PLUS Rounded 1c"; font-weight:800; font-size:22px; color:var(--accent); }
+.compat .bar{ flex:1; height:7px; border-radius:99px; background:var(--line); overflow:hidden;}
+.compat .bar i{ display:block; height:100%; background:linear-gradient(90deg,var(--accent2),var(--accent)); border-radius:99px;}
+.compat small{ font-size:11px; color:var(--ink2); font-weight:700; display:block;}
+.sec-title{ font-size:12px; font-weight:900; letter-spacing:.08em; color:var(--ink3); margin:16px 0 8px;}
+.bio{ font-size:13.5px; line-height:1.85; white-space:pre-line; margin:0;}
+.tags{ display:flex; flex-wrap:wrap; gap:6px; }
+.tag{ font-size:12px; font-weight:700; padding:6px 11px; border-radius:999px; border:1.5px solid var(--line); background:var(--surface); }
+.tag.common{ border-color:var(--accent); color:var(--accent); background:var(--accent-soft); }
+.tag.common::after{ content:"共通"; font-size:9.5px; background:var(--accent); color:#fff; border-radius:99px; padding:1px 6px; margin-left:6px; vertical-align:1px;}
+.kv{ border-top:1px solid var(--line); }
+.kv .row{ display:flex; padding:9px 2px; border-bottom:1px solid var(--line); font-size:13px;}
+.kv .row b{ width:108px; flex:none; color:var(--ink2); font-weight:500; font-size:12.5px;}
+.kv .row span{ font-weight:700; }
+.thumbs{ display:flex; gap:8px; }
+.thumbs button{ flex:1; padding:0; border-radius:12px; overflow:hidden; border:2.5px solid transparent; height:86px;}
+.thumbs button.on{ border-color:var(--accent); }
+.thumbs .thumb-static{ flex:1; border-radius:12px; overflow:hidden; border:2.5px solid transparent; height:86px;}
+.thumbs .thumb-static.on{ border-color:var(--accent); }
+.thumbs .thumb-static img{ width:100%; height:100%; object-fit:cover; }
+.thumbs img{ width:100%; height:100%; object-fit:cover; }
+.empty-state{ text-align:center; padding:44px 20px; }
+.empty-state h3{ font-family:"M PLUS Rounded 1c"; font-size:20px; margin:12px 0 6px;}
+.empty-state p{ color:var(--ink2); font-size:13.5px; line-height:1.7;}
+.btn-primary{ background:var(--accent); color:#fff; font-weight:800; padding:13px 22px; border-radius:999px; font-size:15px; min-height:48px; box-shadow:0 10px 22px rgba(255,68,88,.32); transition:transform .12s ease;}
+.btn-primary:active{ transform:scale(.965);}
+.btn-ghost:active{ transform:scale(.98);}
+.btn-ghost{ transition:transform .12s ease;}
+.btn-ghost{ background:var(--surface); border:1.5px solid var(--line); font-weight:800; padding:12px 18px; border-radius:999px; font-size:14px; min-height:48px; width:100%;}
+
+/* action buttons */
+.actions{ display:flex; justify-content:center; align-items:center; gap:12px; padding:12px 0 4px; }
+.act{ border-radius:50%; display:grid; place-items:center; background:var(--surface); box-shadow:0 6px 16px rgba(90,30,40,.13); border:1px solid var(--line); transition:transform .15s; position:relative;}
+.act:active{ transform:scale(.9);}
+.act.rewind{ width:46px;height:46px; color:#FFB020;}
+.act.nope{ width:58px;height:58px; color:var(--accent);}
+.act.super{ width:46px;height:46px; color:var(--blue);}
+.act.like{ width:66px;height:66px; color:#fff; background:var(--accent); border:none; box-shadow:0 10px 24px rgba(255,68,88,.38);}
+.act .cnt{ position:absolute; top:-4px; right:-4px; background:var(--ink); color:var(--bg); font-size:9.5px; font-weight:800; border-radius:99px; padding:1px 6px;}
+.hint{ text-align:center; font-size:11px; color:var(--ink3); padding:2px 0 2px; margin:0;}
+
+/* bottom nav */
+.bottomnav{ display:flex; border-top:1px solid var(--line); background:var(--surface); padding:4px 6px calc(4px + env(safe-area-inset-bottom)); position:sticky; bottom:0; z-index:20;}
+.nav-btn{ flex:1; display:flex; flex-direction:column; align-items:center; gap:1px; padding:7px 4px; border-radius:12px; font-size:10.5px; font-weight:700; color:var(--ink3); min-height:50px; position:relative;}
+.nav-btn.active{ color:var(--accent); }
+.nav-btn .nbadge{ position:absolute; top:2px; right:calc(50% - 22px); background:var(--accent); color:#fff; font-size:10px; font-weight:800; min-width:18px; height:18px; border-radius:999px; display:grid; place-items:center; padding:0 5px; border:2px solid var(--surface);}
+
+/* lists */
+.list-head{ font-weight:900; font-size:19px; margin:12px 2px 2px;}
+.list-sub{ color:var(--ink2); font-size:12.5px; margin:0 2px 10px; line-height:1.6;}
+.like-banner{ display:flex; align-items:center; gap:12px; background:linear-gradient(100deg,#FFD166,#FF7A59); color:#3A1503; border-radius:16px; padding:12px 14px; margin:6px 0 4px;}
+.like-banner b{ font-size:14.5px; display:block;}
+.like-banner span{ font-size:11.5px; font-weight:500;}
+.like-banner .faces{ display:flex; margin-left:auto; flex:none;}
+.like-banner .faces img{ width:38px;height:38px;border-radius:50%; object-fit:cover; border:2.5px solid #fff; margin-left:-10px; filter:blur(2.5px);}
+.match-scroll{ display:flex; gap:13px; overflow-x:auto; padding:6px 2px 12px; scrollbar-width:none;}
+.match-scroll::-webkit-scrollbar{display:none}
+.match-circle{ flex:none; width:70px; text-align:center; position:relative;}
+.match-circle img{ width:64px;height:64px;border-radius:50%; object-fit:cover; margin:0 auto; border:3px solid var(--accent); padding:2px; background:var(--surface);}
+.match-circle p{ margin:4px 0 0; font-size:11.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.match-circle .new{ position:absolute; top:-2px; right:2px; background:var(--accent); color:#fff; font-size:8.5px; font-weight:900; padding:2px 6px; border-radius:99px; z-index:2;}
+.chat-row{ display:flex; gap:11px; align-items:center; width:100%; text-align:left; padding:11px 8px; border-radius:14px; min-height:72px;}
+.chat-row:active{ background:var(--surface2);}
+.chat-row .ava{ width:54px;height:54px;border-radius:50%; flex:none; object-fit:cover; }
+.chat-row .mid{ flex:1; min-width:0;}
+.chat-row .mid .r1{ display:flex; justify-content:space-between; align-items:baseline; gap:8px;}
+.chat-row .mid b{ font-size:15px;}
+.chat-row .mid time{ font-size:11px; color:var(--ink3); flex:none;}
+.chat-row .mid p{ margin:2px 0 0; font-size:13px; color:var(--ink2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.chat-row .mid p.unread-p{ color:var(--ink); font-weight:700;}
+.chat-row .unread{ background:var(--accent); color:#fff; font-size:11px; font-weight:800; min-width:20px;height:20px;border-radius:999px; display:grid; place-items:center; padding:0 6px; flex:none;}
+.heart-meter{ display:flex; align-items:center; gap:5px; margin-top:3px;}
+.heart-meter .track{ flex:1; max-width:100px; height:5px; border-radius:99px; background:var(--line); overflow:hidden;}
+.heart-meter .fill{ height:100%; background:var(--accent); border-radius:99px; transition:width .5s; display:block;}
+.heart-meter span{ font-size:10px; color:var(--accent); font-weight:800;}
+
+/* my page */
+.my-head{ display:flex; gap:14px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:16px;}
+.my-head img{ width:66px;height:66px;border-radius:50%; object-fit:cover; background:#FFD9C7;}
+.progress{ height:8px; background:var(--line); border-radius:99px; overflow:hidden; margin-top:8px;}
+.progress i{ display:block; height:100%; width:86%; background:var(--accent); border-radius:99px;}
+.stat3{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px; margin-top:10px;}
+.stat3>div{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 6px; text-align:center;}
+.stat3 b{ font-size:20px; display:block;}
+.stat3 span{ font-size:11px; color:var(--ink2); font-weight:700;}
+.menu-list{ background:var(--surface); border:1px solid var(--line); border-radius:18px; margin-top:12px; overflow:hidden;}
+.menu-list div{ display:flex; justify-content:space-between; padding:14px 16px; font-size:13.5px; font-weight:700; border-bottom:1px solid var(--line);}
+.menu-list div:last-child{ border-bottom:none;}
+.menu-list div span{ color:var(--ink3); font-weight:500;}
+
+/* chat room */
+.chatroom{ position:fixed; inset:0; max-width:440px; margin:0 auto; background:var(--bg); z-index:50; display:none; flex-direction:column;}
+.chatroom.open{ animation:roomIn .24s cubic-bezier(.3,.9,.35,1); }
+@keyframes roomIn{ from{ opacity:.4; transform:translateX(26px);} to{opacity:1; transform:none;} }
+.chatroom.open{ display:flex;}
+.cr-head{ display:flex; align-items:center; gap:9px; padding:8px 10px; background:var(--surface); border-bottom:1px solid var(--line);}
+.cr-head img.ava{ width:42px;height:42px;border-radius:50%; object-fit:cover; flex:none;}
+.cr-head .who{ flex:1; min-width:0;}
+.cr-head .who b{ font-size:15.5px; display:block; line-height:1.25;}
+.cr-head .who span{ font-size:11px; color:var(--good); font-weight:700;}
+.cr-head .who span.off{ color:var(--ink3); }
+.safe-bar{ background:#FFF7E0; color:#6B5410; font-size:11px; line-height:1.55; padding:8px 14px; text-align:center; font-weight:500;}
+@media (prefers-color-scheme: dark){ .safe-bar{ background:#2E2716; color:#E8CF8A; } }
+.cr-body{ flex:1; overflow-y:auto; padding:14px 12px 8px; display:flex; flex-direction:column; gap:3px; background:var(--bg);}
+.day-chip{ align-self:center; background:rgba(0,0,0,.14); color:var(--ink); font-size:10.5px; font-weight:700; padding:3px 11px; border-radius:999px; margin:4px 0 10px;}
+.msg-wrap{ display:flex; flex-direction:column; max-width:80%; margin-bottom:7px;}
+.msg-wrap.me{ align-self:flex-end; align-items:flex-end;}
+.msg-wrap.them{ align-self:flex-start; align-items:flex-start;}
+.msg{ padding:9px 13px; border-radius:18px; font-size:14.5px; line-height:1.55; white-space:pre-wrap; word-break:break-word; animation:pop .2s ease; box-shadow:0 1px 2px rgba(0,0,0,.05);}
+.msg.them{ background:var(--bubble-them); border-bottom-left-radius:5px;}
+.msg.me{ background:var(--bubble-me); color:#fff; border-bottom-right-radius:5px;}
+.msg-meta{ font-size:10px; color:var(--ink3); margin-top:2px; display:flex; gap:4px; align-items:center;}
+.msg-meta .read{ color:var(--blue); font-weight:700;}
+.msg.sys{ align-self:center; background:transparent; color:var(--ink2); font-size:11.5px; text-align:center; max-width:92%; box-shadow:none; padding:4px;}
+@keyframes pop{ from{ opacity:0; transform:translateY(5px);} to{opacity:1; transform:none;} }
+.typing{ align-self:flex-start; background:var(--bubble-them); border-radius:18px; border-bottom-left-radius:5px; padding:11px 15px; display:none; gap:5px; margin-bottom:7px;}
+.typing.show{ display:flex;}
+.typing i{ width:7px;height:7px;border-radius:50%;background:var(--ink3); animation:blink 1s infinite;}
+.typing i:nth-child(2){ animation-delay:.18s } .typing i:nth-child(3){ animation-delay:.36s }
+@keyframes blink{ 0%,100%{opacity:.25; transform:translateY(0)} 50%{opacity:1; transform:translateY(-3px)} }
+.quick{ display:flex; gap:7px; overflow-x:auto; padding:8px 12px 2px; scrollbar-width:none; background:var(--bg);}
+.quick::-webkit-scrollbar{display:none}
+.quick button{ flex:none; background:var(--surface); border:1.5px solid var(--accent); color:var(--accent); font-weight:700; font-size:12.5px; padding:8px 13px; border-radius:999px; min-height:36px;}
+.cr-input{ display:flex; gap:6px; align-items:center; padding:8px 10px calc(8px + env(safe-area-inset-bottom)); background:var(--surface); border-top:1px solid var(--line);}
+.cr-input .plus{ width:40px;height:40px; flex:none; display:grid; place-items:center; color:var(--ink2); border-radius:50%;}
+.cr-input input{ flex:1; border:none; background:var(--surface2); color:var(--ink); border-radius:999px; padding:11px 15px; font-size:15px; outline:none; min-height:44px; min-width:0;}
+.send-btn{ width:44px;height:44px;border-radius:50%; background:var(--accent); color:#fff; display:grid; place-items:center; flex:none;}
+
+/* match modal */
+.modal-bg{ position:fixed; inset:0; background:rgba(20,6,10,.78); z-index:80; display:none; place-items:center; padding:20px;}
+.modal-bg.open{ display:grid;}
+.match-modal{ text-align:center; color:#fff; max-width:340px; width:100%; animation:pop .3s ease; position:relative;}
+.match-modal h2{ font-family:"M PLUS Rounded 1c"; font-size:38px; margin:8px 0 2px;}
+.match-modal h2 em{ font-style:normal; color:#FFD166;}
+.match-modal p{ opacity:.92; font-size:13.5px; line-height:1.7; margin:6px 0 16px;}
+.pair{ display:flex; justify-content:center; align-items:center; margin:8px 0 2px;}
+.pair img{ width:102px;height:102px;border-radius:50%; object-fit:cover; border:4px solid #fff; box-shadow:0 14px 30px rgba(0,0,0,.35);}
+.pair img.me{ margin-right:-14px; z-index:1; background:#FFB08A;}
+.pair .heart-c{ width:42px;height:42px;border-radius:50%; background:var(--accent); display:grid; place-items:center; z-index:2; border:3px solid #fff; margin:0 -5px; flex:none;}
+.modal-btns{ display:flex; flex-direction:column; gap:9px; }
+.btn-keep{ background:rgba(255,255,255,.14); color:#fff; border:1.5px solid rgba(255,255,255,.5); font-weight:800; padding:13px; border-radius:999px; min-height:48px; width:100%;}
+
+.toast{ position:fixed; left:50%; bottom:92px; transform:translateX(-50%) translateY(16px); background:#1F1518; color:#fff; padding:10px 17px; border-radius:999px; font-size:13px; font-weight:700; opacity:0; pointer-events:none; transition:.28s; z-index:95; max-width:88vw; text-align:center; box-shadow:0 10px 24px rgba(0,0,0,.25);}
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(0);}
+@media (prefers-color-scheme: dark){ .toast{ background:#FFF3EF; color:#1F1518; } }
+/* ===== evolution: depth / sheets / viewer / tabs ===== */
+.icon-btn .cnt{ position:absolute; top:-3px; right:-3px; background:var(--ink); color:var(--bg); font-size:9.5px; font-weight:800; border-radius:99px; padding:1px 6px; border:2px solid var(--bg);}
+.pcard.behind1{ transform:scale(.965) translateY(10px); }
+.pcard.behind2{ transform:scale(.93) translateY(20px); opacity:.72; }
+@keyframes cardIn{ from{ opacity:0; transform:translateY(14px) scale(.98);} to{opacity:1; transform:none;} }
+.pcard.top{ animation:cardIn .32s ease; will-change:transform; }
+.expand-btn{ position:absolute; top:40px; right:10px; z-index:8; width:44px; height:44px; border-radius:50%; background:rgba(0,0,0,.5); color:#fff; display:grid; place-items:center; }
+.boostbar{ display:none; align-items:center; gap:8px; margin:0 14px 8px; background:#2B1B3D; color:#E9D8FF; font-size:12px; font-weight:700; padding:9px 13px; border-radius:12px; }
+.boostbar.show{ display:flex; }
+.seg{ display:flex; gap:6px; margin:8px 0 2px; overflow-x:auto; scrollbar-width:none; }
+.seg::-webkit-scrollbar{display:none}
+.seg button{ flex:none; font-size:12.5px; font-weight:800; padding:7px 13px; border-radius:999px; background:var(--surface); border:1.5px solid var(--line); color:var(--ink2); min-height:36px;}
+.seg button.on{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
+.searchbox{ display:flex; align-items:center; gap:8px; background:var(--surface); border:1.5px solid var(--line); border-radius:999px; padding:9px 14px; margin-top:8px; color:var(--ink3);}
+.searchbox input{ flex:1; border:none; outline:none; background:none; color:var(--ink); font-size:14px; min-width:0; }
+.liked-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:6px; }
+.liked-cell{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 6px 8px; text-align:center; }
+.liked-cell img{ width:56px; height:56px; border-radius:50%; object-fit:cover; margin:0 auto; filter:blur(3.5px); }
+.liked-cell.matched img{ filter:none; }
+.liked-cell p{ margin:7px 0 1px; font-size:11.5px; font-weight:800; }
+.liked-cell button{ font-size:11.5px; font-weight:800; color:var(--accent); padding:6px 8px; min-height:34px; }
+.foot-row{ display:flex; gap:11px; align-items:center; width:100%; text-align:left; padding:9px 8px; border-radius:14px; min-height:62px; }
+.foot-row:active{ background:var(--surface2); }
+.foot-row img{ width:44px; height:44px; border-radius:50%; object-fit:cover; flex:none; }
+.foot-row .mid{ flex:1; min-width:0; }
+.foot-row b{ font-size:14px; }
+.foot-row p{ margin:1px 0 0; font-size:12px; color:var(--ink2); }
+.sheet-bg{ position:fixed; inset:0; background:rgba(15,5,8,.55); z-index:60; display:none; }
+.sheet-bg.open{ display:block; }
+.sheet{ position:fixed; left:50%; transform:translate(-50%,106%); bottom:0; width:100%; max-width:440px; max-height:88dvh; background:var(--surface); z-index:61; border-radius:22px 22px 0 0; transition:transform .34s cubic-bezier(.32,.9,.35,1); display:flex; flex-direction:column; overflow:hidden; }
+.sheet.open{ transform:translate(-50%,0); }
+.sheet .grab{ width:42px; height:5px; border-radius:99px; background:var(--line); margin:9px auto 2px; flex:none; }
+.sheet-body{ overflow-y:auto; padding:6px 18px 20px; }
+.sheet-photo{ width:100%; height:300px; object-fit:cover; border-radius:16px; }
+.sheet-actions{ display:flex; gap:10px; padding:12px 18px calc(12px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:var(--surface); flex:none; }
+.sheet-actions .btn-primary{ flex:1; }
+.sheet-actions .btn-ghost{ flex:1; width:auto; }
+.f-row{ padding:13px 0; border-bottom:1px solid var(--line); }
+.f-row label{ font-size:13.5px; font-weight:800; display:flex; justify-content:space-between; }
+.f-row label span{ color:var(--accent); }
+.f-row input[type=range]{ width:100%; accent-color:var(--accent); margin-top:8px; min-height:30px; }
+.toggle{ width:50px; height:30px; border-radius:99px; background:var(--line); position:relative; flex:none; }
+.toggle i{ position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background:#fff; transition:.2s; box-shadow:0 1px 4px rgba(0,0,0,.2); }
+.toggle.on{ background:var(--accent); }
+.toggle.on i{ left:23px; }
+.savecode{ width:100%; border:1.5px solid var(--line); border-radius:12px; background:var(--surface2); color:var(--ink); font-size:11.5px; padding:10px; min-height:84px; font-family:ui-monospace,monospace; word-break:break-all; resize:vertical; }
+.viewer{ position:fixed; inset:0; background:#000; z-index:90; display:none; flex-direction:column; }
+.viewer.open{ display:flex; }
+.viewer .v-head{ display:flex; align-items:center; gap:10px; padding:10px 14px; color:#fff; }
+.viewer .v-head b{ flex:1; font-size:15px; }
+.viewer .v-head span{ font-size:12px; opacity:.75; font-weight:700; }
+.viewer .v-stage{ position:relative; flex:1; min-height:0; display:flex; }
+.viewer .v-stage img{ flex:1; width:100%; object-fit:contain; min-height:0; }
+.fade-img{ animation:imgIn .28s ease; }
+@keyframes imgIn{ from{ opacity:.15; } to{ opacity:1; } }
+.viewer .v-cap{ color:#fff; font-size:13px; padding:12px 16px calc(16px + env(safe-area-inset-bottom)); line-height:1.65; }
+.confetti{ position:absolute; width:9px; height:14px; border-radius:2px; top:-16px; animation:fall linear forwards; z-index:5;}
+@keyframes fall{ to{ transform:translateY(320px) rotate(560deg); opacity:0; } }
+@media (prefers-reduced-motion: reduce){ *{ animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+/* Short phones (SE class): shrink the deck so the action bar and bottom
+   nav stay on screen instead of being pushed below the fold. */
+@media (max-height: 800px){
+  .stack-wrap{ min-height:404px; }
+  .pcard .photo-area{ height:56%; }
+}
+@media (max-height: 690px){
+  .stack-wrap{ min-height:330px; }
+  .pcard .photo-area{ height:50%; }
+  .photo-headline h2{ font-size:24px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="logo">flat<em>match</em></div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btnBoost" aria-label="ブースト"><svg width="20" height="20" viewBox="0 0 24 24" fill="#B26BFF"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg><span class="cnt" id="boostCnt">1</span></button>
+      <button class="icon-btn" id="btnBell" aria-label="通知"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dot"></span></button>
+      <button class="icon-btn" id="btnFilter" aria-label="絞り込み"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.4"/><circle cx="10" cy="17" r="2.4"/><path d="M4 12h16" opacity="0"/></svg></button>
+    </div>
+  </header>
+  <div class="locbar">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--accent)"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>
+    <span>現在地：<b>大阪市内</b> ・ 半径10km</span>
+    <button class="chev" id="btnShuffle">シャッフル</button>
+  </div>
+  <div class="boostbar" id="boostBar"></div>
+  <div class="filter-row" id="filterRow">
+    <button class="fchip on" data-f="rec">おすすめ</button>
+    <button class="fchip" data-f="near">近い順</button>
+    <button class="fchip" data-f="online">オンライン中</button>
+    <button class="fchip" data-f="common">共通点が多い順</button>
+    <button class="fchip hot" data-f="new">新メンバー</button>
+  </div>
+
+  <!-- DISCOVER -->
+  <section class="view active" id="viewDiscover">
+    <div class="stack-wrap" id="stackWrap"></div>
+    <div class="actions" id="actionBar">
+      <button class="act rewind" id="btnRewind" aria-label="もどる"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="cnt" id="rewindCnt">3</span></button>
+      <button class="act nope" id="btnNope" aria-label="パス"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      <button class="act super" id="btnSuper" aria-label="スーパーいいね"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span class="cnt">3</span></button>
+      <button class="act like" id="btnLike" aria-label="いいね"><svg width="29" height="29" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.4 5c3.4 0 5.3 3.6 3.6 6.7C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1,1)"/></svg></button>
+    </div>
+    <p class="hint">写真は左右タップで切替・中央タップで全画面 ／ 横ドラッグでスワイプ</p>
+  </section>
+
+  <!-- MATCHES -->
+  <section class="view" id="viewMatches">
+    <div class="like-banner" id="likeBanner">
+      <div><b>あなたに「いいね」が届いています</b><span>気になる人をタップすると、その人のカードに戻れます</span></div>
+      <div class="faces" id="likeFaces"></div>
+    </div>
+    <h2 class="list-head">新しいマッチ</h2>
+    <div class="match-scroll" id="matchScroll"></div>
+    <h2 class="list-head">あなたへのいいね</h2>
+    <p class="list-sub">いいねをくれた人は、返すまで写真がぼんやり表示されます。カードで見て、気になったらいいねを返してみて。</p>
+    <div class="liked-grid" id="likedGrid"></div>
+    <h2 class="list-head">メッセージ</h2>
+    <p class="list-sub">誰と話すかは完全に自由。本命固定なし、気になった人からどうぞ。</p>
+    <div class="searchbox"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="matchSearch" type="text" placeholder="名前でさがす" autocomplete="off"></div>
+    <div class="seg" id="matchTabs">
+      <button class="on" data-mtab="all">すべて</button>
+      <button data-mtab="unread">未読</button>
+      <button data-mtab="heart">仲良し度順</button>
+      <button data-mtab="new">新着順</button>
+    </div>
+    <div id="chatList"></div>
+    <h2 class="list-head">足あと</h2>
+    <p class="list-sub">あなたのプロフィールを見た人。タップでその人の詳細が開くよ。</p>
+    <div id="footList"></div>
+  </section>
+
+  <!-- PROFILE -->
+  <section class="view" id="viewProfile">
+    <h2 class="list-head">マイページ</h2>
+    <div class="my-head">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='132'%3E%3Crect width='132' height='132' fill='%23FFB08A'/%3E%3Ctext x='66' y='86' font-size='56' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E%E3%81%AA%3C/text%3E%3C/svg%3E" alt="なおのプロフィール写真（デフォルト）">
+      <div style="flex:1; min-width:0;">
+        <b style="font-size:18px;">なお、24</b>
+        <div style="color:var(--ink2); font-size:12.5px; margin-top:2px;">大阪市 ・ SE ・ 本人確認済み</div>
+        <div class="progress"><i></i></div>
+        <div style="font-size:11px; color:var(--ink2); font-weight:700; margin-top:4px;">プロフィール充実度 86% — 写真を増やすとマッチ率UP</div>
+      </div>
+    </div>
+    <div class="stat3" id="statGrid"></div>
+    <div style="background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:6px 10px; margin-top:12px;">
+      <div class="sec-title" style="margin:10px 6px 4px;">マッチした人との進み具合</div>
+      <div id="progressList"></div>
+    </div>
+    <div class="menu-list">
+      <div>もらった「いいね」<span id="gotLikes">—</span></div>
+      <div>足あと<span>今日 6件</span></div>
+      <div>お気に入り<span>—</span></div>
+      <div>本人確認・年齢確認<span>完了 ✓</span></div>
+      <div>通知設定<span>マッチ・メッセージ ON</span></div>
+    </div>
+    <div style="background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:16px; margin-top:12px;">
+      <div class="sec-title" style="margin-top:0;">相手にはこう見えています</div>
+      <p style="font-size:13.5px; line-height:1.8; margin:0;">はじめまして！大阪住みです。休みの日はサウナか飲みか、たまに韓国旅行。エビとからあげが好き。コーラとカフェオレ常備。まずは気軽に話したいです〜</p>
+      <div class="tags" style="margin-top:10px;"><span class="tag">サウナ</span><span class="tag">韓国旅行</span><span class="tag">エビ好き</span><span class="tag">カフェオレ</span><span class="tag">推し活</span><span class="tag">飲み歩き</span><span class="tag">パン</span></div>
+    </div>
+    <button class="btn-ghost" id="btnReset" style="margin-top:14px;">カードを最初からシャッフルし直す</button>
+    <button class="btn-ghost" id="btnSave" style="margin-top:9px;">セーブコードを出す（続きから遊べる）</button>
+    <p style="color:var(--ink3); font-size:11px; line-height:1.7; text-align:center; margin-top:12px;">※ 体感用のフィクションアプリです。写真は本人を参考に作った写真風の生成画像、やり取りはすべて作り話です。</p>
+  </section>
+
+  <nav class="bottomnav">
+    <button class="nav-btn active" data-nav="discover"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4-4 5.5-4 10a4.5 4.5 0 0 0 9 0c0-1.5-.5-2.5-1-3.5-1.2 1-2 1.7-2 1.7C13.5 8 14 5 12 2zM12 22a7 7 0 0 1-7-7c0-5 5-7 7-13 2 6 7 8 7 13a7 7 0 0 1-7 7z"/></svg>さがす</button>
+    <button class="nav-btn" data-nav="matches"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>トーク<span class="nbadge" id="navBadge" style="display:none">0</span></button>
+    <button class="nav-btn" data-nav="profile"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>マイページ</button>
+  </nav>
+</div>
+
+<!-- CHAT ROOM -->
+<div class="chatroom" id="chatRoom">
+  <div class="cr-head">
+    <button class="icon-btn" id="crBack" aria-label="もどる"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <img class="ava" id="crAva" alt="">
+    <div class="who"><b id="crName">—</b><span id="crStatus">オンライン中</span></div>
+    <div class="heart-meter" style="margin:0; flex:none;"><span id="crHeartLabel">♥ 0%</span><div class="track"><span class="fill" id="crHeartFill" style="width:0%"></span></div></div>
+    <button class="icon-btn" id="crCall" aria-label="通話"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></button>
+  </div>
+  <div class="safe-bar">連絡先の交換は、お互いをよく知ってから。違和感があればブロック・通報できます。</div>
+  <div class="cr-body" id="crBody"></div>
+  <div class="quick" id="quickBar"></div>
+  <div class="cr-input">
+    <button class="plus" id="crPlus" aria-label="添付"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+    <input id="crInput" type="text" placeholder="メッセージを入力" autocomplete="off" enterkeyhint="send" />
+    <button class="send-btn" id="crSend" aria-label="送信"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button>
+  </div>
+</div>
+
+<!-- MATCH MODAL -->
+<div class="modal-bg" id="matchModal">
+  <div class="match-modal" id="matchModalInner">
+    <div class="pair">
+      <img class="me" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='204' height='204'%3E%3Crect width='204' height='204' fill='%23FFB08A'/%3E%3Ctext x='102' y='128' font-size='84' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E%E3%81%AA%3C/text%3E%3C/svg%3E" alt="なお">
+      <div class="heart-c"><svg width="21" height="21" viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.4 5c3.4 0 5.3 3.6 3.6 6.7C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1,1)"/></svg></div>
+      <img id="mmAva" alt="マッチした相手">
+    </div>
+    <h2>It's a <em>Match!</em></h2>
+    <p id="mmText">マッチしました</p>
+    <div class="modal-btns">
+      <button class="btn-primary" id="mmChat" style="width:100%;">メッセージを送る</button>
+      <button class="btn-keep" id="mmKeep">スワイプを続ける</button>
+    </div>
+  </div>
+</div>
+
+<!-- SHEETS -->
+<div class="sheet-bg" id="sheetBg"></div>
+
+<div class="sheet" id="detailSheet" role="dialog" aria-label="プロフィール詳細">
+  <div class="grab"></div>
+  <div class="sheet-body" id="detailBody"></div>
+  <div class="sheet-actions" id="detailActions"></div>
+</div>
+
+<div class="sheet" id="filterSheet" role="dialog" aria-label="絞り込み">
+  <div class="grab"></div>
+  <div class="sheet-body">
+    <h3 style="margin:6px 0 2px; font-size:17px;">絞り込み</h3>
+    <div class="f-row">
+      <label>距離 <span id="fDistLabel">10km以内</span></label>
+      <input type="range" id="fDist" min="2" max="30" step="1" value="10">
+    </div>
+    <div class="f-row" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+      <div><b style="font-size:13.5px;">オンライン中のみ</b><div style="font-size:11.5px; color:var(--ink2); margin-top:2px;">今すぐ話せる人だけを表示する</div></div>
+      <button class="toggle" id="fOnline" aria-label="オンライン中のみ切り替え"><i></i></button>
+    </div>
+    <p style="font-size:12px; color:var(--ink2); line-height:1.7; margin:12px 0 0;">条件に合わないカードは一旦退避されて、リセットで全員戻ってくるよ。</p>
+  </div>
+  <div class="sheet-actions"><button class="btn-ghost" id="fReset">リセット</button><button class="btn-primary" id="fApply">この条件で見る</button></div>
+</div>
+
+<div class="sheet" id="saveSheet" role="dialog" aria-label="セーブコード">
+  <div class="grab"></div>
+  <div class="sheet-body">
+    <h3 style="margin:6px 0 4px; font-size:17px;">セーブコード</h3>
+    <p style="font-size:12.5px; color:var(--ink2); line-height:1.7; margin:0 0 10px;">マッチ・トーク・仲良し度をコード化したものだよ。コピーして控えておけば、次に開いたときに貼り直すだけで続きから遊べるよ。</p>
+    <textarea class="savecode" id="saveCodeArea" aria-label="セーブコード"></textarea>
+  </div>
+  <div class="sheet-actions"><button class="btn-ghost" id="saveLoad">貼ったコードで再開</button><button class="btn-primary" id="saveCopy">コピーする</button></div>
+</div>
+
+<!-- FULLSCREEN PHOTO VIEWER -->
+<div class="viewer" id="viewer">
+  <div class="v-head"><b id="vName">—</b><span id="vCount"></span><button class="icon-btn" id="vClose" aria-label="閉じる" style="color:#fff;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="v-stage">
+    <img id="vImg" alt="プロフィール写真（全画面）">
+    <button class="tapzone left" id="vPrev" aria-label="前の写真"></button>
+    <button class="tapzone right" id="vNext" aria-label="次の写真"></button>
+  </div>
+  <div class="v-cap" id="vCap"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ============ DATA — ages recalculated from birthdates as of 2026-11-28 ============
+   Display names are NOT invented nicknames: each is the person's real
+   name cut short (Japanese members: leading hiragana trimmed, e.g.
+   sakuya -> さく; Korean members: Hangul initial consonants, e.g.
+   sion (오시온) -> ㅇㅅㅇ, jaehee (재희) -> ㅈㅎ, riku (리쿠) -> ㄹㅋ). Enough to hide who
+   they are at a glance, while fans can still tell from photos/content.
+   hiroto 2002-08-23 → 24 / sion 2002-05-11 → 24 / yushi 2004-04-05 → 22
+   jaehee 2005-06-21 → 21 / riku 2003-06-28 → 23 / ryo 2007-08-04 → 19 / sakuya 2007-03-18 → 19 */
+var MY_TAGS = ["サウナ","韓国旅行","エビ好き","カフェオレ","パン"];
+var PEOPLE = [
+{ id:"hiroto", name:"ひろ", full:"ひろと hiroto", age:24, color:"#E8552F",
+  job:"ダンス・歌の仕事", dist:2, distLabel:"2 km", height:"175cm", body:"普通", from:"大阪府", live:"大阪市", mbti:"ISFP", drink:"たまに飲む", smoke:"吸わない",
+  holiday:"不定休（レッスン・ライブ次第）", marry:"良い人がいれば", meet:"メッセージを重ねてから", online:true, lastLogin:"オンライン中", compat:92, likes:128, updated:"3時間前に更新",
+  photos:[
+    {src:"assets/hiroto-1.webp", cap:"レッスン終わりのスタジオで。笑ってる写真が一番自分らしいと思う"},
+    {src:"assets/hiroto-2.webp", cap:"大阪の屋台。食べ歩きは任せて。エビは外されへん"},
+    {src:"assets/hiroto-3.webp", cap:"ステージの上。踊ってる時だけは、ちょっと別人"}],
+  one:"ステージでは格好つけるけど、普段はただの大阪の兄ちゃん。最初は軽い気持ちやったはずやねんけどな…",
+  bio:"はじめまして、ひろです。\n歌とダンスの仕事をしてます。人前に出る仕事もあるけど、詳しくは内緒で。レッスンと収録とライブが生活の中心です。\n普段は超短文・体言止めになりがちやけど、気になった人にはちゃんと向き合いたいタイプ。笑うのと謝るのと感謝は多めです。芯は頑固らしい。\n実家暮らしで、犬のマロンがいます。好きな飲み物はコーラとコーヒー。\nまずは軽く話そ。そこから先は、会ってから決めたらええやん。",
+  tags:["ダンス","歌","ライブ","犬好き","コーラ","サウナ"],
+  openers:["マッチありがとう！ひろです。プロフィール見て、なんか話してみたいなって思って","やっとマッチしたな。俺、結構待ってたで？","はじめまして！なおって呼んでええ？俺のことは「ひろ」でいいよ","レッスンの合間に開いてるから、返信ゆっくりでも気にせんでな"],
+  style:"hiroto" },
+{ id:"sion", name:"ㅇㅅㅇ", full:"シオン sion 오시온", age:24, color:"#2E6B4F",
+  job:"歌の仕事（レッスン・収録中心）", dist:4, distLabel:"4 km", height:"179cm", body:"普通", from:"韓国・木浦", live:"大阪市", mbti:"INTJ", drink:"付き合い程度", smoke:"吸わない",
+  holiday:"不定休（レッスン・収録次第）", marry:"良い人がいれば", meet:"メッセージを重ねてから", online:true, lastLogin:"オンライン中", compat:88, likes:96, updated:"1時間前に更新",
+  photos:[
+    {src:"assets/sion-1.webp", cap:"オフの日にカフェで。落ち着いた雰囲気が好きです"},
+    {src:"assets/sion-2.webp", cap:"楽屋でコーヒーを淹れた朝。ラテアートは任せてください"},
+    {src:"assets/sion-3.webp", cap:"休みの日はドライブ。海沿いを走るのが好きです"}],
+  one:"普段は周りをまとめる役が多いです。落ち着いて話せる人が好きです。急がなくていいので、ゆっくりと",
+  bio:"ㅇㅅㅇです。歌の仕事をしています。レッスンや収録、ツアーで移動も多い生活です。\n大人数より、少人数でじっくり話す方が好きです。相手の話を聞くのは得意な方だと思います。まとめ役っぽく頼られることは多いけど、甘えるのは下手です。\nオフの日はドライブか、美味しいパンを探しに行くことが多いです。\n無理に盛り上げたりしません。自然体で話せたら嬉しいです。",
+  tags:["落ち着いてる","聞き上手","まとめ役","ドライブ","パン","誠実"],
+  openers:["マッチありがとうございます、ㅇㅅㅇです。無理のないペースで話せたら嬉しいです","こんばんは。プロフィール見ました。サウナ好きなんですね、僕も気になってました","はじめまして。よかったら、好きな飲み物の話からでもどうですか？","仕事の合間での返信になりますが、ちゃんと読みますね"],
+  style:"sion" },
+{ id:"yushi", name:"ゆう", full:"ゆうし yushi", age:22, color:"#3B5BDB",
+  job:"ダンスの仕事（レッスン中心）", dist:1, distLabel:"1 km", height:"173cm", body:"細め", from:"愛知県", live:"大阪市", mbti:"INFP", drink:"飲まない", smoke:"吸わない",
+  holiday:"不定休（レッスン・収録次第）", marry:"まだ分からない", meet:"メッセージを重ねてから", online:false, lastLogin:"2時間前", compat:84, likes:57, updated:"昨日更新",
+  photos:[
+    {src:"assets/yushi-1.webp", cap:"猫と。…この写真が一番落ち着きます"},
+    {src:"assets/yushi-2.webp", cap:"静かな場所が好きです。楽屋の隅とか"},
+    {src:"assets/yushi-3.webp", cap:"自撮りは慣れてないです…セルカ、練習中です"}],
+  one:"…仕事ではダンスをやってます。人見知りするけど、慣れたらよく話す方だと思う",
+  bio:"ゆうです。\n仕事でダンスをしています。ステージに立つこともありますが、普段は口数が多くないです。最初は短文になりがちです、すみません。\nでも興味ある話だと急に早口になります。猫とゲームと、静かな場所が好き。\nいきなり電話とかは緊張するので、まずはメッセージからお願いします。\n合わないと思ったら無理しなくて大丈夫です。",
+  tags:["人見知り","ダンス","猫好き","ゲーム","静か","マイペース"],
+  openers:["…マッチありがとう。ゆうです","はじめまして。…何から話せばいいか分からないけど、よろしく","あ、近いですね。1kmって出てます","…レッスンの帰りです。今なら返せます"],
+  style:"yushi" },
+{ id:"jaehee", name:"ㅈㅎ", full:"ジェヒ jaehee 재희", age:21, color:"#E8A100",
+  job:"歌の仕事（レッスン・収録中心）", dist:6, distLabel:"6 km", height:"182cm", body:"普通", from:"韓国・金海", live:"大阪市", mbti:"ENFJ", drink:"たまに飲む", smoke:"吸わない",
+  holiday:"不定休（レッスン・収録次第）", marry:"良い人がいれば", meet:"まずは会って話したい", online:true, lastLogin:"オンライン中", compat:90, likes:143, updated:"30分前に更新",
+  photos:[
+    {src:"assets/jaehee-1.webp", cap:"レッスンスタジオで！歌ってる時が一番楽しいです"},
+    {src:"assets/jaehee-2.webp", cap:"カラオケは本気です。十八番あります"},
+    {src:"assets/jaehee-3.webp", cap:"食べるのも大好き。エビフライは正義です"}],
+  one:"仕事で歌ってます！笑ってる時間が一番好きです",
+  bio:"ㅈㅎです！仕事で歌を歌っています。毎日、レッスンとレコーディングに囲まれてます。\n明るい性格だと言われます。相手を笑わせられたら、その日は勝ちです。\n返信はマメな方だと思います。スタンプより文章で話したい派。\nオフの日は美味しいものを食べに行くか、友達とカラオケ。\nよかったら、好きな曲の話から始めませんか？",
+  tags:["明るい","歌が上手い","ステージ","カラオケ","ごはん好き","エビ好き"],
+  openers:["マッチありがとうございます！！ㅈㅎです、よろしくお願いします！","やった、マッチした！なおさん、はじめまして。テンション高くてすみません笑","こんにちは！プロフィール見て、話しやすそうだなと思ってました","今日はレッスンの日でした！音楽の話もしたいです"],
+  style:"jaehee" },
+{ id:"riku", name:"ㄹㅋ", full:"りく riku 리쿠", age:23, color:"#7048B6",
+  job:"音楽の仕事（ラップ）", dist:3, distLabel:"3 km", height:"176cm", body:"普通", from:"京都府", live:"大阪市", mbti:"ESTP", drink:"飲む", smoke:"吸わない",
+  holiday:"不定休（レッスン・収録次第）", marry:"まだ分からない", meet:"まずは会って話したい", online:false, lastLogin:"5時間前", compat:81, likes:88, updated:"昨日更新",
+  photos:[
+    {src:"assets/riku-1.webp", cap:"衣装合わせの日に。服は自分を出す道具やと思ってる"},
+    {src:"assets/riku-2.webp", cap:"古着屋巡りが休日の基本。掘り出し物探すの好き"},
+    {src:"assets/riku-3.webp", cap:"スタジオ。ラップしてる時が一番素かも"}],
+  one:"仕事ではラップやってます。駆け引きとか苦手。気になったらすぐ言うタイプ",
+  bio:"ㄹㅋです。\n仕事でラップをしています。収録やレッスンでスタジオにいることが多いです。思ったことは割とすぐ言います。遠回しなのは苦手。\n音楽とファッションが好きで、オフの日は古着屋巡りかスタジオにいることが多いです。\nメッセージのラリーが長すぎるより、早めに会って話したい派。もちろん相手のペースも尊重します。\n合うかどうかは、話してみたら分かると思う。",
+  tags:["ストレート","ラップ","ステージ","音楽","古着","フッ軽"],
+  openers:["マッチあざす、ㄹㅋです。早速やけど、休みの日って何してることが多い？","はじめまして。プロフィール、結構タイプでした。まず話そ","よろしく。俺、文章より会って話す方が得意やねんけど、まずはここで","今スタジオ帰り。返信は早い方やと思う"],
+  style:"riku" },
+{ id:"ryo", name:"りょ", full:"りょう ryo", age:19, color:"#0CA678",
+  job:"歌の仕事（レッスン・収録中心）", dist:5, distLabel:"5 km", height:"177cm", body:"細め", from:"東京都", live:"大阪市", mbti:"ISFP", drink:"飲まない", smoke:"吸わない",
+  holiday:"不定休（レッスン・収録次第）", marry:"まだ分からない", meet:"メッセージを重ねてから", online:true, lastLogin:"オンライン中", compat:86, likes:64, updated:"2時間前に更新",
+  photos:[
+    {src:"assets/ryo-1.webp", cap:"撮影の合間に撮ってもらいました。静かな場所が好きです"},
+    {src:"assets/ryo-2.webp", cap:"映画は一人でも行くし、誰かと感想言い合うのも好き"},
+    {src:"assets/ryo-3.webp", cap:"仕事で韓国に行った時の。次はプライベートでも行きたいです"}],
+  one:"19歳です。年下ですけど、ちゃんとします",
+  bio:"りょです。歌の仕事をしています。\n年下ですが、年上への憧れが強いです。頼れる人、尊敬できる人に惹かれます。\n普段はレッスンと収録が中心で、オフの日は映画か美術館。静かに見えて、好きなことには熱い方です。\n返信は仕事の合間になりますが、早めを心がけてます。\nよかったら、いろいろ教えてください。",
+  tags:["年下","素直","歌","映画","美術館","韓国旅行"],
+  openers:["マッチありがとうございます！りょです。年下ですけど、よろしくお願いします！","はじめまして。緊張してます…でも嬉しいです","プロフィール見ました。韓国、仕事では行くんですけど、プライベートの話も聞きたいです"],
+  style:"ryo" },
+{ id:"sakuya", name:"さく", full:"さくや sakuya", age:19, color:"#D6336C",
+  job:"歌とダンスの仕事（レッスン中心）", dist:2, distLabel:"2 km", height:"175cm", body:"細め", from:"群馬県", live:"大阪市", mbti:"INFP", drink:"飲まない（ジュース派）", smoke:"吸わない",
+  holiday:"不定休（レッスン・収録次第）", marry:"まだ分からない", meet:"メッセージを重ねてから", online:false, lastLogin:"1時間前", compat:94, likes:112, updated:"1時間前に更新",
+  photos:[
+    {src:"assets/sakuya-1.webp", cap:"オフの日のパン屋さんで。焼きたての匂いがする時間が好きです"},
+    {src:"assets/sakuya-2.webp", cap:"朝のパン屋さん。パンが並ぶ瞬間が一番好きです"},
+    {src:"assets/sakuya-3.webp", cap:"静かなカフェで言葉を書く時間も好きです"}],
+  one:"周りからは末っ子扱いされがちです。パンの話をしだしたら止まらないかもしれません。それでもよければ",
+  bio:"さくです。19歳です。周りでは一番年下で、同い年がもう一人います。\n好きなものは、パンと、静かな時間と、面白い言葉です。人の言葉の選び方を見るのが好きで、丁寧に話す人を尊敬します。\n仕事の合間にパン屋さん巡りをするのが楽しみで、焼きたての匂いに弱いです。\n少し不思議だと言われることもありますが、本人は普通のつもりです。\nゆっくり言葉を交わせる人と出会えたら嬉しいです。",
+  tags:["パン","末っ子","言葉が丁寧","不思議な感性","静か","カフェオレ"],
+  openers:["マッチありがとうございます。さくです。よろしくお願いします","はじめまして。プロフィールの言葉の感じが、なんか好きでした","こんにちは。今日、いいパンが焼けたので、なんだか良い日になりそうです","仕事の合間に開いてます。ゆっくり話せたら嬉しいです"],
+  style:"sakuya" }
+];
+
+/* personality reply engines — kept from v1, all equal depth */
+var REPLIES = {
+hiroto:{ kw:[
+  [/好き|タイプ|かっこいい|気になる/,["言ってくれると思ってた、は嘘。普通に嬉しいわ","そういうの、俺にだけ言ってな？ …冗談、半分ほんまやけど","ありがとう。なおは素直でいいな、好きやわそういうの"]],
+  [/会い|会お|デート|ごはん|ご飯/,["会お。俺はそのつもりでマッチしたから","いいよ、いつが空いてる？先に言ってくれたら合わせる","ごはん行こ。エビ好きやろ？いい店知ってるで"]],
+  [/忙しい|仕事|疲れ/,["お疲れさま。無理すんなよ、ちゃんと休めてる？","しんどい時はしんどいって言ってな。俺には遠慮いらんから","今日は早よ寝。…心配してるだけやで"]],
+  [/おはよう|おはよ/,["おはよう。早いな、ちゃんと寝た？","おはよ。今日も一日がんばろな"]],
+  [/おやすみ|寝る/,["おやすみ。また明日も話そな","おやすみ。夢に出てきたらごめんな"]],
+  [/ありがとう|ありがと/,["どういたしまして。…なおのありがとう、なんか好きやねん","ええよ。俺にはいつでも甘えて"]],
+  [/笑|ｗ|w{2,}|面白/,["笑ってくれるの嬉しいわ","なおの笑顔、想像できるわ。それで十分"]],
+  [/パン|サウナ|韓国/,["お、共通点あるやん。話合いそうやな","それ俺も気になる。今度詳しく聞かせて"]],
+  [/他|他の人|みんな/,["…他のやつとも、こんな感じで話してるん？","別にええけど。俺が一番楽しい自信はあるで"]]
+ ], any:["ほんまに？もっと聞かせて","なおと話してると時間忘れるわ","それ、なおらしいな","うん、聞いてるよ。続けて","なんか、なおとは合う気がするねん","その話、会った時にも聞きたいわ","返信待ってたの、バレてる？","俺、軽そうに見えて結構本気やで","今日レッスン長引いてさ。でもなおと話すと回復するわ","ライブの日は緊張するねんけど、なおに話すと落ち着くねん"],
+ date:"…なあ、なお。今度さ、ちゃんと会わん？メッセージも楽しいけど、俺は直接話したい。エビの美味しい店、予約しとくからさ"},
+sion:{ kw:[
+  [/好き|タイプ|かっこいい|気になる/,["ありがとうございます。そう言ってもらえると嬉しいです","恐縮です。僕も、なおさんの落ち着いた雰囲気が気になっていました"]],
+  [/会い|会お|デート|ごはん|ご飯/,["ぜひ。なおさんの都合のいい日を教えてください、合わせます","カフェ巡りでもどうですか？静かに話せる店を知っています"]],
+  [/忙しい|仕事|疲れ/,["お疲れさまです。温かい飲み物でも飲んで、少し休んでくださいね","無理はしないでください。話したくなったら、いつでも聞きます"]],
+  [/おはよう|おはよ/,["おはようございます。いい朝ですね、今日も無理なくいきましょう","おはようございます。朝ごはん、ちゃんと食べましたか？"]],
+  [/おやすみ|寝る/,["おやすみなさい。ゆっくり休んでくださいね","おやすみなさい。また明日、話せるのを楽しみにしています"]],
+  [/ありがとう|ありがと/,["どういたしまして。当然のことですよ","そう言ってもらえるだけで十分です"]],
+  [/笑|ｗ|w{2,}|面白/,["笑ってもらえてよかったです","なおさんが楽しそうで、僕も嬉しいです"]],
+  [/パン|サウナ|韓国/,["気が合いますね。今度おすすめを交換しましょう","サウナ、僕も最近気になっていて。よかったら教えてください"]]
+ ], any:["なるほど。なおさんはそう考えるんですね","ゆっくりで大丈夫ですよ、聞いています","その話、もっと聞きたいです","なおさんと話していると、落ち着きます","無理に話題を作らなくても、こういう時間が好きです","今日はどんな一日でしたか？","今日は収録が長くて。なおさんと話すと、気持ちが切り替わります","ライブが近いと少し緊張します。応援してもらえたら嬉しいです"],
+ date:"なおさん、よかったら今度、直接お会いしませんか。静かなカフェで、ゆっくり話せたらと思っています。都合のいい日があれば教えてください"},
+yushi:{ kw:[
+  [/好き|タイプ|かっこいい|気になる/,["…ほんとに？ ありがとう","…そういうの、慣れてない。でも嬉しい"]],
+  [/会い|会お|デート|ごはん|ご飯/,["…会うの、緊張するけど。なおさんとなら、いいかも","人が少ない場所なら…大丈夫だと思う"]],
+  [/忙しい|仕事|疲れ/,["おつかれさまです。…無理しないでくださいね","ゆっくり休んでください。返信は急がなくて大丈夫です"]],
+  [/おはよう|おはよ/,["おはようございます","…おはよう。早起きですね"]],
+  [/おやすみ|寝る/,["おやすみなさい","…おやすみ。また明日"]],
+  [/ありがとう|ありがと/,["…どういたしまして","いえ…全然"]],
+  [/笑|ｗ|w{2,}|面白/,["…笑ってくれたならよかった","ふふ。…なんか嬉しい"]],
+  [/猫|ゲーム|パン|サウナ/,["…それ、好きです。話したい","猫の話なら、結構できます…たぶん"]]
+ ], any:["…うん","なるほど…","それ、いいですね","…聞いてますよ","なおさんとは、話しやすいです。不思議と","…その話、もう少し聞きたいかも","返信、遅くないですか。…気になって","…今日、レッスンで新しい振り入れでした。疲れたけど、楽しかったです","ステージに立つ前は緊張します。…なおさんが見てくれたら、頑張れそうです"],
+ date:"…あの、なおさん。よかったら今度、静かなカフェとか…行きませんか。緊張するけど、直接話してみたいです"},
+jaehee:{ kw:[
+  [/好き|タイプ|かっこいい|気になる/,["え、本当ですか！？嬉しすぎます！","ありがとうございます！今日一日ハッピーです！"]],
+  [/会い|会お|デート|ごはん|ご飯/,["行きましょう行きましょう！美味しいお店、僕に任せてください！","ぜひ！なおさんとごはん、絶対楽しいです"]],
+  [/忙しい|仕事|疲れ/,["お疲れさまです！今日はゆっくり休んでくださいね。僕が元気送ります！","しんどい時は無理しないでください。話ならいつでも聞きますよ！"]],
+  [/おはよう|おはよ/,["おはようございます！今日もいい日にしましょう！","おはようございます！朝から連絡嬉しいです！"]],
+  [/おやすみ|寝る/,["おやすみなさい！いい夢見てくださいね","おやすみなさい。また明日も話しましょう！"]],
+  [/ありがとう|ありがと/,["どういたしまして！なおさんのためなら何でもしますよ","そう言ってもらえると、もっと頑張れます！"]],
+  [/笑|ｗ|w{2,}|面白/,["笑ってくれた！やった！","なおさんの笑顔のためなら、ネタいくらでも出します笑"]],
+  [/歌|カラオケ|音楽/,["音楽の話できるの嬉しいです！好きな曲、教えてください！","今度カラオケ行きましょう！自信ありますよ"]]
+ ], any:["それめっちゃいいですね！","なおさんと話してると元気出ます！","もっと聞きたいです、その話！","分かります！僕もそう思います","なおさんって、話してて楽しいですね","今日のハイライト、教えてください！","今日はレコーディングでした！早く聞いてほしい曲があります","ライブの日はテンション上がりすぎて、周りに止められます笑"],
+ date:"なおさん！よかったら今度、ごはん行きませんか？美味しいところ調べておきます！楽しい時間にします、約束します！"},
+riku:{ kw:[
+  [/好き|タイプ|かっこいい|気になる/,["マジ？嬉しいわ。俺も気になってた","素直でいいな。俺もなおのこと気になってるで"]],
+  [/会い|会お|デート|ごはん|ご飯/,["会お。いつ空いてる？俺は合わせるで","いいね、早めに決めよ。もたもたするのは性に合わん"]],
+  [/忙しい|仕事|疲れ/,["お疲れ。今日はもう無理すんな","しんどい時は休むのが正解やで。話は聞くけどな"]],
+  [/おはよう|おはよ/,["おはよう。今日もやっていこ","おはよ。朝から連絡くれるの、結構嬉しいで"]],
+  [/おやすみ|寝る/,["おやすみ。また明日な","おやすみ。ちゃんと寝るんやで"]],
+  [/ありがとう|ありがと/,["ええよ、気にすんな","なおのためやしな"]],
+  [/笑|ｗ|w{2,}|面白/,["笑ってくれるの、ええな","俺の話で笑うなら、会ったらもっとやで"]],
+  [/音楽|服|古着/,["お、話合うやん。今度古着屋巡り行こ","音楽の趣味合う人、貴重やねん"]]
+ ], any:["ほんまに？詳しく聞かせて","なおの話、結構好きやで","それ、会って話したいわ","うん、ええと思う。なおの感覚、信用してる","駆け引きなしで言うけど、なおと話すの楽しい","今日は何してたん？","今日ステージ立ってきた。やっぱライブが一番楽しいわ","レッスン終わり。なおと話すのが息抜きやねん"],
+ date:"なあ、なお。そろそろ会わん？文章もええけど、俺は直接会って話したいタイプやねん。今度の休み、どう？"},
+ryo:{ kw:[
+  [/好き|タイプ|かっこいい|気になる/,["えっ、本当ですか…！嬉しいです","ありがとうございます。…ちょっと照れます"]],
+  [/会い|会お|デート|ごはん|ご飯/,["会いたいです！僕、予定合わせます！","本当ですか？楽しみすぎて眠れないかもです"]],
+  [/忙しい|仕事|疲れ/,["お疲れさまです。働いてるの、尊敬します","無理しないでくださいね。僕でよければ話聞きます"]],
+  [/おはよう|おはよ/,["おはようございます！今日も頑張りましょう","おはようございます。連絡くれて嬉しいです"]],
+  [/おやすみ|寝る/,["おやすみなさい。ゆっくり休んでください","おやすみなさい！明日も話せたら嬉しいです"]],
+  [/ありがとう|ありがと/,["いえいえ！なおさんのためなら当然です","そう言ってもらえて嬉しいです"]],
+  [/笑|ｗ|w{2,}|面白/,["笑ってくれたんですか！よかった…","なおさんを笑わせるの、僕の目標です"]],
+  [/映画|韓国|美術/,["映画の話、僕もしたいです！最近何か観ましたか？","韓国旅行の話、もっと聞きたいです！"]]
+ ], any:["すごいです…！もっと聞きたいです","なおさんの話、ずっと聞いてられます","なるほど…勉強になります","年上って、やっぱり落ち着いてて素敵です","僕でよければ、いくらでも話してください","今日のなおさんは、どんな一日でしたか？","今日はダンスレッスンが長くて…でも頑張りました","ステージに立つと、なおさんの顔が浮かぶんです。…内緒ですよ"],
+ date:"あの…なおさん。よかったら今度、映画かごはんに行きませんか？僕から誘うの勇気いりましたけど、会ってみたいです"},
+sakuya:{ kw:[
+  [/好き|タイプ|かっこいい|気になる/,["…ありがとうございます。言葉って、まっすぐ届くんですね","嬉しいです。なおさんの言葉の選び方、好きです"]],
+  [/会い|会お|デート|ごはん|ご飯/,["会えたら嬉しいです。美味しいパン屋さん、一緒に行きたいです","いいですね。静かに話せる場所がいいな、と思います"]],
+  [/忙しい|仕事|疲れ/,["お疲れさまです。温かい飲み物でも飲んでくださいね","無理しないでください。焼きたてのパンみたいに、ほかほか休んでください"]],
+  [/おはよう|おはよ/,["おはようございます。今日のパンは、よく焼けました","おはようございます。いい朝ですね"]],
+  [/おやすみ|寝る/,["おやすみなさい。いい夢を","おやすみなさい。また明日、言葉を交わせますように"]],
+  [/ありがとう|ありがと/,["どういたしまして。そう言ってもらえると嬉しいです","いえ。こちらこそ、ありがとうございます"]],
+  [/笑|ｗ|w{2,}|面白/,["笑ってもらえると、なんだか温かい気持ちになります","ふふ。なおさんの笑い声、聞いてみたいです"]],
+  [/パン|言葉|韓国/,["パンの話ですか。…止まらなくなるかもしれません","韓国旅行のお話、聞きたいです。言葉も、少し知りたいな"]]
+ ], any:["なるほど。なおさんの言葉、面白いです","それ、いい響きの考え方ですね","ゆっくり聞かせてください","なおさんと話していると、時間が静かに流れます","その話の続き、気になります","今日はどんな匂いの一日でしたか？…変な聞き方ですね","今日はレッスンでした。新しい振り、やっと揃ってきました","ライブの前は少し緊張します。なおさんの言葉を思い出すと落ち着きます"],
+ date:"なおさん、よかったら今度、一緒にパン屋さん巡りをしませんか。焼きたての匂いの中で話すの、きっと楽しいと思います"}
+};
+var QUICK = ["おはよう！","今日何してた？","好きな食べ物は？","今度会いたいな","ありがとう笑","おやすみ〜"];
+/* people who already liked you / who viewed your profile (fiction, same for everyone) */
+var LIKED_YOU = ["jaehee","sakuya","hiroto"];
+var FOOTPRINTS = [{id:"sion",when:"12分前"},{id:"riku",when:"1時間前"},{id:"yushi",when:"3時間前"},{id:"ryo",when:"昨日"}];
+/* follow-up double-texts, per personality */
+var FOLLOW = {
+ hiroto:["なあ、さっきの続き。なおは休みの日、何してることが多い？","あ、そういえば。なおってコーラ派？俺は完全にコーラ派やねん","返信は急がんでええよ。でも待ってるからな","明日ライブやねん。終わったらまた話そな"],
+ sion:["さっきの続きですが、なおさんは朝型ですか？","無理のない範囲で大丈夫ですよ。ふと思い出して送りました","仕事の合間に送ってます。なおさんは何してますか？"],
+ yushi:["…さっきの、変じゃなかったですか","あの、猫の写真…今度見せますね","…レッスン終わりました。なおさんは何してましたか"],
+ jaehee:["あ！さっき言い忘れたんですけど、なおさんの好きな曲も知りたいです！","返信待ってますね〜！無理のない範囲で大丈夫ですよ","今日ボイトレ終わりました！なおさんにも歌、聞いてほしいな"],
+ riku:["そういえば、なおは古着とか見る？","返信は気楽でええよ。俺は待つの苦じゃないし","今日ラップのレコーディングしてきた。なおに聞いてほしいわ"],
+ ryo:["あの、さっきの話の続きが気になって…送っちゃいました","無理に返さなくて大丈夫です！僕は待てます","レッスンの合間に送ってます。なおさんはお仕事中ですか？"],
+ sakuya:["さっきの言葉、ふと思い出して。続きが聞きたいなと思いました","パンの焼ける匂いがすると、なおさんに話したくなります","今日の仕事、終わりました。なおさんはもう帰りましたか？"]
+};
+
+/* ============ STATE ============ */
+var state = { deck:[], filteredOut:[], history:[], matches:{}, chats:{}, currentChat:null, totalLikes:0, totalPass:0, superLeft:3, rewindLeft:3, boostLeft:1, boostUntil:0, matchTab:"all", matchQuery:"", detailId:null, detailPhoto:0, viewerId:null, viewerIdx:0, photoIdx:{} };
+PEOPLE.forEach(function(p){ state.deck.push(p.id); state.photoIdx[p.id]=0; });
+for(var i=state.deck.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=state.deck[i]; state.deck[i]=state.deck[j]; state.deck[j]=t; }
+function byId(id){ for(var k=0;k<PEOPLE.length;k++) if(PEOPLE[k].id===id) return PEOPLE[k]; return null; }
+function $(s){ return document.querySelector(s); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function nowTime(){ var d=new Date(); var h=d.getHours(), m=d.getMinutes(); return h+":"+ (m<10?"0"+m:m); }
+var toastTimer=null;
+function toast(msg){ var el=$("#toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){ el.classList.remove("show"); },2300); }
+function commonTags(p){ return p.tags.filter(function(t){ return MY_TAGS.indexOf(t)>=0; }); }
+
+/* ============ CARD ============ */
+var VERIFIED_SVG = '<svg class="verified" viewBox="0 0 24 24" fill="#0095F6"><path d="M12 1.8 14.5 4l3.3-.3 1 3.1 3 1.4-1.2 3.1 1.2 3.1-3 1.4-1 3.1-3.3-.3L12 22.2 9.5 19.9l-3.3.3-1-3.1-3-1.4L3.4 12 2.2 8.9l3-1.4 1-3.1 3.3.3z"/><path d="m9 12.2 2.2 2.2L15.4 10" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function cardHTML(p, isTop){
+  var idx = state.photoIdx[p.id]||0;
+  var bars = p.photos.map(function(_,k){ return '<i class="'+(k===idx?"on":"")+'"></i>'; }).join("");
+  var tags = p.tags.map(function(t){ var c = MY_TAGS.indexOf(t)>=0; return '<span class="tag'+(c?" common":"")+'">'+esc(t)+'</span>'; }).join("");
+  var thumbs = p.photos.map(function(ph,k){ return isTop ? '<button data-thumb="'+k+'" class="'+(k===idx?"on":"")+'" aria-label="写真'+(k+1)+'"><img src="'+ph.src+'" alt="'+esc(p.name)+'の写真'+(k+1)+'"></button>' : '<span class="thumb-static '+(k===idx?"on":"")+'"><img src="'+ph.src+'" alt=""></span>'; }).join("");
+  var common = commonTags(p);
+  return '<div class="photo-area" data-photoarea>'
+    + '<img class="main-photo" draggable="false" onload="this.className+=\' ld\'" src="'+p.photos[idx].src+'" alt="'+esc(p.name)+'のプロフィール写真 '+(idx+1)+'枚目：'+esc(p.photos[idx].cap)+'">'
+    + '<div class="photo-bars">'+bars+'</div><div class="photo-count">'+(idx+1)+' / '+p.photos.length+'</div>'
+    + (isTop ? '<button class="expand-btn" data-expand aria-label="写真を全画面で見る"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>' : '')
+    + (isTop ? '<button class="tapzone left" data-tap="prev" aria-label="前の写真"></button><button class="tapzone right" data-tap="next" aria-label="次の写真"></button>' : '')
+    + '<div class="stamp like">LIKE</div><div class="stamp nope">NOPE</div><div class="super-tag">SUPER LIKEを送信中</div>'
+    + '<div class="photo-grad"></div>'
+    + '<div class="photo-caption">'+esc(p.photos[idx].cap)+'</div>'
+    + '<div class="photo-headline"><h2>'+esc(p.name)+'</h2><span class="age">'+p.age+'</span>'+VERIFIED_SVG
+    + '<span class="dist">'+(p.online?'<span class="online-dot"></span>オンライン中':'最終ログイン '+esc(p.lastLogin))+'<br>'+esc(p.distLabel)+' ・ '+esc(p.live)+'</span></div>'
+    + '</div>'
+    + '<div class="info">'
+    + '<div class="tweet"><span class="q">つぶやき</span><span>「'+esc(p.one)+'」</span></div>'
+    + (isTop ? '<button class="btn-ghost" data-detail style="margin-top:12px; min-height:44px; font-size:13px;">プロフィールを全部見る</button>' : '')
+    + '<div class="jobline"><span>'+esc(p.job)+'</span><span>・</span><span>'+esc(p.from)+'出身</span><span>・</span><span>いいね '+p.likes+'</span><span>・</span><span>'+esc(p.updated)+'</span></div>'
+    + '<div class="compat"><span class="pct">'+p.compat+'%</span><div style="flex:1;"><small>相性診断 — 共通の趣味 '+(common.length? esc(common.join("・")) : "はこれから")+'</small><span class="bar"><i style="width:'+p.compat+'%"></i></span></div></div>'
+    + '<div class="sec-title">自己紹介</div><p class="bio">'+esc(p.bio)+'</p>'
+    + '<div class="sec-title">趣味・好きなこと</div><div class="tags">'+tags+'</div>'
+    + '<div class="sec-title">写真（'+p.photos.length+'枚）</div><div class="thumbs">'+thumbs+'</div>'
+    + '<div class="sec-title">基本情報</div><div class="kv">'
+    + '<div class="row"><b>居住地</b><span>'+esc(p.live)+'</span></div>'
+    + '<div class="row"><b>出身地</b><span>'+esc(p.from)+'</span></div>'
+    + '<div class="row"><b>身長 / 体型</b><span>'+esc(p.height)+' / '+esc(p.body)+'</span></div>'
+    + '<div class="row"><b>職業</b><span>'+esc(p.job)+'</span></div>'
+    + '<div class="row"><b>休日</b><span>'+esc(p.holiday)+'</span></div>'
+    + '<div class="row"><b>MBTI</b><span>'+esc(p.mbti)+'</span></div>'
+    + '<div class="row"><b>お酒 / タバコ</b><span>'+esc(p.drink)+' / '+esc(p.smoke)+'</span></div>'
+    + '<div class="row"><b>結婚への意向</b><span>'+esc(p.marry)+'</span></div>'
+    + '<div class="row"><b>出会うまでの希望</b><span>'+esc(p.meet)+'</span></div>'
+    + '<div class="row"><b>本人確認</b><span>確認済み ✓</span></div>'
+    + '</div>'
+    + '<p style="font-size:11px; color:var(--ink3); margin:12px 0 0;">プロフィール写真は本人を参考に作った写真風の生成画像です（実在の写真そのものではありません）</p>'
+    + '</div>';
+}
+function renderStack(){
+  var wrap=$("#stackWrap"); wrap.innerHTML="";
+  if(state.deck.length===0){
+    wrap.innerHTML='<div class="empty-state"><div style="font-size:42px;">🎉</div><h3>近くのメンバーは全員見たよ</h3><p>7人全員チェック完了。<br>マッチした人とは「トーク」からいつでも話せるよ。<br>条件を変えてもう一周もできるよ。</p><br><button class="btn-primary" id="btnAgain">もう一周する</button></div>';
+    $("#actionBar").style.display="none";
+    var b=$("#btnAgain"); if(b) b.addEventListener("click", resetDeck);
+  } else {
+    $("#actionBar").style.display="flex";
+    var show = state.deck.slice(0,3).reverse();
+    show.forEach(function(id, idx){
+      var p=byId(id); var d=document.createElement("div"); d.dataset.id=id;
+      var depth = show.length-1-idx;
+      var isTopCard = depth===0;
+      d.className="pcard"+(isTopCard?" top":(depth===1?" behind1":" behind2"));
+      d.innerHTML=cardHTML(p, isTopCard);
+      d.style.zIndex=10-depth;
+      if(isTopCard) attachCard(d,p);
+      wrap.appendChild(d);
+    });
+  }
+  renderStats();
+}
+function setPhoto(card, p, idx){
+  // Update the existing card in place. Rebuilding/replacing the card element
+  // used to drop its z-index below the stacked cards behind it, so tapping
+  // to change a photo suddenly showed the NEXT person on top.
+  state.photoIdx[p.id] = (idx + p.photos.length) % p.photos.length;
+  var i = state.photoIdx[p.id];
+  var img = card.querySelector("img.main-photo");
+  if(img){ img.classList.remove("ld"); img.onload = function(){ img.classList.add("ld"); }; img.src = p.photos[i].src; img.alt = p.name + "のプロフィール写真 " + (i+1) + "枚目：" + p.photos[i].cap; if(img.complete && img.naturalWidth) img.classList.add("ld"); }
+  card.querySelectorAll(".photo-bars i").forEach(function(b,k){ b.classList.toggle("on", k===i); });
+  var cnt = card.querySelector(".photo-count"); if(cnt) cnt.textContent = (i+1) + " / " + p.photos.length;
+  var cap = card.querySelector(".photo-caption"); if(cap) cap.textContent = p.photos[i].cap;
+  card.querySelectorAll("[data-thumb]").forEach(function(b){ b.classList.toggle("on", parseInt(b.getAttribute("data-thumb"),10)===i); });
+  card.querySelectorAll(".thumb-static").forEach(function(b,k){ b.classList.toggle("on", k===i); });
+}
+function attachCard(card, p){
+  // photo tap zones + thumbnails
+  card.querySelectorAll("[data-tap]").forEach(function(z){
+    z.addEventListener("click", function(e){ e.stopPropagation(); setPhoto(card, p, (state.photoIdx[p.id]||0) + (this.getAttribute("data-tap")==="next"?1:-1)); });
+  });
+  card.querySelectorAll("[data-thumb]").forEach(function(th){
+    th.addEventListener("click", function(){ setPhoto(card, p, parseInt(this.getAttribute("data-thumb"),10)); });
+  });
+  var ex=card.querySelector("[data-expand]");
+  if(ex) ex.addEventListener("click", function(e){ e.stopPropagation(); openViewer(p.id); });
+  var dtb=card.querySelector("[data-detail]");
+  if(dtb) dtb.addEventListener("click", function(){ openDetail(p.id); });
+  // Drag on photo area only (info scrolls normally). A tap must NEVER move
+  // to the next person: the card only follows a clear horizontal pull
+  // (14px+ and more horizontal than vertical), and preventDefault — which
+  // can cancel the tap's click on touch devices — runs only after that
+  // pull is confirmed, so slightly drifting taps still change the photo.
+  var area = card.querySelector("[data-photoarea]"); if(!area) return;
+  var startX=0, startY=0, dx=0, dy=0, dragging=false, dragActive=false, lastDragEnd=0, lastX=0, lastT=0, velX=0;
+  function cleanup(){ window.removeEventListener("pointermove", onMove); window.removeEventListener("pointerup", onUp); window.removeEventListener("pointercancel", onUp); }
+  function onDown(e){ if(!card.isConnected) return; dragging=true; dragActive=false; var pt=e.touches?e.touches[0]:e; startX=pt.clientX; startY=pt.clientY; dx=0; dy=0; lastX=startX; lastT=Date.now(); velX=0; }
+  function onMove(e){ if(!dragging) return; if(!card.isConnected){ dragging=false; cleanup(); return; }
+    var pt=e.touches?e.touches[0]:e; dx=pt.clientX-startX; dy=pt.clientY-startY;
+    var nowMs=Date.now(); if(nowMs>lastT){ velX = 0.7*velX + 0.3*((pt.clientX-lastX)/(nowMs-lastT)); } lastX=pt.clientX; lastT=nowMs;
+    if(!dragActive){ if(Math.abs(dx)<14 || Math.abs(dx)<=Math.abs(dy)) return; dragActive=true; }
+    var prog=Math.min(1, Math.abs(dx)/110);
+    var b1=card.previousElementSibling, b2=b1? b1.previousElementSibling : null;
+    if(b1 && b1.classList.contains("behind1")) b1.style.transform="scale("+(0.965+0.035*prog)+") translateY("+(10-10*prog)+"px)";
+    if(b2 && b2.classList.contains("behind2")) b2.style.transform="scale("+(0.93+0.035*prog)+") translateY("+(20-10*prog)+"px)";
+    if(e.cancelable) e.preventDefault();
+    card.style.transform="translate(" + dx + "px," + (dy*0.2) + "px) rotate(" + (dx/18) + "deg)";
+    var like=card.querySelector(".stamp.like"), nope=card.querySelector(".stamp.nope");
+    like.style.opacity = dx>20 ? Math.min(1,(dx-20)/70) : 0;
+    nope.style.opacity = dx<-20 ? Math.min(1,(-dx-20)/70) : 0;
+  }
+  function onUp(){ if(!dragging) return; dragging=false;
+    if(!card.isConnected){ cleanup(); return; }
+    if(!dragActive){ dx=0; dy=0; return; }
+    lastDragEnd=Date.now();
+    if(dx>110 || (dx>55 && velX>0.45)){ swipe("like",false); }
+    else if(dx<-110 || (dx<-55 && velX<-0.45)){ swipe("pass",false); }
+    else { card.style.transition="transform .3s cubic-bezier(.25,.9,.3,1.15)"; card.style.transform=""; var l=card.querySelector(".stamp.like"), n=card.querySelector(".stamp.nope"); if(l)l.style.opacity=0; if(n)n.style.opacity=0; setTimeout(function(){card.style.transition="";},320); }
+    [card.previousElementSibling, card.previousElementSibling? card.previousElementSibling.previousElementSibling : null].forEach(function(b){ if(b){ b.style.transition="transform .3s ease"; b.style.transform=""; setTimeout(function(){ b.style.transition=""; },320); } });
+    dx=0; dy=0; dragActive=false;
+  }
+  area.addEventListener("pointerdown", onDown);
+  window.addEventListener("pointermove", onMove, {passive:false});
+  window.addEventListener("pointerup", onUp);
+  window.addEventListener("pointercancel", onUp);
+  // Tap on the middle of the photo (not a side tap zone or a button) opens
+  // the fullscreen viewer, so trying to look at a photo never advances the deck.
+  area.addEventListener("click", function(e){
+    if(Date.now()-lastDragEnd<350) return;
+    if(e.target.closest && e.target.closest("button")) return;
+    openViewer(p.id);
+  });
+}
+function topCardEl(){ return document.querySelector(".pcard[data-id='"+state.deck[0]+"']"); }
+function updateCounts(){
+  var sc=document.querySelector("#btnSuper .cnt"); if(sc) sc.textContent=state.superLeft;
+  var rc=$("#rewindCnt"); if(rc) rc.textContent=state.rewindLeft;
+  var bc=$("#boostCnt"); if(bc) bc.textContent=state.boostLeft;
+}
+function swipe(dir, isSuper){
+  if(state.deck.length===0) return;
+  if(isSuper && state.superLeft<=0){ toast("スーパーいいねは今日の分を使い切ったよ"); return; }
+  var id=state.deck[0]; var p=byId(id); var card=topCardEl();
+  var entry={id:id, dir:dir, matchedNew:false};
+  state.history.push(entry);
+  if(dir==="like"){
+    if(isSuper) state.superLeft--;
+    state.totalLikes++; state.deck.shift();
+    if(card){
+      if(isSuper){ var st=card.querySelector(".super-tag"); if(st) st.style.display="block"; var lk=card.querySelector(".stamp.like"); if(lk){ lk.textContent="SUPER LIKE"; lk.style.color="#38B6FF"; lk.style.borderColor="#38B6FF"; lk.style.opacity="1"; } }
+      card.style.transition="transform .45s ease, opacity .45s"; card.style.transform="translateX(130%) rotate(13deg)"; card.style.opacity="0";
+    }
+    setTimeout(function(){ entry.matchedNew=doMatch(p, isSuper); renderStack(); renderMatches(); }, 380);
+  } else {
+    state.totalPass++; state.deck.shift();
+    if(card){ card.style.transition="transform .45s ease, opacity .45s"; card.style.transform="translateX(-130%) rotate(-13deg)"; card.style.opacity="0"; }
+    setTimeout(function(){ renderStack(); }, 380);
+  }
+  updateCounts();
+}
+function doMatch(p, isSuper){
+  var isNew=false;
+  if(!state.matches[p.id]){
+    isNew=true;
+    state.matches[p.id]=true;
+    state.chats[p.id]={ msgs:[], unread:0, heart:8, idx:0, dateSent:false, lastTime:"今" };
+  }
+  $("#mmAva").src=p.photos[0].src; $("#mmAva").alt=p.name;
+  $("#mmText").innerHTML = "<b>"+esc(p.name)+"（"+p.age+"）</b> さんとマッチしました！<br>"+(isSuper?"スーパーいいねが届いたよ。相手にも目立って表示されます。":"お互いに「いいね」しました。")+"<br>24時間以内にメッセージを送ると続きやすいよ。";
+  $("#matchModal").classList.add("open");
+  spawnConfetti(); updateNavBadge();
+  setTimeout(function(){
+    var c=state.chats[p.id]; if(!c) return;
+    var op=p.openers[Math.floor(Math.random()*p.openers.length)];
+    c.msgs.push({from:"them", text:op, time:nowTime()}); if(state.currentChat!==p.id) c.unread++; c.lastTime="今";
+    updateNavBadge(); renderMatches();
+    if(state.currentChat===p.id) renderChatBody();
+  }, 1600);
+  return isNew;
+}
+function spawnConfetti(){
+  var inner=$("#matchModalInner"); var colors=["#FF4458","#FFD166","#00C853","#0095F6","#FF7A59"];
+  for(var i=0;i<24;i++){ var s=document.createElement("span"); s.className="confetti"; s.style.left=(Math.random()*100)+"%"; s.style.background=colors[i%colors.length]; s.style.animationDuration=(0.9+Math.random()*0.9)+"s"; s.style.animationDelay=(Math.random()*0.25)+"s"; inner.appendChild(s); setTimeout((function(el){return function(){el.remove();};})(s), 2400); }
+}
+function resetDeck(){
+  state.filteredOut=[];
+  state.deck = PEOPLE.map(function(p){return p.id;});
+  for(var i=state.deck.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=state.deck[i]; state.deck[i]=state.deck[j]; state.deck[j]=t; }
+  state.history=[]; renderStack(); toast("カードをシャッフルし直したよ");
+}
+function rewind(){
+  if(state.history.length===0){ toast("まだ戻れるカードがないよ"); return; }
+  if(state.rewindLeft<=0){ toast("「戻る」は今日の分を使い切ったよ"); return; }
+  var entry=state.history.pop(); var id=entry.id;
+  state.rewindLeft--;
+  if(entry.dir==="like"){
+    state.totalLikes=Math.max(0,state.totalLikes-1);
+    if(entry.matchedNew){
+      var c=state.chats[id];
+      var onlyOpener = !c || c.msgs.every(function(m){ return m.from!=="me"; });
+      if(onlyOpener){ delete state.matches[id]; delete state.chats[id]; updateNavBadge(); }
+    }
+  } else {
+    state.totalPass=Math.max(0,state.totalPass-1);
+  }
+  if(state.deck.indexOf(id)<0) state.deck.unshift(id);
+  updateCounts(); renderStack(); renderMatches();
+  toast("1枚戻したよ（残り"+state.rewindLeft+"回）");
+}
+
+/* ============ MATCHES / LIST ============ */
+function matchedIds(){ return Object.keys(state.matches); }
+function updateNavBadge(){
+  var total=0; matchedIds().forEach(function(id){ total+= (state.chats[id]?state.chats[id].unread:0); });
+  var b=$("#navBadge"); if(total>0){ b.style.display="grid"; b.textContent=total; } else b.style.display="none";
+}
+function renderMatches(){
+  var scroll=$("#matchScroll"); var list=$("#chatList");
+  var ids=matchedIds();
+  // likes-received banner faces: not-yet-matched people (blurred, like real apps)
+  var notMatched = PEOPLE.filter(function(p){ return !state.matches[p.id]; });
+  $("#likeFaces").innerHTML = notMatched.slice(0,3).map(function(p){ return '<img src="'+p.photos[0].src+'" alt="">'; }).join("");
+  $("#likeBanner").style.display = notMatched.length? "flex":"none";
+  $("#gotLikes").textContent = notMatched.length? (notMatched.length+2)+" 件" : "0 件";
+  renderSocial();
+  if(ids.length===0){
+    scroll.innerHTML='<p style="color:var(--ink2); font-size:13px; padding:4px 2px;">まだマッチがないよ。右スワイプで「いいね」してみて。</p>';
+    list.innerHTML='<p style="color:var(--ink2); font-size:13px; padding:4px 2px;">マッチするとここにトークが出てくるよ。</p>';
+    return;
+  }
+  scroll.innerHTML = ids.map(function(id){ var p=byId(id);
+    return '<button class="match-circle" data-open="'+id+'"><span class="new">NEW</span><img src="'+p.photos[0].src+'" alt="'+esc(p.name)+'"><p>'+esc(p.name)+'</p></button>';
+  }).join("");
+  var listIds = ids.slice();
+  if(state.matchTab==="unread") listIds=listIds.filter(function(id){ return state.chats[id] && state.chats[id].unread>0; });
+  if(state.matchTab==="heart") listIds.sort(function(a,b){ return state.chats[b].heart-state.chats[a].heart; });
+  if(state.matchTab==="new") listIds.reverse();
+  if(state.matchQuery) listIds=listIds.filter(function(id){ var p=byId(id); return p.name.indexOf(state.matchQuery)>=0 || p.full.indexOf(state.matchQuery)>=0; });
+  list.innerHTML = listIds.length? listIds.map(function(id){ var p=byId(id); var c=state.chats[id];
+    var last = c.msgs.length? c.msgs[c.msgs.length-1].text : "マッチしました。挨拶してみよう";
+    var heart = Math.min(100, c.heart);
+    return '<button class="chat-row" data-open="'+id+'"><img class="ava" src="'+p.photos[0].src+'" alt="'+esc(p.name)+'">'
+    +'<span class="mid"><span class="r1"><b>'+esc(p.name)+'、'+p.age+'</b><time>'+esc(c.lastTime)+'</time></span><p class="'+(c.unread>0?"unread-p":"")+'">'+esc(last)+'</p>'
+    +'<span class="heart-meter"><span>♥</span><span class="track"><span class="fill" style="width:'+heart+'%"></span></span><span>'+heart+'%</span></span></span>'
+    +(c.unread>0?'<span class="unread">'+c.unread+'</span>':'')+'</button>';
+  }).join("") : '<p style="color:var(--ink2); font-size:13px; padding:4px 2px;">条件に合うトークがないよ。タブや検索を変えてみて。</p>';
+  document.querySelectorAll("[data-open]").forEach(function(el){ el.addEventListener("click", function(){ openChat(this.getAttribute("data-open")); }); });
+}
+function renderSocial(){
+  var grid=$("#likedGrid");
+  if(grid){
+    grid.innerHTML = LIKED_YOU.map(function(id){ var p=byId(id); var m=!!state.matches[id];
+      return '<div class="liked-cell'+(m?" matched":"")+'"><img src="'+p.photos[0].src+'" alt="'+(m? esc(p.name) : "いいねをくれた人")+'"><p>'+(m? esc(p.name)+"、"+p.age : "？？？")+'</p>'
+      + (m? '<button data-open="'+id+'">トークする</button>' : '<button data-viewcard="'+id+'">カードで見る</button>') + '</div>';
+    }).join("");
+  }
+  var foot=$("#footList");
+  if(foot){
+    foot.innerHTML = FOOTPRINTS.map(function(f){ var p=byId(f.id); if(!p) return "";
+      return '<button class="foot-row" data-detailopen="'+f.id+'"><img src="'+p.photos[0].src+'" alt="'+esc(p.name)+'"><span class="mid"><b>'+esc(p.name)+'、'+p.age+'</b><p>あなたのプロフィールを見ました ・ '+esc(f.when)+'</p></span></button>';
+    }).join("");
+  }
+  document.querySelectorAll("[data-viewcard]").forEach(function(el){ el.addEventListener("click", function(){ restoreToDeck(this.getAttribute("data-viewcard")); switchView("discover"); toast("その人のカードを一番前に持ってきたよ"); }); });
+  document.querySelectorAll("[data-detailopen]").forEach(function(el){ el.addEventListener("click", function(){ openDetail(this.getAttribute("data-detailopen")); }); });
+  document.querySelectorAll("#likedGrid [data-open]").forEach(function(el){ el.addEventListener("click", function(){ openChat(this.getAttribute("data-open")); }); });
+}
+function restoreToDeck(id){
+  var i=state.deck.indexOf(id);
+  if(i>=0) state.deck.splice(i,1);
+  var j=state.filteredOut.indexOf(id);
+  if(j>=0) state.filteredOut.splice(j,1);
+  state.deck.unshift(id); renderStack(); return true;
+}
+function renderStats(){
+  var m=matchedIds().length;
+  $("#statGrid").innerHTML =
+    '<div><b>'+state.totalLikes+'</b><span>送ったいいね</span></div>'
+   +'<div><b>'+m+'</b><span>マッチ数</span></div>'
+   +'<div><b>'+state.totalPass+'</b><span>パス</span></div>';
+  var pl=$("#progressList");
+  if(pl){
+    var pids=matchedIds();
+    pl.innerHTML = pids.length? pids.map(function(id){ var p=byId(id); var c=state.chats[id]; var h=Math.min(100,c.heart);
+      return '<button class="chat-row" data-popen="'+id+'"><img class="ava" src="'+p.photos[0].src+'" alt="'+esc(p.name)+'"><span class="mid"><span class="r1"><b>'+esc(p.name)+'、'+p.age+'</b><time>'+(c.dateSent?"お誘い済み":"")+'</time></span><span class="heart-meter"><span>♥</span><span class="track"><span class="fill" style="width:'+h+'%"></span></span><span>'+h+'%</span></span></span></button>';
+    }).join("") : '<p style="color:var(--ink2); font-size:13px; margin:2px 6px 8px;">まだマッチがないよ。マッチするとここに進み具合が出るよ。</p>';
+    pl.querySelectorAll("[data-popen]").forEach(function(el){ el.addEventListener("click", function(){ openChat(this.getAttribute("data-popen")); }); });
+  }
+}
+
+/* ============ CHAT ============ */
+function openChat(id){
+  var p=byId(id); state.currentChat=id;
+  var c=state.chats[id]; c.unread=0; updateNavBadge(); renderMatches();
+  $("#crAva").src=p.photos[0].src; $("#crAva").alt=p.name;
+  $("#crName").textContent=p.name+"、"+p.age;
+  var st=$("#crStatus"); st.textContent = p.online? "オンライン中" : "最終ログイン "+p.lastLogin; st.className = p.online? "" : "off";
+  updateHeartUI(); renderQuick(); renderChatBody();
+  $("#chatRoom").classList.add("open");
+}
+function closeChat(){ state.currentChat=null; $("#chatRoom").classList.remove("open"); renderMatches(); }
+function setCrStatus(typing){
+  var p=byId(state.currentChat); if(!p) return;
+  var st=$("#crStatus"); if(!st) return;
+  if(typing){ st.textContent="入力中…"; st.className=""; }
+  else { st.textContent = p.online? "オンライン中" : "最終ログイン "+p.lastLogin; st.className = p.online? "" : "off"; }
+}
+function updateHeartUI(){
+  var c=state.chats[state.currentChat]; if(!c) return;
+  var h=Math.min(100,c.heart);
+  $("#crHeartFill").style.width=h+"%"; $("#crHeartLabel").textContent="♥ "+h+"%";
+}
+function renderChatBody(){
+  var id=state.currentChat; var c=state.chats[id]; var body=$("#crBody");
+  var html='<div class="day-chip">今日</div>';
+  if(c.msgs.length===0) html+='<div class="msg sys">マッチおめでとうございます。相手からの挨拶を待っています…</div>';
+  c.msgs.forEach(function(m){
+    if(m.from==="sys"){ html+='<div class="msg sys">'+esc(m.text)+'</div>'; return; }
+    html+='<div class="msg-wrap '+m.from+'"><div class="msg '+m.from+'">'+esc(m.text)+'</div><div class="msg-meta">'+(m.from==="me"&&m.read?'<span class="read">既読</span>':"")+'<span>'+esc(m.time||"")+'</span></div></div>';
+  });
+  html+='<div class="typing" id="typing"><i></i><i></i><i></i></div>';
+  body.innerHTML=html; body.scrollTop=body.scrollHeight;
+}
+function renderQuick(){
+  $("#quickBar").innerHTML = QUICK.map(function(q){ return '<button data-q="'+esc(q)+'">'+esc(q)+'</button>'; }).join("");
+  document.querySelectorAll("#quickBar button").forEach(function(b){ b.addEventListener("click", function(){ sendMessage(this.getAttribute("data-q")); }); });
+}
+function pickReply(p, text){
+  var eng=REPLIES[p.style];
+  for(var i=0;i<eng.kw.length;i++){ if(eng.kw[i][0].test(text)){ var arr=eng.kw[i][1]; return arr[Math.floor(Math.random()*arr.length)]; } }
+  var a=eng.any; return a[Math.floor(Math.random()*a.length)];
+}
+function sendMessage(text){
+  text=(text||"").trim(); if(!text || !state.currentChat) return;
+  var id=state.currentChat; var p=byId(id); var c=state.chats[id];
+  c.msgs.push({from:"me", text:text, time:nowTime(), read:false}); c.lastTime="今";
+  $("#crInput").value=""; $("#crInput").focus();
+  c.heart=Math.min(100, c.heart + 4 + Math.floor(Math.random()*4));
+  [30,60,90].forEach(function(t){ if(c.heart>=t && !c["ms"+t]){ c["ms"+t]=true; c.msgs.push({from:"sys", text:"仲良し度が"+t+"%になったよ — "+p.name+"さんとの距離が縮まってきたみたい"}); } });
+  updateHeartUI(); renderChatBody();
+  /* read receipt lands a beat after sending, like a real app */
+  setTimeout(function(){
+    var changed=false;
+    c.msgs.forEach(function(m){ if(m.from==="me" && !m.read){ m.read=true; changed=true; } });
+    if(changed && state.currentChat===id) renderChatBody();
+  }, p.online? 1100 : 2600);
+  var typing=$("#typing"); if(typing) typing.classList.add("show");
+  setCrStatus(true);
+  $("#crBody").scrollTop=$("#crBody").scrollHeight;
+  var delay = p.online? (1500+Math.random()*1200) : (2800+Math.random()*1500);
+  setTimeout(function(){
+    var reply;
+    if(c.heart>=60 && !c.dateSent){ c.dateSent=true; reply=REPLIES[p.style].date; c.heart=Math.min(100,c.heart+6); }
+    else reply=pickReply(p, text);
+    c.msgs.forEach(function(m){ if(m.from==="me") m.read=true; });
+    c.msgs.push({from:"them", text:reply, time:nowTime()}); c.lastTime="今";
+    if(state.currentChat===id){ updateHeartUI(); renderChatBody(); setCrStatus(false); }
+    else { c.unread++; updateNavBadge(); }
+    renderMatches();
+    if(c.dateSent && c.heart>=66 && !c.dateNoted){ c.dateNoted=true; setTimeout(function(){ if(state.currentChat===id) toast(p.name+"さんからお誘いが届いたよ。返事は自由にどうぞ"); },600); }
+    /* sometimes they double-text, like real people do */
+    if(Math.random()<0.45){
+      var fu=FOLLOW[p.style];
+      if(fu){ var ftext=fu[Math.floor(Math.random()*fu.length)];
+        setTimeout(function(){
+          var cc=state.chats[id]; if(!cc) return;
+          cc.msgs.push({from:"them", text:ftext, time:nowTime()}); cc.lastTime="今";
+          if(state.currentChat===id){ renderChatBody(); } else { cc.unread++; updateNavBadge(); }
+          renderMatches();
+        }, 3000+Math.random()*2400);
+      }
+    }
+  }, delay);
+}
+
+/* ============ SHEETS / DETAIL / VIEWER ============ */
+function openSheet(el){ document.querySelectorAll(".sheet").forEach(function(s){ s.classList.remove("open"); }); $("#sheetBg").classList.add("open"); el.classList.add("open"); }
+function closeSheets(){ document.querySelectorAll(".sheet").forEach(function(s){ s.classList.remove("open"); }); $("#sheetBg").classList.remove("open"); }
+function kvRows(p){
+  var rows=[["居住地",p.live],["出身地",p.from],["身長 / 体型",p.height+" / "+p.body],["職業",p.job],["休日",p.holiday],["MBTI",p.mbti],["お酒 / タバコ",p.drink+" / "+p.smoke],["結婚への意向",p.marry],["出会うまでの希望",p.meet],["本人確認","確認済み ✓"]];
+  return rows.map(function(r){ return '<div class="row"><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></div>'; }).join("");
+}
+function openDetail(id){ state.detailId=id; state.detailPhoto=state.photoIdx[id]||0; renderDetail(); openSheet($("#detailSheet")); }
+function renderDetail(){
+  var p=byId(state.detailId); if(!p) return;
+  var idx=state.detailPhoto; var ph=p.photos[idx];
+  var tags=p.tags.map(function(t){ var c=MY_TAGS.indexOf(t)>=0; return '<span class="tag'+(c?" common":"")+'">'+esc(t)+'</span>'; }).join("");
+  var common=commonTags(p);
+  var thumbs=p.photos.map(function(x,k){ return '<button data-dthumb="'+k+'" class="'+(k===idx?"on":"")+'" aria-label="写真'+(k+1)+'"><img src="'+x.src+'" alt=""></button>'; }).join("");
+  $("#detailBody").innerHTML =
+    '<img class="sheet-photo" id="dPhoto" src="'+ph.src+'" alt="'+esc(p.name)+'の写真">'
+   + '<p id="dCap" style="font-size:12.5px; color:var(--ink2); margin:8px 0 0; line-height:1.6;">'+esc(ph.cap)+'</p>'
+   + '<div class="thumbs" style="margin-top:10px;">'+thumbs+'</div>'
+   + '<h3 style="font-size:25px; margin:14px 0 2px;">'+esc(p.name)+' <span style="font-size:19px; font-weight:700;">'+p.age+'</span></h3>'
+   + '<div style="font-size:12.5px; color:var(--ink2); font-weight:600;">'+esc(p.job)+' ・ '+esc(p.distLabel)+' ・ '+(p.online? "オンライン中" : "最終ログイン "+esc(p.lastLogin))+'</div>'
+   + '<div class="tweet" style="margin-top:12px;"><span class="q">つぶやき</span><span>「'+esc(p.one)+'」</span></div>'
+   + '<div class="compat"><span class="pct">'+p.compat+'%</span><div style="flex:1;"><small>相性診断 — 共通の趣味 '+(common.length? esc(common.join("・")) : "はこれから")+'</small><span class="bar"><i style="width:'+p.compat+'%"></i></span></div></div>'
+   + '<div class="sec-title">自己紹介</div><p class="bio">'+esc(p.bio)+'</p>'
+   + '<div class="sec-title">趣味・好きなこと</div><div class="tags">'+tags+'</div>'
+   + '<div class="sec-title">基本情報</div><div class="kv">'+kvRows(p)+'</div>';
+  $("#detailBody").scrollTop=0;
+  document.querySelectorAll("[data-dthumb]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.detailPhoto=parseInt(this.getAttribute("data-dthumb"),10);
+      var np=p.photos[state.detailPhoto];
+      $("#dPhoto").src=np.src; $("#dCap").textContent=np.cap;
+      document.querySelectorAll("[data-dthumb]").forEach(function(x){ x.classList.toggle("on", x===b); });
+    });
+  });
+  var dph=$("#dPhoto");
+  if(dph){ dph.style.cursor="zoom-in"; dph.addEventListener("click", function(){ state.photoIdx[p.id]=state.detailPhoto; openViewer(p.id); }); }
+  document.querySelectorAll("[data-dthumb]").forEach(function(b){ b.addEventListener("click", function(){ var im=$("#dPhoto"); if(im){ im.classList.remove("fade-img"); void im.offsetWidth; im.classList.add("fade-img"); } }); });
+  var matched=!!state.matches[p.id];
+  $("#detailActions").innerHTML = matched
+    ? '<button class="btn-primary" id="dChat">トークを開く</button>'
+    : '<button class="btn-ghost" id="dPass">パス</button><button class="btn-primary" id="dLike">いいねする</button>';
+  var dc=$("#dChat"); if(dc) dc.addEventListener("click", function(){ closeSheets(); openChat(p.id); });
+  var dl=$("#dLike"); if(dl) dl.addEventListener("click", function(){ closeSheets(); restoreToDeck(p.id); setTimeout(function(){ swipe("like",false); }, 90); });
+  var dp=$("#dPass"); if(dp) dp.addEventListener("click", function(){
+    if(state.deck.indexOf(p.id)<0){ closeSheets(); toast("このカードはもう過ぎたよ。「戻る」で戻せることもあるよ"); return; }
+    closeSheets(); restoreToDeck(p.id); setTimeout(function(){ swipe("pass",false); }, 90);
+  });
+}
+function openViewer(id){ state.viewerId=id; state.viewerIdx=state.photoIdx[id]||0; renderViewer(); $("#viewer").classList.add("open"); }
+function renderViewer(){
+  var p=byId(state.viewerId); if(!p) return;
+  var ph=p.photos[state.viewerIdx];
+  var vi=$("#vImg"); vi.src=ph.src; vi.classList.remove("fade-img"); void vi.offsetWidth; vi.classList.add("fade-img"); $("#vCap").textContent=ph.cap;
+  $("#vName").textContent=p.name+"、"+p.age;
+  $("#vCount").textContent=(state.viewerIdx+1)+" / "+p.photos.length;
+}
+function stepViewer(d){
+  var p=byId(state.viewerId); if(!p) return;
+  state.viewerIdx=(state.viewerIdx+d+p.photos.length)%p.photos.length;
+  renderViewer();
+}
+function closeViewer(){
+  $("#viewer").classList.remove("open");
+  if(state.viewerId){ state.photoIdx[state.viewerId]=state.viewerIdx; if(state.deck[0]===state.viewerId) renderStack(); if(state.detailId===state.viewerId && $("#detailSheet").classList.contains("open")){ state.detailPhoto=state.viewerIdx; renderDetail(); } }
+  state.viewerId=null;
+}
+
+/* ============ BOOST / FILTER ============ */
+var boostTimer=null;
+function boostLeftText(){ var s=Math.max(0, Math.round((state.boostUntil-Date.now())/1000)); var m=Math.floor(s/60), ss=s%60; return m+":"+(ss<10?"0":"")+ss; }
+function updateBoostBar(){
+  var bar=$("#boostBar"); if(!bar) return;
+  if(Date.now()<state.boostUntil){ bar.classList.add("show"); bar.textContent="ブースト中 — 残り "+boostLeftText()+" ・ 相性の高いカードが前に来ています"; }
+  else { bar.classList.remove("show"); if(boostTimer){ clearInterval(boostTimer); boostTimer=null; } }
+}
+function startBoost(){
+  if(Date.now()<state.boostUntil){ toast("ブースト中だよ（残り "+boostLeftText()+"）"); return; }
+  if(state.boostLeft<=0){ toast("ブーストは今日の分を使い切ったよ"); return; }
+  state.boostLeft--; state.boostUntil=Date.now()+30*60*1000;
+  restoreFilteredSilent();
+  state.deck.sort(function(a,b){ return byId(b).compat-byId(a).compat; });
+  updateCounts(); renderStack(); updateBoostBar();
+  if(boostTimer) clearInterval(boostTimer);
+  boostTimer=setInterval(updateBoostBar, 1000);
+  toast("ブースト開始！30分間、相性の高い順に表示されるよ");
+}
+function restoreFilteredSilent(){
+  if(state.filteredOut.length){ state.deck=state.deck.concat(state.filteredOut); state.filteredOut=[]; }
+}
+function applyFilters(){
+  restoreFilteredSilent();
+  var dist=parseInt($("#fDist").value,10);
+  var onlineOnly=$("#fOnline").classList.contains("on");
+  var keep=[], out=[];
+  state.deck.forEach(function(id){ var p=byId(id); if(p.dist<=dist && (!onlineOnly || p.online)) keep.push(id); else out.push(id); });
+  state.deck=keep; state.filteredOut=out;
+  closeSheets(); renderStack();
+  toast(out.length? "条件に合う "+keep.length+" 人を表示中（"+out.length+"人は条件外で退避中）" : "条件に合う全員を表示中だよ");
+}
+function resetFilters(){
+  restoreFilteredSilent();
+  $("#fDist").value=10; $("#fDistLabel").textContent="10km以内"; $("#fOnline").classList.remove("on");
+  closeSheets(); renderStack(); toast("絞り込みをリセットしたよ");
+}
+
+/* ============ SAVE CODE ============ */
+function buildSaveCode(){
+  var d={ v:1, deck:state.deck, filteredOut:state.filteredOut, history:state.history, matches:state.matches, chats:state.chats, totalLikes:state.totalLikes, totalPass:state.totalPass, superLeft:state.superLeft, rewindLeft:state.rewindLeft, boostLeft:state.boostLeft, photoIdx:state.photoIdx };
+  return btoa(unescape(encodeURIComponent(JSON.stringify(d))));
+}
+function applySaveCode(code){
+  var d=JSON.parse(decodeURIComponent(escape(atob(String(code).trim()))));
+  if(!d || typeof d!=="object" || !d.chats) throw new Error("bad code");
+  state.deck=d.deck||[]; state.filteredOut=d.filteredOut||[]; state.history=d.history||[];
+  state.matches=d.matches||{}; state.chats=d.chats||{};
+  state.totalLikes=d.totalLikes||0; state.totalPass=d.totalPass||0;
+  state.superLeft=(d.superLeft!=null? d.superLeft:3); state.rewindLeft=(d.rewindLeft!=null? d.rewindLeft:3); state.boostLeft=(d.boostLeft!=null? d.boostLeft:1);
+  if(d.photoIdx) state.photoIdx=d.photoIdx;
+  updateCounts(); updateNavBadge(); renderStack(); renderMatches(); renderStats();
+}
+
+/* ============ NAV / EVENTS ============ */
+function switchView(name){
+  document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active"); });
+  document.querySelectorAll(".nav-btn").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-nav")===name); });
+  if(name==="discover") $("#viewDiscover").classList.add("active");
+  if(name==="matches"){ $("#viewMatches").classList.add("active"); renderMatches(); }
+  if(name==="profile"){ $("#viewProfile").classList.add("active"); renderStats(); renderMatches(); }
+}
+document.querySelectorAll(".nav-btn").forEach(function(b){ b.addEventListener("click", function(){ switchView(this.getAttribute("data-nav")); }); });
+document.querySelectorAll("#filterRow .fchip").forEach(function(ch){
+  ch.addEventListener("click", function(){
+    document.querySelectorAll("#filterRow .fchip").forEach(function(x){ x.classList.remove("on"); });
+    this.classList.add("on");
+    var f=this.getAttribute("data-f");
+    var remaining = state.deck.slice();
+    if(f==="near") remaining.sort(function(a,b){ return byId(a).dist-byId(b).dist; });
+    if(f==="online") remaining.sort(function(a,b){ return (byId(b).online?1:0)-(byId(a).online?1:0); });
+    if(f==="common") remaining.sort(function(a,b){ return byId(b).compat-byId(a).compat; });
+    if(f==="rec"||f==="new"){ for(var i=remaining.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=remaining[i]; remaining[i]=remaining[j]; remaining[j]=t; } }
+    state.deck=remaining; renderStack();
+    toast("「"+this.textContent+"」で並べ替えたよ");
+  });
+});
+$("#btnLike").addEventListener("click", function(){ swipe("like",false); });
+$("#btnSuper").addEventListener("click", function(){ swipe("like",true); });
+$("#btnNope").addEventListener("click", function(){ swipe("pass",false); });
+$("#btnRewind").addEventListener("click", rewind);
+$("#btnReset").addEventListener("click", resetDeck);
+$("#btnShuffle").addEventListener("click", resetDeck);
+$("#btnBoost").addEventListener("click", startBoost);
+$("#btnFilter").addEventListener("click", function(){ openSheet($("#filterSheet")); });
+document.querySelectorAll("#matchTabs button").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("#matchTabs button").forEach(function(x){ x.classList.remove("on"); });
+    this.classList.add("on"); state.matchTab=this.getAttribute("data-mtab"); renderMatches();
+  });
+});
+$("#matchSearch").addEventListener("input", function(){ state.matchQuery=this.value.trim(); renderMatches(); });
+$("#sheetBg").addEventListener("click", closeSheets);
+$("#fDist").addEventListener("input", function(){ $("#fDistLabel").textContent=this.value+"km以内"; });
+$("#fOnline").addEventListener("click", function(){ this.classList.toggle("on"); });
+$("#fApply").addEventListener("click", applyFilters);
+$("#fReset").addEventListener("click", resetFilters);
+$("#vClose").addEventListener("click", closeViewer);
+$("#vPrev").addEventListener("click", function(){ stepViewer(-1); });
+$("#vNext").addEventListener("click", function(){ stepViewer(1); });
+$("#btnSave").addEventListener("click", function(){ $("#saveCodeArea").value=buildSaveCode(); openSheet($("#saveSheet")); });
+$("#saveCopy").addEventListener("click", function(){
+  var area=$("#saveCodeArea"); area.select();
+  function done(){ toast("セーブコードをコピーしたよ"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(area.value).then(done, function(){ try{ document.execCommand("copy"); }catch(e){} done(); }); }
+  else { try{ document.execCommand("copy"); }catch(e){} done(); }
+});
+$("#saveLoad").addEventListener("click", function(){
+  try{ applySaveCode($("#saveCodeArea").value); closeSheets(); toast("続きから再開したよ"); }
+  catch(e){ toast("コードが読み取れなかったよ。全文コピーできてるか確認してね"); }
+});
+$("#btnBell").addEventListener("click", function(){ toast(matchedIds().length? "新しいマッチやメッセージは「トーク」タブで確認できるよ" : "あなたに「いいね」が届いています。まずはスワイプしてみて"); });
+$("#likeBanner").addEventListener("click", function(){ switchView("discover"); toast("いいねをくれた人のカードが近くにあるよ"); });
+$("#mmKeep").addEventListener("click", function(){ $("#matchModal").classList.remove("open"); });
+$("#mmChat").addEventListener("click", function(){
+  $("#matchModal").classList.remove("open");
+  var ids=matchedIds(); var last=ids[ids.length-1];
+  if(last) openChat(last);
+});
+$("#crBack").addEventListener("click", closeChat);
+$("#crSend").addEventListener("click", function(){ sendMessage($("#crInput").value); });
+$("#crInput").addEventListener("keydown", function(e){ if(e.key==="Enter"){ sendMessage(this.value); } });
+$("#crPlus").addEventListener("click", function(){ toast("写真の送信は、仲良くなってからがおすすめだよ"); });
+$("#crCall").addEventListener("click", function(){ toast("通話はメッセージを重ねてから解放されるよ"); });
+/* Native HTML5 image drag fires pointercancel and kills the card swipe
+   (found in real mouse driving) — block it for every image in the app. */
+document.addEventListener("dragstart", function(e){ if(e.target && e.target.tagName==="IMG") e.preventDefault(); });
+document.querySelectorAll(".sheet .grab").forEach(function(g){ g.addEventListener("click", closeSheets); g.style.cursor="pointer"; });
+/* Viewer: horizontal swipe steps photos (tap zones keep working; the
+   click that follows a swipe is swallowed once). */
+var viewerSwipeX=null, viewerSwipeAt=0;
+var vStage=document.querySelector("#viewer .v-stage");
+if(vStage){
+  vStage.addEventListener("pointerdown", function(e){ viewerSwipeX=e.clientX; });
+  vStage.addEventListener("pointerup", function(e){
+    if(viewerSwipeX===null) return;
+    var ddx=e.clientX-viewerSwipeX; viewerSwipeX=null;
+    if(Math.abs(ddx)>42){ viewerSwipeAt=Date.now(); stepViewer(ddx<0?1:-1); }
+  });
+}
+["#vPrev","#vNext"].forEach(function(sel){ var b=$(sel); if(b) b.addEventListener("click", function(e){ if(Date.now()-viewerSwipeAt<300){ e.stopImmediatePropagation(); e.preventDefault(); } }, true); });
+document.addEventListener("keydown", function(e){
+  if($("#viewer").classList.contains("open")){ if(e.key==="ArrowRight") stepViewer(1); else if(e.key==="ArrowLeft") stepViewer(-1); else if(e.key==="Escape") closeViewer(); }
+  else if(e.key==="Escape"){ closeSheets(); if(state.currentChat) closeChat(); }
+});
+
+renderStack(); renderMatches(); renderStats(); updateNavBadge(); updateCounts();
+</script>
+</body>
+</html>
