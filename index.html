@@ -201,13 +201,11 @@ img{ -webkit-user-drag:none; }
 .typing i{ width:7px;height:7px;border-radius:50%;background:var(--ink3); animation:blink 1s infinite;}
 .typing i:nth-child(2){ animation-delay:.18s } .typing i:nth-child(3){ animation-delay:.36s }
 @keyframes blink{ 0%,100%{opacity:.25; transform:translateY(0)} 50%{opacity:1; transform:translateY(-3px)} }
-.quick{ display:flex; gap:7px; overflow-x:auto; padding:8px 12px 2px; scrollbar-width:none; background:var(--bg);}
-.quick::-webkit-scrollbar{display:none}
-.quick button{ flex:none; background:var(--surface); border:1.5px solid var(--accent); color:var(--accent); font-weight:700; font-size:12.5px; padding:8px 13px; border-radius:999px; min-height:36px;}
-.cr-input{ display:flex; gap:6px; align-items:center; padding:8px 10px calc(8px + env(safe-area-inset-bottom)); background:var(--surface); border-top:1px solid var(--line);}
-.cr-input .plus{ width:40px;height:40px; flex:none; display:grid; place-items:center; color:var(--ink2); border-radius:50%;}
-.cr-input input{ flex:1; border:none; background:var(--surface2); color:var(--ink); border-radius:999px; padding:11px 15px; font-size:15px; outline:none; min-height:44px; min-width:0;}
-.send-btn{ width:44px;height:44px;border-radius:50%; background:var(--accent); color:#fff; display:grid; place-items:center; flex:none;}
+.quick{ display:flex; flex-direction:column; gap:7px; padding:8px 12px calc(10px + env(safe-area-inset-bottom)); background:var(--bg); border-top:1px solid var(--line); }
+.choice-label{ margin:0; font-size:11px; color:var(--ink3); font-weight:700; }
+.choice-btn{ text-align:left; background:var(--surface); border:1.5px solid var(--line); color:var(--ink); font-weight:600; font-size:13.5px; padding:11px 14px; border-radius:14px; min-height:44px; transition:transform .12s ease, border-color .12s ease; }
+.choice-btn:active{ transform:scale(.98); border-color:var(--accent); }
+.choice-wait{ margin:0; font-size:12px; color:var(--ink3); padding:10px 2px; }
 
 /* match modal */
 .modal-bg{ position:fixed; inset:0; background:rgba(20,6,10,.78); z-index:80; display:none; place-items:center; padding:20px;}
@@ -442,11 +440,6 @@ img{ -webkit-user-drag:none; }
   <div class="safe-bar">連絡先の交換は、お互いをよく知ってから。違和感があればブロック・通報できます。</div>
   <div class="cr-body" id="crBody"></div>
   <div class="quick" id="quickBar"></div>
-  <div class="cr-input">
-    <button class="plus" id="crPlus" aria-label="添付"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-    <input id="crInput" type="text" placeholder="メッセージを入力" autocomplete="off" enterkeyhint="send" />
-    <button class="send-btn" id="crSend" aria-label="送信"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button>
-  </div>
 </div>
 
 <!-- MATCH MODAL -->
@@ -702,20 +695,81 @@ sakuya:{ kw:[
  ], any:["なるほど。なおさんの言葉、面白いです","それ、いい響きの考え方ですね","ゆっくり聞かせてください","なおさんと話していると、時間が静かに流れます","その話の続き、気になります","今日はどんな匂いの一日でしたか？…変な聞き方ですね","今日はレッスンでした。新しい振り、やっと揃ってきました","ライブの前は少し緊張します。なおさんの言葉を思い出すと落ち着きます"],
  date:"なおさん、よかったら今度、一緒にパン屋さん巡りをしませんか。焼きたての匂いの中で話すの、きっと楽しいと思います"}
 };
-var QUICK = ["おはよう！","今日何してた？","好きな食べ物は？","今度会いたいな","ありがとう笑","おやすみ〜"];
+/* ============ CHOICE FLOW — the player only ever speaks by choosing ====
+   Six shared topics in order; the player's lines are short and natural,
+   the replies (and heart gains) are per person and per choice. After the
+   topics run out, each person's LOOP pool keeps the talk going. */
+var TOPICS = [
+ { choices:["ありがとう！私も嬉しい","よろしくね、ちょっと緊張してる","プロフィール、すごく印象に残った"] },
+ { choices:["今日は何してた？","お仕事お疲れさま","私はのんびりしてたよ"] },
+ { choices:["好きな食べ物は？","エビが好きなんだよね","美味しいもの、食べに行きたいな"] },
+ { choices:["休みの日は何してる？","サウナとか行く？","おすすめの場所、教えて"] },
+ { choices:["お仕事、忙しい？","無理してない？大丈夫？","返信はゆっくりで大丈夫だよ"] },
+ { choices:["話してて楽しいな","雰囲気、想像しちゃう","もっと知りたいな"] }
+];
+var FLOW = {
+ hiroto:[
+  [["言ってくれると思ってた、は嘘。俺も嬉しいわ",7],["緊張？ 俺もやで。…ほんまに",6],["印象に残った？ どの辺？ 気になるわ",7]],
+  [["レッスン長引いてた。終わって速攻スマホ見たわ",6],["ありがとう。なおに言われると回復するわ",7],["のんびり、ええな。なおの休日、今度混ぜて",6]],
+  [["エビ。完全にエビ派。なおは？",6],["お、気が合うやん。エビの店、任せて",8],["行こ行こ。なおの好きな店でも俺の店でも",7]],
+  [["サウナか、美味いもん探しか、寝るかやな",6],["行く行く。サウナ後のコーラが最高やねん",7],["大阪なら任せて。案内するわ",7]],
+  [["忙しいけど、なおと話す時間は別やで",7],["大丈夫。心配してくれるの、嬉しいわ",7],["ありがとう。でも、なおのメッセージはすぐ見たいねん",8]],
+  [["俺もやで。時間忘れるわ",7],["想像していいのは、俺だけにしといてな",8],["知って。俺も、もっと知りたい",7]]],
+ sion:[
+  [["こちらこそありがとうございます。いい出会いになれば嬉しいです",7],["緊張しますよね。僕もです、ゆっくりいきましょう",6],["恐縮です。なおさんの言葉の感じ、僕も好きです",7]],
+  [["収録とレッスンでした。合間に連絡できてよかったです",6],["ありがとうございます。温かい言葉ですね",7],["のんびりできたなら何よりです",5]],
+  [["和食が好きです。静かに食べられるものが落ち着きます",6],["エビ、いいですね。美味しい店、探しておきます",7],["ぜひ。なおさんの都合に合わせます",7]],
+  [["カフェで本を読んだり、散歩したりですね",6],["最近気になっています。よかったら教えてください",7],["静かな公園なら知っています。今度ご案内しますね",7]],
+  [["少し立て込んでいますが、元気ですよ",6],["ありがとうございます。なおさんの優しさに甘えてしまいます",7],["そう言ってもらえると、気持ちが軽くなります",7]],
+  [["僕もです。なおさんと話す時間は落ち着きます",7],["想像、ですか。…少し照れますね",7],["もっと知りたい、僕も同じです",8]]],
+ yushi:[
+  [["…ありがとうございます。僕も、嬉しいです",7],["…緊張、僕もです。ゆっくりで大丈夫です",6],["…本当ですか。プロフィール、頑張って書いたので…嬉しい",7]],
+  [["…レッスンでした。今、帰りです",6],["…お疲れさまです。ありがとうございます",6],["…のんびり、大事ですね",5]],
+  [["…甘いものと、あたたかい飲み物が好きです",6],["…エビ。実は好きです",7],["…いいですね。人が少ない店なら…行きたいです",7]],
+  [["…静かな場所に行くことが多いです。図書館とか",6],["…サウナ、気にはなってます",6],["…おすすめ、聞きたいです。なおさんの選ぶ場所",7]],
+  [["…忙しいけど、大丈夫です",6],["…心配してくれて、ありがとうございます",7],["…ありがとうございます。なおさんのペースで大丈夫です",7]],
+  [["…僕もです。不思議なくらい、話しやすいです",8],["…想像、ですか。…変じゃなければ、いいです",6],["…もっと知りたい。僕も、そう思ってました",8]]],
+ jaehee:[
+  [["ありがとうございます！僕もめっちゃ嬉しいです！",7],["緊張、僕もしてます！でも楽しみの方が大きいです！",6],["本当ですか！プロフィール頑張ったので嬉しいです！",7]],
+  [["レコーディングでした！いい感じに録れましたよ",6],["ありがとうございます！なおさんもお疲れさまです！",7],["のんびりも大事ですよね！充電完了ですね",6]],
+  [["美味しいもの全部好きです！特にエビフライ！",7],["エビフライ派ですか！？気が合いますね！",8],["行きましょう！僕、美味しい店リスト持ってます！",8]],
+  [["カラオケか、美味しいもの巡りです！",6],["サウナ、最近ハマりそうです！",6],["任せてください！案内しますよ",7]],
+  [["忙しいけど元気です！なおさんと話すと回復します",7],["大丈夫です！心配してくれてありがとうございます",7],["ありがとうございます！でも僕は早く返したい派です",7]],
+  [["僕もです！時間があっという間です",7],["想像しちゃってください！実物はもっと元気ですよ",7],["もっと知りたい、僕もです！何でも聞いてください",8]]],
+ riku:[
+  [["俺も嬉しいで。よろしくな",6],["緊張？ 俺も少しはしてるで。…内緒な",6],["印象に残ったなら勝ちやな。どこが？",7]],
+  [["レッスンとレコーディング。充実してたわ",6],["お疲れ。なおも仕事頑張ってるんやな",6],["のんびりデーも大事やで",5]],
+  [["肉と、辛いもの。なおは？",6],["エビか。いいやん、今度食いに行こ",7],["行こ。店は俺が決めてええ？",7]],
+  [["古着屋巡りか、音楽聴いてるかやな",6],["サウナはたまに。整う感じ、好きやで",6],["大阪の穴場、教えたるわ",7]],
+  [["忙しいけど、なおの相手する時間はあるで",7],["大丈夫やで。心配してくれてありがとうな",7],["気ぃ使わんでええ。俺は待てるし",7]],
+  [["俺もやで。駆け引きなしで楽しいわ",7],["想像は自由やけど、実物の方がええで",7],["知りたいなら、会って確かめたら？",8]]],
+ ryo:[
+  [["ありがとうございます！僕も本当に嬉しいです",7],["緊張、僕もです…！でも頑張ります",6],["本当ですか…！プロフィール、何度も直したので嬉しいです",7]],
+  [["ダンスレッスンでした！汗だくです",6],["ありがとうございます！なおさんもお疲れさまです",7],["のんびり、大事ですよね。僕も見習います",5]],
+  [["甘いものと、映画館のポップコーンです",6],["エビ、美味しいですよね！分かります",7],["行きたいです！僕が予約しますね",7]],
+  [["映画か美術館です。静かな場所が好きで",6],["サウナ、気になってます。教えてください",6],["美術館なら任せてください！年パス持ってます",8]],
+  [["忙しいですけど、楽しいです",6],["大丈夫です！心配してくれてありがとうございます",7],["ありがとうございます。でも、なおさんには早く返したいです",7]],
+  [["僕もです！ずっと話してられます",7],["想像…ですか。…照れますけど、嬉しいです",7],["もっと知りたいなんて…僕もです！",8]]],
+ sakuya:[
+  [["ありがとうございます。僕も、嬉しいです",7],["緊張、僕もしています。ゆっくり言葉を交わせたら",6],["印象に残っただなんて。…言葉を選んで書いたので、嬉しいです",8]],
+  [["レッスンでした。新しい振りが揃ってきました",6],["ありがとうございます。なおさんも、お疲れさまです",7],["のんびり、いいですね。静かな時間は大事です",6]],
+  [["パンです。焼きたてなら何でも",6],["エビも好きです。…パンの次に",6],["パン屋さん巡り、どうですか。美味しい時間にしたいです",8]],
+  [["パン屋巡りか、言葉を書く時間です",6],["サウナは静かで好きです",6],["静かなカフェなら、いい場所を知っています",7]],
+  [["忙しい日もありますが、元気です",6],["ありがとうございます。温かい言葉ですね",7],["そう言ってもらえると、急がず書けます。ありがとうございます",7]],
+  [["僕もです。時間が静かに、でも楽しく流れます",7],["想像、ですか。…変な人じゃなければいいのですが",6],["もっと知りたい。僕も、なおさんの言葉をもっと知りたいです",8]]]
+};
+var LOOP = {
+ hiroto:[["今日のごはんは何やった？","聞くだけで腹減ってきたわ。今度食いに行こな",6],["最近笑ったことは？","なおの笑顔、想像できるわ。それで十分やで",6],["明日はどんな日？","明日も話そな。約束やで",7],["コーラ派？お茶派？","俺は完全にコーラ派。なおの答え、だいたい予想ついてるわ",6]],
+ sion:[["今日のごはんは何でしたか？","美味しそうですね。今度おすすめを交換しましょう",6],["最近、心が動いたことは？","なおさんの感性、素敵だと思います",6],["明日はどんな日にしたいですか？","いい日にしましょう。僕も頑張ります",6],["朝型ですか、夜型ですか？","僕は朝型です。なおさんと少しずつ知り合えていますね",6]],
+ yushi:[["…今日のごはん、何でしたか","…美味しそうですね。僕も食べたくなりました",6],["…最近、嬉しかったことありますか","…聞けてよかったです。僕まで嬉しいです",7],["…明日、予定ありますか","…無理のない日になりますように",6],["…好きな季節は？","…僕は秋です。なおさんと、少しずつ話せてますね",6]],
+ jaehee:[["今日のごはんは何でした？","美味しそう！今度一緒に食べに行きましょう",6],["最近のハイライトは？","いいですね！聞いてて元気出ました",6],["明日はどんな日ですか？","いい日にしましょう！僕も頑張ります",7],["好きな曲、教えてください","センスいいですね！僕も聴いてみます",7]],
+ riku:[["今日のごはん何やった？","ええやん。今度一緒に食おな",6],["最近ハマってることは？","なおのそういうとこ、好きやで",6],["明日はどんな日？","明日も話そ。俺は待ってるで",6],["服、買う時は何で決める？","感覚派か。俺もやで、気が合うな",6]],
+ ryo:[["今日のごはんは何でしたか？","美味しそうですね！僕も食べたくなりました",6],["最近観た映画は？","感想、もっと聞きたいです",7],["明日はどんな日ですか？","いい日にしましょうね。僕も頑張ります",6],["好きな季節は？","僕は冬です。…なおさんと話すと温かいですけど",6]],
+ sakuya:[["今日のごはんは何でしたか？","美味しそうですね。言葉の選び方も好きです",6],["最近、いい匂いのものは？","匂いの記憶って、長く残りますよね",6],["明日はどんな日にしたいですか？","いい日にしましょう。僕も、言葉を探しておきます",6],["好きな飲み物は？","カフェオレ、僕も好きです。…気が合いますね",7]]
+};
 /* people who already liked you / who viewed your profile (fiction, same for everyone) */
 var LIKED_YOU = ["jaehee","sakuya","hiroto"];
 var FOOTPRINTS = [{id:"sion",when:"12分前"},{id:"riku",when:"1時間前"},{id:"yushi",when:"3時間前"},{id:"ryo",when:"昨日"}];
-/* follow-up double-texts, per personality */
-var FOLLOW = {
- hiroto:["なあ、さっきの続き。なおは休みの日、何してることが多い？","あ、そういえば。なおってコーラ派？俺は完全にコーラ派やねん","返信は急がんでええよ。でも待ってるからな","明日ライブやねん。終わったらまた話そな"],
- sion:["さっきの続きですが、なおさんは朝型ですか？","無理のない範囲で大丈夫ですよ。ふと思い出して送りました","仕事の合間に送ってます。なおさんは何してますか？"],
- yushi:["…さっきの、変じゃなかったですか","あの、猫の写真…今度見せますね","…レッスン終わりました。なおさんは何してましたか"],
- jaehee:["あ！さっき言い忘れたんですけど、なおさんの好きな曲も知りたいです！","返信待ってますね〜！無理のない範囲で大丈夫ですよ","今日ボイトレ終わりました！なおさんにも歌、聞いてほしいな"],
- riku:["そういえば、なおは古着とか見る？","返信は気楽でええよ。俺は待つの苦じゃないし","今日ラップのレコーディングしてきた。なおに聞いてほしいわ"],
- ryo:["あの、さっきの話の続きが気になって…送っちゃいました","無理に返さなくて大丈夫です！僕は待てます","レッスンの合間に送ってます。なおさんはお仕事中ですか？"],
- sakuya:["さっきの言葉、ふと思い出して。続きが聞きたいなと思いました","パンの焼ける匂いがすると、なおさんに話したくなります","今日の仕事、終わりました。なおさんはもう帰りましたか？"]
-};
 
 /* ============ STAGED REPLIES — conversation deepens with closeness =====
    stage 1: everyday depth (30%+) / stage 2: a step closer (60%+) /
@@ -1219,7 +1273,7 @@ function openChat(id){
   $("#crAva").src=p.photos[0].src; $("#crAva").alt=p.name;
   $("#crName").textContent=p.name+"、"+p.age;
   var st=$("#crStatus"); st.textContent = p.online? "オンライン中" : "最終ログイン "+p.lastLogin; st.className = p.online? "" : "off";
-  updateHeartUI(); renderQuick(); renderChatBody();
+  updateHeartUI(); renderChoices(); renderChatBody();
   $("#chatRoom").classList.add("open");
 }
 function closeChat(){ state.currentChat=null; $("#chatRoom").classList.remove("open"); renderMatches(); }
@@ -1250,34 +1304,35 @@ function renderChatBody(){
   body.innerHTML=html; body.scrollTop=body.scrollHeight;
   body.querySelectorAll("[data-ep]").forEach(function(b){ b.addEventListener("click", function(){ openEpisode(parseInt(this.getAttribute("data-ep"),10)); }); });
 }
-function renderQuick(){
-  $("#quickBar").innerHTML = QUICK.map(function(q){ return '<button data-q="'+esc(q)+'">'+esc(q)+'</button>'; }).join("");
-  document.querySelectorAll("#quickBar button").forEach(function(b){ b.addEventListener("click", function(){ sendMessage(this.getAttribute("data-q")); }); });
-}
-function pickReply(p, text, c){
-  var eng=REPLIES[p.style];
-  for(var i=0;i<eng.kw.length;i++){ if(eng.kw[i][0].test(text)){ var arr=eng.kw[i][1]; return arr[Math.floor(Math.random()*arr.length)]; } }
-  /* staged lines: as closeness grows, new topics open up in order */
-  if(c){
-    var st=stageOf(c);
-    var pool=STAGE[p.style] && STAGE[p.style][st];
-    if(st>=1 && pool && Math.random()<0.5){
-      c.stageIdx=c.stageIdx||{};
-      var si=c.stageIdx[st]||0;
-      if(si<pool.length){ c.stageIdx[st]=si+1; return pool[si]; }
-    }
+function currentChoices(p, c){
+  var ti=c.topic||0;
+  if(ti<TOPICS.length){
+    return TOPICS[ti].choices.map(function(t,i){ var f=FLOW[p.style][ti][i]; return { t:t, r:f[0], h:f[1] }; });
   }
-  var a=eng.any; return a[Math.floor(Math.random()*a.length)];
+  var pool=LOOP[p.style]; var off=((c.loopAt||0)*3)%pool.length; var out=[];
+  for(var k=0;k<3;k++){ var e=pool[(off+k)%pool.length]; out.push({ t:e[0], r:e[1], h:e[2] }); }
+  return out;
 }
-function sendMessage(text){
-  text=(text||"").trim(); if(!text || !state.currentChat) return;
-  var id=state.currentChat; var p=byId(id); var c=state.chats[id];
-  c.msgs.push({from:"me", text:text, time:nowTime(), read:false}); c.lastTime="今";
-  $("#crInput").value=""; $("#crInput").focus();
-  c.heart=Math.min(100, c.heart + 4 + Math.floor(Math.random()*4));
+function renderChoices(){
+  var bar=$("#quickBar"); if(!bar) return;
+  if(!state.currentChat){ bar.innerHTML=""; return; }
+  var p=byId(state.currentChat); var c=state.chats[state.currentChat];
+  if(c.waiting){ bar.innerHTML='<p class="choice-wait">相手の返信を待っています…</p>'; return; }
+  var chs=currentChoices(p, c);
+  bar.innerHTML='<p class="choice-label">あなたの返信を選んでね</p>'+chs.map(function(ch,i){ return '<button class="choice-btn" data-choice="'+i+'">'+esc(ch.t)+'</button>'; }).join("");
+  bar.querySelectorAll("[data-choice]").forEach(function(b){ b.addEventListener("click", function(){ chooseReply(parseInt(this.getAttribute("data-choice"),10)); }); });
+}
+function chooseReply(i){
+  var id=state.currentChat; if(!id) return;
+  var p=byId(id); var c=state.chats[id]; if(!c || c.waiting) return;
+  var ch=currentChoices(p, c)[i]; if(!ch) return;
+  c.waiting=true;
+  c.msgs.push({from:"me", text:ch.t, time:nowTime(), read:false}); c.lastTime="今";
+  c.heart=Math.min(100, c.heart + ch.h);
   [30,60,90].forEach(function(t){ if(c.heart>=t && !c["ms"+t]){ c["ms"+t]=true; c.msgs.push({from:"sys", text:"仲良し度が"+t+"%になったよ — "+p.name+"さんとの距離が縮まってきたみたい"}); } });
-  updateHeartUI(); renderChatBody();
-  /* read receipt lands a beat after sending, like a real app */
+  if((c.topic||0)<TOPICS.length) c.topic=(c.topic||0)+1; else c.loopAt=(c.loopAt||0)+1;
+  updateHeartUI(); renderChatBody(); renderChoices();
+  /* read receipt lands a beat after choosing, like a real app */
   setTimeout(function(){
     var changed=false;
     c.msgs.forEach(function(m){ if(m.from==="me" && !m.read){ m.read=true; changed=true; } });
@@ -1288,25 +1343,38 @@ function sendMessage(text){
   $("#crBody").scrollTop=$("#crBody").scrollHeight;
   var delay = p.online? (1500+Math.random()*1200) : (2800+Math.random()*1500);
   setTimeout(function(){
-    var reply;
-    if(c.heart>=60 && !c.dateSent){ c.dateSent=true; reply=REPLIES[p.style].date; c.heart=Math.min(100,c.heart+6); }
-    else reply=pickReply(p, text, c);
     c.msgs.forEach(function(m){ if(m.from==="me") m.read=true; });
-    c.msgs.push({from:"them", text:reply, time:nowTime()}); c.lastTime="今";
-    if(state.currentChat===id){ updateHeartUI(); renderChatBody(); setCrStatus(false); }
+    c.msgs.push({from:"them", text:ch.r, time:nowTime()}); c.lastTime="今";
+    c.waiting=false;
+    if(state.currentChat===id){ updateHeartUI(); renderChatBody(); renderChoices(); setCrStatus(false); }
     else { c.unread++; updateNavBadge(); }
     renderMatches();
-    if(c.dateSent && c.heart>=66 && !c.dateNoted){ c.dateNoted=true; setTimeout(function(){ if(state.currentChat===id) toast(p.name+"さんからお誘いが届いたよ。返事は自由にどうぞ"); },600); }
-    /* sometimes they double-text, like real people do */
-    if(Math.random()<0.45){
-      var fu=FOLLOW[p.style];
-      if(fu){ var ftext=fu[Math.floor(Math.random()*fu.length)];
-        setTimeout(function(){
-          var cc=state.chats[id]; if(!cc) return;
-          cc.msgs.push({from:"them", text:ftext, time:nowTime()}); cc.lastTime="今";
-          if(state.currentChat===id){ renderChatBody(); } else { cc.unread++; updateNavBadge(); }
-          renderMatches();
-        }, 3000+Math.random()*2400);
+    /* the invite grows out of the conversation at 60% */
+    if(c.heart>=60 && !c.dateSent){
+      c.dateSent=true; c.heart=Math.min(100,c.heart+6);
+      setTimeout(function(){
+        c.msgs.push({from:"them", text:REPLIES[p.style].date, time:nowTime()}); c.lastTime="今";
+        if(state.currentChat===id){ updateHeartUI(); renderChatBody(); toast(p.name+"さんからお誘いが届いたよ"); }
+        else { c.unread++; updateNavBadge(); }
+        renderMatches();
+      }, 2200);
+    }
+    /* staged follow-up: as closeness grows they add a line of their own,
+       consumed in order so the talk keeps deepening instead of looping */
+    if(Math.random()<0.5){
+      var st=stageOf(c); var pool=STAGE[p.style] && STAGE[p.style][st];
+      if(st>=1 && pool){
+        c.stageIdx=c.stageIdx||{};
+        var si=c.stageIdx[st]||0;
+        if(si<pool.length){
+          c.stageIdx[st]=si+1; var ftext=pool[si];
+          setTimeout(function(){
+            var cc=state.chats[id]; if(!cc) return;
+            cc.msgs.push({from:"them", text:ftext, time:nowTime()}); cc.lastTime="今";
+            if(state.currentChat===id){ renderChatBody(); } else { cc.unread++; updateNavBadge(); }
+            renderMatches();
+          }, 3200+Math.random()*2000);
+        }
       }
     }
   }, delay);
@@ -1501,9 +1569,6 @@ $("#mmChat").addEventListener("click", function(){
   if(last) openChat(last);
 });
 $("#crBack").addEventListener("click", closeChat);
-$("#crSend").addEventListener("click", function(){ sendMessage($("#crInput").value); });
-$("#crInput").addEventListener("keydown", function(e){ if(e.key==="Enter"){ sendMessage(this.value); } });
-$("#crPlus").addEventListener("click", function(){ toast("写真の送信は、仲良くなってからがおすすめだよ"); });
 $("#crCall").addEventListener("click", function(){ toast("通話はメッセージを重ねてから解放されるよ"); });
 /* Native HTML5 image drag fires pointercancel and kills the card swipe
    (found in real mouse driving) — block it for every image in the app. */
