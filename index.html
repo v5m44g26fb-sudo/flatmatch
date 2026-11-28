@@ -34,10 +34,10 @@ img{display:block}
 .icon-btn{ width:40px;height:40px;border-radius:50%; display:grid; place-items:center; position:relative; color:var(--ink);}
 .icon-btn:active{ background:var(--surface2);}
 .icon-btn .dot{ position:absolute; top:7px; right:8px; width:9px;height:9px;border-radius:50%;background:var(--accent); border:2px solid var(--bg);}
-.locbar{ display:flex; align-items:center; gap:6px; padding:2px 16px 6px; font-size:12px; color:var(--ink2); font-weight:500;}
+.locbar{ display:flex; align-items:center; gap:6px; padding:2px 4px 6px; flex:none; font-size:12px; color:var(--ink2); font-weight:500;}
 .locbar b{ color:var(--ink); }
 .locbar .chev{ margin-left:auto; font-size:11px; font-weight:700; color:var(--accent); background:var(--accent-soft); padding:4px 10px; border-radius:999px; border:none;}
-.filter-row{ display:flex; gap:7px; padding:4px 14px 10px; overflow-x:auto; scrollbar-width:none;}
+.filter-row{ display:flex; gap:7px; padding:4px 2px 10px; overflow-x:auto; scrollbar-width:none; flex:none;}
 .filter-row::-webkit-scrollbar{display:none}
 .fchip{ flex:none; font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink2);}
 .fchip.on{ background:var(--ink); color:var(--bg); border-color:var(--ink);}
@@ -46,6 +46,8 @@ img{display:block}
 /* views */
 .view{ display:none; flex:1; min-height:0; flex-direction:column; padding:0 12px 10px; }
 .view.active{ display:flex; animation:viewIn .22s ease; }
+#viewMatches, #viewProfile{ overflow-y:auto; -webkit-overflow-scrolling:touch; }
+#viewMatches>*, #viewProfile>*{ flex:none; }
 @keyframes viewIn{ from{ opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
 
 /* ===== profile card ===== */
@@ -231,7 +233,7 @@ img{ -webkit-user-drag:none; }
 @keyframes cardIn{ from{ opacity:0; transform:translateY(14px) scale(.98);} to{opacity:1; transform:none;} }
 .pcard.top{ animation:cardIn .32s ease; will-change:transform; }
 .expand-btn{ position:absolute; top:40px; right:10px; z-index:8; width:44px; height:44px; border-radius:50%; background:rgba(0,0,0,.5); color:#fff; display:grid; place-items:center; }
-.boostbar{ display:none; align-items:center; gap:8px; margin:0 14px 8px; background:#2B1B3D; color:#E9D8FF; font-size:12px; font-weight:700; padding:9px 13px; border-radius:12px; }
+.boostbar{ display:none; align-items:center; gap:8px; margin:0 2px 8px; flex:none; background:#2B1B3D; color:#E9D8FF; font-size:12px; font-weight:700; padding:9px 13px; border-radius:12px; }
 .boostbar.show{ display:flex; }
 .seg{ display:flex; gap:6px; margin:8px 0 2px; overflow-x:auto; scrollbar-width:none; }
 .seg::-webkit-scrollbar{display:none}
@@ -342,6 +344,9 @@ img{ -webkit-user-drag:none; }
       <button class="icon-btn" id="btnFilter" aria-label="絞り込み"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.4"/><circle cx="10" cy="17" r="2.4"/><path d="M4 12h16" opacity="0"/></svg></button>
     </div>
   </header>
+
+  <!-- DISCOVER -->
+  <section class="view active" id="viewDiscover">
   <div class="locbar">
     <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--accent)"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>
     <span>現在地：<b>大阪市内</b> ・ 半径10km</span>
@@ -355,9 +360,6 @@ img{ -webkit-user-drag:none; }
     <button class="fchip" data-f="common">共通点が多い順</button>
     <button class="fchip hot" data-f="new">新メンバー</button>
   </div>
-
-  <!-- DISCOVER -->
-  <section class="view active" id="viewDiscover">
     <div class="stack-wrap" id="stackWrap"></div>
     <div class="actions" id="actionBar">
       <button class="act rewind" id="btnRewind" aria-label="もどる"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="cnt" id="rewindCnt">3</span></button>
@@ -540,11 +542,11 @@ var PEOPLE = [
   holiday:"不定休（レッスン・ライブ次第）", marry:"良い人がいれば", meet:"メッセージを重ねてから", online:true, lastLogin:"オンライン中", compat:92, likes:128, updated:"3時間前に更新",
   photos:[
     {src:"assets/hiroto-1.webp", pos:"50% 0%", cap:"レッスン終わりのスタジオで。笑ってる写真が一番自分らしいと思う"},
-    {src:"assets/hiroto-2.webp", pos:"50% 5%", cap:"大阪の屋台。食べ歩きは任せて。エビは外されへん"},
+    {src:"assets/hiroto-2.webp", pos:"50% 5%", cap:"大阪の屋台。食べ歩きは任せて。食う量には自信あるで"},
     {src:"assets/hiroto-3.webp", pos:"50% 0%", cap:"ステージの上。踊ってる時だけは、ちょっと別人"}],
   one:"ステージでは格好つけるけど、普段はただの大阪の兄ちゃん。最初は軽い気持ちやったはずやねんけどな…",
   bio:"はじめまして、ひろです。\n歌とダンスの仕事をしてます。人前に出る仕事もあるけど、詳しくは内緒で。レッスンと収録とライブが生活の中心です。\n普段は超短文・体言止めになりがちやけど、気になった人にはちゃんと向き合いたいタイプ。笑うのと謝るのと感謝は多めです。芯は頑固らしい。\n実家暮らしで、犬のマロンがいます。好きな飲み物はコーラとコーヒー。\nまずは軽く話そ。そこから先は、会ってから決めたらええやん。",
-  tags:["ダンス","歌","ライブ","犬好き","コーラ","サウナ"],
+  tags:["ダンス","歌","ライブ","犬好き","コーラ","コーヒー"],
   openers:["マッチありがとう！ひろです。プロフィール見て、なんか話してみたいなって思って","やっとマッチしたな。俺、結構待ってたで？","はじめまして！なおって呼んでええ？俺のことは「ひろ」でいいよ","レッスンの合間に開いてるから、返信ゆっくりでも気にせんでな"],
   style:"hiroto" },
 { id:"sion", name:"ㅇㅅㅇ", full:"シオン sion 오시온", age:24, color:"#2E6B4F",
@@ -625,7 +627,7 @@ var PEOPLE = [
 var REPLIES = {
 hiroto:{ kw:[
   [/好き|タイプ|かっこいい|気になる/,["言ってくれると思ってた、は嘘。普通に嬉しいわ","そういうの、俺にだけ言ってな？ …冗談、半分ほんまやけど","ありがとう。なおは素直でいいな、好きやわそういうの"]],
-  [/会い|会お|デート|ごはん|ご飯/,["会お。俺はそのつもりでマッチしたから","いいよ、いつが空いてる？先に言ってくれたら合わせる","ごはん行こ。エビ好きやろ？いい店知ってるで"]],
+  [/会い|会お|デート|ごはん|ご飯/,["会お。俺はそのつもりでマッチしたから","いいよ、いつが空いてる？先に言ってくれたら合わせる","ごはん行こ。いい店知ってるで"]],
   [/忙しい|仕事|疲れ/,["お疲れさま。無理すんなよ、ちゃんと休めてる？","しんどい時はしんどいって言ってな。俺には遠慮いらんから","今日は早よ寝。…心配してるだけやで"]],
   [/おはよう|おはよ/,["おはよう。早いな、ちゃんと寝た？","おはよ。今日も一日がんばろな"]],
   [/おやすみ|寝る/,["おやすみ。また明日も話そな","おやすみ。夢に出てきたらごめんな"]],
@@ -687,7 +689,7 @@ ryo:{ kw:[
   [/おやすみ|寝る/,["おやすみなさい。ゆっくり休んでください","おやすみなさい！明日も話せたら嬉しいです"]],
   [/ありがとう|ありがと/,["いえいえ！なおさんのためなら当然です","そう言ってもらえて嬉しいです"]],
   [/笑|ｗ|w{2,}|面白/,["笑ってくれたんですか！よかった…","なおさんを笑わせるの、僕の目標です"]],
-  [/映画|韓国|美術/,["映画の話、僕もしたいです！最近何か観ましたか？","韓国旅行の話、もっと聞きたいです！"]]
+  [/映画|韓国|絵/,["映画の話、僕もしたいです！最近何か観ましたか？","韓国旅行の話、もっと聞きたいです！"]]
  ], any:["すごいです…！もっと聞きたいです","なおさんの話、ずっと聞いてられます","なるほど…勉強になります","年上って、やっぱり落ち着いてて素敵です","僕でよければ、いくらでも話してください","今日のなおさんは、どんな一日でしたか？","今日はダンスレッスンが長くて…でも頑張りました","ステージに立つと、なおさんの顔が浮かぶんです。…内緒ですよ"],
  date:"あの…なおさん。よかったら今度、映画かごはんに行きませんか？僕から誘うの勇気いりましたけど、会ってみたいです"},
 sakuya:{ kw:[
@@ -718,8 +720,8 @@ var FLOW = {
  hiroto:[
   [["言ってくれると思ってた、は嘘。俺も嬉しいわ",7],["緊張？ 俺もやで。…ほんまに",6],["印象に残った？ どの辺？ 気になるわ",7]],
   [["レッスン長引いてた。終わって速攻スマホ見たわ",6],["ありがとう。なおに言われると回復するわ",7],["のんびり、ええな。なおの休日、今度混ぜて",6]],
-  [["エビ。完全にエビ派。なおは？",6],["お、気が合うやん。エビの店、任せて",8],["行こ行こ。なおの好きな店でも俺の店でも",7]],
-  [["サウナか、美味いもん探しか、寝るかやな",6],["行く行く。サウナ後のコーラが最高やねん",7],["大阪なら任せて。案内するわ",7]],
+  [["飲み物はコーラとコーヒー。食う量なら負けへん。なおは？",6],["エビか、覚えた。美味い店、探しとくわ",8],["行こ行こ。なおの好きな店でも俺の店でも",7]],
+  [["美味いもん探しか、実家でマロンとゴロゴロやな",6],["なおは行くんや。俺は誘われたら行く派やな",7],["大阪なら任せて。案内するわ",7]],
   [["忙しいけど、なおと話す時間は別やで",7],["大丈夫。心配してくれるの、嬉しいわ",7],["ありがとう。でも、なおのメッセージはすぐ見たいねん",8]],
   [["俺もやで。時間忘れるわ",7],["想像していいのは、俺だけにしといてな",8],["知って。俺も、もっと知りたい",7]]],
  sion:[
@@ -732,7 +734,7 @@ var FLOW = {
  yushi:[
   [["…ありがとうございます。僕も、嬉しいです",7],["…緊張、僕もです。ゆっくりで大丈夫です",6],["…本当ですか。プロフィール、頑張って書いたので…嬉しい",7]],
   [["…レッスンでした。今、帰りです",6],["…お疲れさまです。ありがとうございます",6],["…のんびり、大事ですね",5]],
-  [["…甘いものと、あたたかい飲み物が好きです",6],["…エビ。実は好きです",7],["…いいですね。人が少ない店なら…行きたいです",7]],
+  [["…甘いものと、あたたかい飲み物が好きです",6],["…エビ、好きなんですね。覚えておきます",7],["…いいですね。人が少ない店なら…行きたいです",7]],
   [["…静かな場所に行くことが多いです。図書館とか",6],["…サウナ、気にはなってます",6],["…おすすめ、聞きたいです。なおさんの選ぶ場所",7]],
   [["…忙しいけど、大丈夫です",6],["…心配してくれて、ありがとうございます",7],["…ありがとうございます。なおさんのペースで大丈夫です",7]],
   [["…僕もです。不思議なくらい、話しやすいです",8],["…想像、ですか。…変じゃなければ、いいです",6],["…もっと知りたい。僕も、そう思ってました",8]]],
@@ -740,28 +742,28 @@ var FLOW = {
   [["ありがとうございます！僕もめっちゃ嬉しいです！",7],["緊張、僕もしてます！でも楽しみの方が大きいです！",6],["本当ですか！プロフィール頑張ったので嬉しいです！",7]],
   [["レコーディングでした！いい感じに録れましたよ",6],["ありがとうございます！なおさんもお疲れさまです！",7],["のんびりも大事ですよね！充電完了ですね",6]],
   [["美味しいもの全部好きです！特にエビフライ！",7],["エビフライ派ですか！？気が合いますね！",8],["行きましょう！僕、美味しい店リスト持ってます！",8]],
-  [["カラオケか、美味しいもの巡りです！",6],["サウナ、最近ハマりそうです！",6],["任せてください！案内しますよ",7]],
+  [["カラオケか、美味しいもの巡りです！",6],["サウナですか！なおさん、詳しそうですね",6],["任せてください！案内しますよ",7]],
   [["忙しいけど元気です！なおさんと話すと回復します",7],["大丈夫です！心配してくれてありがとうございます",7],["ありがとうございます！でも僕は早く返したい派です",7]],
   [["僕もです！時間があっという間です",7],["想像しちゃってください！実物はもっと元気ですよ",7],["もっと知りたい、僕もです！何でも聞いてください",8]]],
  riku:[
   [["俺も嬉しいで。よろしくな",6],["緊張？ 俺も少しはしてるで。…内緒な",6],["印象に残ったなら勝ちやな。どこが？",7]],
   [["レッスンとレコーディング。充実してたわ",6],["お疲れ。なおも仕事頑張ってるんやな",6],["のんびりデーも大事やで",5]],
   [["肉と、辛いもの。なおは？",6],["エビか。いいやん、今度食いに行こ",7],["行こ。店は俺が決めてええ？",7]],
-  [["古着屋巡りか、音楽聴いてるかやな",6],["サウナはたまに。整う感じ、好きやで",6],["大阪の穴場、教えたるわ",7]],
+  [["古着屋巡りか、音楽聴いてるかやな",6],["サウナは詳しくないけど、整うってやつは気になる",6],["大阪の穴場、教えたるわ",7]],
   [["忙しいけど、なおの相手する時間はあるで",7],["大丈夫やで。心配してくれてありがとうな",7],["気ぃ使わんでええ。俺は待てるし",7]],
   [["俺もやで。駆け引きなしで楽しいわ",7],["想像は自由やけど、実物の方がええで",7],["知りたいなら、会って確かめたら？",8]]],
  ryo:[
   [["ありがとうございます！僕も本当に嬉しいです",7],["緊張、僕もです…！でも頑張ります",6],["本当ですか…！プロフィール、何度も直したので嬉しいです",7]],
   [["ダンスレッスンでした！汗だくです",6],["ありがとうございます！なおさんもお疲れさまです",7],["のんびり、大事ですよね。僕も見習います",5]],
-  [["甘いものと、映画館のポップコーンです",6],["エビ、美味しいですよね！分かります",7],["行きたいです！僕が予約しますね",7]],
+  [["甘いものと、映画館のポップコーンです",6],["エビですか！美味しい店、探しておきますね",7],["行きたいです！僕が予約しますね",7]],
   [["映画を観たり、絵を描いたりです",6],["サウナ、気になってます。教えてください",6],["映画なら任せてください！感想戦、しましょう",8]],
   [["忙しいですけど、楽しいです",6],["大丈夫です！心配してくれてありがとうございます",7],["ありがとうございます。でも、なおさんには早く返したいです",7]],
   [["僕もです！ずっと話してられます",7],["想像…ですか。…照れますけど、嬉しいです",7],["もっと知りたいなんて…僕もです！",8]]],
  sakuya:[
   [["ありがとうございます。僕も、嬉しいです",7],["緊張、僕もしています。ゆっくり言葉を交わせたら",6],["印象に残っただなんて。…言葉を選んで書いたので、嬉しいです",8]],
   [["レッスンでした。新しい振りが揃ってきました",6],["ありがとうございます。なおさんも、お疲れさまです",7],["のんびり、いいですね。静かな時間は大事です",6]],
-  [["パンです。焼きたてなら何でも",6],["エビも好きです。…パンの次に",6],["パン屋さん巡り、どうですか。美味しい時間にしたいです",8]],
-  [["パン屋巡りか、言葉を書く時間です",6],["サウナは静かで好きです",6],["静かなカフェなら、いい場所を知っています",7]],
+  [["パンです。焼きたてなら何でも",6],["エビ、いいですね。…僕はやっぱりパン派です",6],["パン屋さん巡り、どうですか。美味しい時間にしたいです",8]],
+  [["パン屋巡りか、言葉を書く時間です",6],["静かな場所なら、僕も好きです",6],["静かなカフェなら、いい場所を知っています",7]],
   [["忙しい日もありますが、元気です",6],["ありがとうございます。温かい言葉ですね",7],["そう言ってもらえると、急がず書けます。ありがとうございます",7]],
   [["僕もです。時間が静かに、でも楽しく流れます",7],["想像、ですか。…変な人じゃなければいいのですが",6],["もっと知りたい。僕も、なおさんの言葉をもっと知りたいです",8]]]
 };
@@ -782,7 +784,7 @@ var FOOTPRINTS = [{id:"sion",when:"12分前"},{id:"riku",when:"1時間前"},{id:
    stage 1: everyday depth (30%+) / stage 2: a step closer (60%+) /
    stage 3: special (90%+). Lines are consumed in order, never looped. */
 var STAGE = {
- hiroto:{ 1:["休みの日はだいたいサウナか、美味いもん探しやな。なおは？","この前レッスンで新しい振り入ったねんけど、珍しく一発で揃ってさ。ちょっと誇らしい","コーラ、1日1本って決めてるねんけど、なおと話す日は解禁したくなるわ"],
+ hiroto:{ 1:["休みの日はだいたい美味いもん探しか、家でマロンとダラダラやな。なおは？","この前レッスンで新しい振り入ったねんけど、珍しく一発で揃ってさ。ちょっと誇らしい","コーラ、1日1本って決めてるねんけど、なおと話す日は解禁したくなるわ"],
   2:["正直、マッチングアプリ自体はじめてでさ。なおが最初でよかったわ","人前に出る仕事って、楽しいけど気を張るねん。なおと話す時だけ、素でおれる気がする","なおの返信来ると、レッスンの合間にこっそり見てまうねん。バレたら怒られるやつ"],
   3:["…なあ、なお。この関係、アプリの中だけにしとくの、もったいなくない？","俺、軽いノリの方が得意やと思ってたけど、なおには真面目な話ばっかしてるわ"] },
  sion:{ 1:["休みの日はカフェで本を読むことが多いです。なおさんは？","最近、ラテアートの練習をしていて。まだハートが歪みます","朝型の生活を心がけています。なおさんは朝は強い方ですか？"],
@@ -989,7 +991,7 @@ function chooseEpisode(i){
 }
 
 /* ============ STATE ============ */
-var state = { deck:[], filteredOut:[], history:[], matches:{}, chats:{}, currentChat:null, totalLikes:0, totalPass:0, superLeft:3, rewindLeft:3, boostLeft:1, boostUntil:0, matchTab:"all", matchQuery:"", detailId:null, detailPhoto:0, viewerId:null, viewerIdx:0, photoIdx:{}, ep:null };
+var state = { deck:[], filteredOut:[], history:[], matches:{}, chats:{}, currentChat:null, totalLikes:0, totalPass:0, likedOnce:{}, passedOnce:{}, superLeft:3, rewindLeft:3, boostLeft:1, boostUntil:0, matchTab:"all", matchQuery:"", detailId:null, detailPhoto:0, viewerId:null, viewerIdx:0, photoIdx:{}, ep:null };
 PEOPLE.forEach(function(p){ state.deck.push(p.id); state.photoIdx[p.id]=0; });
 for(var i=state.deck.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=state.deck[i]; state.deck[i]=state.deck[j]; state.deck[j]=t; }
 function byId(id){ for(var k=0;k<PEOPLE.length;k++) if(PEOPLE[k].id===id) return PEOPLE[k]; return null; }
@@ -1127,18 +1129,20 @@ function swipe(dir, isSuper){
   if(state.deck.length===0) return;
   if(isSuper && state.superLeft<=0){ toast("スーパーいいねは今日の分を使い切ったよ"); return; }
   var id=state.deck[0]; var p=byId(id); var card=topCardEl();
-  var entry={id:id, dir:dir, matchedNew:false};
+  var entry={id:id, dir:dir, matchedNew:false, counted:false};
   state.history.push(entry);
   if(dir==="like"){
     if(isSuper) state.superLeft--;
-    state.totalLikes++; state.deck.shift();
+    if(!state.likedOnce[id]){ state.likedOnce[id]=1; state.totalLikes++; entry.counted=true; }
+    state.deck.shift();
     if(card){
       if(isSuper){ var st=card.querySelector(".super-tag"); if(st) st.style.display="block"; var lk=card.querySelector(".stamp.like"); if(lk){ lk.textContent="SUPER LIKE"; lk.style.color="#38B6FF"; lk.style.borderColor="#38B6FF"; lk.style.opacity="1"; } }
       card.style.transition="transform .45s ease, opacity .45s"; card.style.transform="translateX(130%) rotate(13deg)"; card.style.opacity="0";
     }
     setTimeout(function(){ entry.matchedNew=doMatch(p, isSuper); renderStack(); renderMatches(); }, 380);
   } else {
-    state.totalPass++; state.deck.shift();
+    if(!state.passedOnce[id]){ state.passedOnce[id]=1; state.totalPass++; entry.counted=true; }
+    state.deck.shift();
     if(card){ card.style.transition="transform .45s ease, opacity .45s"; card.style.transform="translateX(-130%) rotate(-13deg)"; card.style.opacity="0"; }
     setTimeout(function(){ renderStack(); }, 380);
   }
@@ -1180,14 +1184,14 @@ function rewind(){
   var entry=state.history.pop(); var id=entry.id;
   state.rewindLeft--;
   if(entry.dir==="like"){
-    state.totalLikes=Math.max(0,state.totalLikes-1);
+    if(entry.counted){ state.totalLikes=Math.max(0,state.totalLikes-1); delete state.likedOnce[id]; }
     if(entry.matchedNew){
       var c=state.chats[id];
       var onlyOpener = !c || c.msgs.every(function(m){ return m.from!=="me"; });
       if(onlyOpener){ delete state.matches[id]; delete state.chats[id]; updateNavBadge(); }
     }
   } else {
-    state.totalPass=Math.max(0,state.totalPass-1);
+    if(entry.counted){ state.totalPass=Math.max(0,state.totalPass-1); delete state.passedOnce[id]; }
   }
   if(state.deck.indexOf(id)<0) state.deck.unshift(id);
   updateCounts(); renderStack(); renderMatches();
@@ -1207,7 +1211,8 @@ function renderMatches(){
   var notMatched = PEOPLE.filter(function(p){ return !state.matches[p.id]; });
   $("#likeFaces").innerHTML = notMatched.slice(0,3).map(function(p){ return '<img src="'+p.photos[0].src+'" alt="">'; }).join("");
   $("#likeBanner").style.display = notMatched.length? "flex":"none";
-  $("#gotLikes").textContent = notMatched.length? (notMatched.length+2)+" 件" : "0 件";
+  var gotLeft = LIKED_YOU.filter(function(id){ return !state.matches[id]; }).length;
+  $("#gotLikes").textContent = gotLeft+" 件";
   renderSocial();
   if(ids.length===0){
     scroll.innerHTML='<p style="color:var(--ink2); font-size:13px; padding:4px 2px;">まだマッチがないよ。右スワイプで「いいね」してみて。</p>';
@@ -1215,7 +1220,8 @@ function renderMatches(){
     return;
   }
   scroll.innerHTML = ids.map(function(id){ var p=byId(id);
-    return '<button class="match-circle" data-open="'+id+'"><span class="new">NEW</span><img src="'+p.photos[0].src+'" alt="'+esc(p.name)+'"><p>'+esc(p.name)+'</p></button>';
+    var fresh = state.chats[id] && !state.chats[id].msgs.some(function(m){ return m.from==="me"; });
+    return '<button class="match-circle" data-open="'+id+'">'+(fresh?'<span class="new">NEW</span>':'')+'<img src="'+p.photos[0].src+'" alt="'+esc(p.name)+'"><p>'+esc(p.name)+'</p></button>';
   }).join("");
   var listIds = ids.slice();
   if(state.matchTab==="unread") listIds=listIds.filter(function(id){ return state.chats[id] && state.chats[id].unread>0; });
@@ -1495,7 +1501,7 @@ function resetFilters(){
 
 /* ============ SAVE CODE ============ */
 function buildSaveCode(){
-  var d={ v:1, deck:state.deck, filteredOut:state.filteredOut, history:state.history, matches:state.matches, chats:state.chats, totalLikes:state.totalLikes, totalPass:state.totalPass, superLeft:state.superLeft, rewindLeft:state.rewindLeft, boostLeft:state.boostLeft, photoIdx:state.photoIdx };
+  var d={ v:1, deck:state.deck, filteredOut:state.filteredOut, history:state.history, matches:state.matches, chats:state.chats, totalLikes:state.totalLikes, totalPass:state.totalPass, likedOnce:state.likedOnce, passedOnce:state.passedOnce, superLeft:state.superLeft, rewindLeft:state.rewindLeft, boostLeft:state.boostLeft, photoIdx:state.photoIdx };
   return btoa(unescape(encodeURIComponent(JSON.stringify(d))));
 }
 function applySaveCode(code){
@@ -1503,6 +1509,8 @@ function applySaveCode(code){
   if(!d || typeof d!=="object" || !d.chats) throw new Error("bad code");
   state.deck=d.deck||[]; state.filteredOut=d.filteredOut||[]; state.history=d.history||[];
   state.matches=d.matches||{}; state.chats=d.chats||{};
+  Object.keys(state.chats).forEach(function(k){ if(state.chats[k]) state.chats[k].waiting=false; });
+  state.likedOnce=d.likedOnce||{}; state.passedOnce=d.passedOnce||{};
   state.totalLikes=d.totalLikes||0; state.totalPass=d.totalPass||0;
   state.superLeft=(d.superLeft!=null? d.superLeft:3); state.rewindLeft=(d.rewindLeft!=null? d.rewindLeft:3); state.boostLeft=(d.boostLeft!=null? d.boostLeft:1);
   if(d.photoIdx) state.photoIdx=d.photoIdx;
@@ -1512,6 +1520,7 @@ function applySaveCode(code){
 /* ============ NAV / EVENTS ============ */
 function switchView(name){
   document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active"); });
+  var fb=$("#btnFilter"); if(fb) fb.style.display = name==="discover"? "" : "none";
   document.querySelectorAll(".nav-btn").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-nav")===name); });
   if(name==="discover") $("#viewDiscover").classList.add("active");
   if(name==="matches"){ $("#viewMatches").classList.add("active"); renderMatches(); }
