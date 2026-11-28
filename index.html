@@ -500,8 +500,17 @@ img{ -webkit-user-drag:none; }
     <h3 style="margin:6px 0 4px; font-size:17px;">セーブコード</h3>
     <p style="font-size:12.5px; color:var(--ink2); line-height:1.7; margin:0 0 10px;">マッチ・トーク・仲良し度をコード化したものだよ。コピーして控えておけば、次に開いたときに貼り直すだけで続きから遊べるよ。</p>
     <textarea class="savecode" id="saveCodeArea" aria-label="セーブコード"></textarea>
+    <p id="saveLen" style="font-size:11.5px; color:var(--ink3); margin:8px 0 0;"></p>
   </div>
   <div class="sheet-actions"><button class="btn-ghost" id="saveLoad">貼ったコードで再開</button><button class="btn-primary" id="saveCopy">コピーする</button></div>
+</div>
+
+<div class="sheet" id="notifSheet" role="dialog" aria-label="通知">
+  <div class="grab"></div>
+  <div class="sheet-body">
+    <h3 style="margin:6px 0 10px; font-size:17px;">通知</h3>
+    <div id="notifBody"></div>
+  </div>
 </div>
 
 <!-- FULLSCREEN PHOTO VIEWER -->
@@ -709,118 +718,125 @@ sakuya:{ kw:[
    the replies (and heart gains) are per person and per choice. After the
    topics run out, each person's LOOP pool keeps the talk going. */
 var PTOPICS = {
-/* Player choices are written per person: the same stage of the talk asks
-   different things of different people (bread for sakuya, vintage clothes
-   for riku, latte art for sion...). Replies live in FLOW[person][topic]. */
+/* Rebuilt from scratch per the user's complaint that the choices still
+   "felt the same for everyone": each person now has their OWN arc —
+   different subjects, different order, different asking style.
+   hiroto: short Kansai teasing, food first, then Maron, then honesty.
+   sion: polite and considerate, care first, coffee, planning, weakness.
+   yushi: gentle short prompts, cats and quiet places early, reassurance.
+   jaehee: high-energy, karaoke and food early, the soft side underneath.
+   riku: direct and short, clothes/music first, meeting comes up early.
+   ryo: earnest junior, movies and drawing, questions for his senior.
+   sakuya: bread is the centre from stage two, words and quiet time. */
  hiroto:[
-  { choices:["マッチありがとう！ひろって呼んでいい？","正直、ちょっと緊張してる","プロフィールの写真、笑顔が印象に残った"] },
-  { choices:["今日はレッスンやった？","お仕事お疲れさま、顔見れて嬉しい","私はのんびりしてたよ"] },
-  { choices:["好きな飲み物とかある？","エビが好きなんだよね","美味しいもの、食べに行きたいな"] },
-  { choices:["休みの日は何してる？","サウナとか行く？","大阪のおすすめ、教えて"] },
-  { choices:["レッスン忙しい？無理してない？","なんか疲れてない？大丈夫？","返信はゆっくりで大丈夫だよ"] },
-  { choices:["ひろと話してて楽しいな","ステージの姿、想像しちゃう","もっと知りたいな"] }],
+  { choices:["マッチありがとう！ひろで合ってる？","待って、俺も緊張してる側やで","写真の笑顔、ずるいわ"] },
+  { choices:["ごはんの話しよ。好きな店ある？","食う量なら負けへんって本当？","コーラ派ってほんま？"] },
+  { choices:["犬のマロン、どんな子？","実家暮らしなんやね。賑やかそう","マロンの写真、見たいな"] },
+  { choices:["レッスンって毎日なん？","疲れた日はどうしてる？","ステージ前って緊張する？"] },
+  { choices:["大阪、案内してほしいな","食べ歩き、付き合って","おすすめの屋台、連れてって"] },
+  { choices:["ひろと話すの、楽しいな","他の人ともこんな感じなん？","もっと近くで話したいな"] }],
  sion:[
-  { choices:["マッチありがとうございます、嬉しいです","よろしくお願いします、ちょっと緊張してます","プロフィールの雰囲気、落ち着いてて印象に残りました"] },
-  { choices:["今日は収録でしたか？","お仕事お疲れさまです","私はのんびりしてました"] },
-  { choices:["好きな食べ物はありますか？","エビが好きなんです","落ち着ける店でごはん、行きたいです"] },
-  { choices:["休みの日はどう過ごしてますか？","サウナとか行きますか？","おすすめの場所、教えてください"] },
-  { choices:["まとめ役って大変じゃないですか？","無理してませんか？","返信はゆっくりで大丈夫ですよ"] },
-  { choices:["話してると落ち着きます","カフェで会う姿、想像しちゃいました","もっと知りたいです"] }],
+  { choices:["マッチありがとうございます。ゆっくり話せたら嬉しいです","はじめまして。少し緊張していますが、よろしくお願いします","落ち着いた雰囲気に惹かれて、いいねしました"] },
+  { choices:["お仕事、忙しい時期ですか？無理していませんか","今日はどんな一日でしたか","収録の日は、帰りも遅いんですか"] },
+  { choices:["コーヒー、淹れるのが上手なんですね","朝型って書いてありました。私も見習いたいです","ラテアート、練習中って本当ですか"] },
+  { choices:["休みの日の計画って、立てる派ですか","おすすめのカフェ、教えてください","ドライブはどこへ行くことが多いですか"] },
+  { choices:["まとめ役って、頼られてばかりで疲れませんか","弱音を吐く相手、いますか","たまには甘えてもいいんですよ"] },
+  { choices:["話していると、すごく落ち着きます","いつかコーヒー、淹れてください","この先も、ゆっくり知り合っていきたいです"] }],
  yushi:[
-  { choices:["マッチありがとう、嬉しいな","よろしくね、ちょっと緊張してる","プロフィール、なんか印象に残った"] },
-  { choices:["今日はレッスンやった？","お仕事お疲れさま","私はのんびりしてたよ"] },
-  { choices:["好きな食べ物は？","エビが好きなんだよね","人が少ない店でごはん、行きたいな"] },
-  { choices:["休みの日はどこ行くことが多い？","サウナとか行く？","おすすめの静かな場所、教えて"] },
-  { choices:["お仕事、忙しい？","人見知りって聞いたけど、大丈夫？","返信はゆっくりで大丈夫だよ"] },
-  { choices:["話してて楽しいな","ステージの姿、想像しちゃう","もっと知りたいな"] }],
+  { choices:["マッチありがとう。ゆっくりで大丈夫だよ","はじめまして。緊張しなくて大丈夫だからね","プロフィール、なんか気になって"] },
+  { choices:["猫、好きなんだよね？","猫カフェ、行ったことある？","動物と一緒にいる写真、和んだ"] },
+  { choices:["静かな場所って、どんなとこ行くの","図書館の話、もっと聞きたいな","人が少ない店、落ち着くよね"] },
+  { choices:["最近よく聴く曲ある？","ダンスの曲ってどうやって選ぶの","静かな曲と激しい曲、どっち派？"] },
+  { choices:["人見知りって書いてたけど、私とは大丈夫そう？","無理に話さなくて大丈夫だよ","返信、自分のペースでいいからね"] },
+  { choices:["ステージの姿、見てみたいな","本番前って、やっぱり緊張する？","応援の言葉、届くといいな"] }],
  jaehee:[
-  { choices:["マッチありがとう！嬉しい！","よろしくね、ちょっと緊張してる","歌ってる写真、印象に残った！"] },
-  { choices:["今日はレコーディングやった？","お仕事お疲れさま！","私はのんびりしてたよ"] },
-  { choices:["好きな食べ物は？","エビが好きなんだよね","美味しいもの、食べに行きたいな"] },
-  { choices:["休みの日は何してる？","サウナとか行く？","おすすめのお店、教えて"] },
-  { choices:["ボイトレ忙しい？","元気すぎて疲れてない？","返信はゆっくりで大丈夫だよ"] },
-  { choices:["話してて楽しいな、元気出る","ステージの姿、想像しちゃう","好きな曲、もっと教えて"] }],
+  { choices:["マッチありがとう！私も嬉しい！","歌ってる写真、元気いっぱいで印象に残った！","よろしくね！話すの楽しみにしてた"] },
+  { choices:["十八番って何の曲？","カラオケ、本気って書いてたけど本当？","最近練習してる歌い方、気になる"] },
+  { choices:["エビフライは正義って、本気？","美味しい店リスト、見せてほしい","私、エビが好きなんだよね"] },
+  { choices:["いつも元気だね。疲れることないの？","テンション高いの、無理してない？","悔しい日って、ある？"] },
+  { choices:["店選び、任せていい？","デートの計画立てるの、得意そう","次の休み、どこ行くか決めたいな"] },
+  { choices:["ステージの姿、想像しちゃう","歌、直接聞いてみたいな","話してると私も元気出る"] }],
  riku:[
-  { choices:["マッチありがとう、よろしく","正直、ちょっと緊張してる","ラップしてる写真、印象に残った"] },
-  { choices:["今日はスタジオやった？","お仕事お疲れさま","私はのんびりしてたよ"] },
-  { choices:["好きな食べ物は？","エビが好きなんだよね","美味しいもの、食べに行きたいな"] },
-  { choices:["休みの日は何してる？","サウナとか行く？","古着屋のおすすめ、教えて"] },
-  { choices:["収録忙しい？","無理してない？大丈夫？","返信はゆっくりで大丈夫だよ"] },
-  { choices:["話してて楽しいな","ステージの姿、想像しちゃう","服のセンス、もっと知りたい"] }],
+  { choices:["マッチありがとう。よろしく","ラップの写真、目に止まった","駆け引き苦手って書いてたの、いいね"] },
+  { choices:["古着、どこで探すこと多い？","服のセンス、写真から伝わってきた","掘り出し物って、どうやって見つけるの"] },
+  { choices:["ラップ、どんな曲作るの","最近ハマってる曲ある？","音楽の趣味、合いそうな気がする"] },
+  { choices:["文章より会って話す派って本当？","早めに会うの、私も嫌いじゃないよ","休みの日、合わせられそう？"] },
+  { choices:["ステージ前、今でも緊張するって本当？","ストレートな人って、弱音もストレート？","無理してない？たまには休んでね"] },
+  { choices:["作った曲、聞いてみたいな","感想、辛口でも大丈夫？","なおって呼んでくれるの、嬉しい"] }],
  ryo:[
-  { choices:["マッチありがとう！嬉しい","よろしくね、ちょっと緊張してる","プロフィール、何度も考えた感じがして印象に残った"] },
-  { choices:["今日はレッスンやった？","お仕事お疲れさま","私はのんびりしてたよ"] },
-  { choices:["好きな食べ物は？","エビが好きなんだよね","美味しいもの、食べに行きたいな"] },
-  { choices:["休みの日は何してる？","サウナとか行く？","おすすめの映画、教えて"] },
-  { choices:["レッスン忙しい？","年下って大変じゃない？無理してない？","返信はゆっくりで大丈夫だよ"] },
-  { choices:["話してて楽しいな","ステージの姿、想像しちゃう","もっと知りたいな"] }],
+  { choices:["マッチありがとう！緊張してるの、伝わってくる","よろしくね。年下でも頼りにするよ","プロフィール、何度も考えた感じがしていいなと思った"] },
+  { choices:["最近観た映画、何かある？","映画って、一人で観る派？誰かと派？","感想を言い合うの、私も好きだよ"] },
+  { choices:["絵を描くって、どんな絵？","スケッチブック持ち歩いてるって本当？","描いた絵、いつか見せて"] },
+  { choices:["年上に聞きたいこと、ある？","仕事の話もしていいよ。SEやってる","頑張りすぎてない？たまに心配になる"] },
+  { choices:["韓国、今度はプライベートで行きたいって本当？","釜山の海鮮、私も好きだよ","おすすめの場所、交換しよ"] },
+  { choices:["話してて楽しいな、りょ","映画、次は一緒に観たいな","ステージの姿、見てみたい"] }],
  sakuya:[
-  { choices:["マッチありがとうございます、嬉しいです","よろしくお願いします、ちょっと緊張してます","プロフィールの言葉の感じ、印象に残りました"] },
-  { choices:["今日はレッスンでしたか？","お仕事お疲れさまです","私はのんびりしてました"] },
-  { choices:["好きなパンは何ですか？","エビが好きなんだよね","パン屋さん、巡ってみたいな"] },
-  { choices:["休みの日は何してますか？","サウナとか行きますか？","静かなおすすめの場所、教えてください"] },
-  { choices:["お仕事、忙しいですか？","末っ子扱い、大変じゃない？","返信はゆっくりで大丈夫ですよ"] },
-  { choices:["話してて楽しいです","ステージの姿、想像しちゃいます","言葉の選び方、もっと知りたいです"] }]
+  { choices:["マッチありがとうございます。言葉の感じが好きで、いいねしました","はじめまして。ゆっくり言葉を交わせたら嬉しいです","少し緊張しています。よろしくお願いします"] },
+  { choices:["好きなパン、聞いてもいいですか","焼きたての匂いって、たまらないですよね","パン屋さん巡り、どんなお店に行くんですか"] },
+  { choices:["日記みたいに言葉を書くって、本当ですか","言葉の選び方を大事にするの、素敵ですね","印象に残った言葉、最近ありましたか"] },
+  { choices:["静かなカフェ、私も好きです","カフェオレ、甘い派ですか","休みの日の朝って、どんな感じですか"] },
+  { choices:["末っ子扱い、されるって本当？","年下の人と話すの、緊張しますか","たまには大人っぽいとこ、見せて"] },
+  { choices:["パン屋巡り、本当に行きたいです","話していると、時間が静かに流れる感じがします","言葉のノート、私の言葉も書いてくれますか"] }]
 };
 var FLOW = {
  hiroto:[
-  [["言ってくれると思ってた、は嘘。俺も嬉しいわ",7],["緊張？ 俺もやで。…ほんまに",6],["印象に残った？ どの辺？ 気になるわ",7]],
-  [["レッスン長引いてた。終わって速攻スマホ見たわ",6],["ありがとう。なおに言われると回復するわ",7],["のんびり、ええな。なおの休日、今度混ぜて",6]],
-  [["飲み物はコーラとコーヒー。食う量なら負けへん。なおは？",6],["エビか、覚えた。美味い店、探しとくわ",8],["行こ行こ。なおの好きな店でも俺の店でも",7]],
-  [["美味いもん探しか、実家でマロンとゴロゴロやな",6],["なおは行くんや。俺は誘われたら行く派やな",7],["大阪なら任せて。案内するわ",7]],
-  [["忙しいけど、なおと話す時間は別やで",7],["大丈夫。心配してくれるの、嬉しいわ",7],["ありがとう。でも、なおのメッセージはすぐ見たいねん",8]],
-  [["俺もやで。時間忘れるわ",7],["想像していいのは、俺だけにしといてな",8],["知って。俺も、もっと知りたい",7]]],
+  [["合ってる。ひろでいいで。…なお、やんな？ よろしく",7],["緊張してるん俺もやで。ほんまに",6],["ずるいって何やねん笑 でも、ありがとうな",7]],
+  [["あるで、大阪の行きつけ。今度連れてくわ",7],["ほんまやで。なおと食いに行ったら楽しそうやな",7],["ほんま。1日1本って決めてるけど、今日はもう飲んだわ",6]],
+  [["甘えん坊やで。俺の布団、半分取られるねん",7],["賑やかやで。…なおも、実家は近いん？",6],["ええよ、送るわ。なおに見せるのは、ちょっと照れるけど",8]],
+  [["ほぼ毎日やな。休みは不定期で、レッスン次第やねん",6],["食うか寝るかやな。あと、なおと話すか",8],["するで。手、冷たくなるタイプやねん",7]],
+  [["任せて。なお専用のコース考えるわ",8],["ええよ。俺の行きつけ、全部回ろ",7],["屋台か。なお、センスええな。決まりや",7]],
+  [["俺もやで。時間忘れるわ",7],["…なおにだけやで、こんなん。信じて",8],["俺もや。…次の休み、空けといて",8]]],
  sion:[
-  [["こちらこそありがとうございます。いい出会いになれば嬉しいです",7],["緊張しますよね。僕もです、ゆっくりいきましょう",6],["恐縮です。なおさんの言葉の感じ、僕も好きです",7]],
-  [["収録とレッスンでした。合間に連絡できてよかったです",6],["ありがとうございます。温かい言葉ですね",7],["のんびりできたなら何よりです",5]],
-  [["和食が好きです。静かに食べられるものが落ち着きます",6],["エビ、いいですね。美味しい店、探しておきます",7],["ぜひ。なおさんの都合に合わせます",7]],
-  [["カフェで本を読んだり、散歩したりですね",6],["最近気になっています。よかったら教えてください",7],["静かな公園なら知っています。今度ご案内しますね",7]],
-  [["少し立て込んでいますが、元気ですよ",6],["ありがとうございます。なおさんの優しさに甘えてしまいます",7],["そう言ってもらえると、気持ちが軽くなります",7]],
-  [["僕もです。なおさんと話す時間は落ち着きます",7],["想像、ですか。…少し照れますね",7],["もっと知りたい、僕も同じです",8]]],
+  [["こちらこそありがとうございます。無理のないペースでいきましょう",7],["緊張しますよね。僕もです。少しずつ慣れていけたら",6],["恐縮です。なおさんの言葉の感じ、僕も好きです",7]],
+  [["立て込んではいますが、元気ですよ。心配してくれてありがとうございます",7],["穏やかな一日でした。なおさんは？",6],["遅い日もあります。でも、こうして話せる時間があると回復します",7]],
+  [["楽屋で淹れることが多くて。なおさんの分も、いつか淹れたいです",8],["無理のない範囲で、ですよ。朝の時間は静かで好きです",6],["本当です。ハートがまだ歪むんですが…練習の成果、見せたいです",7]],
+  [["立てる派ですね。なおさんと行く場所も、もう考え始めています",7],["静かな店を何軒か知っています。ご案内しますね",7],["海沿いが多いです。助手席、空いていますよ",8]],
+  [["…正直、疲れる日もあります。聞いてくれてありがとうございます",8],["あまりいませんね。…なおさんには、話せそうな気がします",8],["その言葉、沁みます。…ありがとうございます",7]],
+  [["僕もです。なおさんと話す時間は、大事にしたいです",7],["もちろんです。ラテアート、完成させておきますね",8],["僕も同じ気持ちです。急がず、でも確実に",8]]],
  yushi:[
-  [["…ありがとうございます。僕も、嬉しいです",7],["…緊張、僕もです。ゆっくりで大丈夫です",6],["…本当ですか。プロフィール、頑張って書いたので…嬉しい",7]],
-  [["…レッスンでした。今、帰りです",6],["…お疲れさまです。ありがとうございます",6],["…のんびり、大事ですね",5]],
-  [["…甘いものと、あたたかい飲み物が好きです",6],["…エビ、好きなんですね。覚えておきます",7],["…いいですね。人が少ない店なら…行きたいです",7]],
-  [["…静かな場所に行くことが多いです。図書館とか",6],["…サウナ、気にはなってます",6],["…おすすめ、聞きたいです。なおさんの選ぶ場所",7]],
-  [["…忙しいけど、大丈夫です",6],["…心配してくれて、ありがとうございます",7],["…ありがとうございます。なおさんのペースで大丈夫です",7]],
-  [["…僕もです。不思議なくらい、話しやすいです",8],["…想像、ですか。…変じゃなければ、いいです",6],["…もっと知りたい。僕も、そう思ってました",8]]],
+  [["…ありがとうございます。その言い方、安心します",8],["…ありがとう。僕も、ゆっくりがいいです",7],["…本当ですか。頑張って書いたので…嬉しい",7]],
+  [["…好きです。見てるだけで落ち着きます",7],["…前を通ったことは。入る勇気は、まだなくて",6],["…ありがとうございます。あの子は、人懐っこいんです",7]],
+  [["…図書館とか、川沿いとかです",6],["…おすすめの席、あります。今度、教えますね",7],["…分かります。なおさんも、そうなんですね",7]],
+  [["…あります。あとで送りますね",7],["…振り付けに合うかどうか、ですね。なおさんの好みも知りたいです",7],["…聴くのは静かな方です。踊るのは、激しい方",6]],
+  [["…不思議と、大丈夫です。なおさんだからかも",8],["…ありがとうございます。気持ちが楽になります",7],["…ありがとうございます。でも、なおさんには早く返したいです",8]],
+  [["…来てくれたら、頑張れます。本気です",8],["…します。でも、なおさんが見てくれると思うと、少し違います",8],["…届いてます。…ありがとうございます",7]]],
  jaehee:[
-  [["ありがとうございます！僕もめっちゃ嬉しいです！",7],["緊張、僕もしてます！でも楽しみの方が大きいです！",6],["本当ですか！プロフィール頑張ったので嬉しいです！",7]],
-  [["レコーディングでした！いい感じに録れましたよ",6],["ありがとうございます！なおさんもお疲れさまです！",7],["のんびりも大事ですよね！充電完了ですね",6]],
-  [["美味しいもの全部好きです！特にエビフライ！",7],["エビフライ派ですか！？気が合いますね！",8],["行きましょう！僕、美味しい店リスト持ってます！",8]],
-  [["カラオケか、美味しいもの巡りです！",6],["サウナですか！なおさん、詳しそうですね",6],["任せてください！案内しますよ",7]],
-  [["忙しいけど元気です！なおさんと話すと回復します",7],["大丈夫です！心配してくれてありがとうございます",7],["ありがとうございます！でも僕は早く返したい派です",7]],
-  [["僕もです！時間があっという間です",7],["想像しちゃってください！実物はもっと元気ですよ",7],["もっと知りたい、僕もです！何でも聞いてください",8]]],
+  [["ありがとうございます！僕もめっちゃ嬉しいです！",7],["本当ですか！プロフィール頑張ったので嬉しいです！",7],["こちらこそです！なおさんと話せるの、楽しみにしてました！",7]],
+  [["秘密です！…なんて、今度直接聞いてください！",7],["本当です！採点で負けたこと、あまりないです",7],["内緒にしたいけど…なおさんには特別に教えますね",8]],
+  [["本気です！あの衣と身のバランスは芸術です",7],["任せてください！自信作のリストですよ",7],["エビ好きですか！気が合いますね！",8]],
+  [["ありますよ。でも、なおさんと話すと回復します！",7],["無理はしてないです。…たまに心配してくれるの、嬉しいです",8],["あります。歌の仕事は楽しいだけじゃないので。でも頑張れます！",7]],
+  [["任せてください！完璧なコース組みます",8],["得意です！なおさんを笑わせる計画、立てますね",7],["決めましょう！候補、もう3つあります",7]],
+  [["想像しちゃってください！実物はもっと元気ですよ",7],["聞かせたいです。…特別な曲、用意しますね",8],["僕もです！時間があっという間です",7]]],
  riku:[
-  [["俺も嬉しいで。よろしくな",6],["緊張？ 俺も少しはしてるで。…内緒な",6],["印象に残ったなら勝ちやな。どこが？",7]],
-  [["レッスンとレコーディング。充実してたわ",6],["お疲れ。なおも仕事頑張ってるんやな",6],["のんびりデーも大事やで",5]],
-  [["肉と、辛いもの。なおは？",6],["エビか。いいやん、今度食いに行こ",7],["行こ。店は俺が決めてええ？",7]],
-  [["古着屋巡りか、音楽聴いてるかやな",6],["サウナは詳しくないけど、整うってやつは気になる",6],["大阪の穴場、教えたるわ",7]],
-  [["忙しいけど、なおの相手する時間はあるで",7],["大丈夫やで。心配してくれてありがとうな",7],["気ぃ使わんでええ。俺は待てるし",7]],
-  [["俺もやで。駆け引きなしで楽しいわ",7],["想像は自由やけど、実物の方がええで",7],["知りたいなら、会って確かめたら？",8]]],
+  [["俺も嬉しいで。よろしくな",6],["目に止まったなら勝ちやな。どこが？",7],["お、そこ見てくれたんや。なおもストレートな方？",7]],
+  [["大阪の何軒か。なおも今度連れてくわ",7],["ありがとう。服は自分を出す道具やと思ってる",7],["勘と足やな。…なおの勘も見てみたいわ",7]],
+  [["言葉遊びが多いタイプ。なおとの会話もネタになるかもな",7],["あるで。なおの好みも教えて",6],["合いそうやな。そういう直感、当たるねん",7]],
+  [["本当やで。会った方が早いし、伝わるやろ",7],["お、気が合うやん。じゃあ決めよか",8],["合わせるで。候補日、送るわ",7]],
+  [["本当やで。慣れへんもんは慣れへん",7],["…なおには言うわ。弱いとこ見せるの、得意やないねん",8],["ありがとうな。なおに言われると素直に休めるわ",7]],
+  [["完成したら、最初になおに聞かせるわ。決めてるねん",8],["辛口で頼む。その方が信じられる",7],["…そうなん？ じゃあこれからも、なおって呼ぶわ",7]]],
  ryo:[
-  [["ありがとうございます！僕も本当に嬉しいです",7],["緊張、僕もです…！でも頑張ります",6],["本当ですか…！プロフィール、何度も直したので嬉しいです",7]],
-  [["ダンスレッスンでした！汗だくです",6],["ありがとうございます！なおさんもお疲れさまです",7],["のんびり、大事ですよね。僕も見習います",5]],
-  [["甘いものと、映画館のポップコーンです",6],["エビですか！美味しい店、探しておきますね",7],["行きたいです！僕が予約しますね",7]],
-  [["映画を観たり、絵を描いたりです",6],["サウナ、気になってます。教えてください",6],["映画なら任せてください！感想戦、しましょう",8]],
-  [["忙しいですけど、楽しいです",6],["大丈夫です！心配してくれてありがとうございます",7],["ありがとうございます。でも、なおさんには早く返したいです",7]],
-  [["僕もです！ずっと話してられます",7],["想像…ですか。…照れますけど、嬉しいです",7],["もっと知りたいなんて…僕もです！",8]]],
+  [["ありがとうございます！僕も本当に嬉しいです",7],["頼りに…！はい、頑張ります！",8],["本当ですか…！何度も直したので嬉しいです",7]],
+  [["あります！話したいことが山ほど…聞いてください",8],["両方ですけど、感想戦は誰かとしたいです",7],["本当ですか！じゃあ、相手は僕でお願いします",8]],
+  [["風景と、人の横顔が多いです",6],["本当です。集中しすぎって笑われますけど",6],["えっ…恥ずかしいですけど、なおさんになら",8]],
+  [["あります！働くって、どんな感じですか？",7],["SE…！すごいです。僕も、ちゃんと働く人になりたいです",7],["大丈夫です！心配してくれて、ありがとうございます",7]],
+  [["本当です！仕事じゃなく、自分の足で回りたいです",7],["海鮮…！カンジャンセウの話、聞きたいです",8],["交換しましょう！僕のメモ、見せますね",7]],
+  [["僕もです！ずっと話してられます",7],["本当ですか！候補、3つ考えてきます",8],["…探しちゃうと思います。客席のなおさんを",8]]],
  sakuya:[
-  [["ありがとうございます。僕も、嬉しいです",7],["緊張、僕もしています。ゆっくり言葉を交わせたら",6],["印象に残っただなんて。…言葉を選んで書いたので、嬉しいです",8]],
-  [["レッスンでした。新しい振りが揃ってきました",6],["ありがとうございます。なおさんも、お疲れさまです",7],["のんびり、いいですね。静かな時間は大事です",6]],
-  [["パンです。焼きたてなら何でも",6],["エビ、いいですね。…僕はやっぱりパン派です",6],["パン屋さん巡り、どうですか。美味しい時間にしたいです",8]],
-  [["パン屋巡りか、言葉を書く時間です",6],["静かな場所なら、僕も好きです",6],["静かなカフェなら、いい場所を知っています",7]],
-  [["忙しい日もありますが、元気です",6],["ありがとうございます。温かい言葉ですね",7],["そう言ってもらえると、急がず書けます。ありがとうございます",7]],
-  [["僕もです。時間が静かに、でも楽しく流れます",7],["想像、ですか。…変な人じゃなければいいのですが",6],["もっと知りたい。僕も、なおさんの言葉をもっと知りたいです",8]]]
+  [["ありがとうございます。…言葉を選んで書いたので、嬉しいです",8],["僕もです。急がず、丁寧にいきましょう",7],["緊張、僕もしています。…でも、いい緊張です",6]],
+  [["クロワッサンです。焼きたての、層がほどける感じが好きで",8],["たまらないです。…匂いの話ができる人、初めてです",8],["朝早く開くお店が多いです。一緒に行きたいな、なんて",7]],
+  [["本当です。消えてしまうものは、残しておきたくて",7],["ありがとうございます。なおさんの言葉も、丁寧で好きです",8],["あります。…なおさんの最初のメッセージです",8]],
+  [["気が合いますね。静かな時間は、大事にしたいです",7],["少し甘い派です。…なおさんと、好みが似ていますね",7],["パンの匂いで目が覚めます。…幸せな朝です",6]],
+  [["本当です。…なおさんの前では、少しだけ大人でいたいです",8],["少し。でも、なおさんとは自然に話せます",7],["…見せられるよう、頑張ります。今日から",7]],
+  [["行きましょう。…夢じゃなく、本当にしたいです",8],["僕もです。静かで、でも楽しい時間です",7],["もちろんです。…特別なページになりそうです",8]]]
 };
 var LOOP = {
- hiroto:[["今日のごはんは何やった？","聞くだけで腹減ってきたわ。今度食いに行こな",6],["最近笑ったことは？","なおの笑顔、想像できるわ。それで十分やで",6],["明日はどんな日？","明日も話そな。約束やで",7],["コーラ派？お茶派？","俺は完全にコーラ派。なおの答え、だいたい予想ついてるわ",6]],
- sion:[["今日のごはんは何でしたか？","美味しそうですね。今度おすすめを交換しましょう",6],["最近、心が動いたことは？","なおさんの感性、素敵だと思います",6],["明日はどんな日にしたいですか？","いい日にしましょう。僕も頑張ります",6],["朝型ですか、夜型ですか？","僕は朝型です。なおさんと少しずつ知り合えていますね",6]],
- yushi:[["…今日のごはん、何でしたか","…美味しそうですね。僕も食べたくなりました",6],["…最近、嬉しかったことありますか","…聞けてよかったです。僕まで嬉しいです",7],["…明日、予定ありますか","…無理のない日になりますように",6],["…好きな季節は？","…僕は秋です。なおさんと、少しずつ話せてますね",6]],
- jaehee:[["今日のごはんは何でした？","美味しそう！今度一緒に食べに行きましょう",6],["最近のハイライトは？","いいですね！聞いてて元気出ました",6],["明日はどんな日ですか？","いい日にしましょう！僕も頑張ります",7],["好きな曲、教えてください","センスいいですね！僕も聴いてみます",7]],
- riku:[["今日のごはん何やった？","ええやん。今度一緒に食おな",6],["最近ハマってることは？","なおのそういうとこ、好きやで",6],["明日はどんな日？","明日も話そ。俺は待ってるで",6],["服、買う時は何で決める？","感覚派か。俺もやで、気が合うな",6]],
- ryo:[["今日のごはんは何でしたか？","美味しそうですね！僕も食べたくなりました",6],["最近観た映画は？","感想、もっと聞きたいです",7],["明日はどんな日ですか？","いい日にしましょうね。僕も頑張ります",6],["好きな季節は？","僕は冬です。…なおさんと話すと温かいですけど",6]],
- sakuya:[["今日のごはんは何でしたか？","美味しそうですね。言葉の選び方も好きです",6],["最近、いい匂いのものは？","匂いの記憶って、長く残りますよね",6],["明日はどんな日にしたいですか？","いい日にしましょう。僕も、言葉を探しておきます",6],["好きな飲み物は？","カフェオレ、僕も好きです。…気が合いますね",7]]
+ hiroto:[["今、何食いたい気分？","俺はもう腹減ってるわ。なおの答え次第で店決まるで",6],["マロン自慢、聞く？","聞いてくれるんや。…自慢の前に、なおの話も聞かせて",6],["明日レッスンやねんけど、応援して","その一言で頑張れるわ。ほんまに",7],["大阪で行きたいとこ、ある？","メモしとくわ。案内する時のために",7],["最近、声出して笑ったことある？","なおの笑い声、聞いてみたいわ",6],["寝る前のルーティンある？","俺はコーラ…は我慢して水やな。たまに破るけど",6]],
+ sion:[["朝ごはん、ちゃんと食べましたか","偉いですね。僕はパンとコーヒーでした",6],["今日の自分を、一言で言うと？","なるほど。なおさんらしい表現ですね",6],["疲れた時の回復法、教えてください","今度試してみます。なおさんの真似ですね",6],["次の休み、どんな計画を立てたいですか","立てるの手伝いますよ。段取りは任せてください",7],["雨の日は、家派ですか外派ですか","僕は家派です。静かな雨の音、好きですよ",6],["最近、誰かに感謝したことは？","そういう話を聞くと、なおさんの人柄が分かります",6]],
+ yushi:[["…猫の動画、見すぎた日ある？","…あります。気づいたら1時間経ってました",6],["…今日の帰り道、曲聴いた？","…僕もです。同じ曲、聴いてたりして",6],["…静かな場所、新しく見つけた？","…教えてください。今度行ってみます",7],["…ゲームする時、一人派？誰かと派？","…僕は一人派です。…なおさんとなら、誰かと派もいいかも",7],["…緊張する場面、明日ある？","…大丈夫です。僕が応援してます",7],["…好きな飲み物、変わった？","…僕は最近、カフェオレです",6]],
+ jaehee:[["今日のハイライト、発表して！","いいですね！僕は美味しいエビフライに出会いました",6],["テンション上げたい時、何する？","僕は歌います！なおさんの方法、今度試します",6],["カラオケで絶対歌う曲、決めてる？","決めましょう！デュエットも考えておきます",7],["疲れた日、自分を甘やかす方法は？","大事です！僕は美味しいものを食べます",6],["最近覚えた歌い方、聞く？","聞いてください！…あ、僕が歌う側でした笑",7],["明日の自分に一言、言うなら？","いい言葉ですね。僕も言っておきます！",6]],
+ riku:[["服、今日はどんな感じ？","ええやん。なおのセンス、信用してる",6],["古着で一番の掘り出し物、何？","マジか。それは自慢していいやつやな",7],["ラップの言葉遊び、一個聞く？","…どう？ なおの感想、辛口で頼むわ",7],["会いたい気持ち、何％？","俺はもう100やで。…直球すぎ？",8],["休みの日、誘ったら来る？","即答、嬉しいわ。店、決めとく",7],["最近買ってよかったものは？","なおの買い物、センス出るな",6]],
+ ryo:[["今日の映画メモ、見せて","見せます！感想も書いてあるんです",7],["描きたいもの、リクエストしていい？","いいですよ！…なおさんのリクエストなら頑張れます",8],["年上に甘えるの、得意？僕は下手で","そうなんですか。…僕も、練習中です",6],["韓国の言葉、教えてほしいな","教えます！まず、美味しい、からいきましょう",7],["頑張った日は、何食べたい？","じゃあ今度、それ食べに行きましょう",7],["明日の目標、一個だけ言うなら？","いい目標ですね。僕も一緒に頑張ります",6]],
+ sakuya:[["今日のパン、報告していいですか","…どうぞ。聞く準備、できています",7],["言葉って、残るものだと思う？","思います。だから、丁寧に選びたいです",7],["朝の匂いで一番好きなのは？","焼きたての匂いです。…なおさんは？",6],["静かな場所、内緒のとこ教えて","教えます。…なおさんにだけですよ",8],["カフェオレ、今日は甘い気分？","僕も甘い気分です。気が合いますね",7],["日記に書きたいこと、今日あった？","ありました。…なおさんと話したことです",8]]
 };
 /* people who already liked you / who viewed your profile (fiction, same for everyone) */
 var LIKED_YOU = ["jaehee","sakuya","hiroto"];
@@ -867,7 +883,7 @@ var EPISODES = {
     ["t","メッセージも楽しかったけどさ。やっぱ直接の方が、ええな"]],
    choices:[
     {label:"「ほんまに美味しい！」と伝える", me:"ほんまに美味しい！", reply:"やろ？ この顔見たくて店選んだねん。…また連れてきたいわ", heart:5},
-    {label:"地元・大阪の話を聞く", me:"大阪の店、よく知ってるんやね", reply:"地元やからな。次は俺の行きつけ、全部案内するわ", heart:4}]},
+    {label:"ひろの行きつけを次々に聞く", me:"大阪の店、よく知ってるんやね", reply:"地元やからな。次は俺の行きつけ、全部案内するわ", heart:4}]},
   90:{ title:"エピソード：ライブのあと", img:2, scenes:[
     ["n","ライブ終わりの夜。ひろから、いつもより短いメッセージが届いた。"],
     ["t","…今日、ステージで一瞬だけ頭真っ白なったねん"],
@@ -886,7 +902,7 @@ var EPISODES = {
     ["t","メッセージの続きを、直接聞けるのが嬉しいです"]],
    choices:[
     {label:"「可愛いハート」と伝える", me:"可愛いハートやね", reply:"…よかった。次は、もっと綺麗なのを淹れられるようになります", heart:5},
-    {label:"カフェ巡りの約束をする", me:"またカフェ巡りしよう", reply:"ぜひ。なおさんと行く店、もう何軒か目星をつけています", heart:4}]},
+    {label:"次のカフェ巡りの約束を取り付ける", me:"またカフェ巡りしよう", reply:"ぜひ。なおさんと行く店、もう何軒か目星をつけています", heart:4}]},
   90:{ title:"エピソード：収録の帰り道", img:2, scenes:[
     ["n","夜遅く、ㅇㅅㅇからの電話。収録が長引いた帰り道だという。"],
     ["t","すみません、急に。少しだけ、声が聞きたくて"],
@@ -905,7 +921,7 @@ var EPISODES = {
     ["t","…今日、来てよかったです。本当に"]],
    choices:[
     {label:"「好かれてるよ」と伝える", me:"好かれてるよ", reply:"…よかった。じゃあ、また誘っても…いいですか", heart:5},
-    {label:"猫の写真を撮ってもらう", me:"猫と一緒に写真撮って", reply:"…分かりました。僕も…一緒に、いいですか", heart:4}]},
+    {label:"猫と並んでいるところを眺める", me:"猫と一緒に写真撮って", reply:"…分かりました。僕も…一緒に、いいですか", heart:4}]},
   90:{ title:"エピソード：ステージの前", img:2, scenes:[
     ["n","ステージ当日の朝。ゆうから珍しく長めのメッセージ。"],
     ["t","…今日、本番です。正直、緊張で眠れませんでした"],
@@ -951,7 +967,7 @@ var EPISODES = {
     ["n","荒いけど熱のあるラップ。最後のフレーズに、なおとの会話みたいな言葉遊びがあった。"],
     ["t","感想、辛口で頼むわ。なおの言葉なら信じられる"]],
    choices:[
-    {label:"最後のフレーズに触れる", me:"最後のフレーズ、好きやった", reply:"…気づいた？ それが一番言いたかったとこやねん", heart:5},
+    {label:"最後のフレーズについて突っ込む", me:"最後のフレーズ、好きやった", reply:"…気づいた？ それが一番言いたかったとこやねん", heart:5},
     {label:"「かっこよかった」と伝える", me:"かっこよかった", reply:"へへ。なおに言われると一番効くわ", heart:4}]}},
  ryo:{
   60:{ title:"エピソード：映画のあと", img:1, scenes:[
@@ -970,7 +986,7 @@ var EPISODES = {
     ["n","少し間があって、短い一文が追加された。"],
     ["t","…ちゃんとします。だから、見ていてください"]],
    choices:[
-    {label:"「頼りにしてる」と伝える", me:"頼りにしてるよ", reply:"…！はい。期待に応えます。絶対に", heart:5},
+    {label:"年下でも頼れることを伝える", me:"頼りにしてるよ", reply:"…！はい。期待に応えます。絶対に", heart:5},
     {label:"「見てるよ」と返す", me:"ちゃんと見てるよ", reply:"ありがとうございます。その言葉だけで、頑張れます", heart:5}]}},
  sakuya:{
   60:{ title:"エピソード：朝のパン屋巡り", img:0, scenes:[
@@ -991,6 +1007,84 @@ var EPISODES = {
    choices:[
     {label:"「楽しみにしてる」と伝える", me:"読める日、楽しみにしてる", reply:"…はい。その日まで、もっと大事な言葉を集めます", heart:5},
     {label:"今日の言葉も書いてと頼む", me:"今日の言葉も書いておいて", reply:"もちろんです。…今日は、特別なページになりそうです", heart:5}]}}
+};
+/* ============ 30% MINI EPISODES — a small scene once you get closer === */
+var EP30 = {
+ hiroto:{ title:"エピソード：レッスンの合間", img:0, scenes:[
+    ["n","レッスンの休憩中、ひろから写真が届いた。鏡の前で、タオルを首にかけている。"],
+    ["t","見て、この汗。今日の振り、やっと揃ったねん"],
+    ["t","休憩5分やねんけど、なおに報告したくなって"]],
+   choices:[
+    {label:"「お疲れさま、頑張ったね」と送る", me:"お疲れさま、頑張ったね", reply:"…そういうの、弱いねん。ありがとう、なお", heart:4},
+    {label:"コーラ解禁を言い当てる", me:"今日はコーラ解禁でしょ", reply:"分かってるな、なおは。…解禁するわ、今日だけ", heart:5}]},
+ sion:{ title:"エピソード：朝の一杯", img:1, scenes:[
+    ["n","朝、ㅇㅅㅇから写真が届いた。少し歪んだハートのラテアート。"],
+    ["t","練習中の一杯です。まだ歪みますが…"],
+    ["t","最初に見せるのは、なおさんがいいと思って"]],
+   choices:[
+    {label:"「歪んでても可愛い」と伝える", me:"歪んでても可愛いよ", reply:"…よかった。次は、もっと綺麗なのを淹れられるように", heart:5},
+    {label:"上達したら淹れてと頼む", me:"上達したら淹れてね", reply:"はい、約束します。その日まで練習します", heart:4}]},
+ yushi:{ title:"エピソード：帰り道の猫", img:0, scenes:[
+    ["n","夕方、ゆうから短いメッセージと、塀の上の猫の写真が届いた。"],
+    ["t","…帰り道で会いました。目が合って、しばらく見つめ合いました"],
+    ["t","…こういうの、送りたくなったのは、なおさんが初めてです"]],
+   choices:[
+    {label:"「写真ありがとう」と伝える", me:"写真ありがとう", reply:"…どういたしまして。また会えたら、送ります", heart:4},
+    {label:"見つめ合う姿を想像したと送る", me:"猫と見つめ合うの、想像できる", reply:"…ふふ。想像されてるの、少し恥ずかしいです", heart:5}]},
+ jaehee:{ title:"エピソード：ボイトレ帰り", img:0, scenes:[
+    ["n","夜、ㅈㅎから短い音声が届いた。今日練習したフレーズだという。"],
+    ["t","どうでした！？今日のボイトレの成果です！"],
+    ["t","一番に聞いてほしくて、帰り道で録りました"]],
+   choices:[
+    {label:"感想をまっすぐ伝える", me:"すごくよかったよ", reply:"ありがとうございます！その言葉で明日も頑張れます！", heart:5},
+    {label:"帰り道を心配する", me:"帰り道、気をつけてね", reply:"はい！…心配してくれるの、嬉しいです", heart:4}]},
+ riku:{ title:"エピソード：掘り出し物", img:1, scenes:[
+    ["n","休日、ㄹㅋから古着のジャケットの写真が届いた。"],
+    ["t","見てこれ。掘り出し物やねん"],
+    ["t","なおに似合いそうって思って、つい撮ったわ"]],
+   choices:[
+    {label:"「私に似合うと思う？」と聞く", me:"私に似合うと思う？", reply:"思うで。…今度、試着しに行こ", heart:5},
+    {label:"センスを褒める", me:"センスいいね", reply:"やろ？ なおに褒められると調子乗るわ", heart:4}]},
+ ryo:{ title:"エピソード：描きかけ", img:0, scenes:[
+    ["n","夜、りょからスケッチの写真が届いた。描きかけの横顔。"],
+    ["t","集中しすぎて、気づいたらこんな時間でした"],
+    ["t","…誰の横顔かは、内緒です"]],
+   choices:[
+    {label:"誰の横顔か、突っ込む", me:"誰の横顔か気になる", reply:"…バレましたか。内緒って言ったのに", heart:5},
+    {label:"無理しないでと伝える", me:"無理しないでね", reply:"はい。なおさんの言葉で、今日はここまでにします", heart:4}]},
+ sakuya:{ title:"エピソード：焼きたての朝", img:1, scenes:[
+    ["n","朝早く、さくから写真が届いた。まだ誰もいないパン屋に、パンが並んでいく。"],
+    ["t","この時間の匂いが、一番好きです"],
+    ["t","なおさんにも届けばいいのに、と思って撮りました"]],
+   choices:[
+    {label:"「届いたよ」と返す", me:"届いたよ、ありがとう", reply:"…届きましたか。よかった", heart:5},
+    {label:"朝から幸せな気分だと伝える", me:"朝から幸せな気分", reply:"僕もです。…いい一日にしましょう", heart:4}]}
+};
+Object.keys(EP30).forEach(function(k){ if(EPISODES[k]) EPISODES[k][30]=EP30[k]; });
+
+/* ============ MEMORY — they remember what you picked ==================
+   CALLBACKS: when the topic atTopic is answered and an earlier pick
+   matches, they bring it up again later in the same conversation. */
+var CALLBACKS = {
+ hiroto:[ {atTopic:3, pickTopic:2, pickIdx:2, line:"そういやマロンの写真、選んどいたで。あとで送るわ", gain:3},
+          {atTopic:5, pickTopic:4, pickIdx:0, line:"大阪案内の約束、覚えてるで。コース、半分できたわ", gain:3} ],
+ sion:[ {atTopic:5, pickTopic:2, pickIdx:2, line:"ラテアート、今日はハートが少し綺麗にできました。…約束、守れそうです", gain:3} ],
+ yushi:[ {atTopic:5, pickTopic:1, pickIdx:0, line:"…この前話した猫カフェ、今度は入ってみようと思います。…一緒なら、勇気出ます", gain:3} ],
+ jaehee:[ {atTopic:4, pickTopic:2, pickIdx:1, line:"店リスト、更新しておきました！なおさん専用バージョンです", gain:3} ],
+ riku:[ {atTopic:5, pickTopic:3, pickIdx:1, line:"早めに会うって言ってくれたの、覚えてるで。…日程、本気で決めよか", gain:3} ],
+ ryo:[ {atTopic:5, pickTopic:1, pickIdx:2, line:"映画の感想戦、相手は僕って決まってますからね。候補、考えてきました", gain:3} ],
+ sakuya:[ {atTopic:5, pickTopic:1, pickIdx:2, line:"パン屋巡りのコース、考えておきました。…約束、覚えています", gain:3} ]
+};
+/* EP_ECHO: a short follow-up message that arrives after an episode ends,
+   so the shared time is not forgotten the moment the reader closes. */
+var EP_ECHO = {
+ hiroto:{ 60:"今日の店、なおが喜んでくれてよかったわ。…帰り道、ずっと考えてた", 90:"昨日の今日で、まだ頭の中ライブやわ。…なおが見てくれてたからやな" },
+ sion:{ 60:"今日はありがとうございました。帰ってからも、ラテの練習をしてしまいました", 90:"昨夜は聞いてくれてありがとうございました。よく眠れました" },
+ yushi:{ 60:"…今日のこと、思い出してます。猫も、なおさんも、来てくれてよかった", 90:"…本番、終わりました。最初に報告する約束、守れました" },
+ jaehee:{ 60:"今日のカラオケ、楽しかったです！なおさんの選曲、センスよかったです", 90:"歌、もう一回聞いてくれましたか？…感想、待ってます" },
+ riku:{ 60:"今日の服、着てる写真送ってや。…似合ってたから", 90:"音源、完成に近づいてる。…最後まで聞いてな" },
+ ryo:{ 60:"映画の感想、まだ言い足りないです。…続きはメッセージで", 90:"…ちゃんとします、って言ったこと、忘れないでくださいね" },
+ sakuya:{ 60:"今朝のパンの匂い、まだ覚えています。…なおさんと一緒だったからですね", 90:"ノート、今日のページを書きました。…大事な言葉が増えました" }
 };
 function stageOf(c){ return c.heart<30?0 : c.heart<60?1 : c.heart<90?2 : 3; }
 function openEpisode(key){
@@ -1031,6 +1125,15 @@ function chooseEpisode(i){
   c.msgs.push({from:"them", text:ch.reply, time:nowTime()});
   c.heart=Math.min(100, c.heart+(ch.heart||4));
   c["ep"+st.key+"done"]=true; c.lastTime="今";
+  var echoLine = EP_ECHO[p.style] && EP_ECHO[p.style][st.key];
+  if(echoLine){
+    setTimeout(function(){
+      var cc=state.chats[p.id]; if(!cc) return;
+      cc.msgs.push({from:"them", text:echoLine, time:nowTime()}); cc.lastTime="今";
+      if(state.currentChat===p.id){ renderChatBody(); } else { cc.unread++; updateNavBadge(); }
+      renderMatches();
+    }, 3000);
+  }
   $("#episode").classList.remove("open"); state.ep=null;
   updateHeartUI(); renderChatBody(); renderMatches();
   toast("エピソード完了 — 仲良し度が上がったよ");
@@ -1044,6 +1147,7 @@ function byId(id){ for(var k=0;k<PEOPLE.length;k++) if(PEOPLE[k].id===id) return
 function $(s){ return document.querySelector(s); }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function nowTime(){ var d=new Date(); var h=d.getHours(), m=d.getMinutes(); return h+":"+ (m<10?"0"+m:m); }
+function timeAt(offsetMin){ var d=new Date(Date.now()+offsetMin*60000); var h=d.getHours(), m=d.getMinutes(); return h+":"+(m<10?"0"+m:m); }
 var toastTimer=null;
 function toast(msg){ var el=$("#toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){ el.classList.remove("show"); },2300); }
 function commonTags(p){ return p.tags.filter(function(t){ return MY_TAGS.indexOf(t)>=0; }); }
@@ -1208,7 +1312,8 @@ function doMatch(p, isSuper){
   setTimeout(function(){
     var c=state.chats[p.id]; if(!c) return;
     var op=p.openers[Math.floor(Math.random()*p.openers.length)];
-    c.msgs.push({from:"them", text:op, time:nowTime()}); if(state.currentChat!==p.id) c.unread++; c.lastTime="今";
+    var ago=5+Math.floor(Math.random()*35);
+    c.msgs.push({from:"them", text:op, time:timeAt(-ago)}); if(state.currentChat!==p.id) c.unread++; c.lastTime=ago+"分前";
     updateNavBadge(); renderMatches();
     if(state.currentChat===p.id) renderChatBody();
   }, 1600);
@@ -1249,6 +1354,9 @@ function matchedIds(){ return Object.keys(state.matches); }
 function updateNavBadge(){
   var total=0; matchedIds().forEach(function(id){ total+= (state.chats[id]?state.chats[id].unread:0); });
   var b=$("#navBadge"); if(total>0){ b.style.display="grid"; b.textContent=total; } else b.style.display="none";
+  var dot=document.querySelector("#btnBell .dot");
+  if(dot){ var pendingLikes=LIKED_YOU.some(function(id){ return !state.matches[id]; });
+    dot.style.display = (total>0 || pendingLikes || matchedIds().length>0)? "" : "none"; }
 }
 function renderMatches(){
   var scroll=$("#matchScroll"); var list=$("#chatList");
@@ -1267,7 +1375,7 @@ function renderMatches(){
   }
   scroll.innerHTML = ids.map(function(id){ var p=byId(id);
     var fresh = state.chats[id] && !state.chats[id].msgs.some(function(m){ return m.from==="me"; });
-    return '<button class="match-circle" data-open="'+id+'">'+(fresh?'<span class="new">NEW</span>':'')+'<img src="'+p.photos[0].src+'" alt="'+esc(p.name)+'"><p>'+esc(p.name)+'</p></button>';
+    return '<button class="match-circle" data-open="'+id+'">'+(fresh?'<span class="new">NEW</span>':'')+'<img loading="lazy" decoding="async" src="'+p.photos[0].src+'" alt="'+esc(p.name)+'"><p>'+esc(p.name)+'</p></button>';
   }).join("");
   var listIds = ids.slice();
   if(state.matchTab==="unread") listIds=listIds.filter(function(id){ return state.chats[id] && state.chats[id].unread>0; });
@@ -1277,7 +1385,7 @@ function renderMatches(){
   list.innerHTML = listIds.length? listIds.map(function(id){ var p=byId(id); var c=state.chats[id];
     var last = c.msgs.length? c.msgs[c.msgs.length-1].text : "マッチしました。挨拶してみよう";
     var heart = Math.min(100, c.heart);
-    return '<button class="chat-row" data-open="'+id+'"><img class="ava" src="'+p.photos[0].src+'" alt="'+esc(p.name)+'">'
+    return '<button class="chat-row" data-open="'+id+'"><img loading="lazy" decoding="async" class="ava" src="'+p.photos[0].src+'" alt="'+esc(p.name)+'">'
     +'<span class="mid"><span class="r1"><b>'+esc(p.name)+'、'+p.age+'</b><time>'+esc(c.lastTime)+'</time></span><p class="'+(c.unread>0?"unread-p":"")+'">'+esc(last)+'</p>'
     +'<span class="heart-meter"><span>♥</span><span class="track"><span class="fill" style="width:'+heart+'%"></span></span><span>'+heart+'%</span></span></span>'
     +(c.unread>0?'<span class="unread">'+c.unread+'</span>':'')+'</button>';
@@ -1288,14 +1396,14 @@ function renderSocial(){
   var grid=$("#likedGrid");
   if(grid){
     grid.innerHTML = LIKED_YOU.map(function(id){ var p=byId(id); var m=!!state.matches[id];
-      return '<div class="liked-cell'+(m?" matched":"")+'"><img src="'+p.photos[0].src+'" alt="'+(m? esc(p.name) : "いいねをくれた人")+'"><p>'+(m? esc(p.name)+"、"+p.age : "？？？")+'</p>'
+      return '<div class="liked-cell'+(m?" matched":"")+'"><img loading="lazy" decoding="async" src="'+p.photos[0].src+'" alt="'+(m? esc(p.name) : "いいねをくれた人")+'"><p>'+(m? esc(p.name)+"、"+p.age : "？？？")+'</p>'
       + (m? '<button data-open="'+id+'">トークする</button>' : '<button data-viewcard="'+id+'">カードで見る</button>') + '</div>';
     }).join("");
   }
   var foot=$("#footList");
   if(foot){
     foot.innerHTML = FOOTPRINTS.map(function(f){ var p=byId(f.id); if(!p) return "";
-      return '<button class="foot-row" data-detailopen="'+f.id+'"><img src="'+p.photos[0].src+'" alt="'+esc(p.name)+'"><span class="mid"><b>'+esc(p.name)+'、'+p.age+'</b><p>あなたのプロフィールを見ました ・ '+esc(f.when)+'</p></span></button>';
+      return '<button class="foot-row" data-detailopen="'+f.id+'"><img loading="lazy" decoding="async" src="'+p.photos[0].src+'" alt="'+esc(p.name)+'"><span class="mid"><b>'+esc(p.name)+'、'+p.age+'</b><p>あなたのプロフィールを見ました ・ '+esc(f.when)+'</p></span></button>';
     }).join("");
   }
   document.querySelectorAll("[data-viewcard]").forEach(function(el){ el.addEventListener("click", function(){ restoreToDeck(this.getAttribute("data-viewcard")); switchView("discover"); toast("その人のカードを一番前に持ってきたよ"); }); });
@@ -1319,7 +1427,7 @@ function renderStats(){
   if(pl){
     var pids=matchedIds();
     pl.innerHTML = pids.length? pids.map(function(id){ var p=byId(id); var c=state.chats[id]; var h=Math.min(100,c.heart);
-      return '<button class="chat-row" data-popen="'+id+'"><img class="ava" src="'+p.photos[0].src+'" alt="'+esc(p.name)+'"><span class="mid"><span class="r1"><b>'+esc(p.name)+'、'+p.age+'</b><time>'+(c.dateSent?"お誘い済み":"")+'</time></span><span class="heart-meter"><span>♥</span><span class="track"><span class="fill" style="width:'+h+'%"></span></span><span>'+h+'%</span></span></span></button>';
+      return '<button class="chat-row" data-popen="'+id+'"><img loading="lazy" decoding="async" class="ava" src="'+p.photos[0].src+'" alt="'+esc(p.name)+'"><span class="mid"><span class="r1"><b>'+esc(p.name)+'、'+p.age+'</b><time>'+(c.dateSent?"お誘い済み":"")+'</time></span><span class="heart-meter"><span>♥</span><span class="track"><span class="fill" style="width:'+h+'%"></span></span><span>'+h+'%</span></span></span></button>';
     }).join("") : '<p style="color:var(--ink2); font-size:13px; margin:2px 6px 8px;">まだマッチがないよ。マッチするとここに進み具合が出るよ。</p>';
     pl.querySelectorAll("[data-popen]").forEach(function(el){ el.addEventListener("click", function(){ openChat(this.getAttribute("data-popen")); }); });
   }
@@ -1356,6 +1464,7 @@ function renderChatBody(){
     html+='<div class="msg-wrap '+m.from+'"><div class="msg '+m.from+'">'+esc(m.text)+'</div><div class="msg-meta">'+(m.from==="me"&&m.read?'<span class="read">既読</span>':"")+'<span>'+esc(m.time||"")+'</span></div></div>';
   });
   if(p && EPISODES[p.style]){
+    if(c.heart>=30 && !c.ep30done && EPISODES[p.style][30]) html+='<button class="ep-card" data-ep="30"><span class="ep-ic">🎬</span><span><b>小さなエピソードが解放されたよ</b><small>'+esc(EPISODES[p.style][30].title)+' — 距離が縮まってきた頃</small></span><span class="ep-go">読む ›</span></button>';
     if(c.dateSent && c.heart>=60 && !c.ep60done && EPISODES[p.style][60]) html+='<button class="ep-card" data-ep="60"><span class="ep-ic">🎬</span><span><b>エピソードが解放されたよ</b><small>'+esc(EPISODES[p.style][60].title)+' — お誘いの、その先へ</small></span><span class="ep-go">読む ›</span></button>';
     if(c.heart>=90 && !c.ep90done && EPISODES[p.style][90]) html+='<button class="ep-card" data-ep="90"><span class="ep-ic">🎬</span><span><b>エピソードが解放されたよ</b><small>'+esc(EPISODES[p.style][90].title)+' — ここだけの話</small></span><span class="ep-go">読む ›</span></button>';
   }
@@ -1386,6 +1495,8 @@ function chooseReply(i){
   var id=state.currentChat; if(!id) return;
   var p=byId(id); var c=state.chats[id]; if(!c || c.waiting) return;
   var ch=currentChoices(p, c)[i]; if(!ch) return;
+  var answeredTopic=(c.topic||0);
+  if(answeredTopic<(PTOPICS[p.style]||[]).length){ c.picks=c.picks||{}; c.picks[answeredTopic]=i; }
   c.waiting=true;
   c.msgs.push({from:"me", text:ch.t, time:nowTime(), read:false}); c.lastTime="今";
   c.heart=Math.min(100, c.heart + ch.h);
@@ -1436,6 +1547,24 @@ function chooseReply(i){
           }, 3200+Math.random()*2000);
         }
       }
+    }
+    /* memory callback: they bring up something you picked earlier */
+    var cbs=CALLBACKS[p.style]||[];
+    for(var ci=0; ci<cbs.length; ci++){
+      var cb=cbs[ci];
+      if(c["cb"+ci] || cb.atTopic!==answeredTopic) continue;
+      if(!c.picks || c.picks[cb.pickTopic]!==cb.pickIdx) continue;
+      c["cb"+ci]=true;
+      (function(line, gain){
+        setTimeout(function(){
+          var cc=state.chats[id]; if(!cc) return;
+          cc.msgs.push({from:"them", text:line, time:nowTime()}); cc.lastTime="今";
+          cc.heart=Math.min(100, cc.heart+gain);
+          if(state.currentChat===id){ updateHeartUI(); renderChatBody(); } else { cc.unread++; updateNavBadge(); }
+          renderMatches();
+        }, 5400+Math.random()*1600);
+      })(cb.line, cb.gain||3);
+      break;
     }
   }, delay);
 }
@@ -1612,7 +1741,8 @@ $("#vClose").addEventListener("click", closeViewer);
 $("#epClose").addEventListener("click", function(){ $("#episode").classList.remove("open"); state.ep=null; });
 $("#vPrev").addEventListener("click", function(){ stepViewer(-1); });
 $("#vNext").addEventListener("click", function(){ stepViewer(1); });
-$("#btnSave").addEventListener("click", function(){ $("#saveCodeArea").value=buildSaveCode(); openSheet($("#saveSheet")); });
+$("#btnSave").addEventListener("click", function(){ var code=buildSaveCode(); $("#saveCodeArea").value=code; var sl=$("#saveLen"); if(sl) sl.textContent="コードの長さ："+code.length+"文字 — 途中で切れると復元できないので、全文をそのままコピーしてね。タップで全選択できるよ。"; openSheet($("#saveSheet")); });
+$("#saveCodeArea").addEventListener("click", function(){ this.select(); });
 $("#saveCopy").addEventListener("click", function(){
   var area=$("#saveCodeArea"); area.select();
   function done(){ toast("セーブコードをコピーしたよ"); }
@@ -1623,7 +1753,24 @@ $("#saveLoad").addEventListener("click", function(){
   try{ applySaveCode($("#saveCodeArea").value); closeSheets(); toast("続きから再開したよ"); }
   catch(e){ toast("コードが読み取れなかったよ。全文コピーできてるか確認してね"); }
 });
-$("#btnBell").addEventListener("click", function(){ toast(matchedIds().length? "新しいマッチやメッセージは「トーク」タブで確認できるよ" : "あなたに「いいね」が届いています。まずはスワイプしてみて"); });
+function renderNotifs(){
+  var items=[];
+  LIKED_YOU.forEach(function(id){ if(!state.matches[id]){ var p=byId(id); items.push({id:id, kind:"like", title:p.name+"、"+p.age, text:"あなたに「いいね」を送りました", when:"2時間前"}); } });
+  matchedIds().forEach(function(id){ var p=byId(id); var c=state.chats[id]; items.push({id:id, kind:"match", title:p.name+"、"+p.age, text:(c&&c.unread>0)? "新しいメッセージが "+c.unread+" 件あります" : "マッチしました。トークを始めよう", when:(c? c.lastTime : "今")}); });
+  FOOTPRINTS.forEach(function(f){ var p=byId(f.id); if(p) items.push({id:f.id, kind:"foot", title:p.name+"、"+p.age, text:"あなたのプロフィールを見ました", when:f.when}); });
+  var body=$("#notifBody"); if(!body) return;
+  if(!items.length){ body.innerHTML='<p style="color:var(--ink2); font-size:13px; padding:6px 2px;">新しい通知はないよ。スワイプを続けると、ここに届くようになるよ。</p>'; return; }
+  body.innerHTML=items.map(function(it){ var p=byId(it.id);
+    return '<button class="foot-row" data-notif="'+it.kind+':'+it.id+'"><img loading="lazy" decoding="async" src="'+p.photos[0].src+'" alt="'+esc(p.name)+'"><span class="mid"><b>'+esc(it.title)+'</b><p>'+esc(it.text)+' ・ '+esc(it.when)+'</p></span></button>';
+  }).join("");
+  body.querySelectorAll("[data-notif]").forEach(function(el){ el.addEventListener("click", function(){
+    var parts=this.getAttribute("data-notif").split(":"); var kind=parts[0], id=parts[1]; closeSheets();
+    if(kind==="match"){ switchView("matches"); openChat(id); }
+    else if(kind==="like"){ restoreToDeck(id); switchView("discover"); toast("いいねをくれた人のカードを前に持ってきたよ"); }
+    else { openDetail(id); }
+  }); });
+}
+$("#btnBell").addEventListener("click", function(){ renderNotifs(); openSheet($("#notifSheet")); });
 $("#likeBanner").addEventListener("click", function(){ switchView("discover"); toast("いいねをくれた人のカードが近くにあるよ"); });
 $("#mmKeep").addEventListener("click", function(){ $("#matchModal").classList.remove("open"); });
 $("#mmChat").addEventListener("click", function(){
@@ -1653,6 +1800,10 @@ if(vStage){
 document.addEventListener("keydown", function(e){
   if($("#viewer").classList.contains("open")){ if(e.key==="ArrowRight") stepViewer(1); else if(e.key==="ArrowLeft") stepViewer(-1); else if(e.key==="Escape") closeViewer(); }
   else if(e.key==="Escape"){ closeSheets(); if(state.currentChat) closeChat(); }
+  else if(!state.currentChat && !$("#matchModal").classList.contains("open") && !document.querySelector(".sheet.open") && $("#viewDiscover").classList.contains("active")){
+    if(e.key==="ArrowRight") swipe("like",false);
+    else if(e.key==="ArrowLeft") swipe("pass",false);
+  }
 });
 
 renderStack(); renderMatches(); renderStats(); updateNavBadge(); updateCounts();
