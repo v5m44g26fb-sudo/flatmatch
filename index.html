@@ -23,7 +23,7 @@ body{ background:var(--bg); color:var(--ink); font-family:"Noto Sans JP",sans-se
 button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit}
 input{font-family:inherit}
 img{display:block}
-.app{ max-width:440px; margin:0 auto; min-height:100dvh; display:flex; flex-direction:column; background:var(--bg); position:relative; }
+.app{ max-width:440px; margin:0 auto; height:100dvh; display:flex; flex-direction:column; background:var(--bg); position:relative; overflow:hidden; }
 @media(min-width:480px){ .app{ border-left:1px solid var(--line); border-right:1px solid var(--line); box-shadow:var(--shadow);} }
 
 /* ===== top bar (real app style) ===== */
@@ -44,14 +44,14 @@ img{display:block}
 .fchip.hot{ color:var(--accent); border-color:var(--accent); }
 
 /* views */
-.view{ display:none; flex:1; flex-direction:column; padding:0 12px 10px; }
+.view{ display:none; flex:1; min-height:0; flex-direction:column; padding:0 12px 10px; }
 .view.active{ display:flex; animation:viewIn .22s ease; }
 @keyframes viewIn{ from{ opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
 
 /* ===== profile card ===== */
-.stack-wrap{ position:relative; flex:1; min-height:480px; }
+.stack-wrap{ position:relative; flex:1; min-height:0; }
 .pcard{ position:absolute; inset:0; border-radius:20px; overflow:hidden; background:var(--surface); box-shadow:var(--shadow); border:1px solid var(--line); display:flex; flex-direction:column; }
-.pcard .photo-area{ position:relative; flex:none; height:62%; background:#111; overflow:hidden; touch-action:pan-y; user-select:none;}
+.pcard .photo-area{ position:relative; flex:1 1 auto; min-height:168px; background:#111; overflow:hidden; touch-action:pan-y; user-select:none;}
 .pcard .photo-area img.main-photo{ width:100%; height:100%; object-fit:cover; -webkit-user-drag:none; opacity:0; transition:opacity .35s ease; }
 .pcard .photo-area img.main-photo.ld{ opacity:1; }
 img{ -webkit-user-drag:none; }
@@ -73,10 +73,13 @@ img{ -webkit-user-drag:none; }
 .stamp.like{ left:14px; color:#00D68F; border-color:#00D68F; transform:rotate(-10deg); background:rgba(0,0,0,.18);}
 .stamp.nope{ right:14px; color:#FF4458; border-color:#FF4458; transform:rotate(10deg); background:rgba(0,0,0,.18);}
 .super-tag{ position:absolute; top:44px; left:50%; transform:translateX(-50%); z-index:7; background:var(--blue); color:#fff; font-weight:900; font-size:12px; padding:5px 12px; border-radius:999px; display:none;}
-.pcard .info{ flex:1; overflow-y:auto; padding:12px 16px 18px; }
+.pcard .info{ flex:none; overflow:hidden; padding:12px 16px 14px; display:flex; flex-direction:column; }
 .tweet{ display:flex; gap:8px; align-items:flex-start; background:var(--accent-soft); border-radius:14px; padding:10px 12px; font-size:13.5px; line-height:1.6; font-weight:500;}
 .tweet .q{ color:var(--accent); font-weight:900; flex:none;}
-.jobline{ margin-top:10px; font-size:13px; color:var(--ink2); font-weight:500; display:flex; flex-wrap:wrap; gap:4px 10px;}
+.pcard .tweet .one-txt{ display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.jobline{ margin-top:10px; font-size:13px; color:var(--ink2); font-weight:500; display:flex; flex-wrap:nowrap; gap:4px 10px; overflow:hidden; }
+.jobline span{ white-space:nowrap; }
+.jobline span:first-child{ overflow:hidden; text-overflow:ellipsis; min-width:0; }
 .compat{ margin-top:10px; display:flex; align-items:center; gap:10px; background:var(--surface2); border-radius:14px; padding:10px 12px;}
 .compat .pct{ font-family:"M PLUS Rounded 1c"; font-weight:800; font-size:22px; color:var(--accent); }
 .compat .bar{ flex:1; height:7px; border-radius:99px; background:var(--line); overflow:hidden;}
@@ -279,19 +282,48 @@ img{ -webkit-user-drag:none; }
 .fade-img{ animation:imgIn .28s ease; }
 @keyframes imgIn{ from{ opacity:.15; } to{ opacity:1; } }
 .viewer .v-cap{ color:#fff; font-size:13px; padding:12px 16px calc(16px + env(safe-area-inset-bottom)); line-height:1.65; }
+/* episode cards inside chat + episode overlay */
+.ep-card{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; margin:10px 0 2px; background:linear-gradient(120deg, var(--accent-soft), var(--surface2)); border:1.5px solid var(--accent); border-radius:16px; padding:12px 14px; min-height:52px; transition:transform .12s ease; }
+.ep-card:active{ transform:scale(.98); }
+.ep-card .ep-ic{ font-size:20px; flex:none; }
+.ep-card b{ font-size:13.5px; display:block; }
+.ep-card small{ font-size:11px; color:var(--ink2); font-weight:600; }
+.ep-card .ep-go{ margin-left:auto; flex:none; color:var(--accent); font-weight:900; font-size:12px; }
+.episode{ position:fixed; inset:0; background:#171014; z-index:95; display:none; flex-direction:column; color:#FFF4F0; }
+.episode.open{ display:flex; }
+.episode .ep-head{ display:flex; align-items:center; gap:10px; padding:10px 14px; }
+.episode .ep-head b{ flex:1; font-size:15px; }
+.episode .ep-head span{ font-size:12px; opacity:.7; font-weight:700; }
+.episode .ep-img{ width:100%; height:34%; object-fit:cover; flex:none; }
+.episode .ep-body{ flex:1; overflow-y:auto; padding:16px 18px; display:flex; flex-direction:column; gap:12px; }
+.ep-narr{ text-align:center; font-size:12.5px; color:#C4ADB4; line-height:1.8; animation:viewIn .3s ease; }
+.ep-line{ align-self:flex-start; max-width:85%; background:#2C2128; border-radius:16px 16px 16px 4px; padding:10px 13px; font-size:14px; line-height:1.7; animation:viewIn .3s ease; }
+.ep-me{ align-self:flex-end; max-width:85%; background:var(--accent); color:#fff; border-radius:16px 16px 4px 16px; padding:10px 13px; font-size:14px; line-height:1.7; animation:viewIn .3s ease; }
+.episode .ep-foot{ padding:12px 16px calc(14px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:8px; }
+.ep-choice{ background:#2C2128; color:#FFF4F0; border:1.5px solid var(--accent); font-weight:700; font-size:14px; padding:13px 16px; border-radius:999px; min-height:48px; transition:transform .12s ease; }
+.ep-choice:active{ transform:scale(.98); }
 .confetti{ position:absolute; width:9px; height:14px; border-radius:2px; top:-16px; animation:fall linear forwards; z-index:5;}
 @keyframes fall{ to{ transform:translateY(320px) rotate(560deg); opacity:0; } }
 @media (prefers-reduced-motion: reduce){ *{ animation-duration:.01ms !important; transition-duration:.01ms !important; } }
-/* Short phones (SE class): shrink the deck so the action bar and bottom
-   nav stay on screen instead of being pushed below the fold. */
+/* Short viewports (SE class, or Safari with toolbars shown): the card is
+   sized by flex so it always fits between the header and the action bar.
+   The photo area absorbs the change; the info block compresses in steps
+   so nothing is ever cut off mid-line. */
 @media (max-height: 800px){
-  .stack-wrap{ min-height:404px; }
-  .pcard .photo-area{ height:56%; }
+  .pcard .info{ padding:10px 14px 12px; }
+  .pcard .tweet{ font-size:12.5px; line-height:1.55; padding:8px 10px; }
+  .pcard .tweet .one-txt{ -webkit-line-clamp:2; }
+  .pcard .compat{ margin-top:8px; padding:8px 10px; }
+  .pcard .compat .pct{ font-size:19px; }
+  .pcard .jobline{ margin-top:8px; font-size:12px; }
+  .pcard .btn-ghost{ margin-top:9px !important; }
 }
-@media (max-height: 690px){
-  .stack-wrap{ min-height:330px; }
-  .pcard .photo-area{ height:50%; }
+@media (max-height: 680px){
+  .pcard .compat{ display:none; }
   .photo-headline h2{ font-size:24px; }
+  .photo-caption{ bottom:46px; font-size:11px; }
+  .hint{ display:none; }
+  .actions{ padding-top:8px; }
 }
 </style>
 </head>
@@ -479,6 +511,14 @@ img{ -webkit-user-drag:none; }
     <button class="tapzone right" id="vNext" aria-label="次の写真"></button>
   </div>
   <div class="v-cap" id="vCap"></div>
+</div>
+
+<!-- EPISODE OVERLAY -->
+<div class="episode" id="episode">
+  <div class="ep-head"><b id="epTitle">エピソード</b><span id="epProg"></span><button class="icon-btn" id="epClose" aria-label="閉じる" style="color:#fff;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <img class="ep-img" id="epImg" alt="エピソードの写真">
+  <div class="ep-body" id="epBody"></div>
+  <div class="ep-foot" id="epFoot"></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -677,8 +717,218 @@ var FOLLOW = {
  sakuya:["さっきの言葉、ふと思い出して。続きが聞きたいなと思いました","パンの焼ける匂いがすると、なおさんに話したくなります","今日の仕事、終わりました。なおさんはもう帰りましたか？"]
 };
 
+/* ============ STAGED REPLIES — conversation deepens with closeness =====
+   stage 1: everyday depth (30%+) / stage 2: a step closer (60%+) /
+   stage 3: special (90%+). Lines are consumed in order, never looped. */
+var STAGE = {
+ hiroto:{ 1:["休みの日はだいたいサウナか、美味いもん探しやな。なおは？","この前レッスンで新しい振り入ったねんけど、珍しく一発で揃ってさ。ちょっと誇らしい","コーラ、1日1本って決めてるねんけど、なおと話す日は解禁したくなるわ"],
+  2:["正直、マッチングアプリ自体はじめてでさ。なおが最初でよかったわ","人前に出る仕事って、楽しいけど気を張るねん。なおと話す時だけ、素でおれる気がする","なおの返信来ると、レッスンの合間にこっそり見てまうねん。バレたら怒られるやつ"],
+  3:["…なあ、なお。この関係、アプリの中だけにしとくの、もったいなくない？","俺、軽いノリの方が得意やと思ってたけど、なおには真面目な話ばっかしてるわ"] },
+ sion:{ 1:["休みの日はカフェで本を読むことが多いです。なおさんは？","最近、ラテアートの練習をしていて。まだハートが歪みます","朝型の生活を心がけています。なおさんは朝は強い方ですか？"],
+  2:["周りをまとめる役が多くて、弱音を吐くのが得意じゃなくて。なおさんには、つい本音が出ます","仕事の話はあまりしない方なんですが、なおさんには聞いてほしいことが増えてきました","返信を考えている時間が、実は一番落ち着くんです"],
+  3:["なおさんと話すようになって、オフの日の過ごし方が変わりました。…いい意味で、ですよ","次の休み、よかったら僕の淹れるコーヒーを飲みに来ませんか。…勇気を出して言っています"] },
+ yushi:{ 1:["…今日、猫カフェの前を通りました。入る勇気はなかったです","好きな曲を聴きながら歩くのが好きです。…なおさんは？","…図書館、たまに行きます。静かな場所が落ち着くので"],
+  2:["…人と話すの、得意じゃないんです。でも、なおさんとは…続けたいです","レッスンで上手くいかない日は、少し落ち込みます。…話すと、ましになります","…なおさんの言葉、スクショして見返したことがあります。内緒です"],
+  3:["…あの。なおさんと話す時間、最近いちばん楽しみです","…次のステージ、なおさんに観てほしいです。本気で言ってます"] },
+ jaehee:{ 1:["今日のハイライトですか？僕は美味しいエビフライに出会いました！","休みの日はカラオケか、美味しいもの巡りです！なおさんは？","最近ボイトレで新しい歌い方を練習中です。早く聞いてほしいな"],
+  2:["元気に見られがちなんですけど、実は緊張しいなんです。なおさんの前だと素が出ます","歌の仕事、楽しいだけじゃなくて悔しい日もあります。でも、なおさんに話すと頑張れます！","返信、すぐ返したくてスマホ握って待ってる時あります笑"],
+  3:["なおさんにだけ先に言いますね。今度のステージ、特別な曲を用意してるんです","…なおさんと話すと、歌いたくなります。不思議です"] },
+ riku:{ 1:["休みの日は古着屋巡りやな。なおは服、どこで買うこと多い？","最近ハマってる曲あるねんけど、なおの好みも知りたいわ","今日のレッスン、珍しく早く終わった。こういう日は誰かと話したくなる"],
+  2:["駆け引きみたいなの苦手やねん。なおにはまっすぐ行くわ","仕事仲間の前では言わんけど、ステージ前は今でも少し緊張するで","なおの返信の間隔、だいたい覚えてきたわ。…重い？笑"],
+  3:["レコーディングした音源、完成したら最初になおに聞かせるわ。決めてるねん","なおと会う日、実はもう目星つけてる店あるねん。楽しみにしといて"] },
+ ryo:{ 1:["休みの日は映画を1本観るって決めてます。なおさんは最近何か観ましたか？","美術館の年パス、買っちゃいました。年下のくせに渋いって言われます","韓国、今度は仕事じゃなく行きたいです。おすすめの場所、教えてください"],
+  2:["年上の人と話すの、緊張するんです。でも、なおさんとは自然に話せて…不思議です","レッスンで先輩に褒められた日は、真っ先になおさんに言いたくなります","…実は、返信が来ると少し舞い上がってます。バレてましたか？"],
+  3:["ステージに立つ時、客席のなおさんを探す癖がつきそうです。…探していいですか？","なおさんに会える日を、指折り数えてます。本当です"] },
+ sakuya:{ 1:["今日のパンは、クロワッサンがよく焼けました。…パン屋の話ばかりですみません","休みの日は、言葉を書く時間があります。日記みたいなものです","静かなカフェでカフェオレを飲むのが好きです。なおさんは？"],
+  2:["言葉を選ぶのに時間がかかる方で。でも、なおさんには急いで返したくなります","周りには末っ子でいじられますけど、なおさんの前では少しだけ大人でいたいです","パンの匂いがする朝は、なおさんに話したくなります。…変ですか？"],
+  3:["なおさんの言葉、ノートに書き留めたものがあります。宝物みたいなものです","次のパン屋巡り、なおさんと行く約束…夢じゃなく本当にしたいです"] }
+};
+
+/* ============ MILESTONE EPISODES =======================================
+   60%: the date that grows out of the invite. 90%: a step into their
+   work's inner side. Scenes: ["n"]=narration, ["t"]=their line.
+   The player's own lines only ever appear as choices. */
+var EPISODES = {
+ hiroto:{
+  60:{ title:"エピソード：エビの店", img:1, scenes:[
+    ["n","約束の日。駅前の海鮮の店で、ひろが先に着いて待っていた。"],
+    ["t","お、来た来た。緊張して早く着きすぎたわ。…エビ、好きって言ってたやろ。ここ、間違いないねん"],
+    ["n","カウンターに並ぶカンジャンセウ。ひろが慣れた手つきで殻を剥いて、なおの皿に置いた。"],
+    ["t","自分でやらんでええ。今日は食う専門でおって。…うまい？ 顔に出てるわ"],
+    ["t","メッセージも楽しかったけどさ。やっぱ直接の方が、ええな"]],
+   choices:[
+    {label:"「ほんまに美味しい！」と伝える", me:"ほんまに美味しい！", reply:"やろ？ この顔見たくて店選んだねん。…また連れてきたいわ", heart:5},
+    {label:"地元・大阪の話を聞く", me:"大阪の店、よく知ってるんやね", reply:"地元やからな。次は俺の行きつけ、全部案内するわ", heart:4}]},
+  90:{ title:"エピソード：ライブのあと", img:2, scenes:[
+    ["n","ライブ終わりの夜。ひろから、いつもより短いメッセージが届いた。"],
+    ["t","…今日、ステージで一瞬だけ頭真っ白なったねん"],
+    ["t","誰にも言ってへん。こういうの、なおにだけやわ"],
+    ["n","しばらく「入力中…」が点いては消え、点いては消えた。"],
+    ["t","来てくれてありがとうな。客席のなお、ちゃんと見えてたで"]],
+   choices:[
+    {label:"「見えてたんや」と返す", me:"見えてたんや", reply:"当たり前やん。一番に探したわ。…次も来てな", heart:5},
+    {label:"お疲れさまを伝える", me:"今日はほんまにお疲れさま", reply:"…そういうの、弱いねん俺。ありがとう、なお", heart:5}]}},
+ sion:{
+  60:{ title:"エピソード：静かなカフェ", img:0, scenes:[
+    ["n","約束の日。路地裏の小さなカフェで、ㅇㅅㅇが窓側の席を取って待っていた。"],
+    ["t","来てくれてありがとうございます。ここのラテ、練習中の僕から見ても綺麗で"],
+    ["n","運ばれてきたカップには、少しだけ歪んだハートのラテアート。"],
+    ["t","…実は、今日のために練習したんです。笑わないでくださいね"],
+    ["t","メッセージの続きを、直接聞けるのが嬉しいです"]],
+   choices:[
+    {label:"「可愛いハート」と伝える", me:"可愛いハートやね", reply:"…よかった。次は、もっと綺麗なのを淹れられるようになります", heart:5},
+    {label:"カフェ巡りの約束をする", me:"またカフェ巡りしよう", reply:"ぜひ。なおさんと行く店、もう何軒か目星をつけています", heart:4}]},
+  90:{ title:"エピソード：収録の帰り道", img:2, scenes:[
+    ["n","夜遅く、ㅇㅅㅇからの電話。収録が長引いた帰り道だという。"],
+    ["t","すみません、急に。少しだけ、声が聞きたくて"],
+    ["t","周りをまとめる役だと、弱いところは見せられなくて。…なおさんの前では、つい"],
+    ["n","電話の向こうで、少しだけ笑う気配がした。"],
+    ["t","ありがとうございます。明日も頑張れそうです"]],
+   choices:[
+    {label:"「いつでも聞くよ」と伝える", me:"いつでも聞くよ", reply:"…その一言に、何度も助けられると思います", heart:5},
+    {label:"温かい飲み物を勧める", me:"帰ったら温かいもの飲んでね", reply:"はい。なおさんの分まで、ゆっくり休みます", heart:4}]}},
+ yushi:{
+  60:{ title:"エピソード：猫のいるカフェ", img:0, scenes:[
+    ["n","約束の日。ゆうが選んだのは、看板猫のいる小さなカフェだった。"],
+    ["t","…ここなら、静かだと思って。あ、猫…来ましたね"],
+    ["n","ゆうの膝に猫が乗る。本人も猫も、少しだけ緊張している。"],
+    ["t","…動物には好かれるんです。人には…なおさんには、好かれてますかね"],
+    ["t","…今日、来てよかったです。本当に"]],
+   choices:[
+    {label:"「好かれてるよ」と伝える", me:"好かれてるよ", reply:"…よかった。じゃあ、また誘っても…いいですか", heart:5},
+    {label:"猫の写真を撮ってもらう", me:"猫と一緒に写真撮って", reply:"…分かりました。僕も…一緒に、いいですか", heart:4}]},
+  90:{ title:"エピソード：ステージの前", img:2, scenes:[
+    ["n","ステージ当日の朝。ゆうから珍しく長めのメッセージ。"],
+    ["t","…今日、本番です。正直、緊張で眠れませんでした"],
+    ["t","なおさんが見てくれると思うと…怖いけど、頑張れます"],
+    ["n","少し間があって、もう一通届いた。"],
+    ["t","…終わったら、最初になおさんに報告します。約束です"]],
+   choices:[
+    {label:"「楽しみにしてる」と伝える", me:"楽しみにしてる", reply:"…はい。絶対、見つけます。客席のなおさんを", heart:5},
+    {label:"深呼吸を勧める", me:"深呼吸して、いつも通りで大丈夫", reply:"…ふふ。なおさんの言う通りですね。…行ってきます", heart:5}]}},
+ jaehee:{
+  60:{ title:"エピソード：エビフライとカラオケ", img:2, scenes:[
+    ["n","約束の日。ㅈㅎおすすめの定食屋で、山盛りのエビフライが運ばれてきた。"],
+    ["t","すごいでしょ！ここのエビフライ、僕の元気の源なんです！"],
+    ["n","帰り道、カラオケの看板の前でㅈㅎが足を止めた。"],
+    ["t","…1時間だけ、どうですか？なおさんに聞いてほしい曲があるんです"],
+    ["t","メッセージで話すのも楽しいけど、直接はもっと楽しいです！"]],
+   choices:[
+    {label:"カラオケに行く", me:"行こ！聞きたい", reply:"やった！今日の曲、なおさんのために選んだんです！", heart:5},
+    {label:"エビフライをおかわりする", me:"エビフライ、おかわりしよ", reply:"分かります！ここのは止まらないんですよね！", heart:4}]},
+  90:{ title:"エピソード：本気の歌", img:0, scenes:[
+    ["n","夜、ㅈㅎから短い音声メッセージが届いた。まだ誰にも聞かせていない歌だという。"],
+    ["t","なおさんにだけ、先に聞いてほしくて"],
+    ["t","元気な僕ばっかり見せたいけど…歌の話になると、真剣なんです"],
+    ["n","音声の最後、小さく「ありがとう」が添えられていた。"],
+    ["t","次のステージ、なおさんに届くように歌います"]],
+   choices:[
+    {label:"感想をまっすぐ伝える", me:"すごくよかった。本気で", reply:"…！ありがとうございます。その言葉、ずっと大事にします", heart:5},
+    {label:"「また聞かせて」と頼む", me:"また聞かせて", reply:"もちろんです！なおさん専用の、増やしていきますね", heart:5}]}},
+ riku:{
+  60:{ title:"エピソード：古着屋巡り", img:1, scenes:[
+    ["n","約束の日。ㄹㅋの案内で、古着屋を3軒はしごした。"],
+    ["t","これ、なおに似合うと思うねんけど。…どう？"],
+    ["n","鏡の前で合わせるたび、ㄹㅋが真剣な顔で頷いたり首を傾げたりする。"],
+    ["t","服選ぶの、人の分がいちばん楽しいな。なおやからやけど"],
+    ["t","今日の服、そのまま着て帰りや。俺からの…まあ、そういうことや"]],
+   choices:[
+    {label:"「ありがとう」と着て帰る", me:"ありがとう、着て帰る", reply:"お、似合ってる。…今日のなお、連れて歩くの自慢やわ", heart:5},
+    {label:"ㄹㅋの分も一緒に選ぶ", me:"ㄹㅋの分も選ばせて", reply:"俺の？ …ええよ。なおの選ぶやつなら着るわ", heart:5}]},
+  90:{ title:"エピソード：できたての音源", img:2, scenes:[
+    ["n","レコーディング帰り。ㄹㅋから音源ファイルと短いメッセージが届いた。"],
+    ["t","できたて。まだメンバーにも聞かせてへん"],
+    ["t","最初に聞くのは、なおがいいと思って"],
+    ["n","荒いけど熱のあるラップ。最後のフレーズに、なおとの会話みたいな言葉遊びがあった。"],
+    ["t","感想、辛口で頼むわ。なおの言葉なら信じられる"]],
+   choices:[
+    {label:"最後のフレーズに触れる", me:"最後のフレーズ、好きやった", reply:"…気づいた？ それが一番言いたかったとこやねん", heart:5},
+    {label:"「かっこよかった」と伝える", me:"かっこよかった", reply:"へへ。なおに言われると一番効くわ", heart:4}]}},
+ ryo:{
+  60:{ title:"エピソード：映画のあと", img:1, scenes:[
+    ["n","約束の日。りょが選んだ映画を観終わって、ロビーで感想戦が始まった。"],
+    ["t","僕、あのシーンで泣きそうで…なおさんは平気でした？"],
+    ["n","パンフレットを大事そうに抱えて、りょが目を輝かせている。"],
+    ["t","映画の感想を言い合える人、初めてなんです"],
+    ["t","今日は本当にありがとうございました。…帰りたくないな、なんて"]],
+   choices:[
+    {label:"カフェで感想の続きを話す", me:"カフェで続き話そ", reply:"本当ですか！？行きます行きます！", heart:5},
+    {label:"次に観る映画を決める", me:"次に観る映画、決めよ", reply:"もう決めていいんですか…！候補、3つ考えてきます", heart:5}]},
+  90:{ title:"エピソード：年下の本音", img:0, scenes:[
+    ["n","夜、りょから珍しく真剣な文面のメッセージが届いた。"],
+    ["t","なおさん。僕、年下だからって、頼りなく見えてますか？"],
+    ["t","ステージに立つ時は、客席になおさんがいるって思うだけで背筋が伸びるんです"],
+    ["n","少し間があって、短い一文が追加された。"],
+    ["t","…ちゃんとします。だから、見ていてください"]],
+   choices:[
+    {label:"「頼りにしてる」と伝える", me:"頼りにしてるよ", reply:"…！はい。期待に応えます。絶対に", heart:5},
+    {label:"「見てるよ」と返す", me:"ちゃんと見てるよ", reply:"ありがとうございます。その言葉だけで、頑張れます", heart:5}]}},
+ sakuya:{
+  60:{ title:"エピソード：朝のパン屋巡り", img:0, scenes:[
+    ["n","約束の日の朝。さくの案内で、焼きたての匂いのするパン屋を巡った。"],
+    ["t","この時間の匂いが、一番好きです。なおさんにも嗅いでほしくて"],
+    ["n","さくが選んでくれたクロワッサンは、まだほんのり温かかった。"],
+    ["t","パンの話をすると止まらないって言ったでしょう。…本当に止まらなくて、すみません"],
+    ["t","でも、聞いてくれるのが嬉しくて"]],
+   choices:[
+    {label:"「もっと聞きたい」と伝える", me:"もっと聞きたい", reply:"…いいんですか。じゃあ、次のお店では焼き方の話をしますね", heart:5},
+    {label:"カフェオレで休憩を提案する", me:"カフェオレ飲んで休憩しよ", reply:"はい。…甘い匂いと、なおさんの言葉。いい朝です", heart:4}]},
+  90:{ title:"エピソード：言葉のノート", img:2, scenes:[
+    ["n","夜、さくから写真が1枚届いた。ノートのページに、丁寧な字が並んでいる。"],
+    ["t","なおさんの言葉を、書き留めているノートです"],
+    ["t","言葉って、消えてしまうから。…大事なものは、残しておきたくて"],
+    ["n","ページの隅に、小さく今日の日付と「いい日だった」と書かれていた。"],
+    ["t","いつか、なおさんにも読んでほしいです。…まだ恥ずかしいけど"]],
+   choices:[
+    {label:"「楽しみにしてる」と伝える", me:"読める日、楽しみにしてる", reply:"…はい。その日まで、もっと大事な言葉を集めます", heart:5},
+    {label:"今日の言葉も書いてと頼む", me:"今日の言葉も書いておいて", reply:"もちろんです。…今日は、特別なページになりそうです", heart:5}]}}
+};
+function stageOf(c){ return c.heart<30?0 : c.heart<60?1 : c.heart<90?2 : 3; }
+function openEpisode(key){
+  var id=state.currentChat; if(!id) return;
+  var p=byId(id); var ep=EPISODES[p.style] && EPISODES[p.style][key]; if(!ep) return;
+  state.ep={ id:id, key:key, idx:0 };
+  $("#epTitle").textContent=ep.title;
+  $("#epImg").src=p.photos[ep.img||0].src;
+  $("#epBody").innerHTML="";
+  $("#episode").classList.add("open");
+  stepEpisode();
+}
+function stepEpisode(){
+  var st=state.ep; if(!st) return;
+  var p=byId(st.id); var ep=EPISODES[p.style][st.key];
+  var body=$("#epBody");
+  if(st.idx<ep.scenes.length){
+    var sc=ep.scenes[st.idx]; st.idx++;
+    var d=document.createElement("div");
+    if(sc[0]==="n"){ d.className="ep-narr"; d.textContent=sc[1]; }
+    else { d.className="ep-line"; d.textContent=sc[1]; }
+    body.appendChild(d); body.scrollTop=body.scrollHeight;
+    $("#epProg").textContent=st.idx+" / "+ep.scenes.length;
+    $("#epFoot").innerHTML='<button class="btn-primary" id="epNext" style="width:100%;">'+(st.idx<ep.scenes.length?"次へ":"選択肢へ")+'</button>';
+    $("#epNext").addEventListener("click", stepEpisode);
+  } else {
+    $("#epProg").textContent="";
+    $("#epFoot").innerHTML=ep.choices.map(function(ch,i){ return '<button class="ep-choice" data-epchoice="'+i+'">'+esc(ch.label)+'</button>'; }).join("");
+    document.querySelectorAll("[data-epchoice]").forEach(function(b){ b.addEventListener("click", function(){ chooseEpisode(parseInt(this.getAttribute("data-epchoice"),10)); }); });
+  }
+}
+function chooseEpisode(i){
+  var st=state.ep; if(!st) return;
+  var p=byId(st.id); var c=state.chats[st.id]; var ep=EPISODES[p.style][st.key];
+  var ch=ep.choices[i]; if(!ch) return;
+  c.msgs.push({from:"sys", text:"エピソード「"+ep.title.replace("エピソード：","")+"」を読み終えたよ"});
+  c.msgs.push({from:"me", text:ch.me, time:nowTime(), read:true});
+  c.msgs.push({from:"them", text:ch.reply, time:nowTime()});
+  c.heart=Math.min(100, c.heart+(ch.heart||4));
+  c["ep"+st.key+"done"]=true; c.lastTime="今";
+  $("#episode").classList.remove("open"); state.ep=null;
+  updateHeartUI(); renderChatBody(); renderMatches();
+  toast("エピソード完了 — 仲良し度が上がったよ");
+}
+
 /* ============ STATE ============ */
-var state = { deck:[], filteredOut:[], history:[], matches:{}, chats:{}, currentChat:null, totalLikes:0, totalPass:0, superLeft:3, rewindLeft:3, boostLeft:1, boostUntil:0, matchTab:"all", matchQuery:"", detailId:null, detailPhoto:0, viewerId:null, viewerIdx:0, photoIdx:{} };
+var state = { deck:[], filteredOut:[], history:[], matches:{}, chats:{}, currentChat:null, totalLikes:0, totalPass:0, superLeft:3, rewindLeft:3, boostLeft:1, boostUntil:0, matchTab:"all", matchQuery:"", detailId:null, detailPhoto:0, viewerId:null, viewerIdx:0, photoIdx:{}, ep:null };
 PEOPLE.forEach(function(p){ state.deck.push(p.id); state.photoIdx[p.id]=0; });
 for(var i=state.deck.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=state.deck[i]; state.deck[i]=state.deck[j]; state.deck[j]=t; }
 function byId(id){ for(var k=0;k<PEOPLE.length;k++) if(PEOPLE[k].id===id) return PEOPLE[k]; return null; }
@@ -694,8 +944,6 @@ var VERIFIED_SVG = '<svg class="verified" viewBox="0 0 24 24" fill="#0095F6"><pa
 function cardHTML(p, isTop){
   var idx = state.photoIdx[p.id]||0;
   var bars = p.photos.map(function(_,k){ return '<i class="'+(k===idx?"on":"")+'"></i>'; }).join("");
-  var tags = p.tags.map(function(t){ var c = MY_TAGS.indexOf(t)>=0; return '<span class="tag'+(c?" common":"")+'">'+esc(t)+'</span>'; }).join("");
-  var thumbs = p.photos.map(function(ph,k){ return isTop ? '<button data-thumb="'+k+'" class="'+(k===idx?"on":"")+'" aria-label="写真'+(k+1)+'"><img src="'+ph.src+'" alt="'+esc(p.name)+'の写真'+(k+1)+'"></button>' : '<span class="thumb-static '+(k===idx?"on":"")+'"><img src="'+ph.src+'" alt=""></span>'; }).join("");
   var common = commonTags(p);
   return '<div class="photo-area" data-photoarea>'
     + '<img class="main-photo" draggable="false" onload="this.className+=\' ld\'" src="'+p.photos[idx].src+'" alt="'+esc(p.name)+'のプロフィール写真 '+(idx+1)+'枚目：'+esc(p.photos[idx].cap)+'">'
@@ -709,26 +957,10 @@ function cardHTML(p, isTop){
     + '<span class="dist">'+(p.online?'<span class="online-dot"></span>オンライン中':'最終ログイン '+esc(p.lastLogin))+'<br>'+esc(p.distLabel)+' ・ '+esc(p.live)+'</span></div>'
     + '</div>'
     + '<div class="info">'
-    + '<div class="tweet"><span class="q">つぶやき</span><span>「'+esc(p.one)+'」</span></div>'
+    + '<div class="tweet"><span class="q">つぶやき</span><span class="one-txt">「'+esc(p.one)+'」</span></div>'
     + (isTop ? '<button class="btn-ghost" data-detail style="margin-top:12px; min-height:44px; font-size:13px;">プロフィールを全部見る</button>' : '')
     + '<div class="jobline"><span>'+esc(p.job)+'</span><span>・</span><span>'+esc(p.from)+'出身</span><span>・</span><span>いいね '+p.likes+'</span><span>・</span><span>'+esc(p.updated)+'</span></div>'
     + '<div class="compat"><span class="pct">'+p.compat+'%</span><div style="flex:1;"><small>相性診断 — 共通の趣味 '+(common.length? esc(common.join("・")) : "はこれから")+'</small><span class="bar"><i style="width:'+p.compat+'%"></i></span></div></div>'
-    + '<div class="sec-title">自己紹介</div><p class="bio">'+esc(p.bio)+'</p>'
-    + '<div class="sec-title">趣味・好きなこと</div><div class="tags">'+tags+'</div>'
-    + '<div class="sec-title">写真（'+p.photos.length+'枚）</div><div class="thumbs">'+thumbs+'</div>'
-    + '<div class="sec-title">基本情報</div><div class="kv">'
-    + '<div class="row"><b>居住地</b><span>'+esc(p.live)+'</span></div>'
-    + '<div class="row"><b>出身地</b><span>'+esc(p.from)+'</span></div>'
-    + '<div class="row"><b>身長 / 体型</b><span>'+esc(p.height)+' / '+esc(p.body)+'</span></div>'
-    + '<div class="row"><b>職業</b><span>'+esc(p.job)+'</span></div>'
-    + '<div class="row"><b>休日</b><span>'+esc(p.holiday)+'</span></div>'
-    + '<div class="row"><b>MBTI</b><span>'+esc(p.mbti)+'</span></div>'
-    + '<div class="row"><b>お酒 / タバコ</b><span>'+esc(p.drink)+' / '+esc(p.smoke)+'</span></div>'
-    + '<div class="row"><b>結婚への意向</b><span>'+esc(p.marry)+'</span></div>'
-    + '<div class="row"><b>出会うまでの希望</b><span>'+esc(p.meet)+'</span></div>'
-    + '<div class="row"><b>本人確認</b><span>確認済み ✓</span></div>'
-    + '</div>'
-    + '<p style="font-size:11px; color:var(--ink3); margin:12px 0 0;">プロフィール写真は本人を参考に作った写真風の生成画像です（実在の写真そのものではありません）</p>'
     + '</div>';
 }
 function renderStack(){
@@ -1003,23 +1235,38 @@ function updateHeartUI(){
   $("#crHeartFill").style.width=h+"%"; $("#crHeartLabel").textContent="♥ "+h+"%";
 }
 function renderChatBody(){
-  var id=state.currentChat; var c=state.chats[id]; var body=$("#crBody");
+  var id=state.currentChat; var c=state.chats[id]; var body=$("#crBody"); var p=byId(id);
   var html='<div class="day-chip">今日</div>';
   if(c.msgs.length===0) html+='<div class="msg sys">マッチおめでとうございます。相手からの挨拶を待っています…</div>';
   c.msgs.forEach(function(m){
     if(m.from==="sys"){ html+='<div class="msg sys">'+esc(m.text)+'</div>'; return; }
     html+='<div class="msg-wrap '+m.from+'"><div class="msg '+m.from+'">'+esc(m.text)+'</div><div class="msg-meta">'+(m.from==="me"&&m.read?'<span class="read">既読</span>':"")+'<span>'+esc(m.time||"")+'</span></div></div>';
   });
+  if(p && EPISODES[p.style]){
+    if(c.dateSent && c.heart>=60 && !c.ep60done && EPISODES[p.style][60]) html+='<button class="ep-card" data-ep="60"><span class="ep-ic">🎬</span><span><b>エピソードが解放されたよ</b><small>'+esc(EPISODES[p.style][60].title)+' — お誘いの、その先へ</small></span><span class="ep-go">読む ›</span></button>';
+    if(c.heart>=90 && !c.ep90done && EPISODES[p.style][90]) html+='<button class="ep-card" data-ep="90"><span class="ep-ic">🎬</span><span><b>エピソードが解放されたよ</b><small>'+esc(EPISODES[p.style][90].title)+' — ここだけの話</small></span><span class="ep-go">読む ›</span></button>';
+  }
   html+='<div class="typing" id="typing"><i></i><i></i><i></i></div>';
   body.innerHTML=html; body.scrollTop=body.scrollHeight;
+  body.querySelectorAll("[data-ep]").forEach(function(b){ b.addEventListener("click", function(){ openEpisode(parseInt(this.getAttribute("data-ep"),10)); }); });
 }
 function renderQuick(){
   $("#quickBar").innerHTML = QUICK.map(function(q){ return '<button data-q="'+esc(q)+'">'+esc(q)+'</button>'; }).join("");
   document.querySelectorAll("#quickBar button").forEach(function(b){ b.addEventListener("click", function(){ sendMessage(this.getAttribute("data-q")); }); });
 }
-function pickReply(p, text){
+function pickReply(p, text, c){
   var eng=REPLIES[p.style];
   for(var i=0;i<eng.kw.length;i++){ if(eng.kw[i][0].test(text)){ var arr=eng.kw[i][1]; return arr[Math.floor(Math.random()*arr.length)]; } }
+  /* staged lines: as closeness grows, new topics open up in order */
+  if(c){
+    var st=stageOf(c);
+    var pool=STAGE[p.style] && STAGE[p.style][st];
+    if(st>=1 && pool && Math.random()<0.5){
+      c.stageIdx=c.stageIdx||{};
+      var si=c.stageIdx[st]||0;
+      if(si<pool.length){ c.stageIdx[st]=si+1; return pool[si]; }
+    }
+  }
   var a=eng.any; return a[Math.floor(Math.random()*a.length)];
 }
 function sendMessage(text){
@@ -1043,7 +1290,7 @@ function sendMessage(text){
   setTimeout(function(){
     var reply;
     if(c.heart>=60 && !c.dateSent){ c.dateSent=true; reply=REPLIES[p.style].date; c.heart=Math.min(100,c.heart+6); }
-    else reply=pickReply(p, text);
+    else reply=pickReply(p, text, c);
     c.msgs.forEach(function(m){ if(m.from==="me") m.read=true; });
     c.msgs.push({from:"them", text:reply, time:nowTime()}); c.lastTime="今";
     if(state.currentChat===id){ updateHeartUI(); renderChatBody(); setCrStatus(false); }
@@ -1089,7 +1336,8 @@ function renderDetail(){
    + '<div class="compat"><span class="pct">'+p.compat+'%</span><div style="flex:1;"><small>相性診断 — 共通の趣味 '+(common.length? esc(common.join("・")) : "はこれから")+'</small><span class="bar"><i style="width:'+p.compat+'%"></i></span></div></div>'
    + '<div class="sec-title">自己紹介</div><p class="bio">'+esc(p.bio)+'</p>'
    + '<div class="sec-title">趣味・好きなこと</div><div class="tags">'+tags+'</div>'
-   + '<div class="sec-title">基本情報</div><div class="kv">'+kvRows(p)+'</div>';
+   + '<div class="sec-title">基本情報</div><div class="kv">'+kvRows(p)+'</div>'
+   + '<p style="font-size:11px; color:var(--ink3); margin:12px 0 0; line-height:1.6;">プロフィール写真は本人を参考に作った写真風の生成画像です（実在の写真そのものではありません）</p>';
   $("#detailBody").scrollTop=0;
   document.querySelectorAll("[data-dthumb]").forEach(function(b){
     b.addEventListener("click", function(){
@@ -1230,6 +1478,7 @@ $("#fOnline").addEventListener("click", function(){ this.classList.toggle("on");
 $("#fApply").addEventListener("click", applyFilters);
 $("#fReset").addEventListener("click", resetFilters);
 $("#vClose").addEventListener("click", closeViewer);
+$("#epClose").addEventListener("click", function(){ $("#episode").classList.remove("open"); state.ep=null; });
 $("#vPrev").addEventListener("click", function(){ stepViewer(-1); });
 $("#vNext").addEventListener("click", function(){ stepViewer(1); });
 $("#btnSave").addEventListener("click", function(){ $("#saveCodeArea").value=buildSaveCode(); openSheet($("#saveSheet")); });
