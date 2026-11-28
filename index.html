@@ -101,7 +101,7 @@ img{ -webkit-user-drag:none; }
 .thumbs .thumb-static{ flex:1; border-radius:12px; overflow:hidden; border:2.5px solid transparent; height:86px;}
 .thumbs .thumb-static.on{ border-color:var(--accent); }
 .thumbs .thumb-static img{ width:100%; height:100%; object-fit:cover; }
-.thumbs img{ width:100%; height:100%; object-fit:cover; }
+.thumbs img{ width:100%; height:100%; object-fit:cover; object-position:50% 20%; }
 .empty-state{ text-align:center; padding:44px 20px; }
 .empty-state h3{ font-family:"M PLUS Rounded 1c"; font-size:20px; margin:12px 0 6px;}
 .empty-state p{ color:var(--ink2); font-size:13.5px; line-height:1.7;}
@@ -139,12 +139,12 @@ img{ -webkit-user-drag:none; }
 .match-scroll{ display:flex; gap:13px; overflow-x:auto; padding:6px 2px 12px; scrollbar-width:none;}
 .match-scroll::-webkit-scrollbar{display:none}
 .match-circle{ flex:none; width:70px; text-align:center; position:relative;}
-.match-circle img{ width:64px;height:64px;border-radius:50%; object-fit:cover; margin:0 auto; border:3px solid var(--accent); padding:2px; background:var(--surface);}
+.match-circle img{ width:64px;height:64px;border-radius:50%; object-fit:cover; margin:0 auto; border:3px solid var(--accent); padding:2px; background:var(--surface); object-position:50% 15%; }
 .match-circle p{ margin:4px 0 0; font-size:11.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .match-circle .new{ position:absolute; top:-2px; right:2px; background:var(--accent); color:#fff; font-size:8.5px; font-weight:900; padding:2px 6px; border-radius:99px; z-index:2;}
 .chat-row{ display:flex; gap:11px; align-items:center; width:100%; text-align:left; padding:11px 8px; border-radius:14px; min-height:72px;}
 .chat-row:active{ background:var(--surface2);}
-.chat-row .ava{ width:54px;height:54px;border-radius:50%; flex:none; object-fit:cover; }
+.chat-row .ava{ width:54px;height:54px;border-radius:50%; flex:none; object-fit:cover;  object-position:50% 15%; }
 .chat-row .mid{ flex:1; min-width:0;}
 .chat-row .mid .r1{ display:flex; justify-content:space-between; align-items:baseline; gap:8px;}
 .chat-row .mid b{ font-size:15px;}
@@ -177,7 +177,7 @@ img{ -webkit-user-drag:none; }
 @keyframes roomIn{ from{ opacity:.4; transform:translateX(26px);} to{opacity:1; transform:none;} }
 .chatroom.open{ display:flex;}
 .cr-head{ display:flex; align-items:center; gap:9px; padding:8px 10px; background:var(--surface); border-bottom:1px solid var(--line);}
-.cr-head img.ava{ width:42px;height:42px;border-radius:50%; object-fit:cover; flex:none;}
+.cr-head img.ava{ width:42px;height:42px;border-radius:50%; object-fit:cover; flex:none; object-position:50% 15%; }
 .cr-head .who{ flex:1; min-width:0;}
 .cr-head .who b{ font-size:15.5px; display:block; line-height:1.25;}
 .cr-head .who span{ font-size:11px; color:var(--good); font-weight:700;}
@@ -215,7 +215,7 @@ img{ -webkit-user-drag:none; }
 .match-modal h2 em{ font-style:normal; color:#FFD166;}
 .match-modal p{ opacity:.92; font-size:13.5px; line-height:1.7; margin:6px 0 16px;}
 .pair{ display:flex; justify-content:center; align-items:center; margin:8px 0 2px;}
-.pair img{ width:102px;height:102px;border-radius:50%; object-fit:cover; border:4px solid #fff; box-shadow:0 14px 30px rgba(0,0,0,.35);}
+.pair img{ width:102px;height:102px;border-radius:50%; object-fit:cover; border:4px solid #fff; box-shadow:0 14px 30px rgba(0,0,0,.35); object-position:50% 15%; }
 .pair img.me{ margin-right:-14px; z-index:1; background:#FFB08A;}
 .pair .heart-c{ width:42px;height:42px;border-radius:50%; background:var(--accent); display:grid; place-items:center; z-index:2; border:3px solid #fff; margin:0 -5px; flex:none;}
 .modal-btns{ display:flex; flex-direction:column; gap:9px; }
@@ -241,13 +241,13 @@ img{ -webkit-user-drag:none; }
 .searchbox input{ flex:1; border:none; outline:none; background:none; color:var(--ink); font-size:14px; min-width:0; }
 .liked-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:6px; }
 .liked-cell{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 6px 8px; text-align:center; }
-.liked-cell img{ width:56px; height:56px; border-radius:50%; object-fit:cover; margin:0 auto; filter:blur(3.5px); }
+.liked-cell img{ width:56px; height:56px; border-radius:50%; object-fit:cover; margin:0 auto; filter:blur(3.5px);  object-position:50% 15%; }
 .liked-cell.matched img{ filter:none; }
 .liked-cell p{ margin:7px 0 1px; font-size:11.5px; font-weight:800; }
 .liked-cell button{ font-size:11.5px; font-weight:800; color:var(--accent); padding:6px 8px; min-height:34px; }
 .foot-row{ display:flex; gap:11px; align-items:center; width:100%; text-align:left; padding:9px 8px; border-radius:14px; min-height:62px; }
 .foot-row:active{ background:var(--surface2); }
-.foot-row img{ width:44px; height:44px; border-radius:50%; object-fit:cover; flex:none; }
+.foot-row img{ width:44px; height:44px; border-radius:50%; object-fit:cover; flex:none;  object-position:50% 15%; }
 .foot-row .mid{ flex:1; min-width:0; }
 .foot-row b{ font-size:14px; }
 .foot-row p{ margin:1px 0 0; font-size:12px; color:var(--ink2); }
@@ -257,7 +257,7 @@ img{ -webkit-user-drag:none; }
 .sheet.open{ transform:translate(-50%,0); }
 .sheet .grab{ width:42px; height:5px; border-radius:99px; background:var(--line); margin:9px auto 2px; flex:none; }
 .sheet-body{ overflow-y:auto; padding:6px 18px 20px; }
-.sheet-photo{ width:100%; height:300px; object-fit:cover; border-radius:16px; }
+.sheet-photo{ width:100%; height:300px; object-fit:cover; object-position:50% 20%; border-radius:16px; }
 .sheet-actions{ display:flex; gap:10px; padding:12px 18px calc(12px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:var(--surface); flex:none; }
 .sheet-actions .btn-primary{ flex:1; }
 .sheet-actions .btn-ghost{ flex:1; width:auto; }
@@ -292,7 +292,7 @@ img{ -webkit-user-drag:none; }
 .episode .ep-head{ display:flex; align-items:center; gap:10px; padding:10px 14px; }
 .episode .ep-head b{ flex:1; font-size:15px; }
 .episode .ep-head span{ font-size:12px; opacity:.7; font-weight:700; }
-.episode .ep-img{ width:100%; height:34%; object-fit:cover; flex:none; }
+.episode .ep-img{ width:100%; height:34%; object-fit:cover; object-position:50% 20%; flex:none; }
 .episode .ep-body{ flex:1; overflow-y:auto; padding:16px 18px; display:flex; flex-direction:column; gap:12px; }
 .ep-narr{ text-align:center; font-size:12.5px; color:#C4ADB4; line-height:1.8; animation:viewIn .3s ease; }
 .ep-line{ align-self:flex-start; max-width:85%; background:#2C2128; border-radius:16px 16px 16px 4px; padding:10px 13px; font-size:14px; line-height:1.7; animation:viewIn .3s ease; }
@@ -315,6 +315,13 @@ img{ -webkit-user-drag:none; }
   .pcard .compat .pct{ font-size:19px; }
   .pcard .jobline{ margin-top:8px; font-size:12px; }
   .pcard .btn-ghost{ margin-top:9px !important; }
+}
+@media (max-height: 740px){
+  /* On short viewports the photo area would shrink until faces no longer
+     fit the cover crop. The compat meter and job line are fully available
+     in the detail sheet, so they yield their height to the photo here. */
+  .pcard .compat{ display:none; }
+  .pcard .jobline{ display:none; }
 }
 @media (max-height: 680px){
   .pcard .compat{ display:none; }
@@ -525,16 +532,16 @@ img{ -webkit-user-drag:none; }
    sion (오시온) -> ㅇㅅㅇ, jaehee (재희) -> ㅈㅎ, riku (리쿠) -> ㄹㅋ). Enough to hide who
    they are at a glance, while fans can still tell from photos/content.
    hiroto 2002-08-23 → 24 / sion 2002-05-11 → 24 / yushi 2004-04-05 → 22
-   jaehee 2005-06-21 → 21 / riku 2003-06-28 → 23 / ryo 2007-08-04 → 19 / sakuya 2007-03-18 → 19 */
+   jaehee 2005-06-21 → 21 / riku 2003-06-28 → 23 / ryo 2007-08-04 → 19 / sakuya 2007-11-18 → 19 */
 var MY_TAGS = ["サウナ","韓国旅行","エビ好き","カフェオレ","パン"];
 var PEOPLE = [
 { id:"hiroto", name:"ひろ", full:"ひろと hiroto", age:24, color:"#E8552F",
   job:"ダンス・歌の仕事", dist:2, distLabel:"2 km", height:"175cm", body:"普通", from:"大阪府", live:"大阪市", mbti:"ISFP", drink:"たまに飲む", smoke:"吸わない",
   holiday:"不定休（レッスン・ライブ次第）", marry:"良い人がいれば", meet:"メッセージを重ねてから", online:true, lastLogin:"オンライン中", compat:92, likes:128, updated:"3時間前に更新",
   photos:[
-    {src:"assets/hiroto-1.webp", cap:"レッスン終わりのスタジオで。笑ってる写真が一番自分らしいと思う"},
-    {src:"assets/hiroto-2.webp", cap:"大阪の屋台。食べ歩きは任せて。エビは外されへん"},
-    {src:"assets/hiroto-3.webp", cap:"ステージの上。踊ってる時だけは、ちょっと別人"}],
+    {src:"assets/hiroto-1.webp", pos:"50% 0%", cap:"レッスン終わりのスタジオで。笑ってる写真が一番自分らしいと思う"},
+    {src:"assets/hiroto-2.webp", pos:"50% 5%", cap:"大阪の屋台。食べ歩きは任せて。エビは外されへん"},
+    {src:"assets/hiroto-3.webp", pos:"50% 0%", cap:"ステージの上。踊ってる時だけは、ちょっと別人"}],
   one:"ステージでは格好つけるけど、普段はただの大阪の兄ちゃん。最初は軽い気持ちやったはずやねんけどな…",
   bio:"はじめまして、ひろです。\n歌とダンスの仕事をしてます。人前に出る仕事もあるけど、詳しくは内緒で。レッスンと収録とライブが生活の中心です。\n普段は超短文・体言止めになりがちやけど、気になった人にはちゃんと向き合いたいタイプ。笑うのと謝るのと感謝は多めです。芯は頑固らしい。\n実家暮らしで、犬のマロンがいます。好きな飲み物はコーラとコーヒー。\nまずは軽く話そ。そこから先は、会ってから決めたらええやん。",
   tags:["ダンス","歌","ライブ","犬好き","コーラ","サウナ"],
@@ -544,69 +551,69 @@ var PEOPLE = [
   job:"歌の仕事（レッスン・収録中心）", dist:4, distLabel:"4 km", height:"179cm", body:"普通", from:"韓国・木浦", live:"大阪市", mbti:"INTJ", drink:"付き合い程度", smoke:"吸わない",
   holiday:"不定休（レッスン・収録次第）", marry:"良い人がいれば", meet:"メッセージを重ねてから", online:true, lastLogin:"オンライン中", compat:88, likes:96, updated:"1時間前に更新",
   photos:[
-    {src:"assets/sion-1.webp", cap:"オフの日にカフェで。落ち着いた雰囲気が好きです"},
-    {src:"assets/sion-2.webp", cap:"楽屋でコーヒーを淹れた朝。ラテアートは任せてください"},
-    {src:"assets/sion-3.webp", cap:"休みの日はドライブ。海沿いを走るのが好きです"}],
+    {src:"assets/sion-1.webp", pos:"50% 5%", cap:"オフの日にカフェで。落ち着いた雰囲気が好きです"},
+    {src:"assets/sion-2.webp", pos:"50% 0%", cap:"楽屋でコーヒーを淹れた朝。ラテアートは任せてください"},
+    {src:"assets/sion-3.webp", pos:"50% 5%", cap:"休みの日はドライブ。海沿いを走るのが好きです"}],
   one:"普段は周りをまとめる役が多いです。落ち着いて話せる人が好きです。急がなくていいので、ゆっくりと",
   bio:"ㅇㅅㅇです。歌の仕事をしています。レッスンや収録、ツアーで移動も多い生活です。\n大人数より、少人数でじっくり話す方が好きです。相手の話を聞くのは得意な方だと思います。まとめ役っぽく頼られることは多いけど、甘えるのは下手です。\nオフの日はドライブか、美味しいパンを探しに行くことが多いです。\n無理に盛り上げたりしません。自然体で話せたら嬉しいです。",
   tags:["落ち着いてる","聞き上手","まとめ役","ドライブ","パン","誠実"],
   openers:["マッチありがとうございます、ㅇㅅㅇです。無理のないペースで話せたら嬉しいです","こんばんは。プロフィール見ました。サウナ好きなんですね、僕も気になってました","はじめまして。よかったら、好きな飲み物の話からでもどうですか？","仕事の合間での返信になりますが、ちゃんと読みますね"],
   style:"sion" },
 { id:"yushi", name:"ゆう", full:"ゆうし yushi", age:22, color:"#3B5BDB",
-  job:"ダンスの仕事（レッスン中心）", dist:1, distLabel:"1 km", height:"173cm", body:"細め", from:"愛知県", live:"大阪市", mbti:"INFP", drink:"飲まない", smoke:"吸わない",
+  job:"ダンスの仕事（レッスン中心）", dist:1, distLabel:"1 km", height:"175cm", body:"細め", from:"東京都", live:"大阪市", mbti:"ESFJ", drink:"飲まない", smoke:"吸わない",
   holiday:"不定休（レッスン・収録次第）", marry:"まだ分からない", meet:"メッセージを重ねてから", online:false, lastLogin:"2時間前", compat:84, likes:57, updated:"昨日更新",
   photos:[
-    {src:"assets/yushi-1.webp", cap:"猫と。…この写真が一番落ち着きます"},
-    {src:"assets/yushi-2.webp", cap:"静かな場所が好きです。楽屋の隅とか"},
-    {src:"assets/yushi-3.webp", cap:"自撮りは慣れてないです…セルカ、練習中です"}],
+    {src:"assets/yushi-1.webp", pos:"50% 10%", cap:"猫と。…この写真が一番落ち着きます"},
+    {src:"assets/yushi-2.webp", pos:"50% 10%", cap:"静かな場所が好きです。楽屋の隅とか"},
+    {src:"assets/yushi-3.webp", pos:"50% 0%", cap:"自撮りは慣れてないです…セルカ、練習中です"}],
   one:"…仕事ではダンスをやってます。人見知りするけど、慣れたらよく話す方だと思う",
   bio:"ゆうです。\n仕事でダンスをしています。ステージに立つこともありますが、普段は口数が多くないです。最初は短文になりがちです、すみません。\nでも興味ある話だと急に早口になります。猫とゲームと、静かな場所が好き。\nいきなり電話とかは緊張するので、まずはメッセージからお願いします。\n合わないと思ったら無理しなくて大丈夫です。",
   tags:["人見知り","ダンス","猫好き","ゲーム","静か","マイペース"],
   openers:["…マッチありがとう。ゆうです","はじめまして。…何から話せばいいか分からないけど、よろしく","あ、近いですね。1kmって出てます","…レッスンの帰りです。今なら返せます"],
   style:"yushi" },
 { id:"jaehee", name:"ㅈㅎ", full:"ジェヒ jaehee 재희", age:21, color:"#E8A100",
-  job:"歌の仕事（レッスン・収録中心）", dist:6, distLabel:"6 km", height:"182cm", body:"普通", from:"韓国・金海", live:"大阪市", mbti:"ENFJ", drink:"たまに飲む", smoke:"吸わない",
+  job:"歌の仕事（レッスン・収録中心）", dist:6, distLabel:"6 km", height:"182cm", body:"普通", from:"韓国・大邱", live:"大阪市", mbti:"ENFP", drink:"たまに飲む", smoke:"吸わない",
   holiday:"不定休（レッスン・収録次第）", marry:"良い人がいれば", meet:"まずは会って話したい", online:true, lastLogin:"オンライン中", compat:90, likes:143, updated:"30分前に更新",
   photos:[
-    {src:"assets/jaehee-1.webp", cap:"レッスンスタジオで！歌ってる時が一番楽しいです"},
-    {src:"assets/jaehee-2.webp", cap:"カラオケは本気です。十八番あります"},
-    {src:"assets/jaehee-3.webp", cap:"食べるのも大好き。エビフライは正義です"}],
+    {src:"assets/jaehee-1.webp", pos:"50% 18%", cap:"レッスンスタジオで！歌ってる時が一番楽しいです"},
+    {src:"assets/jaehee-2.webp", pos:"50% 10%", cap:"カラオケは本気です。十八番あります"},
+    {src:"assets/jaehee-3.webp", pos:"50% 0%", cap:"食べるのも大好き。エビフライは正義です"}],
   one:"仕事で歌ってます！笑ってる時間が一番好きです",
   bio:"ㅈㅎです！仕事で歌を歌っています。毎日、レッスンとレコーディングに囲まれてます。\n明るい性格だと言われます。相手を笑わせられたら、その日は勝ちです。\n返信はマメな方だと思います。スタンプより文章で話したい派。\nオフの日は美味しいものを食べに行くか、友達とカラオケ。\nよかったら、好きな曲の話から始めませんか？",
   tags:["明るい","歌が上手い","ステージ","カラオケ","ごはん好き","エビ好き"],
   openers:["マッチありがとうございます！！ㅈㅎです、よろしくお願いします！","やった、マッチした！なおさん、はじめまして。テンション高くてすみません笑","こんにちは！プロフィール見て、話しやすそうだなと思ってました","今日はレッスンの日でした！音楽の話もしたいです"],
   style:"jaehee" },
 { id:"riku", name:"ㄹㅋ", full:"りく riku 리쿠", age:23, color:"#7048B6",
-  job:"音楽の仕事（ラップ）", dist:3, distLabel:"3 km", height:"176cm", body:"普通", from:"京都府", live:"大阪市", mbti:"ESTP", drink:"飲む", smoke:"吸わない",
+  job:"音楽の仕事（ラップ）", dist:3, distLabel:"3 km", height:"176cm", body:"普通", from:"福井県", live:"大阪市", mbti:"ISFP", drink:"飲む", smoke:"吸わない",
   holiday:"不定休（レッスン・収録次第）", marry:"まだ分からない", meet:"まずは会って話したい", online:false, lastLogin:"5時間前", compat:81, likes:88, updated:"昨日更新",
   photos:[
-    {src:"assets/riku-1.webp", cap:"衣装合わせの日に。服は自分を出す道具やと思ってる"},
-    {src:"assets/riku-2.webp", cap:"古着屋巡りが休日の基本。掘り出し物探すの好き"},
-    {src:"assets/riku-3.webp", cap:"スタジオ。ラップしてる時が一番素かも"}],
+    {src:"assets/riku-1.webp", pos:"50% 8%", cap:"衣装合わせの日に。服は自分を出す道具やと思ってる"},
+    {src:"assets/riku-2.webp", pos:"50% 12%", cap:"古着屋巡りが休日の基本。掘り出し物探すの好き"},
+    {src:"assets/riku-3.webp", pos:"50% 10%", cap:"スタジオ。ラップしてる時が一番素かも"}],
   one:"仕事ではラップやってます。駆け引きとか苦手。気になったらすぐ言うタイプ",
   bio:"ㄹㅋです。\n仕事でラップをしています。収録やレッスンでスタジオにいることが多いです。思ったことは割とすぐ言います。遠回しなのは苦手。\n音楽とファッションが好きで、オフの日は古着屋巡りかスタジオにいることが多いです。\nメッセージのラリーが長すぎるより、早めに会って話したい派。もちろん相手のペースも尊重します。\n合うかどうかは、話してみたら分かると思う。",
   tags:["ストレート","ラップ","ステージ","音楽","古着","フッ軽"],
   openers:["マッチあざす、ㄹㅋです。早速やけど、休みの日って何してることが多い？","はじめまして。プロフィール、結構タイプでした。まず話そ","よろしく。俺、文章より会って話す方が得意やねんけど、まずはここで","今スタジオ帰り。返信は早い方やと思う"],
   style:"riku" },
 { id:"ryo", name:"りょ", full:"りょう ryo", age:19, color:"#0CA678",
-  job:"歌の仕事（レッスン・収録中心）", dist:5, distLabel:"5 km", height:"177cm", body:"細め", from:"東京都", live:"大阪市", mbti:"ISFP", drink:"飲まない", smoke:"吸わない",
+  job:"歌の仕事（レッスン・収録中心）", dist:5, distLabel:"5 km", height:"165cm", body:"細め", from:"京都府", live:"大阪市", mbti:"ENTP", drink:"飲まない", smoke:"吸わない",
   holiday:"不定休（レッスン・収録次第）", marry:"まだ分からない", meet:"メッセージを重ねてから", online:true, lastLogin:"オンライン中", compat:86, likes:64, updated:"2時間前に更新",
   photos:[
-    {src:"assets/ryo-1.webp", cap:"撮影の合間に撮ってもらいました。静かな場所が好きです"},
-    {src:"assets/ryo-2.webp", cap:"映画は一人でも行くし、誰かと感想言い合うのも好き"},
-    {src:"assets/ryo-3.webp", cap:"仕事で韓国に行った時の。次はプライベートでも行きたいです"}],
+    {src:"assets/ryo-1.webp", pos:"50% 10%", cap:"撮影の合間に撮ってもらいました。映画と絵が好きです"},
+    {src:"assets/ryo-2.webp", pos:"50% 5%", cap:"映画は一人でも行くし、誰かと感想言い合うのも好き"},
+    {src:"assets/ryo-3.webp", pos:"50% 5%", cap:"仕事で韓国に行った時の。次はプライベートでも行きたいです"}],
   one:"19歳です。年下ですけど、ちゃんとします",
-  bio:"りょです。歌の仕事をしています。\n年下ですが、年上への憧れが強いです。頼れる人、尊敬できる人に惹かれます。\n普段はレッスンと収録が中心で、オフの日は映画か美術館。静かに見えて、好きなことには熱い方です。\n返信は仕事の合間になりますが、早めを心がけてます。\nよかったら、いろいろ教えてください。",
-  tags:["年下","素直","歌","映画","美術館","韓国旅行"],
+  bio:"りょです。歌の仕事をしています。\n年下ですが、年上への憧れが強いです。頼れる人、尊敬できる人に惹かれます。\n普段はレッスンと収録が中心で、オフの日は映画を観たり絵を描いたり。明るいねって言われることが多いです。好きなことには熱い方です。\n返信は仕事の合間になりますが、早めを心がけてます。\nよかったら、いろいろ教えてください。",
+  tags:["年下","明るい","歌","映画","お絵描き","韓国旅行"],
   openers:["マッチありがとうございます！りょです。年下ですけど、よろしくお願いします！","はじめまして。緊張してます…でも嬉しいです","プロフィール見ました。韓国、仕事では行くんですけど、プライベートの話も聞きたいです"],
   style:"ryo" },
 { id:"sakuya", name:"さく", full:"さくや sakuya", age:19, color:"#D6336C",
-  job:"歌とダンスの仕事（レッスン中心）", dist:2, distLabel:"2 km", height:"175cm", body:"細め", from:"群馬県", live:"大阪市", mbti:"INFP", drink:"飲まない（ジュース派）", smoke:"吸わない",
+  job:"歌とダンスの仕事（レッスン中心）", dist:2, distLabel:"2 km", height:"176cm", body:"細め", from:"埼玉県", live:"大阪市", mbti:"ENFP", drink:"飲まない（ジュース派）", smoke:"吸わない",
   holiday:"不定休（レッスン・収録次第）", marry:"まだ分からない", meet:"メッセージを重ねてから", online:false, lastLogin:"1時間前", compat:94, likes:112, updated:"1時間前に更新",
   photos:[
-    {src:"assets/sakuya-1.webp", cap:"オフの日のパン屋さんで。焼きたての匂いがする時間が好きです"},
-    {src:"assets/sakuya-2.webp", cap:"朝のパン屋さん。パンが並ぶ瞬間が一番好きです"},
-    {src:"assets/sakuya-3.webp", cap:"静かなカフェで言葉を書く時間も好きです"}],
+    {src:"assets/sakuya-1.webp", pos:"50% 0%", cap:"オフの日のパン屋さんで。焼きたての匂いがする時間が好きです"},
+    {src:"assets/sakuya-2.webp", pos:"50% 10%", cap:"朝のパン屋さん。パンが並ぶ瞬間が一番好きです"},
+    {src:"assets/sakuya-3.webp", pos:"50% 12%", cap:"静かなカフェで言葉を書く時間も好きです"}],
   one:"周りからは末っ子扱いされがちです。パンの話をしだしたら止まらないかもしれません。それでもよければ",
   bio:"さくです。19歳です。周りでは一番年下で、同い年がもう一人います。\n好きなものは、パンと、静かな時間と、面白い言葉です。人の言葉の選び方を見るのが好きで、丁寧に話す人を尊敬します。\n仕事の合間にパン屋さん巡りをするのが楽しみで、焼きたての匂いに弱いです。\n少し不思議だと言われることもありますが、本人は普通のつもりです。\nゆっくり言葉を交わせる人と出会えたら嬉しいです。",
   tags:["パン","末っ子","言葉が丁寧","不思議な感性","静か","カフェオレ"],
@@ -747,7 +754,7 @@ var FLOW = {
   [["ありがとうございます！僕も本当に嬉しいです",7],["緊張、僕もです…！でも頑張ります",6],["本当ですか…！プロフィール、何度も直したので嬉しいです",7]],
   [["ダンスレッスンでした！汗だくです",6],["ありがとうございます！なおさんもお疲れさまです",7],["のんびり、大事ですよね。僕も見習います",5]],
   [["甘いものと、映画館のポップコーンです",6],["エビ、美味しいですよね！分かります",7],["行きたいです！僕が予約しますね",7]],
-  [["映画か美術館です。静かな場所が好きで",6],["サウナ、気になってます。教えてください",6],["美術館なら任せてください！年パス持ってます",8]],
+  [["映画を観たり、絵を描いたりです",6],["サウナ、気になってます。教えてください",6],["映画なら任せてください！感想戦、しましょう",8]],
   [["忙しいですけど、楽しいです",6],["大丈夫です！心配してくれてありがとうございます",7],["ありがとうございます。でも、なおさんには早く返したいです",7]],
   [["僕もです！ずっと話してられます",7],["想像…ですか。…照れますけど、嬉しいです",7],["もっと知りたいなんて…僕もです！",8]]],
  sakuya:[
@@ -790,7 +797,7 @@ var STAGE = {
  riku:{ 1:["休みの日は古着屋巡りやな。なおは服、どこで買うこと多い？","最近ハマってる曲あるねんけど、なおの好みも知りたいわ","今日のレッスン、珍しく早く終わった。こういう日は誰かと話したくなる"],
   2:["駆け引きみたいなの苦手やねん。なおにはまっすぐ行くわ","仕事仲間の前では言わんけど、ステージ前は今でも少し緊張するで","なおの返信の間隔、だいたい覚えてきたわ。…重い？笑"],
   3:["レコーディングした音源、完成したら最初になおに聞かせるわ。決めてるねん","なおと会う日、実はもう目星つけてる店あるねん。楽しみにしといて"] },
- ryo:{ 1:["休みの日は映画を1本観るって決めてます。なおさんは最近何か観ましたか？","美術館の年パス、買っちゃいました。年下のくせに渋いって言われます","韓国、今度は仕事じゃなく行きたいです。おすすめの場所、教えてください"],
+ ryo:{ 1:["休みの日は映画を1本観るって決めてます。なおさんは最近何か観ましたか？","絵を描くのが好きで、スケッチブック持ち歩いてます。集中しすぎって笑われます","韓国、今度は仕事じゃなく行きたいです。おすすめの場所、教えてください"],
   2:["年上の人と話すの、緊張するんです。でも、なおさんとは自然に話せて…不思議です","レッスンで先輩に褒められた日は、真っ先になおさんに言いたくなります","…実は、返信が来ると少し舞い上がってます。バレてましたか？"],
   3:["ステージに立つ時、客席のなおさんを探す癖がつきそうです。…探していいですか？","なおさんに会える日を、指折り数えてます。本当です"] },
  sakuya:{ 1:["今日のパンは、クロワッサンがよく焼けました。…パン屋の話ばかりですみません","休みの日は、言葉を書く時間があります。日記みたいなものです","静かなカフェでカフェオレを飲むのが好きです。なおさんは？"],
@@ -943,7 +950,7 @@ function openEpisode(key){
   var p=byId(id); var ep=EPISODES[p.style] && EPISODES[p.style][key]; if(!ep) return;
   state.ep={ id:id, key:key, idx:0 };
   $("#epTitle").textContent=ep.title;
-  $("#epImg").src=p.photos[ep.img||0].src;
+  $("#epImg").src=p.photos[ep.img||0].src; $("#epImg").style.objectPosition=p.photos[ep.img||0].pos||"50% 20%";
   $("#epBody").innerHTML="";
   $("#episode").classList.add("open");
   stepEpisode();
@@ -1000,7 +1007,7 @@ function cardHTML(p, isTop){
   var bars = p.photos.map(function(_,k){ return '<i class="'+(k===idx?"on":"")+'"></i>'; }).join("");
   var common = commonTags(p);
   return '<div class="photo-area" data-photoarea>'
-    + '<img class="main-photo" draggable="false" onload="this.className+=\' ld\'" src="'+p.photos[idx].src+'" alt="'+esc(p.name)+'のプロフィール写真 '+(idx+1)+'枚目：'+esc(p.photos[idx].cap)+'">'
+    + '<img class="main-photo" draggable="false" style="object-position:'+(p.photos[idx].pos||"50% 20%")+'" onload="this.className+=\' ld\'" src="'+p.photos[idx].src+'" alt="'+esc(p.name)+'のプロフィール写真 '+(idx+1)+'枚目：'+esc(p.photos[idx].cap)+'">'
     + '<div class="photo-bars">'+bars+'</div><div class="photo-count">'+(idx+1)+' / '+p.photos.length+'</div>'
     + (isTop ? '<button class="expand-btn" data-expand aria-label="写真を全画面で見る"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>' : '')
     + (isTop ? '<button class="tapzone left" data-tap="prev" aria-label="前の写真"></button><button class="tapzone right" data-tap="next" aria-label="次の写真"></button>' : '')
@@ -1046,7 +1053,7 @@ function setPhoto(card, p, idx){
   state.photoIdx[p.id] = (idx + p.photos.length) % p.photos.length;
   var i = state.photoIdx[p.id];
   var img = card.querySelector("img.main-photo");
-  if(img){ img.classList.remove("ld"); img.onload = function(){ img.classList.add("ld"); }; img.src = p.photos[i].src; img.alt = p.name + "のプロフィール写真 " + (i+1) + "枚目：" + p.photos[i].cap; if(img.complete && img.naturalWidth) img.classList.add("ld"); }
+  if(img){ img.classList.remove("ld"); img.onload = function(){ img.classList.add("ld"); }; img.src = p.photos[i].src; img.style.objectPosition = p.photos[i].pos||"50% 20%"; img.alt = p.name + "のプロフィール写真 " + (i+1) + "枚目：" + p.photos[i].cap; if(img.complete && img.naturalWidth) img.classList.add("ld"); }
   card.querySelectorAll(".photo-bars i").forEach(function(b,k){ b.classList.toggle("on", k===i); });
   var cnt = card.querySelector(".photo-count"); if(cnt) cnt.textContent = (i+1) + " / " + p.photos.length;
   var cap = card.querySelector(".photo-caption"); if(cap) cap.textContent = p.photos[i].cap;
@@ -1393,9 +1400,9 @@ function renderDetail(){
   var idx=state.detailPhoto; var ph=p.photos[idx];
   var tags=p.tags.map(function(t){ var c=MY_TAGS.indexOf(t)>=0; return '<span class="tag'+(c?" common":"")+'">'+esc(t)+'</span>'; }).join("");
   var common=commonTags(p);
-  var thumbs=p.photos.map(function(x,k){ return '<button data-dthumb="'+k+'" class="'+(k===idx?"on":"")+'" aria-label="写真'+(k+1)+'"><img src="'+x.src+'" alt=""></button>'; }).join("");
+  var thumbs=p.photos.map(function(x,k){ return '<button data-dthumb="'+k+'" class="'+(k===idx?"on":"")+'" aria-label="写真'+(k+1)+'"><img style="object-position:'+(x.pos||"50% 20%")+'" src="'+x.src+'" alt=""></button>'; }).join("");
   $("#detailBody").innerHTML =
-    '<img class="sheet-photo" id="dPhoto" src="'+ph.src+'" alt="'+esc(p.name)+'の写真">'
+    '<img class="sheet-photo" id="dPhoto" style="object-position:'+(ph.pos||"50% 20%")+'" src="'+ph.src+'" alt="'+esc(p.name)+'の写真">'
    + '<p id="dCap" style="font-size:12.5px; color:var(--ink2); margin:8px 0 0; line-height:1.6;">'+esc(ph.cap)+'</p>'
    + '<div class="thumbs" style="margin-top:10px;">'+thumbs+'</div>'
    + '<h3 style="font-size:25px; margin:14px 0 2px;">'+esc(p.name)+' <span style="font-size:19px; font-weight:700;">'+p.age+'</span></h3>'
@@ -1411,7 +1418,7 @@ function renderDetail(){
     b.addEventListener("click", function(){
       state.detailPhoto=parseInt(this.getAttribute("data-dthumb"),10);
       var np=p.photos[state.detailPhoto];
-      $("#dPhoto").src=np.src; $("#dCap").textContent=np.cap;
+      $("#dPhoto").src=np.src; $("#dPhoto").style.objectPosition=np.pos||"50% 20%"; $("#dCap").textContent=np.cap;
       document.querySelectorAll("[data-dthumb]").forEach(function(x){ x.classList.toggle("on", x===b); });
     });
   });
