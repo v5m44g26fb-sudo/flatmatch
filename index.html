@@ -773,7 +773,38 @@ input[type=range]{ cursor:pointer; }
 .ln-input .field{ flex:1; background:#f0f0f3; border-radius:18px; padding:9px 13px; font-size:14px; color:#8e8e93; }
 .ln-input .send{ color:#06c755; font-size:19px; padding:2px 4px; }
 
-@media (min-height:741px) and (max-height:900px){ .home-inner{ padding-top:10px; } .p-widget{ padding:10px 12px; margin-bottom:10px; } .p-icon .ic{ width:52px; height:52px; border-radius:13px; } .p-grid{ gap:11px 10px; } .p-dock{ padding:9px 12px; } .p-badge{ right:calc(50% - 33px); } }
+/* ---- v21 realism pass 2: status-bar contrast on dark/weather minis
+   (the dark .p-status was near-black on the black Clock head), keypad
+   subletters, sticky in-app bars (Photos tabs / Safari address pill),
+   world-clock rows and the weather hourly strip. */
+[data-th="dark"] .p-status{ color:#fff; text-shadow:none; }
+[data-th="dark"] .p-status .p-batt .box{ border-color:rgba(255,255,255,.55); }
+[data-th="dark"] .p-status .p-batt .fill{ background:#fff; }
+[data-th="weather"] .p-status{ color:#fff; }
+[data-th="weather"] .p-status .p-batt .box{ border-color:rgba(255,255,255,.65); }
+[data-th="weather"] .p-status .p-batt .fill{ background:#fff; }
+.m-keypad button{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; line-height:1; }
+.m-keypad .kn{ font-size:23px; font-weight:600; }
+.m-keypad .kl{ font-size:8px; letter-spacing:.16em; color:#8e8e93; font-weight:700; height:10px; margin-top:2px; }
+.m-stickybar{ position:sticky; bottom:0; display:flex; background:rgba(249,249,251,.94); backdrop-filter:blur(14px); border-top:1px solid #e5e5ea; padding:7px 6px calc(7px + env(safe-area-inset-bottom)); z-index:3; }
+.m-stickybar span{ flex:1; text-align:center; font-size:10px; font-weight:700; color:#8e8e93; display:flex; flex-direction:column; align-items:center; gap:2px; }
+.m-stickybar span .ti{ font-size:18px; }
+.m-stickybar span.on{ color:#007aff; }
+.m-addrbar{ position:sticky; bottom:0; padding:8px 12px calc(8px + env(safe-area-inset-bottom)); background:rgba(249,249,251,.94); backdrop-filter:blur(14px); z-index:3; }
+.m-addrbar .pill{ background:#e9e9ee; border-radius:11px; text-align:center; font-size:13.5px; color:#1c1c1e; padding:8px; font-weight:500; }
+.m-hours{ display:flex; gap:0; overflow-x:auto; scrollbar-width:none; }
+.m-hours::-webkit-scrollbar{ display:none }
+.m-hours .hh{ flex:none; width:52px; text-align:center; padding:7px 0 3px; }
+.m-hours .hh b{ display:block; font-size:15px; margin:5px 0 2px; }
+.m-hours .hh span{ font-size:11.5px; color:rgba(255,255,255,.85); font-weight:600; }
+.m-hours .hh .ic{ font-size:17px; }
+.m-searchpill{ margin:0 14px 10px; background:#e9e9ee; border-radius:10px; color:#8e8e93; font-size:13.5px; padding:8px 11px; display:flex; gap:6px; align-items:center; }
+.wc-row{ display:flex; align-items:center; gap:11px; background:#1c1c1e; padding:11px 13px; width:100%; text-align:left; border-bottom:1px solid #2c2c2e; }
+.wc-row .ct{ flex:1; min-width:0; }
+.wc-row .ct b{ font-size:16px; color:#fff; display:block; font-weight:600; }
+.wc-row .ct span{ font-size:11.5px; color:#98989f; }
+.wc-row .tm{ font-size:29px; font-weight:300; color:#fff; font-variant-numeric:tabular-nums; }
+@media (min-height:741px) and (max-height:900px){ .home-inner{ padding-top:10px; } .p-widget{ padding:10px 12px; margin-bottom:10px; } .p-icon .ic{ width:52px; height:52px; border-radius:13px; } .p-grid{ gap:11px 10px; } .p-dock{ padding:11px 12px; } .p-badge{ right:calc(50% - 33px); } }
 @media (max-height:740px){ .p-grid{ gap:12px 10px; } .p-icon .ic{ width:50px; height:50px; border-radius:13px; } .p-widget{ padding:10px 12px; margin-bottom:10px; } .p-dock{ padding:8px 12px; border-radius:22px; } .p-badge{ right:calc(50% - 32px); } .lock-pad{ margin-top:30px; } }
 @media (max-height:640px){ .p-grid{ gap:9px 8px; } .p-icon{ gap:2px; } .p-icon .ic{ width:44px; height:44px; border-radius:12px; } .p-widget{ padding:8px 10px; } .p-widget .w-main{ font-size:13.5px; } .p-widget .w-row{ margin-top:4px; } .p-widget .w-meter{ margin-top:5px; } .p-pages{ padding:5px 0 5px; } .p-badge{ right:calc(50% - 29px); } }
 </style>
@@ -1044,7 +1075,7 @@ input[type=range]{ cursor:pointer; }
 <div class="p-layer" id="miniApp">
   <div class="mini-head">
     <div class="p-status dark"><span data-clock>--:--</span><span class="p-sicons"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".4"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4a10 10 0 0 1 13 0"/><path d="M4 6.8a6.4 6.4 0 0 1 8 0"/><circle cx="8" cy="9.9" r="1.2" fill="currentColor" stroke="none"/></svg><span class="p-batt">72<span class="box"><span class="fill"></span></span></span></span></div>
-    <div class="mini-bar"><button class="back" id="miniBack">‹ ホーム</button><span class="t" id="miniTitle">アプリ</span><span class="s" id="miniSub"></span></div>
+    <div class="mini-bar"><button class="back" id="miniBack" aria-label="ホームへ戻る" style="font-size:23px;font-weight:400;padding:2px 10px 4px 0">‹</button><span class="t" id="miniTitle">アプリ</span><span class="s" id="miniSub"></span></div>
   </div>
   <div class="mini-body" id="miniBody"></div>
 </div>
@@ -3616,7 +3647,8 @@ function renderMini(key){
   if(key==="photos"){
     html='<div class="m-photo-grid">'+ PEOPLE.map(function(p){ return p.photos.map(function(ph,i){ return '<button data-ph="'+p.id+":"+i+'"><img loading="lazy" src="'+ph.src+'" alt="'+esc(p.name)+'の写真"></button>'; }).join(""); }).join("") +'</div>'
       +'<div class="sec-title" style="margin-top:16px;">エピソードの場面</div><div class="m-photo-grid">'
-      + sceneSrcs().map(function(sc,i){ return '<button data-sc="'+i+'"><img loading="lazy" src="'+sc.src+'" alt="エピソードの場面写真"></button>'; }).join("") +'</div>';
+      + sceneSrcs().map(function(sc,i){ return '<button data-sc="'+i+'"><img loading="lazy" src="'+sc.src+'" alt="エピソードの場面写真"></button>'; }).join("") +'</div>'
+      +'<div class="m-stickybar"><span class="on"><span class="ti">🖼</span>ライブラリ</span><span><span class="ti">♡</span>For You</span><span><span class="ti">🗂</span>アルバム</span><span><span class="ti">🔍</span>検索</span></div>';
     body.innerHTML=html;
     body.querySelectorAll("[data-ph]").forEach(function(b){ b.addEventListener("click", function(){ var pr=this.getAttribute("data-ph").split(":"); closeMini(); state.photoIdx[pr[0]]=parseInt(pr[1],10); openViewer(pr[0]); }); });
     body.querySelectorAll("[data-sc]").forEach(function(b){ b.addEventListener("click", function(){ var sc=sceneSrcs()[parseInt(this.getAttribute("data-sc"),10)]; miniSceneView(sc); }); });
@@ -3642,12 +3674,14 @@ function renderMini(key){
       +'<div class="sec-title">世界時計</div>'
       +'<button class="m-row"><span style="flex:1"><b>大阪</b><span>今日</span></span><b style="font-size:21px" data-clock>--:--</b></button>'
       +'<button class="m-row"><span style="flex:1"><b>ソウル</b><span>今日 ・ 時差なし</span></span><b style="font-size:21px">'+tz("Asia/Seoul")+'</b></button>'
-      +'<button class="m-row"><span style="flex:1"><b>ニューヨーク</b><span>時差あり</span></span><b style="font-size:21px">'+tz("America/New_York")+'</b></button>';
+      +'<button class="m-row"><span style="flex:1"><b>ニューヨーク</b><span>昨日 ・ 日本より-14時間</span></span><b style="font-size:21px">'+tz("America/New_York")+'</b></button>'
+      +'<div class="m-stickybar" style="background:rgba(16,16,18,.96);border-top-color:#2c2c2e;margin-top:14px"><span class="on"><span class="ti">🌐</span>世界時計</span><span><span class="ti">⏰</span>アラーム</span><span><span class="ti">⏱</span>ストップウォッチ</span><span><span class="ti">⏲</span>タイマー</span></div>';
     body.innerHTML=html; tickClock();
   }
   else if(key==="memo"){ miniMemoList(); }
   else if(key==="weather"){
     html='<div class="m-card" style="text-align:center;padding:20px 14px"><div style="font-size:14px;font-weight:700">大阪市</div><div style="font-size:56px;font-weight:800;line-height:1.1">18°</div><div style="color:rgba(255,255,255,.88);font-size:12.5px;font-weight:600">晴れ ・ 最高 21° / 最低 12°</div></div>'
+      +'<div class="m-card" style="padding:10px 4px 8px"><h4 style="padding:0 10px">時間ごとの予報</h4><div class="m-hours">'+[["現在","☀️","18°"],["15時","☀️","20°"],["16時","☀️","21°"],["17時","🌤","20°"],["18時","🌆","18°"],["19時","🌙","16°"],["20時","🌙","15°"],["21時","🌙","14°"]].map(function(h){ return '<div class="hh"><span>'+h[0]+'</span><div class="ic">'+h[1]+'</div><b>'+h[2]+'</b></div>'; }).join("")+'</div></div>'
       +'<div class="m-card"><h4>このあと</h4><p>夕方まで晴れ。夜は少し冷えるから、上着があると安心。週末もおおむね晴れで、お出かけ日和が続きそう。</p></div>'
       +'<div class="sec-title">週間</div>'
       +[["今日","晴れ","21° / 12°"],["明日","晴れのちくもり","20° / 12°"],["明後日","くもり","19° / 11°"],["3日後","雨のち晴れ","18° / 10°"]].map(function(r){ return '<button class="m-row"><span style="flex:1"><b>'+r[0]+'</b><span>'+r[1]+'</span></span><b style="font-size:13.5px">'+r[2]+'</b></button>'; }).join("");
@@ -3655,6 +3689,10 @@ function renderMini(key){
   }
   else if(key==="settings"){
     html='<div class="m-group"><button class="m-row"><img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'76\' height=\'76\'%3E%3Crect width=\'76\' height=\'76\' fill=\'%23FFB08A\'/%3E%3Ctext x=\'38\' y=\'50\' font-size=\'32\' text-anchor=\'middle\' fill=\'white\' font-family=\'sans-serif\' font-weight=\'bold\'%3E%E3%81%AA%3C/text%3E%3C/svg%3E" style="width:52px;height:52px;border-radius:50%" alt="なお"><span style="flex:1"><b style="font-size:16.5px">なお</b><span>Appleアカウント ・ この電話の持ち主</span></span><span class="chev">›</span></button></div>'
+      +'<div class="m-group"><div class="m-row"><span class="mr-ic" style="background:#ff9500"><b>✈</b></span><span style="flex:1"><b>機内モード</b></span><button class="m-toggle" data-tgl="air" aria-label="機内モードの切り替え"><i></i></button></div>'
+      +'<button class="m-row"><span class="mr-ic" style="background:#007aff"><b>≋</b></span><span style="flex:1"><b>Wi-Fi</b><span>osaka-home-5g</span></span><span class="chev">›</span></button>'
+      +'<button class="m-row"><span class="mr-ic" style="background:#007aff"><b>ᛒ</b></span><span style="flex:1"><b>Bluetooth</b><span>オン</span></span><span class="chev">›</span></button>'
+      +'<button class="m-row"><span class="mr-ic" style="background:#34c759"><b>📶</b></span><span style="flex:1"><b>モバイル通信</b><span>楽天モバイル</span></span><span class="chev">›</span></button></div>'
       +'<div class="m-group">'+[["通知","マッチ・メッセージ・速報を受け取る",true],["サウンド","着信音とタップ音",false],["バイブレーション","通知のときに震える",true]].map(function(r,i){ return '<div class="m-row"><span style="flex:1"><b>'+r[0]+'</b><span>'+r[1]+'</span></span><button class="m-toggle'+(r[2]?" on":"")+'" data-tgl="'+i+'" aria-label="'+r[0]+'の切り替え"><i></i></button></div>'; }).join("")+'</div>'
       +'<div class="m-group"><button class="m-row"><span style="flex:1"><b>壁紙</b><span>夕景 ・ ポートレート</span></span><span class="chev">›</span></button>'
       +'<button class="m-row"><span style="flex:1"><b>バッテリー</b><span>72% ・ 省電力モード オフ</span></span><span class="chev">›</span></button>'
@@ -3663,14 +3701,15 @@ function renderMini(key){
     body.querySelectorAll("[data-tgl]").forEach(function(b){ b.addEventListener("click", function(){ this.classList.toggle("on"); }); });
   }
   else if(key==="maps"){
-    html='<div class="m-card m-mapcard"><svg viewBox="0 0 360 240" style="width:100%;display:block;border-radius:10px"><rect width="360" height="240" fill="#e9f4dc"/><path d="M0 168 C70 150 120 178 190 158 C260 138 310 160 360 146 L360 240 L0 240 Z" fill="#bfe0f2"/><path d="M40 0 L70 240 M130 0 L140 240 M225 0 L215 240 M305 0 L320 240" stroke="#fff" stroke-width="13"/><path d="M0 52 L360 40 M0 104 L360 96" stroke="#fff" stroke-width="10"/><path d="M0 52 L360 40" stroke="#ffd60a" stroke-width="3" stroke-dasharray="10 8"/><g font-size="12.5" font-weight="700" fill="#3a3a3c"><text x="52" y="44">梅田</text><text x="150" y="96">心斎橋</text><text x="238" y="130">難波</text><text x="86" y="196" fill="#2f7fc4">淀川</text></g><g fill="#8e8e93"><circle cx="66" cy="50" r="4"/><circle cx="168" cy="102" r="4"/><circle cx="252" cy="136" r="4"/></g><circle cx="180" cy="76" r="16" fill="rgba(0,122,255,.18)"/><circle cx="180" cy="76" r="6.5" fill="#007aff" stroke="#fff" stroke-width="2.5"/></svg><p style="margin-top:9px">現在地： <b>大阪市内</b> ・ flatmatch の表示範囲（半径10km）と連動中</p></div>'
+    html='<div class="m-searchpill"><span>🔍</span><span style="flex:1">場所や住所を検索</span><span>🎙</span></div>'
+      +'<div class="m-card m-mapcard"><svg viewBox="0 0 360 240" style="width:100%;display:block;border-radius:10px"><rect width="360" height="240" fill="#e9f4dc"/><path d="M0 168 C70 150 120 178 190 158 C260 138 310 160 360 146 L360 240 L0 240 Z" fill="#bfe0f2"/><path d="M40 0 L70 240 M130 0 L140 240 M225 0 L215 240 M305 0 L320 240" stroke="#fff" stroke-width="13"/><path d="M0 52 L360 40 M0 104 L360 96" stroke="#fff" stroke-width="10"/><path d="M0 52 L360 40" stroke="#ffd60a" stroke-width="3" stroke-dasharray="10 8"/><g font-size="12.5" font-weight="700" fill="#3a3a3c"><text x="52" y="44">梅田</text><text x="150" y="96">心斎橋</text><text x="238" y="130">難波</text><text x="86" y="196" fill="#2f7fc4">淀川</text></g><g fill="#8e8e93"><circle cx="66" cy="50" r="4"/><circle cx="168" cy="102" r="4"/><circle cx="252" cy="136" r="4"/></g><circle cx="180" cy="76" r="16" fill="rgba(0,122,255,.18)"/><circle cx="180" cy="76" r="6.5" fill="#007aff" stroke="#fff" stroke-width="2.5"/></svg><p style="margin-top:9px">現在地： <b>大阪市内</b> ・ flatmatch の表示範囲（半径10km）と連動中</p></div>'
       +'<button class="m-row"><span style="flex:1"><b>梅田</b><span>ここから約 2.1km</span></span><span class="chev">›</span></button>'
       +'<button class="m-row"><span style="flex:1"><b>難波</b><span>ここから約 3.4km</span></span><span class="chev">›</span></button>';
     body.innerHTML=html;
   }
   else if(key==="phone"){
     html='<div class="m-num" id="dialNum">&nbsp;</div>'
-      +'<div class="m-keypad">'+ ["1","2","3","4","5","6","7","8","9","*","0","#"].map(function(n){ return '<button data-dial="'+n+'">'+n+'</button>'; }).join("") +'</div>'
+      +'<div class="m-keypad">'+ ["1","2","3","4","5","6","7","8","9","*","0","#"].map(function(n){ var sub={ "2":"ABC","3":"DEF","4":"GHI","5":"JKL","6":"MNO","7":"PQRS","8":"TUV","9":"WXYZ","0":"+" }[n]||""; return '<button data-dial="'+n+'"><span class="kn">'+n+'</span><span class="kl">'+sub+'</span></button>'; }).join("") +'</div>'
       +'<div style="display:flex;justify-content:center;gap:14px;align-items:center;margin-top:10px"><button id="dialCall" style="width:60px;height:60px;border-radius:50%;background:#34c759;display:grid;place-items:center"><svg width="27" height="27" viewBox="0 0 24 24" fill="#fff"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button><button id="dialDel" style="font-size:13px;font-weight:700;color:#007aff;padding:10px">消す</button></div>'
       +'<p id="dialStat" style="text-align:center;font-size:12.5px;color:#8e8e93;min-height:19px;margin:10px 0 0">番号を押してみて（ダミーの発信画面）</p>';
     body.innerHTML=html;
@@ -3687,7 +3726,8 @@ function renderMini(key){
       +[["news","ニュース"],["weather","天気"],["maps","マップ"],["photos","写真"]].map(function(f){ return '<button data-sf="'+f[0]+'" style="background:#fff;border-radius:14px;padding:11px 4px 8px;box-shadow:0 1px 3px rgba(0,0,0,.05)"><span data-ic="'+f[0]+'" style="display:flex;justify-content:center"></span><span style="font-size:11px;font-weight:700;display:block;margin-top:6px">'+f[1]+'</span></button>'; }).join("")
       +'</div><div class="sec-title">リーディングリスト</div>'
       +'<button class="m-row"><span style="flex:1"><b>大阪・御堂筋のイルミネーション点灯</b><span>週末は混雑予想 ・ 地域ニュース</span></span><span class="chev">›</span></button>'
-      +'<button class="m-row"><span style="flex:1"><b>人気パン屋の新作まとめ</b><span>大阪のベーカリー特集</span></span><span class="chev">›</span></button>';
+      +'<button class="m-row"><span style="flex:1"><b>人気パン屋の新作まとめ</b><span>大阪のベーカリー特集</span></span><span class="chev">›</span></button>'
+      +'<div class="m-addrbar"><div class="pill">🔒 osaka-guide.example</div></div>';
     body.innerHTML=html;
     body.querySelectorAll("[data-ic]").forEach(function(el){ el.appendChild(cloneIcon(el.getAttribute("data-ic"),36)); });
     body.querySelectorAll("[data-sf]").forEach(function(b){ b.addEventListener("click", function(){ renderMini(this.getAttribute("data-sf")); $("#miniTitle").textContent=MINI_TITLES[this.getAttribute("data-sf")]; phone.mini=this.getAttribute("data-sf"); }); });
