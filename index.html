@@ -76,7 +76,7 @@ img{ -webkit-user-drag:none; }
 .stamp.nope{ right:14px; color:#FF4458; border-color:#FF4458; transform:rotate(10deg); background:rgba(0,0,0,.18);}
 .super-tag{ position:absolute; top:44px; left:50%; transform:translateX(-50%); z-index:7; background:var(--blue); color:#fff; font-weight:900; font-size:12px; padding:5px 12px; border-radius:999px; display:none;}
 .pcard .info{ flex:none; overflow:hidden; padding:12px 16px 14px; display:flex; flex-direction:column; }
-.tweet{ display:flex; gap:8px; align-items:flex-start; background:var(--accent-soft); border-radius:14px; padding:10px 12px; font-size:13.5px; line-height:1.6; font-weight:500;}
+.tweet{ display:flex; gap:8px; align-items:flex-start; background:var(--accent-soft); border:1px solid rgba(255,68,88,.13); border-radius:14px; padding:10px 12px; font-size:13.5px; line-height:1.6; font-weight:500;}
 .tweet .q{ color:var(--accent); font-weight:900; flex:none;}
 .pcard .tweet .one-txt{ display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
 .jobline{ margin-top:10px; font-size:13px; color:var(--ink2); font-weight:500; display:flex; flex-wrap:wrap; gap:4px 10px; }
@@ -109,12 +109,12 @@ img{ -webkit-user-drag:none; }
 .btn-primary{ background:var(--accent); color:#fff; font-weight:800; padding:13px 22px; border-radius:999px; font-size:15px; min-height:48px; box-shadow:0 10px 22px rgba(255,68,88,.32); transition:transform .15s ease-out;}
 .btn-primary:active{ transform:scale(.96);}
 .btn-ghost:active{ transform:scale(.96);}
-.btn-ghost{ transition:transform .12s ease;}
+.btn-ghost{ transition:transform .15s ease-out;}
 .btn-ghost{ background:var(--surface); border:1.5px solid var(--line); font-weight:800; padding:12px 18px; border-radius:999px; font-size:14px; min-height:48px; width:100%;}
 
 /* action buttons */
 .actions{ display:flex; justify-content:center; align-items:center; gap:12px; padding:12px 0 4px; }
-.act{ border-radius:50%; display:grid; place-items:center; background:var(--surface); box-shadow:0 6px 16px rgba(90,30,40,.13); border:1px solid var(--line); transition:transform .15s; position:relative;}
+.act{ border-radius:50%; display:grid; place-items:center; background:var(--surface); box-shadow:0 6px 16px rgba(90,30,40,.13); border:1px solid var(--line); transition:transform .15s ease-out; position:relative;}
 .act:active{ transform:scale(.96);}
 .act.rewind{ width:46px;height:46px; color:#FFB020;}
 .act.nope{ width:58px;height:58px; color:var(--accent);}
@@ -155,7 +155,7 @@ img{ -webkit-user-drag:none; }
 .chat-row .unread{ background:var(--accent); color:#fff; font-size:11px; font-weight:800; min-width:20px;height:20px;border-radius:999px; display:grid; place-items:center; padding:0 6px; flex:none;}
 .heart-meter{ display:flex; align-items:center; gap:5px; margin-top:3px;}
 .heart-meter .track{ flex:1; max-width:100px; height:5px; border-radius:99px; background:var(--line); overflow:hidden;}
-.heart-meter .fill{ height:100%; background:var(--accent); border-radius:99px; transition:width .5s; display:block;}
+.heart-meter .fill{ height:100%; background:var(--accent); border-radius:99px; transition:width .5s ease-out; display:block;}
 .heart-meter span{ font-size:10px; color:var(--accent); font-weight:800;}
 
 /* my page */
@@ -190,7 +190,7 @@ img{ -webkit-user-drag:none; }
 .msg-wrap{ display:flex; flex-direction:column; max-width:80%; margin-bottom:7px;}
 .msg-wrap.me{ align-self:flex-end; align-items:flex-end;}
 .msg-wrap.them{ align-self:flex-start; align-items:flex-start;}
-.msg{ padding:9px 13px; border-radius:18px; font-size:14.5px; line-height:1.55; white-space:pre-wrap; word-break:break-word; animation:pop .2s ease; box-shadow:0 1px 2px rgba(0,0,0,.05);}
+.msg{ padding:9px 13px; border-radius:18px; font-size:14.5px; line-height:1.55; white-space:pre-wrap; word-break:break-word; animation:pop .15s ease-out; box-shadow:0 1px 2px rgba(0,0,0,.05);}
 .msg.them{ background:var(--bubble-them); border-bottom-left-radius:5px;}
 .msg.me{ background:var(--bubble-me); color:#fff; border-bottom-right-radius:5px;}
 .msg-meta{ font-size:10px; color:var(--ink3); margin-top:2px; display:flex; gap:4px; align-items:center;}
@@ -204,7 +204,7 @@ img{ -webkit-user-drag:none; }
 @keyframes blink{ 0%,100%{opacity:.25; transform:translateY(0)} 50%{opacity:1; transform:translateY(-3px)} }
 .quick{ display:flex; flex-direction:column; gap:7px; padding:8px 12px calc(10px + env(safe-area-inset-bottom)); background:var(--bg); border-top:1px solid var(--line); }
 .choice-label{ margin:0; font-size:11px; color:var(--ink3); font-weight:700; }
-.choice-btn{ text-align:left; background:var(--surface); border:1.5px solid var(--line); color:var(--ink); font-weight:600; font-size:13.5px; padding:11px 14px; border-radius:14px; min-height:44px; transition:transform .12s ease, border-color .12s ease; }
+.choice-btn{ text-align:left; background:var(--surface); border:1.5px solid var(--line); color:var(--ink); font-weight:600; font-size:13.5px; padding:11px 14px; border-radius:14px; min-height:44px; transition:transform .15s ease-out, border-color .15s ease-out; }
 .choice-btn:active{ transform:scale(.96); border-color:var(--accent); }
 .choice-wait{ margin:0; font-size:12px; color:var(--ink3); padding:10px 2px; }
 
@@ -223,8 +223,8 @@ img{ -webkit-user-drag:none; }
 .btn-keep{ background:rgba(255,255,255,.14); color:#fff; border:1.5px solid rgba(255,255,255,.5); font-weight:800; padding:13px; border-radius:999px; min-height:48px; width:100%;}
 
 .lock-notif .lkn-head,.lock-notif .lkn-title,.lock-notif .lkn-body{display:block}
-.toast{ position:fixed; left:50%; bottom:92px; transform:translateX(-50%) translateY(16px); background:#1F1518; color:#fff; padding:10px 17px; border-radius:999px; font-size:13px; font-weight:700; opacity:0; pointer-events:none; transition:.28s; z-index:95; max-width:88vw; text-align:center; box-shadow:0 10px 24px rgba(0,0,0,.25);}
-.toast.show{ opacity:1; transform:translateX(-50%) translateY(0);}
+.toast{ position:fixed; left:50%; bottom:92px; transform:translateX(-50%) translateY(16px); background:#1F1518; color:#fff; padding:10px 17px; border-radius:999px; font-size:13px; font-weight:700; opacity:0; pointer-events:none; transition:opacity .18s ease-out, transform .18s ease-out; z-index:95; max-width:88vw; text-align:center; box-shadow:0 10px 24px rgba(0,0,0,.25);}
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(0); transition-duration:.25s; }
 @media (prefers-color-scheme: dark){ .toast{ background:#FFF3EF; color:#1F1518; } }
 /* ===== evolution: depth / sheets / viewer / tabs ===== */
 .icon-btn .cnt{ position:absolute; top:-3px; right:-3px; background:var(--ink); color:var(--bg); font-size:9.5px; font-weight:800; border-radius:99px; padding:1px 6px; border:2px solid var(--bg);}
@@ -253,10 +253,10 @@ img{ -webkit-user-drag:none; }
 .foot-row .mid{ flex:1; min-width:0; }
 .foot-row b{ font-size:14px; }
 .foot-row p{ margin:1px 0 0; font-size:12px; color:var(--ink2); }
-.sheet-bg{ position:fixed; inset:0; background:rgba(15,5,8,.55); z-index:60; opacity:0; visibility:hidden; transition:opacity .3s ease, visibility 0s linear .3s; }
-.sheet-bg.open{ opacity:1; visibility:visible; transition:opacity .3s ease; }
-.sheet{ position:fixed; left:50%; transform:translate(-50%,106%); bottom:0; width:100%; max-width:440px; max-height:88dvh; background:var(--surface); z-index:61; border-radius:22px 22px 0 0; transition:transform .34s cubic-bezier(.32,.9,.35,1); display:flex; flex-direction:column; overflow:hidden; }
-.sheet.open{ transform:translate(-50%,0); }
+.sheet-bg{ position:fixed; inset:0; background:rgba(15,5,8,.55); z-index:60; opacity:0; visibility:hidden; transition:opacity .22s ease-out, visibility 0s linear .22s; }
+.sheet-bg.open{ opacity:1; visibility:visible; transition:opacity .3s ease-out; }
+.sheet{ position:fixed; left:50%; transform:translate(-50%,106%); bottom:0; width:100%; max-width:440px; max-height:88dvh; background:var(--surface); z-index:61; border-radius:22px 22px 0 0; transition:transform .26s ease-out; display:flex; flex-direction:column; overflow:hidden; }
+.sheet.open{ transform:translate(-50%,0); transition:transform .34s cubic-bezier(.32,.9,.35,1); }
 .sheet .grab{ width:42px; height:5px; border-radius:99px; background:var(--line); margin:9px auto 2px; flex:none; }
 .sheet-body{ overflow-y:auto; padding:6px 18px 20px; }
 .sheet-photo{ width:100%; height:300px; object-fit:cover; object-position:50% 20%; border-radius:16px; }
@@ -267,8 +267,8 @@ img{ -webkit-user-drag:none; }
 .f-row label{ font-size:13.5px; font-weight:800; display:flex; justify-content:space-between; }
 .f-row label span{ color:var(--accent); }
 .f-row input[type=range]{ width:100%; accent-color:var(--accent); margin-top:8px; min-height:30px; }
-.toggle{ width:50px; height:30px; border-radius:99px; background:var(--line); position:relative; flex:none; }
-.toggle i{ position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background:#fff; transition:.2s; box-shadow:0 1px 4px rgba(0,0,0,.2); }
+.toggle{ width:50px; height:30px; border-radius:99px; background:var(--line); position:relative; flex:none; transition:background-color .2s ease-out; }
+.toggle i{ position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background:#fff; transition:left .2s ease-out; box-shadow:0 1px 4px rgba(0,0,0,.2); }
 .toggle.on{ background:var(--accent); }
 .toggle.on i{ left:23px; }
 .savecode{ width:100%; border:1.5px solid var(--line); border-radius:12px; background:var(--surface2); color:var(--ink); font-size:11.5px; padding:10px; min-height:84px; font-family:ui-monospace,monospace; word-break:break-all; resize:vertical; }
@@ -283,7 +283,7 @@ img{ -webkit-user-drag:none; }
 @keyframes imgIn{ from{ opacity:.15; } to{ opacity:1; } }
 .viewer .v-cap{ color:#fff; font-size:13px; padding:12px 16px calc(16px + env(safe-area-inset-bottom)); line-height:1.65; }
 /* episode cards inside chat + episode overlay */
-.ep-card{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; margin:10px 0 2px; background:linear-gradient(120deg, var(--accent-soft), var(--surface2)); border:1.5px solid var(--accent); border-radius:16px; padding:12px 14px; min-height:52px; transition:transform .12s ease; }
+.ep-card{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; margin:10px 0 2px; background:linear-gradient(120deg, var(--accent-soft), var(--surface2)); border:1.5px solid var(--accent); border-radius:16px; padding:12px 14px; min-height:52px; transition:transform .15s ease-out; }
 .ep-card:active{ transform:scale(.96); }
 .ep-card .ep-ic{ font-size:20px; flex:none; }
 .ep-card b{ font-size:13.5px; display:block; }
@@ -338,12 +338,12 @@ img{ -webkit-user-drag:none; }
    fadeup stagger, X search bar + verified badges, IG story ring and
    action row, news hero card + thumbnail rows. Parts and texture
    only — no story, setting or text was carried over. ---- */
-@keyframes fadeUp{ from{ opacity:0; transform:translateY(9px);} to{opacity:1; transform:none;} }
+@keyframes fadeUp{ from{ opacity:0; transform:translateY(12px); filter:blur(4px);} to{opacity:1; transform:none; filter:blur(0);} }
 .buzz.open{ animation:viewIn .26s ease; }
-.bz-body > *{ animation:fadeUp .38s ease both; }
-.bz-body > *:nth-child(2){ animation-delay:.05s; } .bz-body > *:nth-child(3){ animation-delay:.1s; }
-.bz-body > *:nth-child(4){ animation-delay:.15s; } .bz-body > *:nth-child(5){ animation-delay:.2s; }
-.bz-body > *:nth-child(6){ animation-delay:.25s; } .bz-body > *:nth-child(n+7){ animation-delay:.3s; }
+.bz-body > *{ animation:fadeUp .3s ease-out both; }
+.bz-body > *:nth-child(2){ animation-delay:.1s; } .bz-body > *:nth-child(3){ animation-delay:.2s; }
+.bz-body > *:nth-child(4){ animation-delay:.3s; } .bz-body > *:nth-child(5){ animation-delay:.4s; }
+.bz-body > *:nth-child(n+6){ animation-delay:.5s; }
 .x-search{ display:flex; gap:8px; align-items:center; }
 .x-search .xs-pill{ flex:1; background:#EFF3F4; border:1px solid #CFD9DE; border-radius:999px; padding:8px 14px; font-size:13.5px; color:#536471; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .x-search .xs-btn{ background:#1D9BF0; color:#fff; border-radius:999px; padding:8px 15px; font-weight:800; font-size:13px; flex:none; }
@@ -376,7 +376,7 @@ img{ -webkit-user-drag:none; }
 .ep-line{ align-self:flex-start; max-width:85%; background:#2C2128; border-radius:16px 16px 16px 4px; padding:10px 13px; font-size:14px; line-height:1.7; animation:viewIn .3s ease; }
 .ep-me{ align-self:flex-end; max-width:85%; background:var(--accent); color:#fff; border-radius:16px 16px 4px 16px; padding:10px 13px; font-size:14px; line-height:1.7; animation:viewIn .3s ease; }
 .episode .ep-foot{ padding:12px 16px calc(14px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:8px; }
-.ep-choice{ background:#2C2128; color:#FFF4F0; border:1.5px solid var(--accent); font-weight:700; font-size:14px; padding:13px 16px; border-radius:999px; min-height:48px; transition:transform .12s ease; }
+.ep-choice{ background:#2C2128; color:#FFF4F0; border:1.5px solid var(--accent); font-weight:700; font-size:14px; padding:13px 16px; border-radius:999px; min-height:48px; transition:transform .15s ease-out; }
 .ep-choice:active{ transform:scale(.96); }
 .confetti{ position:absolute; width:9px; height:14px; border-radius:2px; top:-16px; animation:fall linear forwards; z-index:5;}
 @keyframes fall{ to{ transform:translateY(320px) rotate(560deg); opacity:0; } }
@@ -419,7 +419,7 @@ body{ background:linear-gradient(180deg, #FBF7F4 0%, var(--bg) 220px); }
 .logo{ background:linear-gradient(92deg, var(--accent) 20%, var(--accent2)); -webkit-background-clip:text; background-clip:text; }
 .logo em{ -webkit-text-fill-color:var(--ink); }
 .topbar{ padding-top:calc(10px + env(safe-area-inset-top)); }
-.icon-btn{ transition:background .15s ease, transform .12s ease; }
+.icon-btn{ transition:background-color .15s ease-out, transform .15s ease-out; }
 .icon-btn:active{ transform:scale(.96); }
 .filter-row{ -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent); mask-image:linear-gradient(90deg,#000 88%,transparent); }
 .fchip{ transition:background-color .16s ease, color .16s ease, border-color .16s ease, transform .15s ease-out; box-shadow:0 1px 3px rgba(90,30,40,.05); }
@@ -430,9 +430,9 @@ body{ background:linear-gradient(180deg, #FBF7F4 0%, var(--bg) 220px); }
 .pcard.behind1{ box-shadow:0 10px 24px rgba(90,30,40,.10); }
 .photo-bars i{ height:3.5px; box-shadow:0 1px 3px rgba(0,0,0,.25); }
 .photo-count{ backdrop-filter:blur(6px); background:rgba(0,0,0,.48); }
-.expand-btn{ backdrop-filter:blur(6px); background:rgba(0,0,0,.42); transition:transform .12s ease; }
+.expand-btn{ backdrop-filter:blur(6px); background:rgba(0,0,0,.42); transition:transform .15s ease-out; }
 .expand-btn:active{ transform:scale(.96); }
-.tweet{ background:linear-gradient(120deg, var(--accent-soft), rgba(255,240,241,.55)); box-shadow:inset 0 0 0 1px rgba(255,68,88,.07); }
+.tweet{ background:linear-gradient(120deg, var(--accent-soft), rgba(255,240,241,.55)); }
 @media (prefers-color-scheme: dark){ .tweet{ background:linear-gradient(120deg, var(--accent-soft), rgba(51,32,39,.6)); } }
 .compat{ background:linear-gradient(120deg, var(--surface2), rgba(243,236,233,.6)); }
 .compat .bar i{ background:linear-gradient(90deg,var(--accent2),var(--accent)); box-shadow:0 1px 5px rgba(255,68,88,.4); }
@@ -445,14 +445,14 @@ body{ background:linear-gradient(180deg, #FBF7F4 0%, var(--bg) 220px); }
 .act .cnt{ box-shadow:0 2px 6px rgba(0,0,0,.25); }
 .btn-primary{ background:linear-gradient(140deg, var(--accent2), var(--accent) 65%); box-shadow:0 4px 10px rgba(255,68,88,.25), 0 12px 26px rgba(255,68,88,.32); }
 .bottomnav{ background:color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter:blur(14px); box-shadow:0 -6px 22px rgba(90,30,40,.07); border-top:1px solid color-mix(in srgb, var(--line) 75%, transparent); }
-.nav-btn{ transition:color .16s ease; margin:2px 3px; border-radius:999px; }
+.nav-btn{ transition:color .15s ease-out; margin:2px 3px; border-radius:999px; }
 .nav-btn.active{ background:var(--accent-soft); }
 .nav-btn.active svg{ transform:scale(1.1); }
-.nav-btn svg{ transition:transform .16s ease; }
+.nav-btn svg{ transition:transform .15s ease-out; }
 .list-head{ letter-spacing:.01em; }
 .sec-title{ position:relative; padding-left:11px; }
 .sec-title::before{ content:""; position:absolute; left:0; top:1px; bottom:1px; width:4px; border-radius:99px; background:linear-gradient(180deg,var(--accent2),var(--accent)); }
-.chat-row{ transition:background .14s ease; }
+.chat-row{ transition:background-color .15s ease-out; }
 .chat-row .unread{ box-shadow:0 3px 8px rgba(255,68,88,.4); }
 .match-circle img{ box-shadow:0 0 0 3px var(--surface), 0 6px 14px rgba(90,30,40,.16); }
 .my-head,.menu-list{ box-shadow:0 2px 5px rgba(90,30,40,.05), 0 12px 26px rgba(90,30,40,.07); }
@@ -460,7 +460,7 @@ body{ background:linear-gradient(180deg, #FBF7F4 0%, var(--bg) 220px); }
 .like-banner{ border-radius:18px; box-shadow:0 10px 22px rgba(255,122,89,.28); }
 .msg{ box-shadow:0 1px 3px rgba(90,30,40,.08); }
 .msg.me{ background:linear-gradient(140deg, var(--accent2), var(--bubble-me) 60%); box-shadow:0 2px 7px rgba(255,68,88,.22); }
-.msg.them{ box-shadow:0 1px 3px rgba(90,30,40,.08), inset 0 0 0 1px rgba(90,30,40,.04); }
+.msg.them{ box-shadow:0 1px 3px rgba(90,30,40,.08); border:1px solid rgba(90,30,40,.05); }
 .day-chip{ background:color-mix(in srgb, var(--ink) 13%, transparent); color:var(--ink2); backdrop-filter:blur(4px); }
 .choice-btn{ box-shadow:0 1px 3px rgba(90,30,40,.06), 0 6px 14px rgba(90,30,40,.06); }
 .choice-btn:active{ background:var(--accent-soft); }
@@ -527,8 +527,8 @@ input[type=range]{ cursor:pointer; }
 .lock-date{ text-align:center; font-size:17px; font-weight:600; text-shadow:0 2px 8px rgba(0,0,0,.5); }
 .lock-time{ text-align:center; font-size:88px; font-weight:800; letter-spacing:-1.5px; line-height:1.04; text-shadow:0 4px 24px rgba(0,0,0,.35); font-variant-numeric:tabular-nums; }
 .lock-notifs{ margin-top:26px; display:flex; flex-direction:column; gap:8px; }
-.lock-notif{ display:flex; gap:10px; background:rgba(28,28,32,.48); backdrop-filter:blur(20px) saturate(1.5); -webkit-backdrop-filter:blur(20px) saturate(1.5); border-radius:20px; padding:10px 12px; text-align:left; color:#fff; width:100%; border:none; box-shadow:0 6px 20px rgba(0,0,0,.18); animation:lockIn .5s ease both; }
-.lock-notif:nth-child(2){ animation-delay:.07s } .lock-notif:nth-child(3){ animation-delay:.14s }
+.lock-notif{ display:flex; gap:10px; background:rgba(28,28,32,.48); backdrop-filter:blur(20px) saturate(1.5); -webkit-backdrop-filter:blur(20px) saturate(1.5); border-radius:20px; padding:10px 12px; text-align:left; color:#fff; width:100%; border:none; box-shadow:0 6px 20px rgba(0,0,0,.18); animation:lockIn .4s ease-out both; }
+.lock-notifs>*:nth-child(2){ animation-delay:.1s } .lock-notifs>*:nth-child(3){ animation-delay:.2s }
 @keyframes lockIn{ from{ opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;} }
 .lock-notif .ln-ic{ width:36px; height:36px; border-radius:9px; flex:none; display:grid; place-items:center; overflow:hidden; }
 .lock-notif .lkn-head{ display:flex; justify-content:space-between; font-size:11px; color:rgba(255,255,255,.75); }
@@ -553,9 +553,9 @@ input[type=range]{ cursor:pointer; }
 .p-widget .w-row{ display:flex; gap:14px; margin-top:7px; font-size:11.5px; color:#d7dbe4; }
 .p-widget .w-row b{ color:#fff; font-size:13px; }
 .p-widget .w-meter{ height:6px; background:rgba(255,255,255,.22); border-radius:3px; margin-top:8px; overflow:hidden; }
-.p-widget .w-meter i{ display:block; height:100%; width:0%; background:linear-gradient(90deg,#ffd60a,#ff9500,#ff3b30); border-radius:3px; transition:width 1.2s ease; }
+.p-widget .w-meter i{ display:block; height:100%; width:0%; background:linear-gradient(90deg,#ffd60a,#ff9500,#ff3b30); border-radius:3px; transition:width 1.2s ease-out; }
 .p-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:17px 12px; }
-.p-icon{ display:flex; flex-direction:column; align-items:center; gap:4px; position:relative; padding:0; transition:transform .12s ease; }
+.p-icon{ display:flex; flex-direction:column; align-items:center; gap:4px; position:relative; padding:0; transition:transform .15s ease-out; }
 .p-icon:active{ transform:scale(.96); }
 .p-icon .ic{ width:58px; height:58px; border-radius:15.5px; display:flex; align-items:center; justify-content:center; color:#fff; box-shadow:0 4px 12px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.28); position:relative; overflow:hidden; }
 .p-icon .lb{ font-size:10.5px; color:#fff; text-shadow:0 1px 5px rgba(0,0,0,.55); font-weight:600; }
@@ -587,6 +587,7 @@ input[type=range]{ cursor:pointer; }
 /* ---- push banner ---- */
 #pushBanner{ position:fixed; top:58px; left:50%; transform:translate(-50%,-190%); width:min(calc(100% - 20px),420px); z-index:126; background:rgba(245,245,247,.92); backdrop-filter:blur(16px); border-radius:20px; padding:11px 13px; display:flex; gap:10px; box-shadow:0 10px 30px rgba(0,0,0,.35); transition:transform .55s cubic-bezier(.2,.9,.25,1); color:#111; text-align:left; border:1px solid rgba(255,255,255,.6); }
 #pushBanner.in{ transform:translate(-50%,0); }
+#pushBanner:not(.in){ transition-duration:.35s; }
 #pushBanner .p-ic{ width:34px; height:34px; border-radius:9px; flex:none; display:grid; place-items:center; color:#fff; overflow:hidden; }
 #pushBanner .p-head{ display:flex; justify-content:space-between; font-size:11px; color:#6e6e73; }
 #pushBanner .p-title{ font-size:13.5px; font-weight:800; margin-top:1px; }
@@ -630,13 +631,11 @@ input[type=range]{ cursor:pointer; }
 .m-keypad button{ height:58px; border-radius:50%; background:#fff; font-size:23px; font-weight:600; box-shadow:0 1px 3px rgba(0,0,0,.06); }
 .m-keypad button:active{ background:#e5e5ea; }
 .m-num{ text-align:center; font-size:29px; font-weight:600; min-height:40px; letter-spacing:.04em; font-variant-numeric:tabular-nums; }
-.m-toggle{ width:51px; height:31px; border-radius:99px; background:#e9e9ea; position:relative; flex:none; transition:background .2s; }
-.m-toggle i{ position:absolute; top:2px; left:2px; width:27px; height:27px; border-radius:50%; background:#fff; box-shadow:0 2px 5px rgba(0,0,0,.22); transition:left .2s; }
+.m-toggle{ width:51px; height:31px; border-radius:99px; background:#e9e9ea; position:relative; flex:none; transition:background-color .2s ease-out; }
+.m-toggle i{ position:absolute; top:2px; left:2px; width:27px; height:27px; border-radius:50%; background:#fff; box-shadow:0 2px 5px rgba(0,0,0,.22); transition:left .2s ease-out; }
 .m-toggle.on{ background:#34c759; } .m-toggle.on i{ left:22px; }
 .m-prog{ height:5px; background:#e5e5ea; border-radius:99px; overflow:hidden; margin-top:11px; }
-.m-prog i{ display:block; height:100%; width:0%; background:#fa2d48; border-radius:99px; }
-.m-prog.play i{ animation:mprog 30s linear forwards; }
-@keyframes mprog{ from{ width:0% } to{ width:100% } }
+.m-prog i{ display:block; height:100%; width:0%; background:#fa2d48; border-radius:99px; transition:width .25s linear; }
 .m-xpost{ display:flex; gap:10px; background:#fff; border-radius:16px; padding:12px 13px; margin-bottom:9px; box-shadow:0 1px 3px rgba(0,0,0,.05); }
 .m-ig-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:2.5px; margin-bottom:11px; }
 .m-ig-grid img{ width:100%; aspect-ratio:1; object-fit:cover; }
@@ -780,7 +779,7 @@ button.m-story{ background:none; font-family:inherit; cursor:pointer; }
 .ln-scroll::-webkit-scrollbar{ width:0 }
 .ln-day{ align-self:center; background:rgba(0,0,0,.22); color:#fff; font-size:11px; border-radius:11px; padding:3px 11px; }
 .ln-sys{ align-self:center; background:rgba(0,0,0,.16); color:#fff; font-size:11px; border-radius:11px; padding:3px 11px; text-align:center; max-width:88%; line-height:1.5; }
-.ln-msg{ display:flex; gap:7px; max-width:84%; animation:lnUp .3s ease; }
+.ln-msg{ display:flex; gap:7px; max-width:84%; animation:lnUp .2s ease-out; }
 @keyframes lnUp{ from{ opacity:0; transform:translateY(7px);} to{opacity:1; transform:none;} }
 .ln-msg.me{ align-self:flex-end; flex-direction:row-reverse; }
 .ln-msg img.ava{ width:34px; height:34px; border-radius:50%; object-fit:cover; object-position:50% 15%; flex:none; }
@@ -865,11 +864,77 @@ button.m-story{ background:none; font-family:inherit; cursor:pointer; }
 
 /* ===== polish pass: better-ui / better-motion values ===== */
 button{ -webkit-tap-highlight-color:transparent; }
-.cr-body,.sheet-body,.bz-body,.ep-body,.mini-body,.ln-body,.ln-scroll,.ln-choices,.ln-album{ overscroll-behavior:contain; }
+.cr-body,.sheet-body,.bz-body,.ep-body,.mini-body,.ln-body,.ln-scroll,.ln-choices,.ln-album,.filter-row,.match-scroll,.seg,.m-hours,.m-story-row{ overscroll-behavior:contain; }
 .ln-photo img,.m-photo-grid img,.m-ig-grid img,.ig-photo,.news-hero img,.ln-album img{ outline:1px solid oklch(0 0 0 / .1); outline-offset:-1px; }
+.newsrow img,.ln-row img.ava,.ln-msg img.ava{ outline:1px solid oklch(0 0 0 / .1); outline-offset:-1px; }
 .ep-img,.sv-stage img.main{ outline:1px solid oklch(1 0 0 / .12); outline-offset:-1px; }
+.viewer .v-stage img,.sv-head img{ outline:1px solid oklch(1 0 0 / .12); outline-offset:-1px; }
+.pcard .photo-area img.main-photo,.sheet-photo,.thumbs img,.my-head img,.foot-row img,.chat-row .ava,.cr-head img.ava,.liked-cell img{ outline:1px solid oklch(0 0 0 / .1); outline-offset:-1px; }
+@media (prefers-color-scheme: dark){
+  .pcard .photo-area img.main-photo,.sheet-photo,.thumbs img,.my-head img,.foot-row img,.chat-row .ava,.cr-head img.ava,.liked-cell img{ outline-color:oklch(1 0 0 / .1); }
+  .msg.them{ border-color:rgba(255,255,255,.08); }
+}
+/* ---- v23 polish: press feedback where rows/chips had none ---- */
+.seg button{ transition:background-color .15s ease-out, color .15s ease-out, border-color .15s ease-out, transform .15s ease-out; }
+.seg button:active{ transform:scale(.96); }
+.buzz .bz-tabs button{ transition:background-color .15s ease-out, color .15s ease-out, border-color .15s ease-out, transform .15s ease-out; }
+.buzz .bz-tabs button:active{ transform:scale(.96); }
+.xp-follow{ transition:transform .15s ease-out; }
+.xp-follow:active{ transform:scale(.96); }
+.ln-plus button{ transition:transform .15s ease-out; }
+.ln-plus button:active{ transform:scale(.96); }
+.thumbs button{ transition:transform .15s ease-out, border-color .15s ease-out; }
+.thumbs button:active{ transform:scale(.96); }
+button.m-story,.match-circle{ transition:transform .15s ease-out; }
+button.m-story:active,.match-circle:active{ transform:scale(.96); }
+.locbar .chev{ transition:transform .15s ease-out; }
+.locbar .chev:active{ transform:scale(.96); }
+.m-row{ transition:background-color .15s ease-out; }
+.m-row:active{ background:#f2f2f7; }
+[data-th="dark"] .m-row:active{ background:#2c2c2e; }
+[data-th="weather"] .m-row:active{ background:rgba(255,255,255,.26); }
+.wc-row{ transition:background-color .15s ease-out; }
+.wc-row:active{ background:#2c2c2e; }
 .sv-stage img.main.sv-in{ animation:svFadeIn .3s ease-out; }
 @keyframes svFadeIn{ from{ opacity:.3 } }
+/* ===== v23: lock notification stacks / photos viewer / calendar event
+   dots / weather day detail / music play-pause cross-fade ===== */
+.lock-stack{ position:relative; padding-bottom:13px; animation:lockIn .4s ease-out both; }
+.lock-stack-behind{ position:absolute; left:7px; right:7px; top:0; height:calc(100% - 13px); background:rgba(28,28,32,.48); border-radius:20px; }
+.lock-stack-behind.b1{ transform:translateY(7px) scale(.965); opacity:.75; }
+.lock-stack-behind.b2{ transform:translateY(13px) scale(.93); opacity:.5; }
+.lock-stack .lock-notif{ position:relative; z-index:2; }
+.lock-fold{ display:block; margin:1px auto 0; color:rgba(255,255,255,.88); font-size:11.5px; font-weight:700; padding:5px 14px; text-shadow:0 1px 4px rgba(0,0,0,.45); }
+.m-photo-grid button{ position:relative; }
+.phv-badge{ position:absolute; right:5px; bottom:5px; color:#ff4458; font-size:13px; line-height:1; text-shadow:0 1px 4px rgba(0,0,0,.5); z-index:2; }
+.phv{ background:#000; color:#fff; display:flex; flex-direction:column; }
+.phv-bar{ display:flex; align-items:center; gap:10px; padding:10px 14px; flex:none; }
+.phv-bar .bk{ color:#fff; font-size:24px; line-height:1; padding:2px 10px 4px 0; }
+.phv-count{ font-size:12.5px; color:rgba(255,255,255,.75); font-weight:700; font-variant-numeric:tabular-nums; }
+.phv-fav{ margin-left:auto; width:42px; height:42px; border-radius:50%; display:grid; place-items:center; background:rgba(255,255,255,.14); color:#fff; flex:none; transition:transform .15s ease-out, background-color .15s ease-out, color .15s ease-out; }
+.phv-fav:active{ transform:scale(.96); }
+.phv-fav.on{ color:#ff4458; background:rgba(255,255,255,.94); }
+.phv-stage{ position:relative; flex:none; }
+.phv-stage img{ width:100%; height:min(64dvh,560px); object-fit:contain; display:block; outline:1px solid oklch(1 0 0 / .12); outline-offset:-1px; }
+.phv-stage img.sv-in{ animation:svFadeIn .3s ease-out; }
+.phv-zone{ position:absolute; top:0; bottom:0; width:38%; }
+.phv-zone.left{ left:0 } .phv-zone.right{ right:0 }
+.phv-cap{ padding:12px 16px 6px; font-size:13px; line-height:1.6; color:rgba(255,255,255,.92); }
+.m-cal td{ position:relative; padding:6px 0 9px; cursor:pointer; }
+.m-cal td .cal-dot{ position:absolute; left:50%; bottom:2px; transform:translateX(-50%); width:4.5px; height:4.5px; border-radius:50%; background:#ff9500; }
+.m-cal td.today .cal-dot{ background:#fff; }
+.m-cal td.sel{ box-shadow:inset 0 0 0 2px #007aff; font-weight:800; }
+.m-cal td.sel.today{ box-shadow:inset 0 0 0 2px rgba(255,255,255,.9); }
+.wx-row.on{ background:rgba(255,255,255,.30); }
+.wx-bar{ position:relative; height:4px; border-radius:99px; background:rgba(255,255,255,.25); flex:1; margin:0 2px; min-width:44px; }
+.wx-bar i{ position:absolute; top:0; bottom:0; border-radius:99px; background:linear-gradient(90deg,#ffd60a,#ff9500); }
+.mu-btn{ position:relative; width:56px; height:56px; border-radius:50%; background:#1c1c1e; color:#fff; display:grid; place-items:center; margin:14px auto 0; transition:transform .15s ease-out; }
+.mu-btn:active{ transform:scale(.96); }
+.mu-btn .mu-ic{ grid-area:1/1; display:grid; place-items:center; transition:opacity .3s cubic-bezier(.2,0,0,1), scale .3s cubic-bezier(.2,0,0,1), filter .3s cubic-bezier(.2,0,0,1); }
+.mu-btn .mu-ic.off{ opacity:0; scale:.25; filter:blur(4px); }
+.mu-times{ display:flex; justify-content:space-between; font-size:11px; color:#8e8e93; font-variant-numeric:tabular-nums; margin-top:5px; }
+.mu-row.on{ background:#fff5f6; }
+.mu-eq{ color:#fa2d48; font-weight:800; flex:none; }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
@@ -881,8 +946,8 @@ button{ -webkit-tap-highlight-color:transparent; }
     <div class="logo">flat<em>match</em></div>
     <div class="top-actions">
       <button class="icon-btn" id="btnBoost" aria-label="ブースト"><svg width="20" height="20" viewBox="0 0 24 24" fill="#B26BFF"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg><span class="cnt" id="boostCnt">1</span></button>
-      <button class="icon-btn" id="btnBell" aria-label="通知"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dot"></span></button>
-      <button class="icon-btn" id="btnFilter" aria-label="絞り込み"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.4"/><circle cx="10" cy="17" r="2.4"/><path d="M4 12h16" opacity="0"/></svg></button>
+      <button class="icon-btn" id="btnBell" aria-label="通知"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dot"></span></button>
+      <button class="icon-btn" id="btnFilter" aria-label="絞り込み"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.4"/><circle cx="10" cy="17" r="2.4"/><path d="M4 12h16" opacity="0"/></svg></button>
     </div>
   </header>
 
@@ -973,8 +1038,8 @@ button{ -webkit-tap-highlight-color:transparent; }
 
   <nav class="bottomnav">
     <button class="nav-btn active" data-nav="discover"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4-4 5.5-4 10a4.5 4.5 0 0 0 9 0c0-1.5-.5-2.5-1-3.5-1.2 1-2 1.7-2 1.7C13.5 8 14 5 12 2zM12 22a7 7 0 0 1-7-7c0-5 5-7 7-13 2 6 7 8 7 13a7 7 0 0 1-7 7z"/></svg>さがす</button>
-    <button class="nav-btn" data-nav="matches"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>トーク<span class="nbadge" id="navBadge" style="display:none">0</span></button>
-    <button class="nav-btn" data-nav="profile"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>マイページ</button>
+    <button class="nav-btn" data-nav="matches"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>トーク<span class="nbadge" id="navBadge" style="display:none">0</span></button>
+    <button class="nav-btn" data-nav="profile"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>マイページ</button>
   </nav>
 </div>
 
@@ -985,7 +1050,7 @@ button{ -webkit-tap-highlight-color:transparent; }
     <img class="ava" id="crAva" alt="">
     <div class="who"><b id="crName">—</b><span id="crStatus">オンライン中</span></div>
     <div class="heart-meter" style="margin:0; flex:none;"><span id="crHeartLabel">♥ 0%</span><div class="track"><span class="fill" id="crHeartFill" style="width:0%"></span></div></div>
-    <button class="icon-btn" id="crCall" aria-label="通話"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></button>
+    <button class="icon-btn" id="crCall" aria-label="通話"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></button>
   </div>
   <div class="safe-bar">連絡先の交換は、お互いをよく知ってから。違和感があればブロック・通報できます。</div>
   <div class="cr-body" id="crBody"></div>
@@ -2889,7 +2954,7 @@ function chooseEpisode(i){
 }
 
 /* ============ STATE ============ */
-var state = { deck:[], filteredOut:[], history:[], matches:{}, chats:{}, currentChat:null, totalLikes:0, totalPass:0, likedOnce:{}, passedOnce:{}, superLeft:3, rewindLeft:3, boostLeft:1, boostUntil:0, matchTab:"all", matchQuery:"", detailId:null, detailPhoto:0, viewerId:null, viewerIdx:0, photoIdx:{}, ep:null, storySeen:{} };
+var state = { deck:[], filteredOut:[], history:[], matches:{}, chats:{}, currentChat:null, totalLikes:0, totalPass:0, likedOnce:{}, passedOnce:{}, superLeft:3, rewindLeft:3, boostLeft:1, boostUntil:0, matchTab:"all", matchQuery:"", detailId:null, detailPhoto:0, viewerId:null, viewerIdx:0, photoIdx:{}, ep:null, storySeen:{}, favs:{} };
 PEOPLE.forEach(function(p){ state.deck.push(p.id); state.photoIdx[p.id]=0; });
 for(var i=state.deck.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=state.deck[i]; state.deck[i]=state.deck[j]; state.deck[j]=t; }
 function byId(id){ for(var k=0;k<PEOPLE.length;k++) if(PEOPLE[k].id===id) return PEOPLE[k]; return null; }
@@ -3444,7 +3509,7 @@ function resetFilters(){
 
 /* ============ SAVE CODE ============ */
 function buildSaveCode(){
-  var d={ v:1, deck:state.deck, filteredOut:state.filteredOut, history:state.history, matches:state.matches, chats:state.chats, totalLikes:state.totalLikes, totalPass:state.totalPass, likedOnce:state.likedOnce, passedOnce:state.passedOnce, superLeft:state.superLeft, rewindLeft:state.rewindLeft, boostLeft:state.boostLeft, photoIdx:state.photoIdx, storySeen:state.storySeen };
+  var d={ v:1, deck:state.deck, filteredOut:state.filteredOut, history:state.history, matches:state.matches, chats:state.chats, totalLikes:state.totalLikes, totalPass:state.totalPass, likedOnce:state.likedOnce, passedOnce:state.passedOnce, superLeft:state.superLeft, rewindLeft:state.rewindLeft, boostLeft:state.boostLeft, photoIdx:state.photoIdx, storySeen:state.storySeen, favs:state.favs };
   return btoa(unescape(encodeURIComponent(JSON.stringify(d))));
 }
 function applySaveCode(code){
@@ -3458,6 +3523,7 @@ function applySaveCode(code){
   state.superLeft=(d.superLeft!=null? d.superLeft:3); state.rewindLeft=(d.rewindLeft!=null? d.rewindLeft:3); state.boostLeft=(d.boostLeft!=null? d.boostLeft:1);
   if(d.photoIdx) state.photoIdx=d.photoIdx;
   state.storySeen=d.storySeen||{};
+  state.favs=d.favs||{};
   updateCounts(); updateNavBadge(); renderStack(); renderMatches(); renderStats();
 }
 
@@ -3641,26 +3707,61 @@ function updatePhoneUI(){
   }
   phone.prevUnread=un; phone.prevFlame=fl.length;
 }
-function renderLockNotifs(){
-  var box=$("#lockNotifs"); if(!box) return;
+/* ---- v23: lock notifications — more kinds, grouped by app, and a
+   group with 2+ items collapses into an iPhone-style stack (the top
+   card with the edges of the cards behind it peeking out below).
+   Tapping the stack expands it in place; each expanded card keeps
+   its own action. New class names (lock-stack / lock-stack-behind /
+   lock-fold) were checked against the whole file before use — the
+   v22 .ln-head collision is not repeated. ---- */
+function lockNotifItems(){
   var items=[]; var fl=flameIds();
   if(fl.length){ var p=byId(fl[0]); items.push({app:"news", appName:"ニュース", title:"目撃写真が拡散中", body:p.name+"さんとの写真がSNSで出回っています", when:"今", act:"buzz:"+fl[0]}); }
+  var lun=(typeof lineUnreadTotal==="function")? lineUnreadTotal():0;
+  if(lun>0){
+    var lid=null; matchedIds().forEach(function(id){ var c=state.chats[id]; if(c && c.line && (c.line.unread||0)>0) lid=id; });
+    var lp=lid? byId(lid):null; var lc=(lid && state.chats[lid].line)? state.chats[lid].line : null;
+    items.push({app:"messages", appName:"LINE", title:(lp? lp.name+"さんから新着メッセージ":"新着メッセージ"), body:(lc && lc.last)? lc.last : "未読が "+lun+" 件あります", when:"今", act:"line"});
+  }
   var un=totalUnread();
   if(un>0){ var nid=latestUnreadId(); var pp=nid? byId(nid):null;
     items.push({app:"flatmatch", appName:"flatmatch", title:"新しいメッセージ", body:(pp? pp.name+"さんから ":"")+"未読が "+un+" 件あります", when:"今", act: nid? "chat:"+nid : "fm"}); }
+  var fresh=matchedIds().filter(function(id){ var c=state.chats[id]; return c && (!c.msgs || !c.msgs.length) && !c.flameDone; });
+  if(fresh.length){ var fp=byId(fresh[0]); items.push({app:"flatmatch", appName:"flatmatch", title:"マッチしました", body:fp.name+"さんとマッチ。話しかけてみよう", when:"今", act:"chat:"+fresh[0]}); }
   var pend=LIKED_YOU.filter(function(id){ return !state.matches[id]; });
-  if(pend.length && !un) items.push({app:"flatmatch", appName:"flatmatch", title:"いいねが届いています", body:"あなたに「いいね」が "+pend.length+" 件届いています", when:"1時間前", act:"fm"});
+  if(pend.length && !un && !fresh.length) items.push({app:"flatmatch", appName:"flatmatch", title:"いいねが届いています", body:"あなたに「いいね」が "+pend.length+" 件届いています", when:"1時間前", act:"fm"});
   if(!items.length) items.push({app:"weather", appName:"天気", title:"大阪市は晴れ", body:"このあとも晴れが続くよ。お出かけ日和", when:"今", act:"mini:weather"});
-  box.innerHTML=items.slice(0,3).map(function(it){
-    return '<button class="lock-notif" data-ln="'+it.act+'"><span class="ln-ic" data-ic36="'+it.app+'"></span><span style="flex:1;min-width:0"><span class="lkn-head"><span>'+esc(it.appName)+'</span><span>'+it.when+'</span></span><span class="lkn-title">'+esc(it.title)+'</span><span class="lkn-body">'+esc(it.body)+'</span></span></button>';
+  return items.slice(0,5);
+}
+function lockNotifCard(it){
+  return '<button class="lock-notif" data-ln="'+it.act+'"><span class="ln-ic" data-ic36="'+it.app+'"></span><span style="flex:1;min-width:0"><span class="lkn-head"><span>'+esc(it.appName)+'</span><span>'+it.when+'</span></span><span class="lkn-title">'+esc(it.title)+'</span><span class="lkn-body">'+esc(it.body)+'</span></span></button>';
+}
+function renderLockNotifs(){
+  var box=$("#lockNotifs"); if(!box) return;
+  if(!phone.lockExpanded) phone.lockExpanded={};
+  var items=lockNotifItems();
+  var order=[], byApp={};
+  items.forEach(function(it){ if(!byApp[it.app]){ byApp[it.app]=[]; order.push(it.app); } byApp[it.app].push(it); });
+  box.innerHTML=order.map(function(app){
+    var g=byApp[app];
+    if(g.length===1 || phone.lockExpanded[app]){
+      var h=g.map(lockNotifCard).join("");
+      if(g.length>1) h+='<button class="lock-fold" data-lnfold="'+app+'">通知をたたむ</button>';
+      return h;
+    }
+    var top=lockNotifCard(g[0]).replace('data-ln="'+g[0].act+'"', 'data-lnexpand="'+app+'"');
+    return '<div class="lock-stack"><div class="lock-stack-behind b2"></div><div class="lock-stack-behind b1"></div>'+top+'</div>';
   }).join("");
   box.querySelectorAll("[data-ic36]").forEach(function(el){ el.appendChild(cloneIcon(el.getAttribute("data-ic36"),36)); });
   box.querySelectorAll("[data-ln]").forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation(); unlockPhone(); routeLockAction(this.getAttribute("data-ln")); }); });
+  box.querySelectorAll("[data-lnexpand]").forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation(); phone.lockExpanded[this.getAttribute("data-lnexpand")]=true; renderLockNotifs(); }); });
+  box.querySelectorAll("[data-lnfold]").forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation(); phone.lockExpanded[this.getAttribute("data-lnfold")]=false; renderLockNotifs(); }); });
 }
 function routeLockAction(act){
   var parts=String(act).split(":"), kind=parts[0], id=parts[1];
   setTimeout(function(){
     if(kind==="chat" && id && state.chats[id]){ launchApp(); openChat(id); }
+    else if(kind==="line"){ openLineApp(); }
     else if(kind==="buzz" && id){ openBuzz("x", id); phone.layer="buzz"; }
     else if(kind==="fm"){ launchApp(); }
     else if(kind==="mini"){ openMini(id); }
@@ -3682,7 +3783,7 @@ function hidePush(){ var b=$("#pushBanner"); if(b) b.classList.remove("in"); cle
 /* ---- layer moves ---- */
 function showHome(){ var h=$("#homeScreen"); h.classList.remove("gone","launching","enter"); void h.offsetWidth; h.classList.add("enter"); phone.layer="home"; updatePhoneUI(); }
 function launchApp(){ var h=$("#homeScreen"); h.classList.add("launching"); phone.layer="app"; var ap=document.querySelector(".app"); if(ap){ ap.classList.remove("app-enter"); void ap.offsetWidth; ap.classList.add("app-enter"); } setTimeout(function(){ h.classList.add("gone"); h.classList.remove("launching"); },300); }
-function unlockPhone(){ var l=$("#lockScreen"); if(!l || l.classList.contains("gone")) return; l.classList.add("away"); phone.layer="home"; var h=$("#homeScreen"); h.classList.remove("enter"); void h.offsetWidth; h.classList.add("enter"); setTimeout(function(){ l.classList.add("gone"); },360); updatePhoneUI(); }
+function unlockPhone(){ var l=$("#lockScreen"); if(!l || l.classList.contains("gone")) return; phone.lockExpanded={}; l.classList.add("away"); phone.layer="home"; var h=$("#homeScreen"); h.classList.remove("enter"); void h.offsetWidth; h.classList.add("enter"); setTimeout(function(){ l.classList.add("gone"); },360); updatePhoneUI(); }
 function goHome(){
   closeSheets();
   if($("#viewer").classList.contains("open")) closeViewer();
@@ -3713,37 +3814,141 @@ function openMini(key){
   renderMini(key);
   $("#miniApp").classList.add("open");
 }
-function closeMini(){ closeStory(); phone.xprof=null; $("#miniApp").classList.remove("open"); phone.mini=null; if(phone.layer==="mini") phone.layer= $("#homeScreen").classList.contains("gone")? "app":"home"; }
+function closeMini(){ closeStory(); muStopTimer(); phone.xprof=null; $("#miniApp").classList.remove("open"); phone.mini=null; if(phone.layer==="mini") phone.layer= $("#homeScreen").classList.contains("gone")? "app":"home"; }
 function sceneSrcs(){ var out=[]; PEOPLE.forEach(function(p){ [30,60,90].forEach(function(k){ out.push({src:"assets/scenes/scene-"+p.style+k+".webp", cap:p.name+"とのエピソード（"+k+"%）の場面"}); }); }); return out; }
+/* ---- v23 mini data: 7-day weather, music tracks, news articles ---- */
+var WX7=[
+ { d:"今日", ic:"☀️", cond:"晴れ", hi:21, lo:12, note:"夕方まで晴れ。夜は少し冷えるから、上着があると安心。週末もおおむね晴れで、お出かけ日和が続きそう" },
+ { d:"明日", ic:"🌤", cond:"晴れのちくもり", hi:20, lo:12, note:"午前は晴れ、午後から雲が広がる。洗濯ものは午前中に干すのがおすすめ" },
+ { d:"明後日", ic:"☁️", cond:"くもり", hi:19, lo:11, note:"一日くもり。気温は少し下がるけど、過ごしやすい一日になりそう" },
+ { d:"3日後", ic:"🌧", cond:"雨のち晴れ", hi:18, lo:10, note:"朝は雨、昼から回復する見込み。傘は折りたたみで十分そう" },
+ { d:"4日後", ic:"☀️", cond:"晴れ", hi:20, lo:11, note:"朝から快晴。洗濯にもお出かけにも向く一日" },
+ { d:"5日後", ic:"☀️", cond:"晴れ", hi:22, lo:13, note:"この先一週間で一番暖かい日。日中は薄着でもいけるかも" },
+ { d:"6日後", ic:"🌤", cond:"晴れのちくもり", hi:19, lo:12, note:"夕方から雲が増える。夜のお出かけは上着を忘れずに" }
+];
+var MU_TRACKS=[
+ { t:"朝のコーヒー", s:"通勤ミックス ・ プレイリスト", dur:204, c:"linear-gradient(140deg,#fc5c7d,#fa2d48)" },
+ { t:"夜のドライブ", s:"チル系まとめ", dur:187, c:"linear-gradient(140deg,#5b6b7c,#2f3b4c)" },
+ { t:"帰り道のプレイリスト", s:"ゆっくりしたい夜に", dur:223, c:"linear-gradient(140deg,#f2994a,#eb5757)" },
+ { t:"サウナ帰り", s:"整ったあとの一曲", dur:156, c:"linear-gradient(140deg,#56ccf2,#2f80ed)" }
+];
+var NEWS_ARTS=[
+ { tag:"地域", title:"大阪の海鮮カウンターが人気　週末は予約で満席", meta:"本日配信 · 地域ニュース", img:1, body:"醤油漬けの海鮮を求めて、開店前から行列ができる店も。店主いわく「週末は予約でほぼ満席」。特にエビの醤油漬けが人気で、遠方から訪れる客も増えているという。カウンター越しに職人の手さばきが見えるのも魅力だ。" },
+ { tag:"天気・交通", title:"週末は広く晴れ　行楽日和に", meta:"本日配信 · 地域ニュース", img:null, body:"高気圧に覆われ、週末は広い範囲で晴れる見込み。日中は上着いらずの陽気になりそうだ。鉄道各社は行楽地方面の混雑を予想し、早めの移動を呼びかけている。" },
+ { tag:"グルメ", title:"人気パン屋の新作まとめ、大阪のベーカリー特集", meta:"地域ニュース · 2時間前", img:19, body:"焼きたての香りが漂う朝のベーカリー特集。新作クロワッサンは層の美しさが評判で、開店直後に売り切れる日もあるという。店主は「焼きたての匂いで起きてほしい」と話す。" },
+ { tag:"グルメ", title:"大阪の海鮮カウンター特集、行列のできる店", meta:"地域ニュース · 5時間前", img:1, body:"カウンター越しに職人の手さばきが見える海鮮の店を特集。醤油漬けの盛り合わせは数量限定で、早い時間の来店がおすすめだという。" },
+ { tag:"イベント", title:"映画館の週末イベント、レイトショー特集", meta:"地域ニュース · 8時間前", img:16, body:"週末のレイトショーは特集上映が目白押し。静かな客席でじっくり観たい人向けに、遅い時間の回が増えている。仕事帰りに寄れる時間帯なのも人気の理由だ。" }
+];
+function miniNewsView(i){
+  var a=NEWS_ARTS[i]; if(!a) return; var body=$("#miniBody");
+  body.innerHTML='<button class="back" id="newsBack" style="color:#007aff;font-size:14.5px;font-weight:600;padding:4px 0 10px">‹ ニュース一覧</button>'
+    +(a.img!=null? '<img src="'+sceneSrcs()[a.img].src+'" style="width:100%;border-radius:14px;margin-bottom:11px" alt="">':"")
+    +'<div class="newsart" style="border:1px solid #E7DFE5;border-radius:14px"><div class="n-cat">'+esc(a.tag)+'</div><h3>'+esc(a.title)+'</h3><div class="n-meta">'+esc(a.meta)+'</div><p>'+esc(a.body)+'</p></div>';
+  body.scrollTop=0;
+  $("#newsBack").addEventListener("click", function(){ renderMini("news"); });
+}
+/* ---- v23 music: real playback state — the progress bar is driven by
+   a timer (the old CSS-animation progress is removed), tracks switch
+   from the playlist, and the play/pause glyphs cross-fade with the
+   better-motion icon recipe (scale .25 -> 1, blur 4px -> 0, 300ms). */
+phone.music={ track:0, pos:0, playing:false, timer:null };
+function muFmt(s){ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+":"+(s%60<10?"0":"")+(s%60); }
+function muStopTimer(){ if(phone.music && phone.music.timer){ clearInterval(phone.music.timer); phone.music.timer=null; } }
+function muStartTimer(){
+  muStopTimer();
+  phone.music.timer=setInterval(function(){
+    if(!phone.music.playing) return;
+    phone.music.pos+=0.25;
+    var tr=MU_TRACKS[phone.music.track];
+    if(phone.music.pos>=tr.dur){ phone.music.track=(phone.music.track+1)%MU_TRACKS.length; phone.music.pos=0; drawMu(); return; }
+    drawMuProg();
+  },250);
+}
+function drawMuProg(){
+  var bar=$("#muBar"); if(!bar) return;
+  var tr=MU_TRACKS[phone.music.track];
+  bar.style.width=(phone.music.pos/tr.dur*100)+"%";
+  var cur=$("#muCur"), tot=$("#muTot");
+  if(cur) cur.textContent=muFmt(phone.music.pos);
+  if(tot) tot.textContent=muFmt(tr.dur);
+}
+function drawMuIcons(){
+  var pl=$("#muIcPlay"), pa=$("#muIcPause"); if(!pl || !pa) return;
+  pl.classList.toggle("off", phone.music.playing);
+  pa.classList.toggle("off", !phone.music.playing);
+}
+function drawMu(){
+  var tr=MU_TRACKS[phone.music.track];
+  var art=$("#muArt"); if(art) art.style.background=tr.c;
+  var ti=$("#muTitle"); if(ti) ti.textContent=tr.t;
+  var su=$("#muSub"); if(su) su.textContent=tr.s;
+  document.querySelectorAll("[data-mutrack]").forEach(function(r){ r.classList.toggle("on", parseInt(r.getAttribute("data-mutrack"),10)===phone.music.track); });
+  document.querySelectorAll("[data-mueq]").forEach(function(e){ e.style.display= parseInt(e.getAttribute("data-mueq"),10)===phone.music.track? "":"none"; });
+  drawMuIcons(); drawMuProg();
+}
+function miniMusic(){
+  var body=$("#miniBody"); var tr=MU_TRACKS[phone.music.track];
+  body.innerHTML='<div class="m-card" style="text-align:center;padding:20px 14px"><div id="muArt" style="width:110px;height:110px;border-radius:16px;margin:0 auto;background:'+tr.c+';display:grid;place-items:center"><svg width="52" height="52" viewBox="0 0 24 24" fill="#fff"><path d="M9 18.6A2.6 2.6 0 1 1 6.4 16c.55 0 1.07.17 1.5.47V5.2L19 3v11.6a2.6 2.6 0 1 1-2-2.5V6.6L9 8.4v10.2z"/></svg></div>'
+    +'<div id="muTitle" style="font-weight:800;font-size:16.5px;margin-top:13px">'+tr.t+'</div><div id="muSub" style="color:#8e8e93;font-size:12.5px">'+tr.s+'</div>'
+    +'<div class="m-prog"><i id="muBar"></i></div><div class="mu-times"><span id="muCur">0:00</span><span id="muTot">'+muFmt(tr.dur)+'</span></div>'
+    +'<button class="mu-btn" id="muPlay" aria-label="再生・停止"><span class="mu-ic" id="muIcPlay"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="mu-ic off" id="muIcPause"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></span></button></div>'
+    +'<div class="sec-title">プレイリスト</div>'
+    + MU_TRACKS.map(function(r,i){ return '<button class="m-row mu-row" data-mutrack="'+i+'"><span class="mr-ic" style="background:'+(i%2? "#5b6b7c":"#fa2d48")+'"><b>'+(i+1)+'</b></span><span style="flex:1"><b>'+r.t+'</b><span>'+r.s+' ・ '+muFmt(r.dur)+'</span></span><span class="mu-eq" data-mueq="'+i+'" style="display:none">♪</span></button>'; }).join("");
+  $("#muPlay").addEventListener("click", function(){
+    phone.music.playing=!phone.music.playing; phone.playing=phone.music.playing;
+    if(phone.music.playing) muStartTimer(); else muStopTimer();
+    drawMuIcons();
+  });
+  body.querySelectorAll("[data-mutrack]").forEach(function(r){ r.addEventListener("click", function(){
+    var i=parseInt(this.getAttribute("data-mutrack"),10);
+    if(i!==phone.music.track){ phone.music.track=i; phone.music.pos=0; }
+    if(!phone.music.playing){ phone.music.playing=true; phone.playing=true; muStartTimer(); }
+    drawMu();
+  }); });
+  drawMu();
+  if(phone.music.playing) muStartTimer();
+}
 var MINI_THEMES={ photos:"flush", x:"flush", ig:"flush", news:"flush", memo:"flush", maps:"flush", clock:"dark", weather:"weather", phone:"white", safari:"white", music:"white" };
 var MINI_FLUSH={ photos:1, x:1, ig:1, news:1, memo:1, maps:1 };
 function renderMini(key){
+  if(key!=="music") muStopTimer();
   var body=$("#miniBody"); var html="";
   var th=MINI_THEMES[key]||"grey";
   $("#miniApp").setAttribute("data-th", th);
   body.classList.toggle("flush", !!MINI_FLUSH[key]);
-  if(key==="photos"){
-    html='<div class="m-photo-grid">'+ PEOPLE.map(function(p){ return p.photos.map(function(ph,i){ return '<button data-ph="'+p.id+":"+i+'"><img loading="lazy" src="'+ph.src+'" alt="'+esc(p.name)+'の写真"></button>'; }).join(""); }).join("") +'</div>'
-      +'<div class="sec-title" style="margin-top:16px;">エピソードの場面</div><div class="m-photo-grid">'
-      + sceneSrcs().map(function(sc,i){ return '<button data-sc="'+i+'"><img loading="lazy" src="'+sc.src+'" alt="エピソードの場面写真"></button>'; }).join("") +'</div>'
-      +'<div class="m-stickybar"><span class="on"><span class="ti">🖼</span>ライブラリ</span><span><span class="ti">♡</span>For You</span><span><span class="ti">🗂</span>アルバム</span><span><span class="ti">🔍</span>検索</span></div>';
-    body.innerHTML=html;
-    body.querySelectorAll("[data-ph]").forEach(function(b){ b.addEventListener("click", function(){ var pr=this.getAttribute("data-ph").split(":"); closeMini(); state.photoIdx[pr[0]]=parseInt(pr[1],10); openViewer(pr[0]); }); });
-    body.querySelectorAll("[data-sc]").forEach(function(b){ b.addEventListener("click", function(){ var sc=sceneSrcs()[parseInt(this.getAttribute("data-sc"),10)]; miniSceneView(sc); }); });
-  }
+  if(key==="photos"){ miniPhotos("all"); }
   else if(key==="calendar"){
     var d=new Date(), y=d.getFullYear(), mo=d.getMonth(), today=d.getDate();
     var first=new Date(y,mo,1).getDay(), days=new Date(y,mo+1,0).getDate(), prev=new Date(y,mo,0).getDate();
-    var cells=""; for(var i=0;i<first;i++) cells+='<td class="dim">'+(prev-first+1+i)+'</td>';
-    for(var dd=1; dd<=days; dd++) cells+='<td class="'+(dd===today?"today":"")+'">'+dd+'</td>';
+    var dows=["日","月","火","水","木","金","土"];
+    var datePid=matchedIds().filter(function(id){ var c=state.chats[id]; return c && c.dateSent; })[0]||null;
+    var sunD=new Date(y,mo,today+((7-d.getDay())%7||7));
+    function evFor(dd){
+      var ev=[]; var dow=new Date(y,mo,dd).getDay();
+      if(dow===6) ev.push({t:"サウナ", s:"週末のいつものやつ"});
+      if(dd===25) ev.push({t:"給料日", s:"毎月の楽しみ"});
+      if(datePid && sunD.getMonth()===mo && dd===sunD.getDate()) ev.push({t:byId(datePid).name+"さんと会う約束", s:"flatmatchで決めた予定"});
+      return ev;
+    }
+    var cellsArr=[];
+    for(var i=0;i<first;i++) cellsArr.push('<td class="dim">'+(prev-first+1+i)+'</td>');
+    for(var dd=1; dd<=days; dd++) cellsArr.push('<td data-calday="'+dd+'" class="'+(dd===today?"today sel":"")+'">'+dd+(evFor(dd).length? '<span class="cal-dot"></span>':"")+'</td>');
+    while(cellsArr.length%7) cellsArr.push('<td class="dim">'+(cellsArr.length-first-days+1)+'</td>');
     var rows=""; var all="<th>日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th>";
-    var cellArr=cells.match(/<td[^>]*>[^<]*<\/td>/g)||[];
-    for(var r=0;r<cellArr.length;r+=7) rows+="<tr>"+cellArr.slice(r,r+7).join("")+"</tr>";
+    for(var r=0;r<cellsArr.length;r+=7) rows+="<tr>"+cellsArr.slice(r,r+7).join("")+"</tr>";
     html='<div class="m-cal"><div class="cm"><span>'+(mo+1)+'月</span> '+y+'年</div><table><tr>'+all+'</tr>'+rows+'</table></div>'
-      +'<div class="m-card"><h4>今日の予定</h4><p>'+(matchedIds().length? "特に入ってないよ。マッチした人とのトークが進んでいる頃":"特に入ってないよ。まずは flatmatch を開いてみて")+'</p></div>'
-      +'<button class="m-row"><span class="mr-ic" style="background:#ff9500"><b>土</b></span><span style="flex:1"><b>サウナ</b><span>週末のいつものやつ</span></span></button>'
-      +'<button class="m-row"><span class="mr-ic" style="background:#34c759"><b>25</b></span><span style="flex:1"><b>給料日</b><span>毎月の楽しみ</span></span></button>';
+      +'<div class="m-card" id="calDetail"></div>';
     body.innerHTML=html;
+    function drawCal(dd){
+      var ev=evFor(dd); var dow=new Date(y,mo,dd).getDay();
+      $("#calDetail").innerHTML='<h4>'+(mo+1)+'月'+dd+'日（'+dows[dow]+'）の予定</h4>'
+        +(ev.length? ev.map(function(e){ return '<p><b>'+esc(e.t)+'</b> ・ '+esc(e.s)+'</p>'; }).join("") : '<p>予定は入ってないよ。</p>');
+    }
+    drawCal(today);
+    body.querySelectorAll("[data-calday]").forEach(function(td){ td.addEventListener("click", function(){
+      body.querySelectorAll("[data-calday]").forEach(function(x){ x.classList.remove("sel"); });
+      this.classList.add("sel"); drawCal(parseInt(this.getAttribute("data-calday"),10));
+    }); });
   }
   else if(key==="clock"){
     var d2=new Date(); var days=["日曜日","月曜日","火曜日","水曜日","木曜日","金曜日","土曜日"];
@@ -3760,10 +3965,18 @@ function renderMini(key){
   else if(key==="weather"){
     html='<div class="m-card" style="text-align:center;padding:20px 14px"><div style="font-size:14px;font-weight:700">大阪市</div><div style="font-size:56px;font-weight:800;line-height:1.1">18°</div><div style="color:rgba(255,255,255,.88);font-size:12.5px;font-weight:600">晴れ ・ 最高 21° / 最低 12°</div></div>'
       +'<div class="m-card" style="padding:10px 4px 8px"><h4 style="padding:0 10px">時間ごとの予報</h4><div class="m-hours">'+[["現在","☀️","18°"],["15時","☀️","20°"],["16時","☀️","21°"],["17時","🌤","20°"],["18時","🌆","18°"],["19時","🌙","16°"],["20時","🌙","15°"],["21時","🌙","14°"]].map(function(h){ return '<div class="hh"><span>'+h[0]+'</span><div class="ic">'+h[1]+'</div><b>'+h[2]+'</b></div>'; }).join("")+'</div></div>'
-      +'<div class="m-card"><h4>このあと</h4><p>夕方まで晴れ。夜は少し冷えるから、上着があると安心。週末もおおむね晴れで、お出かけ日和が続きそう。</p></div>'
-      +'<div class="sec-title">週間</div>'
-      +[["今日","晴れ","21° / 12°"],["明日","晴れのちくもり","20° / 12°"],["明後日","くもり","19° / 11°"],["3日後","雨のち晴れ","18° / 10°"]].map(function(r){ return '<button class="m-row"><span style="flex:1"><b>'+r[0]+'</b><span>'+r[1]+'</span></span><b style="font-size:13.5px">'+r[2]+'</b></button>'; }).join("");
+      +'<div class="m-card" id="wxDetail"></div>'
+      +'<div class="sec-title">週間予報</div>'
+      + WX7.map(function(r,i){ var left=((r.lo-8)/16*100).toFixed(1), w=((r.hi-r.lo)/16*100).toFixed(1);
+          return '<button class="m-row wx-row'+(i===0?" on":"")+'" data-wx="'+i+'"><b style="width:44px;flex:none">'+r.d+'</b><span style="font-size:15px;flex:none">'+r.ic+'</span><span style="color:rgba(255,255,255,.8);font-weight:700;flex:none">'+r.lo+'°</span><span class="wx-bar"><i style="left:'+left+'%;width:'+w+'%"></i></span><b style="flex:none">'+r.hi+'°</b></button>'; }).join("");
     body.innerHTML=html;
+    function drawWx(i){
+      var r=WX7[i];
+      $("#wxDetail").innerHTML='<h4>'+r.d+' ・ '+r.cond+'</h4><p>最高 '+r.hi+'° / 最低 '+r.lo+'°。'+r.note+'</p>';
+      body.querySelectorAll("[data-wx]").forEach(function(x){ x.classList.toggle("on", parseInt(x.getAttribute("data-wx"),10)===i); });
+    }
+    drawWx(0);
+    body.querySelectorAll("[data-wx]").forEach(function(b){ b.addEventListener("click", function(){ drawWx(parseInt(this.getAttribute("data-wx"),10)); }); });
   }
   else if(key==="settings"){
     html='<div class="m-group"><button class="m-row"><img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'76\' height=\'76\'%3E%3Crect width=\'76\' height=\'76\' fill=\'%23FFB08A\'/%3E%3Ctext x=\'38\' y=\'50\' font-size=\'32\' text-anchor=\'middle\' fill=\'white\' font-family=\'sans-serif\' font-weight=\'bold\'%3E%E3%81%AA%3C/text%3E%3C/svg%3E" style="width:52px;height:52px;border-radius:50%" alt="なお"><span style="flex:1"><b style="font-size:16.5px">なお</b><span>Appleアカウント ・ この電話の持ち主</span></span><span class="chev">›</span></button></div>'
@@ -3781,9 +3994,18 @@ function renderMini(key){
   else if(key==="maps"){
     html='<div class="m-searchpill"><span>🔍</span><span style="flex:1">場所や住所を検索</span><span>🎙</span></div>'
       +'<div class="m-card m-mapcard"><svg viewBox="0 0 360 240" style="width:100%;display:block;border-radius:10px"><rect width="360" height="240" fill="#e9f4dc"/><path d="M0 168 C70 150 120 178 190 158 C260 138 310 160 360 146 L360 240 L0 240 Z" fill="#bfe0f2"/><path d="M40 0 L70 240 M130 0 L140 240 M225 0 L215 240 M305 0 L320 240" stroke="#fff" stroke-width="13"/><path d="M0 52 L360 40 M0 104 L360 96" stroke="#fff" stroke-width="10"/><path d="M0 52 L360 40" stroke="#ffd60a" stroke-width="3" stroke-dasharray="10 8"/><g font-size="12.5" font-weight="700" fill="#3a3a3c"><text x="52" y="44">梅田</text><text x="150" y="96">心斎橋</text><text x="238" y="130">難波</text><text x="86" y="196" fill="#2f7fc4">淀川</text></g><g fill="#8e8e93"><circle cx="66" cy="50" r="4"/><circle cx="168" cy="102" r="4"/><circle cx="252" cy="136" r="4"/></g><circle cx="180" cy="76" r="16" fill="rgba(0,122,255,.18)"/><circle cx="180" cy="76" r="6.5" fill="#007aff" stroke="#fff" stroke-width="2.5"/></svg><p style="margin-top:9px">現在地： <b>大阪市内</b> ・ flatmatch の表示範囲（半径10km）と連動中</p></div>'
-      +'<button class="m-row"><span style="flex:1"><b>梅田</b><span>ここから約 2.1km</span></span><span class="chev">›</span></button>'
-      +'<button class="m-row"><span style="flex:1"><b>難波</b><span>ここから約 3.4km</span></span><span class="chev">›</span></button>';
+      +'<div class="m-card" id="mapDetail" style="display:none"></div>'
+      +'<button class="m-row" data-map="0"><span style="flex:1"><b>梅田</b><span>ここから約 2.1km</span></span><span class="chev">›</span></button>'
+      +'<button class="m-row" data-map="1"><span style="flex:1"><b>難波</b><span>ここから約 3.4km</span></span><span class="chev">›</span></button>';
     body.innerHTML=html;
+    var MAP_SPOTS=[
+      { n:"梅田", d:"ここから約 2.1km ・ 電車で約6分（御堂筋線）", note:"待ち合わせの定番。駅前は人が多いから、少し外れた場所で待つのがおすすめ" },
+      { n:"難波", d:"ここから約 3.4km ・ 電車で約11分（御堂筋線）", note:"食べ歩きならここ。夜も明るいエリアで、帰りの電車も遅くまで動いている" }
+    ];
+    body.querySelectorAll("[data-map]").forEach(function(b){ b.addEventListener("click", function(){
+      var s=MAP_SPOTS[parseInt(this.getAttribute("data-map"),10)]; var det=$("#mapDetail");
+      det.style.display=""; det.innerHTML='<h4>'+s.n+'</h4><p>'+s.d+'<br>'+s.note+'</p>';
+    }); });
   }
   else if(key==="phone"){
     html='<div class="m-num" id="dialNum">&nbsp;</div>'
@@ -3811,16 +4033,7 @@ function renderMini(key){
     body.querySelectorAll("[data-sf]").forEach(function(b){ b.addEventListener("click", function(){ renderMini(this.getAttribute("data-sf")); $("#miniTitle").textContent=MINI_TITLES[this.getAttribute("data-sf")]; phone.mini=this.getAttribute("data-sf"); }); });
     var sf=$("#sfFlame"); if(sf) sf.addEventListener("click", function(){ closeMini(); openBuzz("news", t); phone.layer="buzz"; });
   }
-  else if(key==="music"){
-    html='<div class="m-card" style="text-align:center;padding:20px 14px"><div style="width:110px;height:110px;border-radius:16px;margin:0 auto;background:linear-gradient(140deg,#fc5c7d,#fa2d48);display:grid;place-items:center"><svg width="52" height="52" viewBox="0 0 24 24" fill="#fff"><path d="M9 18.6A2.6 2.6 0 1 1 6.4 16c.55 0 1.07.17 1.5.47V5.2L19 3v11.6a2.6 2.6 0 1 1-2-2.5V6.6L9 8.4v10.2z"/></svg></div>'
-      +'<div style="font-weight:800;font-size:16.5px;margin-top:13px">朝のコーヒー</div><div style="color:#8e8e93;font-size:12.5px">通勤ミックス ・ プレイリスト</div>'
-      +'<div class="m-prog" id="muProg"><i></i></div>'
-      +'<button id="muPlay" style="margin-top:14px;width:56px;height:56px;border-radius:50%;background:#1c1c1e;color:#fff;font-size:19px">▶</button></div>'
-      +'<div class="sec-title">プレイリスト</div>'
-      +[["朝のコーヒー","通勤ミックス"],["夜のドライブ","チル系まとめ"],["帰り道のプレイリスト","ゆっくりしたい夜に"],["サウナ帰り","整ったあとの一曲"]].map(function(r,i){ return '<button class="m-row"><span class="mr-ic" style="background:'+(i%2? "#5b6b7c":"#fa2d48")+'"><b>'+(i+1)+'</b></span><span style="flex:1"><b>'+r[0]+'</b><span>'+r[1]+'</span></span></button>'; }).join("");
-    body.innerHTML=html;
-    $("#muPlay").addEventListener("click", function(){ phone.playing=!phone.playing; this.textContent= phone.playing? "⏸":"▶"; var pr=$("#muProg"); pr.classList.toggle("play", phone.playing); if(!phone.playing){ var cp=pr.cloneNode(true); pr.parentNode.replaceChild(cp,pr); cp.classList.remove("play"); } });
-  }
+  else if(key==="music"){ miniMusic(); }
   else if(key==="x"){
     var feed=X_FEED.slice();
     if(!flameTargetId() && matchedIds().some(function(id){ var c=state.chats[id]; return c && c.route; }))
@@ -3841,11 +4054,12 @@ function renderMini(key){
     body.querySelectorAll("[data-story]").forEach(function(b){ b.addEventListener("click", function(){ openStory(this.getAttribute("data-story")); }); });
   }
   else if(key==="news"){
-    html='<div class="news-hero"><img src="'+sceneSrcs()[1].src+'" alt=""><div class="in"><span class="tag">地域</span><h3>大阪の海鮮カウンターが人気　週末は予約で満席</h3><p>醤油漬けの海鮮を求めて、開店前から行列ができる店も…</p></div></div>'
-      +'<div class="newsart"><div class="n-cat">天気・交通</div><h3>週末は広く晴れ　行楽日和に</h3><div class="n-meta">本日配信 · 地域ニュース</div><p>高気圧に覆われ、週末は広い範囲で晴れる見込み。日中は上着いらずの陽気になりそうだ。</p></div>'
+    html='<div class="news-hero" data-news="0" style="cursor:pointer"><img src="'+sceneSrcs()[1].src+'" alt=""><div class="in"><span class="tag">地域</span><h3>大阪の海鮮カウンターが人気　週末は予約で満席</h3><p>醤油漬けの海鮮を求めて、開店前から行列ができる店も…</p></div></div>'
+      +'<div class="newsart" data-news="1" style="cursor:pointer"><div class="n-cat">天気・交通</div><h3>週末は広く晴れ　行楽日和に</h3><div class="n-meta">本日配信 · 地域ニュース</div><p>高気圧に覆われ、週末は広い範囲で晴れる見込み。日中は上着いらずの陽気になりそうだ。</p></div>'
       +'<div class="bz-note">— 関連記事 —</div>'
-      +[["人気パン屋の新作まとめ、大阪のベーカリー特集","2時間前",19],["大阪の海鮮カウンター特集、行列のできる店","5時間前",1],["映画館の週末イベント、レイトショー特集","8時間前",16]].map(function(r){ return '<div class="newsrow"><img src="'+sceneSrcs()[r[2]].src+'" alt=""><div><div class="h">'+r[0]+'</div><div class="m">地域ニュース · '+r[1]+'</div></div></div>'; }).join("");
+      +[["人気パン屋の新作まとめ、大阪のベーカリー特集","2時間前",19,2],["大阪の海鮮カウンター特集、行列のできる店","5時間前",1,3],["映画館の週末イベント、レイトショー特集","8時間前",16,4]].map(function(r){ return '<div class="newsrow" data-news="'+r[3]+'" style="cursor:pointer"><img src="'+sceneSrcs()[r[2]].src+'" alt=""><div><div class="h">'+r[0]+'</div><div class="m">地域ニュース · '+r[1]+'</div></div></div>'; }).join("");
     body.innerHTML=html;
+    body.querySelectorAll("[data-news]").forEach(function(el){ el.addEventListener("click", function(){ miniNewsView(parseInt(this.getAttribute("data-news"),10)); }); });
   }
 }
 var MEMOS=[
@@ -3861,10 +4075,64 @@ function miniMemoList(){
     $("#memoBack").addEventListener("click", miniMemoList);
   }); });
 }
-function miniSceneView(sc){
+/* ============ v23: photos viewer — the Photos mini gets its own
+   fullscreen viewer (tap zones + swipe to move, favourite toggle
+   whose set rides the save code in state.favs). It replaces the old
+   behaviour (person photos jumped out to the main app's viewer and
+   scene photos opened a static page); both old paths are gone.
+   The sticky bar's For You tab lists the favourites. ============ */
+function photoList(){
+  var out=[];
+  PEOPLE.forEach(function(p){ p.photos.forEach(function(ph,i){ out.push({src:ph.src, cap:p.name+"の写真", key:"ph:"+p.id+":"+i}); }); });
+  sceneSrcs().forEach(function(sc,i){ out.push({src:sc.src, cap:sc.cap, key:"sc:"+i}); });
+  return out;
+}
+var phv={ list:[], idx:0 };
+function miniPhotos(mode){
+  var body=$("#miniBody"); var all=photoList(); var favs=state.favs||{};
+  function cell(x){ var gi=all.indexOf(x); return '<button data-phv="'+gi+'"><img loading="lazy" src="'+x.src+'" alt="'+esc(x.cap)+'">'+(favs[x.key]? '<span class="phv-badge">♥</span>':"")+'</button>'; }
+  var html="";
+  if(mode==="fav"){
+    var favList=all.filter(function(x){ return favs[x.key]; });
+    html= favList.length? '<div class="m-photo-grid">'+favList.map(cell).join("")+'</div>'
+      : '<div class="ln-empty">まだお気に入りがないよ。<br>写真を開いて右上のハートを押すと、ここに集まるよ。</div>';
+  } else {
+    var np=PEOPLE.reduce(function(n,p){ return n+p.photos.length; },0);
+    html='<div class="m-photo-grid">'+ all.slice(0,np).map(cell).join("") +'</div>'
+      +'<div class="sec-title" style="margin:16px 16px 8px;">エピソードの場面</div><div class="m-photo-grid">'
+      + all.slice(np).map(cell).join("") +'</div>';
+  }
+  html+='<div class="m-stickybar"><span data-phtab="all" class="'+(mode==="all"?"on":"")+'"><span class="ti">🖼</span>ライブラリ</span><span data-phtab="fav" class="'+(mode==="fav"?"on":"")+'"><span class="ti">♡</span>For You</span><span><span class="ti">🗂</span>アルバム</span><span><span class="ti">🔍</span>検索</span></div>';
+  body.innerHTML=html;
+  body.querySelectorAll("[data-phv]").forEach(function(b){ b.addEventListener("click", function(){ miniPhotoView(parseInt(this.getAttribute("data-phv"),10)); }); });
+  body.querySelectorAll("[data-phtab]").forEach(function(b){ b.addEventListener("click", function(){ miniPhotos(this.getAttribute("data-phtab")); }); });
+}
+function miniPhotoView(idx){
+  phv.list=photoList(); phv.idx=Math.max(0, Math.min(idx, phv.list.length-1));
+  $("#miniApp").setAttribute("data-th","dark");
   var body=$("#miniBody");
-  body.innerHTML='<button class="back" id="scBack" style="color:#007aff;font-size:14.5px;font-weight:600;padding:4px 0 10px">‹ 写真にもどる</button><img src="'+sc.src+'" style="width:100%;border-radius:16px" alt="エピソードの場面写真"><div class="m-card" style="margin-top:11px"><p>'+esc(sc.cap)+'</p></div>';
-  $("#scBack").addEventListener("click", function(){ renderMini("photos"); });
+  body.innerHTML='<div class="phv"><div class="phv-bar"><button class="bk" id="phvBack" aria-label="写真一覧へ戻る">‹</button><span class="phv-count" id="phvCount"></span><button class="phv-fav" id="phvFav" aria-label="お気に入りの切り替え"></button></div>'
+    +'<div class="phv-stage"><img id="phvImg" alt="写真"><button class="phv-zone left" id="phvPrev" aria-label="前の写真"></button><button class="phv-zone right" id="phvNext" aria-label="次の写真"></button></div>'
+    +'<div class="phv-cap" id="phvCap"></div></div>';
+  body.scrollTop=0;
+  drawPhv();
+  $("#phvBack").addEventListener("click", function(){ renderMini("photos"); });
+  $("#phvPrev").addEventListener("click", function(){ phvGo(-1); });
+  $("#phvNext").addEventListener("click", function(){ phvGo(1); });
+  $("#phvFav").addEventListener("click", function(){ var k=phv.list[phv.idx].key; if(!state.favs) state.favs={}; if(state.favs[k]) delete state.favs[k]; else state.favs[k]=1; drawPhv(); });
+  var st=$("#phvImg"), sx=null;
+  st.addEventListener("touchstart", function(e){ sx=e.touches[0].clientX; }, {passive:true});
+  st.addEventListener("touchend", function(e){ if(sx==null) return; var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>42) phvGo(dx<0? 1:-1); sx=null; }, {passive:true});
+}
+function phvGo(d){ var n=phv.idx+d; if(n<0 || n>=phv.list.length) return; phv.idx=n; drawPhv(); }
+function drawPhv(){
+  var x=phv.list[phv.idx]; if(!x) return;
+  var img=$("#phvImg"); img.src=x.src; img.classList.remove("sv-in"); void img.offsetWidth; img.classList.add("sv-in");
+  $("#phvCount").textContent=(phv.idx+1)+" / "+phv.list.length;
+  $("#phvCap").textContent=x.cap;
+  var fav=$("#phvFav"); var on=!!(state.favs && state.favs[x.key]);
+  fav.classList.toggle("on", on);
+  fav.innerHTML='<svg width="21" height="21" viewBox="0 0 24 24" fill="'+(on? "currentColor":"none")+'" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.4 5c3.4 0 5.3 3.6 3.6 6.7C19.5 16.1 12 21 12 21z"/></svg>';
 }
 /* ============ v22: stories + X profiles ============
    Daily Instagram stories: tap a ring for the fullscreen viewer
