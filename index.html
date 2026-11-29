@@ -288,6 +288,10 @@ img{ -webkit-user-drag:none; }
 .ep-card b{ font-size:13.5px; display:block; }
 .ep-card small{ font-size:11px; color:var(--ink2); font-weight:600; }
 .ep-card .ep-go{ margin-left:auto; flex:none; color:var(--accent); font-weight:900; font-size:12px; }
+.ep-card.after{ border-color:#9B7EDE; background:linear-gradient(120deg,#EFE9FF,var(--surface2)); box-shadow:0 8px 20px rgba(155,126,222,.20); }
+.ep-card.after .ep-go{ color:#7A5CD6; }
+.ep-card.flame{ border-color:#FF9F1A; background:linear-gradient(120deg,#FFF1DE,var(--surface2)); box-shadow:0 8px 20px rgba(255,159,26,.22); }
+.ep-card.flame .ep-go{ color:#E07B00; }
 .episode{ position:fixed; inset:0; background:#171014; z-index:98; display:none; flex-direction:column; color:#FFF4F0; }
 .episode.open{ display:flex; }
 .episode .ep-head{ display:flex; align-items:center; gap:10px; padding:10px 14px; }
@@ -1192,20 +1196,407 @@ var EP_ECHO = {
  ryo:{ 30:"描きかけの絵、少し進みました。…完成したら見せますね", 60:"映画の感想、まだ言い足りないです。…続きはメッセージで", 90:"…ちゃんとします、って言ったこと、忘れないでくださいね" },
  sakuya:{ 30:"今朝のパン、写真に残しました。…あとで送りますね", 60:"今朝のパンの匂い、まだ覚えています。…なおさんと一緒だったからですね", 90:"ノート、今日のページを書きました。…大事な言葉が増えました" }
 };
+/* ============ AFTER — what comes next: choose the shape of the ========
+   relationship, live it, then weather the firestorm. Unlocked once the
+   90% episode is read (or closeness hits 100%). Route: "love" (付き合う)
+   or "play" (あそびのまま). Flame episodes differ by route; their last
+   choice sets c.ending: "solid" / "cool" / "secret". */
+var AFTER = {
+ hiroto:{
+  choice:{ title:"その後：軽い気持ちの終わり", img:2, imgSrc:"assets/scenes/scene-hiroto90.webp", scenes:[
+    ["n","90%の夜から数日。ひろから、いつもより真面目な文面が届いた。"],
+    ["t","なあ、なお。ちょっといい？"],
+    ["t","俺ら、もうアプリで知り合っただけ、ちゃうやん"],
+    ["t","最初は軽い気持ちやった。ほんまに。…でも今は違うねん"],
+    ["t","この先、どうしたいか。なおの気持ちも聞きたい"]],
+   choices:[
+    {label:"「付き合いたい」と伝える", me:"私も同じ気持ち。付き合いたい", reply:"…ほんまに？ よかった。いや、ほんまによかったわ。ここから先は、軽くないで。覚悟しいや", heart:3, route:"love"},
+    {label:"「形は決めずにいたい」と伝える", me:"今のまま、形は決めずに会いたい", reply:"…そっか。まあ、なおがそう言うなら。……いや、嘘。俺は結構、堪えてる方やで、これ", heart:1, route:"play"}]},
+  love:{ title:"その後：二人のはじまり", img:1, imgSrc:"assets/scenes/scene-hiroto60.webp", scenes:[
+    ["n","付き合うことになって、最初の休日。ひろが選んだのは、行きつけの食堂だった。"],
+    ["t","彼女連れてくるの、初めてやねん。店の人、絶対冷やかすわ"],
+    ["t","ほら、食え食え。なおの食う量、俺の自慢やねんから"],
+    ["n","帰り道、ひろが自然に手を差し出した。照れくさそうに、目を逸らしながら。"],
+    ["t","…繋いでええ？ 彼女、やろ"],
+    ["t","アプリの中のなおも好きやったけど。今のなおが、一番ええわ"]],
+   choices:[
+    {label:"差し出された手を繋ぐ", me:"うん、繋ご", reply:"…手、温かいな。離す気ないからな、俺", heart:4},
+    {label:"「自慢って何」と笑う", me:"食う量が自慢って何なん", reply:"ええやん。俺の彼女、よう食うねん、が自慢やねん", heart:4}]},
+  play:{ title:"その後：形のない休日", img:1, imgSrc:"assets/scenes/scene-hiroto60.webp", scenes:[
+    ["n","形は決めないまま、休日に会うようになった。今日はひろの行きつけ巡り。"],
+    ["t","今日もええ店あるで。…彼女じゃないのに、こんな案内するやつ、おらんやろ"],
+    ["t","なあ、なお。俺らって、なんなんやろな"],
+    ["n","笑って言ったのに、目は笑っていなかった。"],
+    ["t","…他のやつと会ったり、してるん？"],
+    ["t","してへんって言うなら、信じるけどな"]],
+   choices:[
+    {label:"「してないよ」と伝える", me:"してないよ", reply:"…そっか。なら、ええねん。俺も、なおだけやし", heart:3},
+    {label:"答えをはぐらかす", me:"どうやろね", reply:"…はぐらかすなや。まあ、今はそれでええ。俺が本気にさせるわ", heart:2}]},
+  flameLove:{ title:"その後：炎上 — 真剣交際？", img:2, imgSrc:"assets/scenes/scene-hiroto90.webp", scenes:[
+    ["n","二人で歩く写真が、SNSに投稿されていた。瞬く間に拡散し、憶測の投稿が増えていく。"],
+    ["n","『人前に出る仕事のあの人、彼女と歩いてた』『真剣交際か』——断片的な情報だけで、話は大きくなっていった。"],
+    ["t","見た？ …ごめんな、巻き込んで"],
+    ["t","俺は平気やねん。心配なのは、なおの方や"],
+    ["t","どうするか、二人で決めよ。俺は逃げたくないねんけどな"]],
+   choices:[
+    {label:"「二人で向き合おう」と伝える", me:"逃げない。二人で向き合おう", reply:"…強いな、なおは。よし、決めた。何言われても、俺はなおの隣におるわ", heart:3, end:"solid"},
+    {label:"しばらく会うのを控える", me:"落ち着くまで、少し会うの控えよ", reply:"…分かった。辛いけど、なおを守る方が先や。連絡は、するからな", heart:1, end:"cool"},
+    {label:"何も言わずやり過ごす", me:"騒ぎが収まるまで、静かにしてよ", reply:"…了解。表では知らん顔や。でも、二人の時は今まで通りやで", heart:2, end:"secret"}]},
+  flamePlay:{ title:"その後：炎上 — 遊び歩き？", img:2, imgSrc:"assets/scenes/scene-hiroto90.webp", scenes:[
+    ["n","二人で夜の街を歩く写真が出回った。『また別の子と』——形を決めていない分、憶測は悪い方へ転がった。"],
+    ["t","…見たか。ごめん、俺のせいや"],
+    ["t","形ない分、言われ放題やな。…なおは、大丈夫なん？"],
+    ["t","正直、俺はこの騒ぎが、ちょっと怖いねん。なおを失う方の意味でな"]],
+   choices:[
+    {label:"「それでも一緒にいたい」と伝える", me:"それでも、一緒にいたい", reply:"…なお。それ、今の形のまま言うことちゃうで。…俺と、ちゃんと付き合わへん？", heart:3, end:"solid"},
+    {label:"距離を置くことを提案する", me:"少し、距離を置こう", reply:"…そっか。形ない関係って、こういう時に弱いんやな。分かったわ", heart:1, end:"cool"},
+    {label:"知らないふりを通す", me:"知らないふりで通そう", reply:"…まあ、それが一番丸いか。でもな、俺はもう、ふりがしんどくなってきてるわ", heart:2, end:"secret"}]},
+  flameLead:"…まずい。昨日の写真、出回ってる" },
+ sion:{
+  choice:{ title:"その後：言葉にする夜", img:2, imgSrc:"assets/scenes/scene-sion90.webp", scenes:[
+    ["n","数日後の夜。ㅇㅅㅇから、丁寧に言葉を選んだ長めのメッセージが届いた。"],
+    ["t","なおさん。今日は、大事な話をさせてください"],
+    ["t","僕は、アプリの中の関係で終わらせたくないんです"],
+    ["t","気持ちの方は、もう決まっています。…なおさんは、どうですか"]],
+   choices:[
+    {label:"「私も同じ気持ち」と返す", me:"私も同じ気持ちです。付き合いましょう", reply:"…ありがとうございます。丁寧に、大事にします。約束します", heart:3, route:"love"},
+    {label:"「形は決めないでいたい」と返す", me:"今は、形を決めずにいたいんです", reply:"…そうですか。分かりました。……僕は、形のない関係が得意じゃないので。少し、考えさせてください", heart:0, route:"play"}]},
+  love:{ title:"その後：約束の休日", img:0, imgSrc:"assets/scenes/scene-sion60.webp", scenes:[
+    ["n","付き合うことになって最初の休日。行き先は当日まで内緒、とㅇㅅㅇが連れてきたのは、静かな川沿いのカフェだった。"],
+    ["t","ここ、休みの日に一人で来ていた場所です。…二人で来たかったんです"],
+    ["t","言葉にするのが下手で、すみません。でも、気持ちは本物です"],
+    ["n","帰り道、ㅇㅅㅇが少しだけ勇気を出したように、手の甲が触れる距離で歩いた。"],
+    ["t","…次は、手を繋いでもいいですか。焦らないので、なおさんのペースで"]],
+   choices:[
+    {label:"自分から手を取る", me:"今、繋ご", reply:"…！ はい。……温かいですね。離したくないです", heart:4},
+    {label:"「焦らなくていいよ」と伝える", me:"焦らなくて大丈夫だよ", reply:"ありがとうございます。…その優しさに、また好きになります", heart:4}]},
+  play:{ title:"その後：温度差", img:0, imgSrc:"assets/scenes/scene-sion60.webp", scenes:[
+    ["n","形を決めないまま会う日。ㅇㅅㅇは、いつもより少しだけ静かだった。"],
+    ["t","なおさん。僕は、嘘がつけないんです"],
+    ["t","会うたびに、気持ちは大きくなります。…形がないことが、少しだけ苦しいです"],
+    ["t","無理にとは言いません。ただ、僕の気持ちだけは知っておいてください"],
+    ["n","帰り際、見送る笑顔が、いつもより少しだけ寂しそうだった。"]],
+   choices:[
+    {label:"「少し考えさせて」と伝える", me:"少し、考えさせて", reply:"はい。待ちます。…逃げたりはしませんから", heart:2},
+    {label:"何も言えずにいる", me:"……ごめんね", reply:"謝らないでください。なおさんの気持ちが一番です。…今日も、ありがとうございました", heart:2}]},
+  flameLove:{ title:"その後：炎上 — 真剣交際か", img:2, imgSrc:"assets/scenes/scene-sion90.webp", scenes:[
+    ["n","カフェを出る二人の写真が拡散した。『真剣交際か』という憶測と一緒に、彼の仕事ぶりまで話題になっていく。"],
+    ["t","見ましたか。…すみません、僕の注意が足りませんでした"],
+    ["t","なおさんにだけは、迷惑をかけたくないんです"],
+    ["t","どう対応するか、決めなければなりません。…僕は、なおさんを否定するようなことは、したくありません"]],
+   choices:[
+    {label:"「隣にいる」と伝える", me:"私も、隣にいるよ", reply:"…はい。心強いです。何があっても、なおさんの隣にいます", heart:3, end:"solid"},
+    {label:"落ち着くまで距離を置く", me:"落ち着くまで、少し距離を置こう", reply:"…分かりました。辛いですが、なおさんを守るためなら。連絡は続けさせてください", heart:1, end:"cool"},
+    {label:"静かにやり過ごす", me:"静かにやり過ごそう", reply:"承知しました。表向きは今まで通りで。…二人の時間は、守ります", heart:2, end:"secret"}]},
+  flamePlay:{ title:"その後：炎上 — 憶測の渦", img:2, imgSrc:"assets/scenes/scene-sion90.webp", scenes:[
+    ["n","二人で歩く写真が出回った。形のない関係は、憶測の中で一番都合のいい物語に書き換えられていく。"],
+    ["t","…見ましたね。すみません"],
+    ["t","僕は、こういう騒ぎの中で、形のないまま続ける自信がありません"],
+    ["t","なおさんのことを、大事にしたいからこそ…です"]],
+   choices:[
+    {label:"「ちゃんと向き合いたい」と伝える", me:"今度は、ちゃんと向き合いたい", reply:"…本当ですか。……ありがとうございます。今度は、形のある二人でいましょう", heart:3, end:"solid"},
+    {label:"一度、離れることを選ぶ", me:"一度、離れよう", reply:"…そうですね。それが、なおさんのためかもしれません。……短い間でしたが、ありがとうございました", heart:0, end:"cool"},
+    {label:"何もなかったことにする", me:"何もなかったことにしよう", reply:"…分かりました。なかったことに、しましょう。……僕は、少し時間がかかりそうです", heart:1, end:"secret"}]},
+  flameLead:"…大変です。写真が、出回っています" },
+ yushi:{
+  choice:{ title:"その後：小さい勇気", img:2, imgSrc:"assets/scenes/scene-yushi90.webp", scenes:[
+    ["n","数日後の夜。ゆうから、打っては消した跡のありそうな、短いメッセージが届いた。"],
+    ["t","…あの。なおさん"],
+    ["t","…僕、このままアプリの中だけなのは、嫌です"],
+    ["t","…気持ち、伝えるのが下手ですけど。…本気です"]],
+   choices:[
+    {label:"「私もだよ」と伝える", me:"私もだよ。付き合おう", reply:"…ほんとですか。…ありがとうございます。…嬉しくて、言葉が…出てこないです", heart:3, route:"love"},
+    {label:"「形は決めないで」と伝える", me:"形は決めずに会おう", reply:"…分かりました。…僕は、それでも…なおさんの隣にいたいです。…少しだけ、苦しいですけど", heart:1, route:"play"}]},
+  love:{ title:"その後：改札の向こう", img:0, imgSrc:"assets/scenes/scene-yushi60.webp", scenes:[
+    ["n","付き合うことになって最初の休日。静かな図書館のあと、帰りの改札前。"],
+    ["t","…今日、楽しかったです。…僕から誘って、よかった"],
+    ["t","…あの。なおさん"],
+    ["n","ゆうが、小さく手を伸ばして、袖口をそっと掴んだ。"],
+    ["t","…もう少しだけ、一緒にいても…いいですか"]],
+   choices:[
+    {label:"次の場所を提案する", me:"もう一軒、行こ", reply:"…はい。…僕、今日は帰りたくないです", heart:4},
+    {label:"袖を掴んだ手に触れる", me:"手、繋いでもいいよ", reply:"…！ …ありがとうございます。…緊張で、手汗が…すみません", heart:4}]},
+  play:{ title:"その後：言えない気持ち", img:0, imgSrc:"assets/scenes/scene-yushi60.webp", scenes:[
+    ["n","形を決めないまま、猫カフェに来た。ゆうは猫を見ている時間が、いつもより長かった。"],
+    ["t","…なおさんは、こういうの、慣れてますか"],
+    ["t","…僕は、慣れないです。…会うたび、特別になってくのに"],
+    ["t","…他の人の話、聞きたくないです。…すみません、わがままですね"]],
+   choices:[
+    {label:"「わがままじゃないよ」と伝える", me:"わがままじゃないよ", reply:"…ありがとうございます。…その言葉だけで、今日は頑張れます", heart:3},
+    {label:"猫に話を逸らす", me:"猫、こっち見てるよ", reply:"…ですね。…逸らしましたね、今。…まあ、いいです。今日は", heart:2}]},
+  flameLove:{ title:"その後：炎上 — 憶測と二人", img:2, imgSrc:"assets/scenes/scene-yushi90.webp", scenes:[
+    ["n","図書館を出る二人の写真が拡散した。『彼女か』という憶測に、彼の姿を知る人たちの声が混ざり始める。"],
+    ["t","…見ました。…ごめんなさい、僕が油断しました"],
+    ["t","…僕は、逃げたくないです。…なおさんを、一人にしたくない"],
+    ["t","…どうするか、一緒に決めてください"]],
+   choices:[
+    {label:"「一緒に乗り越えよう」と伝える", me:"一緒に乗り越えよう", reply:"…はい。…僕、弱いですけど。…なおさんのためなら、立ってます", heart:3, end:"solid"},
+    {label:"少し距離を置く", me:"落ち着くまで、少し離れよう", reply:"…分かりました。…連絡、してもいいですか。…それだけは、許してください", heart:1, end:"cool"},
+    {label:"誰にも言わずやり過ごす", me:"誰にも言わず、やり過ごそう", reply:"…はい。…表では、知らない人同士で。…辛いですけど、守ります", heart:2, end:"secret"}]},
+  flamePlay:{ title:"その後：炎上 — 形のない二人", img:2, imgSrc:"assets/scenes/scene-yushi90.webp", scenes:[
+    ["n","夜の街で並んで歩く写真が出回った。形のない関係は、『遊び』という言葉で乱暴にまとめられていく。"],
+    ["t","…見ましたか。…ごめんなさい"],
+    ["t","…僕、こういうの、耐えられないみたいです。…なおさんが悪く言われるのが、一番"],
+    ["t","…どうしたら、いいですか"]],
+   choices:[
+    {label:"「今度は形にしよう」と伝える", me:"今度は、ちゃんと形にしよう", reply:"…いいんですか。…じゃあ、もう逃げません。…僕と、付き合ってください", heart:3, end:"solid"},
+    {label:"離れることを選ぶ", me:"ごめん、少し離れよう", reply:"…ですね。…形がないって、こういう時に…何も言えないですね", heart:1, end:"cool"},
+    {label:"知らないふりをする", me:"知らないふりでいよう", reply:"…分かりました。…ふり、得意じゃないですけど。…頑張ります", heart:2, end:"secret"}]},
+  flameLead:"…なおさん、大変です。写真が…" },
+ jaehee:{
+  choice:{ title:"その後：まっすぐな質問", img:0, imgSrc:"assets/scenes/scene-jaehee90.webp", scenes:[
+    ["n","数日後の夜。ㅈㅎから、いつもの元気とは違う、真剣なメッセージが届いた。"],
+    ["t","なおさん。今日は真面目な話、いいですか"],
+    ["t","僕、なおさんのことが本気で好きです"],
+    ["t","アプリで終わる関係は、嫌なんです。…答え、聞かせてください"]],
+   choices:[
+    {label:"「私も好き」と伝える", me:"私も好き。付き合おう", reply:"…！ 本当ですか！？ やった…！ 僕、絶対に幸せにします！", heart:3, route:"love"},
+    {label:"「今は決めないでいたい」と伝える", me:"今は形を決めずにいたいな", reply:"…そっか。分かりました！ ……なんて、元気に言えないです。僕、隠すの下手なんで。でも、待ちます", heart:1, route:"play"}]},
+  love:{ title:"その後：二人だけの歌", img:2, imgSrc:"assets/scenes/scene-jaehee60.webp", scenes:[
+    ["n","付き合うことになって最初の休日。カラオケで、ㅈㅎが今日のために用意した曲を歌った。"],
+    ["t","この曲、なおさんに歌うって決めてたんです"],
+    ["t","彼女に歌うの、初めてです。…緊張しました"],
+    ["n","帰り道、ㅈㅎが自然に、でも少し照れながら手を繋いだ。"],
+    ["t","…これから、僕の隣はなおさんの場所です。宣言します！"]],
+   choices:[
+    {label:"手を繋ぎ返す", me:"うん、隣にいるよ", reply:"…！ はい！ …手、離しませんからね", heart:4},
+    {label:"次の曲をリクエストする", me:"次の曲もリクエストしていい？", reply:"もちろんです！なおさん専用のセットリスト、作ります！", heart:4}]},
+  play:{ title:"その後：隠せない顔", img:2, imgSrc:"assets/scenes/scene-jaehee60.webp", scenes:[
+    ["n","形を決めないまま、定食屋に来た。エビフライは山盛りなのに、ㅈㅎの箸が進まない。"],
+    ["t","…ごめんなさい、今日元気なくて"],
+    ["t","僕、好きな人の前だと、気持ちが顔に出るんです"],
+    ["t","他の人と会ったりしてるのかな、とか。…考えちゃって"]],
+   choices:[
+    {label:"「会ってないよ」と伝える", me:"会ってないよ", reply:"…本当ですか？ …よかった。エビフライ、急に美味しくなりました", heart:3},
+    {label:"「考えさせて」と伝える", me:"ちょっと考えさせて", reply:"はい。…待ちます。僕、待つの苦手ですけど、なおさんなら待てます", heart:2}]},
+  flameLove:{ title:"その後：炎上 — 真剣交際？", img:2, imgSrc:"assets/scenes/scene-jaehee60.webp", scenes:[
+    ["n","カラオケを出る二人の写真が拡散した。『真剣交際か』という見出しに、応援と憶測が入り混じる。"],
+    ["t","見ましたか…。ごめんなさい、僕が目立っちゃって"],
+    ["t","でも、僕は隠すの苦手なんです。嘘もつけないし"],
+    ["t","なおさんが嫌じゃなければ、僕は逃げたくないです"]],
+   choices:[
+    {label:"「逃げない」と伝える", me:"私も逃げないよ", reply:"…！ はい！ 僕、歌で証明します。なおさんの隣にいること、恥ずかしくないって", heart:3, end:"solid"},
+    {label:"騒ぎが収まるまで離れる", me:"騒ぎが収まるまで、少し離れよう", reply:"…分かりました。寂しいですけど、なおさんのためなら。…連絡は、していいですか", heart:1, end:"cool"},
+    {label:"表では知らないふりをする", me:"表では、知らないふりでいよう", reply:"了解です。表では知らないふり…僕にできるかな。…いや、やります。守るためなら", heart:2, end:"secret"}]},
+  flamePlay:{ title:"その後：炎上 — 遊びの噂", img:2, imgSrc:"assets/scenes/scene-jaehee60.webp", scenes:[
+    ["n","夜の街の写真が出回った。『また遊んでる』という言葉と一緒に、彼の明るさまで皮肉られていく。"],
+    ["t","…見ました。ごめんなさい"],
+    ["t","僕、悪く言われるのは慣れてるつもりでした。…なおさんが言われるのは、無理です"],
+    ["t","どうしたらいいか、教えてください"]],
+   choices:[
+    {label:"「ちゃんと付き合おう」と伝える", me:"今度は、ちゃんと付き合おう", reply:"…！ いいんですか。……じゃあ、もう噂に負けません。僕の彼女は、なおさんです", heart:3, end:"solid"},
+    {label:"一度距離を置く", me:"少しだけ、離れさせて", reply:"…はい。…元気に言えないですけど、分かりました。なおさんの幸せが、一番ですから", heart:1, end:"cool"},
+    {label:"噂が消えるまで静かにする", me:"何もなかったことにして", reply:"…分かりました。なかったことに…。僕、歌えるかな、しばらく", heart:1, end:"secret"}]},
+  flameLead:"なおさん、大変です…！写真が拡散されてます" },
+ riku:{
+  choice:{ title:"その後：本気か、遊びか", img:2, imgSrc:"assets/scenes/scene-riku90.webp", scenes:[
+    ["n","数日後の夜。ㄹㅋから、いつもの軽さのないメッセージが届いた。"],
+    ["t","なお。ちょっといい？"],
+    ["t","俺、最初は軽い気持ちやった。それは謝らん、事実やから"],
+    ["t","でも今は違うねん。…この先どうするか、決めたい"],
+    ["t","なおは、俺とどうしたい？"]],
+   choices:[
+    {label:"「ちゃんと付き合いたい」と伝える", me:"付き合いたい。ちゃんと", reply:"…マジか。……俺でええの？ いや、引かんといてや。…ちゃんとする。なおだけに、ちゃんとするわ", heart:3, route:"love"},
+    {label:"「あそびのままでいい」と伝える", me:"今のまま、あそびでいいよ", reply:"お、話早いな。…助かるわ。俺も、その方が楽やしな。……ほんまに、楽やと思ってる？", heart:2, route:"play"}]},
+  love:{ title:"その後：変わる途中", img:1, imgSrc:"assets/scenes/scene-riku60.webp", scenes:[
+    ["n","付き合うことになって最初の休日。古着屋巡りのあと、ㄹㅋが珍しく言葉を選んでいた。"],
+    ["t","正直、彼女ってやつ、どうしたらええか分からんとこあるねん"],
+    ["t","他の子と連絡、全部消したわ。…言わんでもええかと思ったけど、言っとく"],
+    ["t","なおの前やと、格好つけられへんわ。…まあ、それも悪くない"],
+    ["n","帰り際、ㄹㅋがいつもの調子で言った。"],
+    ["t","今日の服、やっぱ似合ってる。…俺の彼女やからな"]],
+   choices:[
+    {label:"「ちゃんとしてるね」と伝える", me:"ちゃんとしてるね", reply:"…褒めるなや、照れる。…でも、なおのためなら変われるわ", heart:4},
+    {label:"連絡を消したことを確かめる", me:"本当に消したん？", reply:"疑うなや。…まあ、疑われるようなことしてきたけどな。見といて、ここからを", heart:4}]},
+  play:{ title:"その後：夜の誘い", img:1, imgSrc:"assets/scenes/scene-riku60.webp", scenes:[
+    ["n","形を決めないまま、夜に会うことが増えた。今日も終電の少し前。"],
+    ["t","今日も楽しかったな。…このまま帰る？"],
+    ["t","近くに、静かな店知ってるねん。…もう少しだけ、おらん？"],
+    ["n","距離が近い。でも、こちらの様子をちゃんと見ている目だった。"],
+    ["t","無理にとは言わんよ。なおが決めて"]],
+   choices:[
+    {label:"もう少しだけ一緒にいる", me:"もう少しだけなら", reply:"お、分かってるやん。…静かなとこ行こか。手、冷えてるで", heart:3},
+    {label:"今日は帰ると伝える", me:"今日は帰るね", reply:"…了解。無理強いはせんよ。送るわ、駅まで。…次は、もっと早く誘うわ", heart:3}]},
+  flameLove:{ title:"その後：炎上 — 過去の遊び", img:2, imgSrc:"assets/scenes/scene-riku90.webp", scenes:[
+    ["n","二人で歩く写真が拡散した。『昔は遊んでいた』という過去の噂まで掘り返され、憶測は彼を悪者に仕立てていく。"],
+    ["t","…見たか。ごめんな、俺の過去のせいや"],
+    ["t","なおまで悪く言われるのは、我慢できへんねん"],
+    ["t","どうするか決めよ。…俺は、逃げたら過去のまんまやと思うねん"]],
+   choices:[
+    {label:"「今のㄹㅋを信じる」と伝える", me:"今のあんたを信じる", reply:"…なお。……ありがとう。過去は消えへんけど、今の俺を見せ続けるわ。隣で", heart:3, end:"solid"},
+    {label:"落ち着くまで離れる", me:"しばらく会わずにおこう", reply:"…分かった。なおを守るためなら、な。…連絡はする。絶対するから", heart:1, end:"cool"},
+    {label:"騒ぎが過ぎるのを待つ", me:"黙ってやり過ごそう", reply:"了解や。表向きは他人な。…でも、二人の時間は今まで通りやで", heart:2, end:"secret"}]},
+  flamePlay:{ title:"その後：炎上 — 遊び歩きの代償", img:2, imgSrc:"assets/scenes/scene-riku90.webp", scenes:[
+    ["n","夜の街の写真が出回った。『また別の子と』『遊び歩き』——軽い関係の分だけ、言葉は容赦なかった。"],
+    ["t","…見たやろ。ごめんな"],
+    ["t","遊びやったはずやのに、なおが悪く言われるのは、こんなに腹立つんやな"],
+    ["t","なあ、なお。…俺、もう遊びの顔できへんくなってるわ"]],
+   choices:[
+    {label:"「じゃあ本気にしよう」と伝える", me:"じゃあ、本気にしよう", reply:"…！ ……ずるいわ、なおは。こんな時に言うなんて。…よし、決めた。俺はなおの男になる", heart:3, end:"solid"},
+    {label:"距離を置く", me:"悪いけど、少し離れたい", reply:"…そっか。まあ、遊びやったしな。……なんて、軽く言えへんわ。分かった、置くわ", heart:1, end:"cool"},
+    {label:"知らないふりで通す", me:"知らんふりで通そう", reply:"…了解。得意なはずやねんけどな、こういうの。…なおの前では、下手やわ", heart:2, end:"secret"}]},
+  flameLead:"…まずいわ。写真、出回ってる" },
+ ryo:{
+  choice:{ title:"その後：年下の決意", img:0, imgSrc:"assets/scenes/scene-ryo90.webp", scenes:[
+    ["n","数日後の夜。りょから、絵文字のない、真剣なメッセージが届いた。"],
+    ["t","なおさん。今日は、ちゃんと伝えたくて"],
+    ["t","僕は、アプリの中の関係で終わりたくないです"],
+    ["t","年下でも、気持ちは本気です。…なおさんは、どうですか"]],
+   choices:[
+    {label:"「私も本気だよ」と伝える", me:"私も本気だよ。付き合おう", reply:"…！ 本当ですか…！ はい、絶対に大事にします。年下でも、頼れる男になります", heart:3, route:"love"},
+    {label:"「まだ決められない」と伝える", me:"まだ、形は決めないでいたい", reply:"…そうですか。……僕は、形のない関係、正直苦手です。でも、なおさんの気持ちを否定はしません。少し、考えさせてください", heart:0, route:"play"}]},
+  love:{ title:"その後：感想戦の続き", img:1, imgSrc:"assets/scenes/scene-ryo60.webp", scenes:[
+    ["n","付き合うことになって最初の休日。前回の映画の続編を観て、カフェで感想戦の続き。"],
+    ["t","彼女と観る映画は、感想戦も2倍ですね"],
+    ["t","あの、なおさん。…手、繋いでもいいですか"],
+    ["n","りょが、緊張で少し震える手を差し出した。"],
+    ["t","…年下でも、隣を歩く資格はありますか"]],
+   choices:[
+    {label:"震える手をそっと繋ぐ", me:"もちろん、繋ご", reply:"…！ 温かいです。…今日のこと、絵に描いて残します", heart:4},
+    {label:"「資格とかじゃないよ」と笑う", me:"資格とかじゃないよ", reply:"…ふふ、そうでした。じゃあ、堂々と隣にいます", heart:4}]},
+  play:{ title:"その後：特別でいたい", img:1, imgSrc:"assets/scenes/scene-ryo60.webp", scenes:[
+    ["n","形を決めないまま、映画を観に来た。りょは上映中も、どこか上の空だった。"],
+    ["t","なおさん。僕、正直に言います"],
+    ["t","形がなくても、僕はなおさんにとって特別でいたいです"],
+    ["t","他の人と同じ扱いは、嫌です。…子供みたいですか"]],
+   choices:[
+    {label:"「特別だよ」と伝える", me:"特別だよ", reply:"…本当ですか。その言葉で、今日は頑張れます。…でも、いつか形にしてくださいね", heart:3},
+    {label:"答えを濁す", me:"今は、まだ…", reply:"…はい。分かりました。待つのは、得意な方です。…多分", heart:2}]},
+  flameLove:{ title:"その後：炎上 — 真剣交際？", img:1, imgSrc:"assets/scenes/scene-ryo60.webp", scenes:[
+    ["n","映画館を出る二人の写真が拡散した。『真剣交際か』という憶測に、年齢のことも含めて好き勝手に言われていく。"],
+    ["t","見ましたか…。すみません、僕が気をつけていれば"],
+    ["t","でも、逃げたくないです。年下でも、守る側でいたいんです"],
+    ["t","どうするか、一緒に決めさせてください"]],
+   choices:[
+    {label:"「二人で立つ」と伝える", me:"二人で乗り越えよう", reply:"…はい！ 僕、弱くないです。なおさんの隣に、堂々といます", heart:3, end:"solid"},
+    {label:"しばらく会わずにいる", me:"少しの間、離れよう", reply:"…分かりました。寂しいですけど、守るためなら。…連絡は、続けていいですか", heart:1, end:"cool"},
+    {label:"何も言わずに過ごす", me:"騒ぎが収まるまで、静かにしてよう", reply:"了解です。表では知らないふり…辛いですけど、やります", heart:2, end:"secret"}]},
+  flamePlay:{ title:"その後：炎上 — 年下の涙", img:1, imgSrc:"assets/scenes/scene-ryo60.webp", scenes:[
+    ["n","二人で歩く写真が出回った。形のない関係は、『年下が遊ばれている』という勝手な物語に変えられていく。"],
+    ["t","…見ました。ごめんなさい"],
+    ["t","遊ばれてる、なんて言われ方…僕は平気です。でも、なおさんが悪く言われるのは嫌です"],
+    ["t","僕は、形のないまま続けるのが、もう苦しいです"]],
+   choices:[
+    {label:"「付き合ってほしい」と伝える", me:"ちゃんと、付き合おう", reply:"…！ いいんですか…！ はい。もう、誰に何を言われても平気です", heart:3, end:"solid"},
+    {label:"一度離れる", me:"ごめん、少し離れたい", reply:"…はい。…僕の気持ちは変わりませんけど、なおさんの決めたことなら", heart:1, end:"cool"},
+    {label:"なかったことにして過ごす", me:"なかったことにして、過ごそう", reply:"…分かりました。なかったことに…。絵には、残ってますけどね", heart:1, end:"secret"}]},
+  flameLead:"なおさん、大変です…写真が、出ています" },
+ sakuya:{
+  choice:{ title:"その後：大事な言葉", img:2, imgSrc:"assets/scenes/scene-sakuya90.webp", scenes:[
+    ["n","数日後の夜。さくから、丁寧に選ばれた言葉のメッセージが届いた。"],
+    ["t","なおさん。今日は、大事な話を書きます"],
+    ["t","『好き』という言葉は、大事にとってあると言いました"],
+    ["t","…そろそろ、渡したいんです。でも、その前に形を決めたくて"],
+    ["t","なおさんは、僕とどうなりたいですか"]],
+   choices:[
+    {label:"大事な言葉を受け取る", me:"付き合いたい。私も好きだよ", reply:"…ありがとうございます。じゃあ、今日渡します。…好きです、なおさん。ずっと、大事にします", heart:3, route:"love"},
+    {label:"「形は決めないでいたい」と伝える", me:"今は、形を決めずにいたいな", reply:"…そうですか。分かりました。……言葉は、まだ取っておきます。渡せる日が来るまで、大事に", heart:1, route:"play"}]},
+  love:{ title:"その後：特別なページ", img:0, imgSrc:"assets/scenes/scene-sakuya60.webp", scenes:[
+    ["n","付き合うことになって最初の休日。朝のパン屋巡りのあと、さくがノートをそっと開いた。"],
+    ["t","今日のページ、特別な紙に書きました"],
+    ["t","『彼女と、クロワッサンを食べた』って。…短いけど、大事な文です"],
+    ["n","帰り道、さくが歩幅を合わせて、静かに言った。"],
+    ["t","これから、特別なページが増えていくのが楽しみです"]],
+   choices:[
+    {label:"「私も楽しみ」と伝える", me:"私も楽しみだよ", reply:"…はい。ページが足りなくなったら、新しいノートを買います", heart:4},
+    {label:"今日の言葉をリクエストする", me:"今日の私の言葉も書いて", reply:"もちろんです。…もう、書く言葉は決まっています", heart:4}]},
+  play:{ title:"その後：書けない言葉", img:0, imgSrc:"assets/scenes/scene-sakuya60.webp", scenes:[
+    ["n","形を決めないまま、静かなカフェに来た。さくはノートを開いたまま、ペンを止めていた。"],
+    ["t","今日のページ、何を書けばいいか分からなくて"],
+    ["t","楽しかった、は本当です。でも、それだけじゃ足りない気がして"],
+    ["t","…形のない日のことは、どう書けばいいんでしょうね"]],
+   choices:[
+    {label:"「楽しいでいいんだよ」と伝える", me:"楽しい、でいいんだよ", reply:"…そうですね。今日は、そう書きます。…少しだけ、寂しい字になりそうですけど", heart:3},
+    {label:"考える時間がほしいと伝える", me:"少し考えさせて", reply:"はい。…考える時間のページも、大事に取っておきます", heart:2}]},
+  flameLove:{ title:"その後：炎上 — 憶測の言葉", img:0, imgSrc:"assets/scenes/scene-sakuya60.webp", scenes:[
+    ["n","パン屋を出る二人の写真が拡散した。『真剣交際か』——見知らぬ人たちの言葉が、二人の朝を騒がしくしていく。"],
+    ["t","…見ましたか。ごめんなさい、僕のせいです"],
+    ["t","知らない人の言葉は、放っておけます。…なおさんが傷つく言葉だけは、嫌です"],
+    ["t","どうするか、一緒に決めましょう"]],
+   choices:[
+    {label:"「隣にいるよ」と伝える", me:"私も逃げない。隣にいる", reply:"…はい。今日のページには、こう書きます。『逃げなかった日』って", heart:3, end:"solid"},
+    {label:"少しの間、離れてみる", me:"しばらく、会わずにいよう", reply:"…分かりました。書けない日が続くのは寂しいですけど…なおさんを守るためなら", heart:1, end:"cool"},
+    {label:"表向きは今まで通りにする", me:"何もなかったように過ごそう", reply:"はい。表では、何もなかったように。…ノートの中だけ、二人のままです", heart:2, end:"secret"}]},
+  flamePlay:{ title:"その後：炎上 — 形のない朝", img:0, imgSrc:"assets/scenes/scene-sakuya60.webp", scenes:[
+    ["n","二人で歩く写真が出回った。形のない関係は、『ただの遊び』という言葉で乱暴に片づけられていく。"],
+    ["t","…見ました。…『遊び』って書かれていました"],
+    ["t","僕にとっては、遊びじゃなかったんですけどね"],
+    ["t","…どうしましょう。なおさんの気持ちを、聞かせてください"]],
+   choices:[
+    {label:"「私も遊びじゃなかった」と伝える", me:"私も、遊びじゃなかった", reply:"…本当ですか。…じゃあ、形にしましょう。今日のページは、特別な紙に書きます", heart:3, end:"solid"},
+    {label:"少し離れることを選ぶ", me:"少しだけ、離れよう", reply:"…分かりました。…今日のページは、空白にしておきます。いつか、続きが書ける日のために", heart:1, end:"cool"},
+    {label:"なかったことにする", me:"なかったことにして", reply:"…はい。なかったことに…。ノートの中の言葉は、消せませんけど", heart:1, end:"secret"}]},
+  flameLead:"なおさん…大変です。写真が、出回っています" }
+};
+/* AFTER_ECHO: how he writes to you once the firestorm has passed,
+   depending on where the two of you landed. */
+var AFTER_ECHO = {
+ hiroto:{ solid:"騒ぎ、少し落ち着いてきたな。…なあ、なお。あの時逃げんかったの、嬉しかったで", cool:"元気か？ …会えんでも、コーラ飲むたび思い出してるわ。落ち着いたら、連絡してな", secret:"表では他人やけどな。…このメッセージは、二人だけのやつや" },
+ sion:{ solid:"少しずつ、落ち着いてきました。…あの時、隣にいてくれてありがとうございました", cool:"ご無事ですか。…会えない日も、朝の一杯は淹れています。落ち着いたら、また", secret:"表向きは変わりません。…ですが、この連絡先は二人のものです" },
+ yushi:{ solid:"…少し、落ち着きました。…あの時、逃げなかったこと。…ずっと、覚えてます", cool:"…元気ですか。…猫カフェの前、通りました。…落ち着いたら、また連絡ください", secret:"…表では、知らない人です。…でも、この時間は…僕と、なおさんだけのものです" },
+ jaehee:{ solid:"少し落ち着きました！…あの時、一緒にいてくれてありがとうございました。歌、届いてますか", cool:"お元気ですか。…エビフライ、一人だと半分しか進みませんでした。落ち着いたら、連絡ください", secret:"表では知らないふり、頑張ってます。…この連絡は、二人だけの秘密です" },
+ riku:{ solid:"騒ぎ、収まってきたな。…あの時、信じてくれてありがとう。音源、最後のフレーズ変えたわ。なおのことで", cool:"元気か。…連絡、我慢してた方やで。落ち着いたら、古着屋行こな", secret:"表では他人や。…でもこの連絡先は、特別やで" },
+ ryo:{ solid:"少し落ち着きました。…あの時、一緒にいてくれてありがとうございました。感想戦の続き、しましょう", cool:"お元気ですか。…映画、一人で観ても感想戦の相手がいなくて。落ち着いたら、連絡ください", secret:"表では知らないふり、しています。…この連絡だけは、二人のものです" },
+ sakuya:{ solid:"少し、落ち着きました。…今日のページ、書けました。『隣にいてくれた日』です", cool:"お元気ですか。…パンの匂いがする朝は、やっぱり連絡したくなります。落ち着いたら、また", secret:"表では、何もなかったことになっています。…ノートの中では、二人のままです" }
+};
+
 function stageOf(c){ return c.heart<30?0 : c.heart<60?1 : c.heart<90?2 : 3; }
 function openEpisode(key){
   var id=state.currentChat; if(!id) return;
   var p=byId(id); var ep=EPISODES[p.style] && EPISODES[p.style][key]; if(!ep) return;
-  state.ep={ id:id, key:key, idx:0 };
+  state.ep={ id:id, key:key, idx:0, ep:ep };
   $("#epTitle").textContent=ep.title;
   if(ep.imgSrc){ $("#epImg").src=ep.imgSrc; $("#epImg").style.objectPosition="50% 50%"; } else { $("#epImg").src=p.photos[ep.img||0].src; $("#epImg").style.objectPosition=p.photos[ep.img||0].pos||"50% 20%"; }
   $("#epBody").innerHTML="";
   $("#episode").classList.add("open");
   stepEpisode();
 }
+function openAfter(kind){
+  var id=state.currentChat; if(!id) return;
+  var p=byId(id); var A=AFTER[p.style]; if(!A) return;
+  var c=state.chats[id];
+  var ep = kind==="flame" ? (c.route==="love"? A.flameLove : A.flamePlay) : A[kind];
+  if(!ep) return;
+  state.ep={ id:id, key:kind, idx:0, ep:ep, after:true };
+  $("#epTitle").textContent=ep.title;
+  if(ep.imgSrc){ $("#epImg").src=ep.imgSrc; $("#epImg").style.objectPosition="50% 50%"; } else { $("#epImg").src=p.photos[ep.img||0].src; $("#epImg").style.objectPosition=p.photos[ep.img||0].pos||"50% 20%"; }
+  $("#epBody").innerHTML="";
+  $("#episode").classList.add("open");
+  stepEpisode();
+}
+function finishAfter(st, p, c, ch){
+  var A=AFTER[p.style];
+  if(st.key==="choice"){
+    c.route=ch.route; c.routeChosen=true;
+  } else if(st.key==="love" || st.key==="play"){
+    c.routeEpDone=true;
+    /* a few days later, a photo of the two of them surfaces — the
+       firestorm arrives in the chat itself, then unlocks as a card */
+    setTimeout(function(){
+      var cc=state.chats[p.id]; if(!cc || cc.flameReady) return;
+      cc.msgs.push({from:"sys", text:"—— 数日後 ——"});
+      cc.msgs.push({from:"them", text:A.flameLead, time:nowTime()}); cc.lastTime="今";
+      cc.flameReady=true;
+      if(state.currentChat===p.id){ renderChatBody(); } else { cc.unread++; updateNavBadge(); }
+      renderMatches();
+    }, 6000);
+  } else if(st.key==="flame"){
+    c.flameDone=true; c.ending=ch.end||"solid";
+    var echoLine = AFTER_ECHO[p.style] && AFTER_ECHO[p.style][c.ending];
+    if(echoLine){
+      setTimeout(function(){
+        var cc=state.chats[p.id]; if(!cc) return;
+        cc.msgs.push({from:"them", text:echoLine, time:nowTime()}); cc.lastTime="今";
+        if(state.currentChat===p.id){ renderChatBody(); } else { cc.unread++; updateNavBadge(); }
+        renderMatches(); renderStats();
+      }, 3500);
+    }
+  }
+  renderStats();
+}
 function stepEpisode(){
   var st=state.ep; if(!st) return;
-  var p=byId(st.id); var ep=EPISODES[p.style][st.key];
+  var p=byId(st.id); var ep=st.ep;
   var body=$("#epBody");
   if(st.idx<ep.scenes.length){
     var sc=ep.scenes[st.idx]; st.idx++;
@@ -1224,13 +1615,15 @@ function stepEpisode(){
 }
 function chooseEpisode(i){
   var st=state.ep; if(!st) return;
-  var p=byId(st.id); var c=state.chats[st.id]; var ep=EPISODES[p.style][st.key];
+  var p=byId(st.id); var c=state.chats[st.id]; var ep=st.ep;
   var ch=ep.choices[i]; if(!ch) return;
-  c.msgs.push({from:"sys", text:"エピソード「"+ep.title.replace("エピソード：","")+"」を読み終えたよ"});
+  c.msgs.push({from:"sys", text: st.after? "その後「"+ep.title.replace("その後：","")+"」を読み終えたよ" : "エピソード「"+ep.title.replace("エピソード：","")+"」を読み終えたよ"});
   c.msgs.push({from:"me", text:ch.me, time:nowTime(), read:true});
   c.msgs.push({from:"them", text:ch.reply, time:nowTime()});
   c.heart=Math.min(100, c.heart+(ch.heart||4));
-  c["ep"+st.key+"done"]=true; c.lastTime="今";
+  c.lastTime="今";
+  if(st.after){ finishAfter(st, p, c, ch); }
+  else { c["ep"+st.key+"done"]=true;
   var echoLine = EP_ECHO[p.style] && EP_ECHO[p.style][st.key];
   if(echoLine){
     setTimeout(function(){
@@ -1240,9 +1633,10 @@ function chooseEpisode(i){
       renderMatches();
     }, 3000);
   }
+  }
   $("#episode").classList.remove("open"); state.ep=null;
   updateHeartUI(); renderChatBody(); renderMatches();
-  toast("エピソード完了 — 仲良し度が上がったよ");
+  toast(st.after? "その後が進んだよ" : "エピソード完了 — 仲良し度が上がったよ");
 }
 
 /* ============ STATE ============ */
@@ -1533,7 +1927,12 @@ function renderStats(){
   if(pl){
     var pids=matchedIds();
     pl.innerHTML = pids.length? pids.map(function(id){ var p=byId(id); var c=state.chats[id]; var h=Math.min(100,c.heart);
-      return '<button class="chat-row" data-popen="'+id+'"><img loading="lazy" decoding="async" class="ava" src="'+p.photos[0].src+'" alt="'+esc(p.name)+'"><span class="mid"><span class="r1"><b>'+esc(p.name)+'、'+p.age+'</b><time>'+(c.dateSent?"お誘い済み":"")+'</time></span><span class="heart-meter"><span>♥</span><span class="track"><span class="fill" style="width:'+h+'%"></span></span><span>'+h+'%</span></span></span></button>';
+      var phase = c.dateSent? "お誘い済み" : "";
+      if((c.ep90done || c.heart>=100) && !c.routeChosen) phase="その後が解放されたよ";
+      if(c.routeChosen) phase = c.route==="love"? "付き合うルート" : "あそびルート";
+      if(c.flameReady && !c.flameDone) phase += "・炎上発生中";
+      if(c.flameDone) phase += "・" + (c.ending==="solid"? "炎上を乗り越えた" : c.ending==="cool"? "少し距離を置いている" : "秘密のまま");
+      return '<button class="chat-row" data-popen="'+id+'"><img loading="lazy" decoding="async" class="ava" src="'+p.photos[0].src+'" alt="'+esc(p.name)+'"><span class="mid"><span class="r1"><b>'+esc(p.name)+'、'+p.age+'</b><time>'+esc(phase)+'</time></span><span class="heart-meter"><span>♥</span><span class="track"><span class="fill" style="width:'+h+'%"></span></span><span>'+h+'%</span></span></span></button>';
     }).join("") : '<p style="color:var(--ink2); font-size:13px; margin:2px 6px 8px;">まだマッチがないよ。マッチするとここに進み具合が出るよ。</p>';
     pl.querySelectorAll("[data-popen]").forEach(function(el){ el.addEventListener("click", function(){ openChat(this.getAttribute("data-popen")); }); });
   }
@@ -1574,9 +1973,17 @@ function renderChatBody(){
     if(c.dateSent && c.heart>=60 && !c.ep60done && EPISODES[p.style][60]) html+='<button class="ep-card" data-ep="60"><span class="ep-ic">🎬</span><span><b>エピソードが解放されたよ</b><small>'+esc(EPISODES[p.style][60].title)+' — お誘いの、その先へ</small></span><span class="ep-go">読む ›</span></button>';
     if(c.heart>=90 && !c.ep90done && EPISODES[p.style][90]) html+='<button class="ep-card" data-ep="90"><span class="ep-ic">🎬</span><span><b>エピソードが解放されたよ</b><small>'+esc(EPISODES[p.style][90].title)+' — ここだけの話</small></span><span class="ep-go">読む ›</span></button>';
   }
+  if(p && AFTER[p.style]){
+    var A=AFTER[p.style];
+    if((c.ep90done || c.heart>=100) && !c.routeChosen) html+='<button class="ep-card after" data-after="choice"><span class="ep-ic">💌</span><span><b>その後が解放されたよ</b><small>'+esc(A.choice.title)+' — この関係、どうする？</small></span><span class="ep-go">読む ›</span></button>';
+    if(c.routeChosen && !c.routeEpDone) html+='<button class="ep-card after" data-after="'+c.route+'"><span class="ep-ic">💌</span><span><b>'+(c.route==="love"?"付き合う二人のはじまり":"あそびのままの二人")+'</b><small>'+esc(A[c.route].title)+' — 選んだ関係の、その先へ</small></span><span class="ep-go">読む ›</span></button>';
+    if(c.flameReady && !c.flameDone) html+='<button class="ep-card flame" data-after="flame"><span class="ep-ic">🔥</span><span><b>緊急 — 写真が出回っているよ</b><small>'+esc((c.route==="love"? A.flameLove : A.flamePlay).title)+'</small></span><span class="ep-go">読む ›</span></button>';
+    if(c.flameDone) html+='<div class="msg sys">'+(c.route==="love"?"交際中":"あそび継続中")+" — 炎上の着地："+(c.ending==="solid"?"乗り越えて、関係は固まった":c.ending==="cool"?"少し距離を置いている":"表向きは秘密のまま")+'</div>';
+  }
   html+='<div class="typing" id="typing"><i></i><i></i><i></i></div>';
   body.innerHTML=html; body.scrollTop=body.scrollHeight;
   body.querySelectorAll("[data-ep]").forEach(function(b){ b.addEventListener("click", function(){ openEpisode(parseInt(this.getAttribute("data-ep"),10)); }); });
+  body.querySelectorAll("[data-after]").forEach(function(b){ b.addEventListener("click", function(){ openAfter(this.getAttribute("data-after")); }); });
 }
 function currentChoices(p, c){
   var ti=c.topic||0;
