@@ -332,6 +332,38 @@ img{ -webkit-user-drag:none; }
 .newsart .n-rel{ border-top:1px solid #EFE8ED; padding-top:10px; display:flex; flex-direction:column; gap:7px; }
 .newsart .n-rel b{ font-size:12px; color:#8A7680; }
 .newsart .n-rel span{ font-size:13px; font-weight:700; }
+/* ---- BUZZ v2: texture ported from the Tinder-version in-app UIs
+   (hiroto-tinder v1085, ~/workspace/hiroto-tinder/index.html):
+   fadeup stagger, X search bar + verified badges, IG story ring and
+   action row, news hero card + thumbnail rows. Parts and texture
+   only — no story, setting or text was carried over. ---- */
+@keyframes fadeUp{ from{ opacity:0; transform:translateY(9px);} to{opacity:1; transform:none;} }
+.buzz.open{ animation:viewIn .26s ease; }
+.bz-body > *{ animation:fadeUp .38s ease both; }
+.bz-body > *:nth-child(2){ animation-delay:.05s; } .bz-body > *:nth-child(3){ animation-delay:.1s; }
+.bz-body > *:nth-child(4){ animation-delay:.15s; } .bz-body > *:nth-child(5){ animation-delay:.2s; }
+.bz-body > *:nth-child(6){ animation-delay:.25s; } .bz-body > *:nth-child(n+7){ animation-delay:.3s; }
+.x-search{ display:flex; gap:8px; align-items:center; }
+.x-search .xs-pill{ flex:1; background:#EFF3F4; border:1px solid #CFD9DE; border-radius:999px; padding:8px 14px; font-size:13.5px; color:#536471; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.x-search .xs-btn{ background:#1D9BF0; color:#fff; border-radius:999px; padding:8px 15px; font-weight:800; font-size:13px; flex:none; }
+.xpost .xname .verified{ width:15px; height:15px; margin:0 0 -2px 3px; }
+.ig-ring{ padding:2px; border-radius:50%; background:conic-gradient(from 210deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5,#FEDA75); flex:none; }
+.ig-ring .xava{ border:2px solid #fff; box-sizing:border-box; }
+.ig-acts-row{ display:flex; gap:15px; padding:9px 12px 0; font-size:20px; align-items:center; line-height:1; }
+.ig-acts-row .bm{ margin-left:auto; font-size:18px; }
+.ig-viewall{ padding:3px 12px 0; font-size:12.5px; color:#8A7680; }
+.igc .c-like{ float:right; color:#C9B8C0; font-size:11px; padding-left:8px; }
+.ig-time{ padding:6px 12px 0; font-size:10.5px; color:#8A7680; letter-spacing:.04em; font-weight:700; }
+.news-hero{ border-radius:14px; overflow:hidden; background:#111; color:#fff; }
+.news-hero img{ width:100%; height:170px; object-fit:cover; opacity:.85; display:block; }
+.news-hero .in{ padding:11px 13px 13px; }
+.news-hero .tag{ display:inline-block; background:#E60012; font-size:10.5px; font-weight:800; border-radius:4px; padding:2px 7px; }
+.news-hero h3{ font-size:16.5px; line-height:1.5; margin-top:6px; }
+.news-hero p{ font-size:12px; color:#C7C7CC; margin-top:4px; line-height:1.5; }
+.newsrow{ display:flex; gap:11px; background:#fff; border:1px solid #E7DFE5; border-radius:14px; padding:11px 12px; align-items:center; }
+.newsrow img{ width:74px; height:62px; object-fit:cover; border-radius:9px; flex:none; }
+.newsrow .h{ font-size:13.5px; font-weight:700; line-height:1.5; }
+.newsrow .m{ font-size:11px; color:#8A7680; margin-top:3px; font-weight:700; }
 .episode{ position:fixed; inset:0; background:#171014; z-index:98; display:none; flex-direction:column; color:#FFF4F0; }
 .episode.open{ display:flex; }
 .episode .ep-head{ display:flex; align-items:center; gap:10px; padding:10px 14px; }
@@ -1932,10 +1964,12 @@ function openBuzz(tab){
   renderBuzz();
   $("#buzz").classList.add("open");
 }
-function bzPostHTML(post){
+var BZ_TIMES=["・2分","・9分","・21分","・47分","・1時間","・2時間","・4時間","・6時間"];
+function bzPostHTML(post, i){
   var colors=["#5B8DEF","#E56B9F","#43A673","#B26BFF","#E8871E","#5B6B7C"];
   var col=colors[(post[0].charCodeAt(0)+post[1].length)%colors.length];
-  return '<div class="xpost"><div class="xava" style="background:'+col+'">'+esc(post[0].slice(0,1))+'</div><div class="xmain"><div class="xname"><b>'+esc(post[0])+'</b> <span>'+esc(post[1])+'</span></div><div class="xtext">'+esc(post[2])+'</div><div class="xmeta"><span>💬 '+esc(post[3]||"0")+'</span><span>🔁 '+esc(post[4]||"0")+'</span><span>♥ '+esc(post[5]||"0")+'</span></div></div></div>';
+  var badge=/速報|まとめ|目撃|情報/.test(post[0])? VERIFIED_SVG : "";
+  return '<div class="xpost"><div class="xava" style="background:'+col+'">'+esc(post[0].slice(0,1))+'</div><div class="xmain"><div class="xname"><b>'+esc(post[0])+'</b>'+badge+' <span>'+esc(post[1])+' '+BZ_TIMES[Math.min(i||0, BZ_TIMES.length-1)]+'</span></div><div class="xtext">'+esc(post[2])+'</div><div class="xmeta"><span>💬 '+esc(post[3]||"0")+'</span><span>🔁 '+esc(post[4]||"0")+'</span><span>♥ '+esc(post[5]||"0")+'</span></div></div></div>';
 }
 function renderBuzz(){
   var id=state.currentChat; if(!id) return;
@@ -1946,25 +1980,32 @@ function renderBuzz(){
   document.querySelectorAll("[data-bztab]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-bztab")===buzzTab); });
   var body=$("#bzBody"); var html="";
   if(buzzTab==="x"){
+    html+='<div class="x-search"><div class="xs-pill">🔍 '+esc(B.trend)+'</div><div class="xs-btn">検索</div></div>';
     html+='<div class="xtrend"><small>トレンド入り</small><b>'+esc(B.trend)+'</b><span>'+esc(B.trendSub)+'</span></div>';
     if(aft){ html+='<div class="bz-note">— その後の投稿 —</div>' + aft.x.map(bzPostHTML).join(""); }
     html+= B.x.map(bzPostHTML).join("");
   } else if(buzzTab==="ig"){
     var fep = c.route==="love"? AFTER[p.style].flameLove : AFTER[p.style].flamePlay;
     var img = fep.imgSrc || p.photos[fep.img||0].src;
-    html+='<div class="igpost"><div class="ig-head"><div class="xava" style="background:#5B6B7C">目</div><span><b>'+esc(B.igUser)+'</b></span></div>'
+    var cmts = B.ig.concat(aft? aft.ig : []);
+    html+='<div class="igpost"><div class="ig-head"><span class="ig-ring"><span class="xava" style="background:#5B6B7C">目</span></span><span><b>'+esc(B.igUser)+'</b></span></div>'
       +'<img class="ig-photo" src="'+img+'" alt="目撃された場所">'
-      +'<div class="ig-acts">♥ '+esc(B.igLikes)+' 件</div>'
+      +'<div class="ig-acts-row"><span>♡</span><span>💬</span><span>✈</span><span class="bm">🔖</span></div>'
+      +'<div class="ig-acts">いいね！'+esc(B.igLikes)+'件</div>'
       +'<div class="ig-cap"><b>'+esc(B.igUser)+'</b> '+esc(B.igCap)+'</div>'
-      +'<div class="ig-comments">'+ B.ig.map(function(cm){ return '<div class="igc"><b>'+esc(cm[0])+'</b>'+esc(cm[1])+'</div>'; }).join("")
-      + (aft? aft.ig.map(function(cm){ return '<div class="igc"><b>'+esc(cm[0])+'</b>'+esc(cm[1])+'</div>'; }).join("") : "")
-      +'</div></div>';
+      +'<div class="ig-viewall">コメント'+cmts.length+'件をすべて見る</div>'
+      +'<div class="ig-comments">'+ cmts.map(function(cm,i){ return '<div class="igc"><span class="c-like">♡ '+(14-i*3>1? 14-i*3 : 1)+'</span><b>'+esc(cm[0])+'</b>'+esc(cm[1])+'</div>'; }).join("")
+      +'</div><div class="ig-time">5時間前</div></div>';
     if(aft) html+='<div class="bz-note">コメント欄には、その後の書き込みも混ざっています</div>';
   } else {
     if(aft) html+='<div class="newsart"><div class="n-cat">続報</div><h3>'+esc(aft.news)+'</h3><div class="n-meta">数日後配信</div><p>'+esc(aft.newsBody)+'</p></div>';
-    html+='<div class="newsart"><div class="n-cat">芸能・ゴシップ</div><h3>'+esc(B.newsHead)+'</h3><div class="n-meta">'+esc(B.newsMeta)+'</div>'
-      + B.newsBody.map(function(t){ return '<p>'+esc(t)+'</p>'; }).join("")
-      +'<div class="n-rel"><b>関連記事</b>'+ B.newsRel.map(function(t){ return '<span>・'+esc(t)+'</span>'; }).join("") +'</div></div>';
+    var fep2 = c.route==="love"? AFTER[p.style].flameLove : AFTER[p.style].flamePlay;
+    var himg = fep2.imgSrc || p.photos[fep2.img||0].src;
+    html+='<div class="news-hero"><img src="'+himg+'" alt=""><div class="in"><span class="tag">'+(c.route==="love"?"熱愛":"目撃")+'</span><h3>'+esc(B.newsHead)+'</h3><p>'+esc(B.newsBody[0].slice(0,64))+'…</p></div></div>';
+    html+='<div class="newsart"><div class="n-cat">芸能・ゴシップ</div><div class="n-meta">'+esc(B.newsMeta)+' · ゴシップ速報</div>'
+      + B.newsBody.map(function(t){ return '<p>'+esc(t)+'</p>'; }).join("") +'</div>';
+    var thumbs=["assets/scenes/scene-"+p.style+"30.webp","assets/scenes/scene-"+p.style+"90.webp","assets/scenes/scene-"+p.style+"60.webp"];
+    html+='<div class="bz-note">— 関連記事 —</div>' + B.newsRel.map(function(t,i){ return '<div class="newsrow"><img src="'+thumbs[i%3]+'" alt=""><div><div class="h">'+esc(t)+'</div><div class="m">ゴシップ速報 · '+(2+i*3)+'時間前</div></div></div>'; }).join("");
   }
   body.innerHTML=html; body.scrollTop=0;
 }
