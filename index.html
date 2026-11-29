@@ -509,11 +509,14 @@ input[type=range]{ cursor:pointer; }
 .p-status.dark .p-batt .box{ border-color:rgba(0,0,0,.4); }
 .p-status.dark .p-batt .fill{ background:#1c1c1e; }
 .p-island{ position:absolute; top:10px; left:50%; transform:translateX(-50%); width:112px; height:30px; background:#000; border-radius:20px; z-index:5; }
-/* wallpaper: dusk sky over an Osaka-ish skyline silhouette */
-.p-wall{ position:absolute; inset:0; background:linear-gradient(180deg,#232c52 0%,#5b3a6e 30%,#b6506b 55%,#e88a5f 78%,#f7b267 100%); }
-.p-wall .sun{ position:absolute; left:50%; top:37%; transform:translateX(-50%); width:120px; height:120px; border-radius:50%; background:radial-gradient(circle,#ffe9c4 0%,#ffc98a 55%,rgba(255,180,110,0) 72%); opacity:.9; }
-.p-wall svg.sky{ position:absolute; left:0; right:0; bottom:0; width:100%; height:31%; display:block; }
-.p-wall::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,8,24,.20),rgba(10,8,24,0) 26%,rgba(10,8,24,0) 62%,rgba(10,8,24,.30)); }
+/* wallpaper: generated photo portrait (dusk rooftop) — the same image is
+   trimmed differently on the home screen (zoomed toward the lower half)
+   so the two screens share one world. Chosen from 3 candidates kept in
+   assets/wallpaper-candidates/ (cand2 = this one). */
+.p-wall{ position:absolute; inset:0; background:#1a2340 url("assets/wallpaper-lock.webp") 50% 50%/cover no-repeat; }
+.p-wall::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,8,24,.26),rgba(10,8,24,0) 26%,rgba(10,8,24,0) 62%,rgba(10,8,24,.30)); }
+#homeScreen .p-wall{ background-size:auto 110%; background-position:50% 92%; }
+#homeScreen .p-wall::after{ background:linear-gradient(180deg,rgba(10,8,24,.36),rgba(10,8,24,.12) 30%,rgba(10,8,24,.18) 62%,rgba(10,8,24,.44)); }
 /* ---- lock screen ---- */
 #lockScreen{ z-index:130; display:flex; flex-direction:column; color:#fff; transition:transform .34s cubic-bezier(.22,.9,.28,1), opacity .34s cubic-bezier(.22,.9,.28,1); cursor:pointer; }
 #lockScreen.away{ transform:translateY(10px) scale(.996); opacity:0; pointer-events:none; }
@@ -864,7 +867,7 @@ input[type=range]{ cursor:pointer; }
 
 <!-- ===== v17: iPhone shell (lock / home / mini apps / push / home bar) ===== -->
 <div class="p-layer" id="homeScreen">
-  <div class="p-wall"><span class="sun"></span><svg class="sky" viewBox="0 0 440 260" preserveAspectRatio="none" aria-hidden="true"><g fill="#17122b"><rect x="0" y="150" width="46" height="110"/><rect x="52" y="120" width="34" height="140"/><rect x="92" y="170" width="52" height="90"/><rect x="150" y="96" width="26" height="164"/><rect x="182" y="140" width="44" height="120"/><rect x="232" y="176" width="58" height="84"/><rect x="296" y="126" width="32" height="134"/><rect x="334" y="158" width="48" height="102"/><rect x="388" y="110" width="24" height="150"/><rect x="416" y="168" width="24" height="92"/><path d="M196 96 L202 40 L208 96 Z"/></g><g fill="#ffd60a" opacity=".85"><rect x="60" y="134" width="5" height="7"/><rect x="72" y="152" width="5" height="7"/><rect x="158" y="120" width="4" height="6"/><rect x="158" y="140" width="4" height="6"/><rect x="196" y="160" width="6" height="8"/><rect x="306" y="146" width="5" height="7"/><rect x="396" y="130" width="4" height="6"/><rect x="20" y="176" width="5" height="7"/></g><circle cx="352" cy="86" r="40" fill="none" stroke="#17122b" stroke-width="6" opacity=".75"/><circle cx="352" cy="86" r="7" fill="#17122b" opacity=".75"/><path d="M352 46 L352 126 M312 86 L392 86 M324 58 L380 114 M380 58 L324 114" stroke="#17122b" stroke-width="3.5" opacity=".6"/><path d="M330 260 L352 128 L374 260 Z" fill="#17122b" opacity=".85"/></svg></div>
+  <div class="p-wall" role="img" aria-label="夕景のポートレート壁紙"></div>
   <div class="p-island"></div>
   <div class="p-status"><span data-clock>--:--</span><span class="p-sicons"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".4"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4a10 10 0 0 1 13 0"/><path d="M4 6.8a6.4 6.4 0 0 1 8 0"/><circle cx="8" cy="9.9" r="1.2" fill="currentColor" stroke="none"/></svg><span class="p-batt">72<span class="box"><span class="fill"></span></span></span></span></div>
   <div class="home-inner">
@@ -900,7 +903,7 @@ input[type=range]{ cursor:pointer; }
 </div>
 
 <div class="p-layer" id="lockScreen">
-  <div class="p-wall"><span class="sun"></span><svg class="sky" viewBox="0 0 440 260" preserveAspectRatio="none" aria-hidden="true"><g fill="#17122b"><rect x="0" y="150" width="46" height="110"/><rect x="52" y="120" width="34" height="140"/><rect x="92" y="170" width="52" height="90"/><rect x="150" y="96" width="26" height="164"/><rect x="182" y="140" width="44" height="120"/><rect x="232" y="176" width="58" height="84"/><rect x="296" y="126" width="32" height="134"/><rect x="334" y="158" width="48" height="102"/><rect x="388" y="110" width="24" height="150"/><rect x="416" y="168" width="24" height="92"/><path d="M196 96 L202 40 L208 96 Z"/></g><circle cx="352" cy="86" r="40" fill="none" stroke="#17122b" stroke-width="6" opacity=".75"/><path d="M330 260 L352 128 L374 260 Z" fill="#17122b" opacity=".85"/></svg></div>
+  <div class="p-wall" role="img" aria-label="夕景のポートレート壁紙"></div>
   <div class="p-island"></div>
   <div class="p-status"><span data-clock style="visibility:hidden">--:--</span><span class="p-sicons"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".4"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4a10 10 0 0 1 13 0"/><path d="M4 6.8a6.4 6.4 0 0 1 8 0"/><circle cx="8" cy="9.9" r="1.2" fill="currentColor" stroke="none"/></svg><span class="p-batt">72<span class="box"><span class="fill"></span></span></span></span></div>
   <div class="lock-inner">
@@ -3188,7 +3191,7 @@ function renderMini(key){
   else if(key==="settings"){
     html='<button class="m-row"><img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'76\' height=\'76\'%3E%3Crect width=\'76\' height=\'76\' fill=\'%23FFB08A\'/%3E%3Ctext x=\'38\' y=\'50\' font-size=\'32\' text-anchor=\'middle\' fill=\'white\' font-family=\'sans-serif\' font-weight=\'bold\'%3E%E3%81%AA%3C/text%3E%3C/svg%3E" style="width:38px;height:38px;border-radius:50%" alt="なお"><span style="flex:1"><b>なお</b><span>この電話の持ち主</span></span><span class="chev">›</span></button>'
       +[["通知","マッチ・メッセージ・速報を受け取る",true],["サウンド","着信音とタップ音",false],["バイブレーション","通知のときに震える",true]].map(function(r,i){ return '<div class="m-row"><span style="flex:1"><b>'+r[0]+'</b><span>'+r[1]+'</span></span><button class="m-toggle'+(r[2]?" on":"")+'" data-tgl="'+i+'" aria-label="'+r[0]+'の切り替え"><i></i></button></div>'; }).join("")
-      +'<button class="m-row"><span style="flex:1"><b>壁紙</b><span>夕景 ・ 大阪の空</span></span><span class="chev">›</span></button>'
+      +'<button class="m-row"><span style="flex:1"><b>壁紙</b><span>夕景 ・ ポートレート</span></span><span class="chev">›</span></button>'
       +'<button class="m-row"><span style="flex:1"><b>バッテリー</b><span>72% ・ 省電力モード オフ</span></span><span class="chev">›</span></button>'
       +'<button class="m-row"><span style="flex:1"><b>この電話について</b><span>体感フォン ・ バージョン 17.0</span></span><span class="chev">›</span></button>';
     body.innerHTML=html;
