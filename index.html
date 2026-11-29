@@ -750,7 +750,7 @@ input[type=range]{ cursor:pointer; }
 .ln-msg.me{ align-self:flex-end; flex-direction:row-reverse; }
 .ln-msg img.ava{ width:34px; height:34px; border-radius:50%; object-fit:cover; object-position:50% 15%; flex:none; }
 .ln-msg .who{ font-size:11px; color:rgba(255,255,255,.95); text-shadow:0 1px 2px rgba(0,0,0,.25); margin-bottom:3px; }
-.ln-bub{ padding:8px 12px; border-radius:16px; font-size:14.5px; line-height:1.55; background:#fff; white-space:pre-wrap; word-break:break-word; }
+.ln-bub{ display:inline-block; padding:8px 12px; border-radius:16px; font-size:14.5px; line-height:1.55; background:#fff; white-space:pre-wrap; word-break:break-word; text-align:left; }
 .ln-msg.him .ln-bub{ border-bottom-left-radius:4px; }
 .ln-msg.me .ln-bub{ background:#a7e28f; border-bottom-right-radius:4px; }
 .ln-meta{ align-self:flex-end; font-size:10px; color:rgba(255,255,255,.95); text-shadow:0 1px 2px rgba(0,0,0,.25); flex:none; text-align:center; line-height:1.35; }
@@ -2132,8 +2132,8 @@ var LINETALK = {
      {me:"…ありがとう", reply:["…うん","他の人と楽しそうに話してたら、少しだけ拗ねるかもしれません"]},
      {me:"どういう感じ？", reply:["…言葉にするのは、まだ難しい","でも、特別なのは本当です"]}]}],
   loop:[
-   {me:"今なにしてる？", reply:["…ゲーム、少しだけ","なおさんは？ 無理してない？"]},
-   {me:"眠くない？", reply:["…まだ大丈夫","なおさんが眠くなったら、言ってね"]},
+   {me:"今、ゲーム中？", reply:["…ゲーム、少しだけ","なおさんは？ 無理してない？"]},
+   {me:"まだ起きてられる？", reply:["…まだ大丈夫","なおさんが眠くなったら、言ってね"]},
    {me:"明日もレッスン？", reply:["うん。…帰りに、連絡する","待ってて、くれる？"]},
    {me:"猫の写真、また見せて", reply:["…いいよ","今度は、ぶれてないやつを"]}],
   worry:["…見た。写真のやつ","…大丈夫？ 返事は、急がなくていいから","…僕は、ここにいるよ"],
@@ -2150,9 +2150,9 @@ var LINETALK = {
      {me:"楽しみにしてる", reply:["ほんとですか！嬉しいです","帰りたくないの、僕だけですか…って、まだ先の話ですね"]},
      {me:"誰に聴かせたいの", reply:["…決まってるじゃないですか","なおさんです。最初の一曲は、なおさんに"]}]}],
   loop:[
-   {me:"今なにしてる？", reply:["曲、聴いてました。なおさんに合いそうなやつ","今度、共有しますね"]},
-   {me:"眠くない？", reply:["まだ元気です！","なおさんが眠くなったら、子守唄枠になります"]},
-   {me:"明日もレッスン？", reply:["はい！歌います","終わったら、真っ先に連絡します"]},
+   {me:"何聴いてたの？", reply:["曲、聴いてました。なおさんに合いそうなやつ","今度、共有しますね"]},
+   {me:"夜、元気なタイプだね", reply:["まだ元気です！","なおさんが眠くなったら、子守唄枠になります"]},
+   {me:"明日も歌う日？", reply:["はい！歌います","終わったら、真っ先に連絡します"]},
    {me:"ごはん食べた？", reply:["食べました！しっかり","なおさんも、ちゃんと食べてくださいね"]}],
   worry:["なおさん、大丈夫ですか！？ 写真、出回ってます","僕は平気です。なおさんが心配で","一人で見ないでください。こっちで話しましょう"],
   after:["少し落ち着きました！","…あの時、一緒にいてくれてありがとうございました。歌、届いてますか"]},
@@ -2168,8 +2168,8 @@ var LINETALK = {
      {me:"…軽く見てない？正直に言って", reply:["……最初は軽い気持ちもあった。でも話してたら変わってきた","なおには、ちゃんとしたいわ"]},
      {me:"何するつもり？", reply:["飯食って、少し歩く。それだけ","…それだけ、のつもりやったけどな"]}]}],
   loop:[
-   {me:"今なにしてる？", reply:["音源いじってる。フレーズ、浮かんだ","なおの声、思い出しながらやけどな"]},
-   {me:"眠くない？", reply:["眠くはない。なおは？","無理すんなよ。倒れたら迎えに行くわ"]},
+   {me:"音源、いじってる？", reply:["音源いじってる。フレーズ、浮かんだ","なおの声、思い出しながらやけどな"]},
+   {me:"眠気、どこいったの", reply:["眠くはない。なおは？","無理すんなよ。倒れたら迎えに行くわ"]},
    {me:"明日はスタジオ？", reply:["うん。終わったら連絡する","返信、遅れたらごめんな"]},
    {me:"古着屋、また行った？", reply:["行った。なおに似合いそうなやつ、あったで","今度、一緒に選ぼな"]}],
   worry:["見たか、あの写真","俺はどう言われても平気や。なおが心配やねん","連絡、待ってる。無理にとは言わんけど"],
@@ -2186,16 +2186,16 @@ var LINETALK = {
      {me:"SEの仕事、難しいよ", reply:["尊敬します。僕には分からない世界なので","教えてもらえるの、嬉しいです"]},
      {me:"絵、見せて", reply:["…まだ下手ですけど","なおさんにだけ、見せます"]}]}],
   loop:[
-   {me:"今なにしてる？", reply:["絵を描いてました。今日は手が進みます","なおさんは、休めてますか"]},
-   {me:"眠くない？", reply:["大丈夫です！","なおさんが眠くなったら、起こしにいきます"]},
-   {me:"明日もレッスン？", reply:["はい。頑張ります","終わったら連絡しますね"]},
+   {me:"絵、描いてた？", reply:["絵を描いてました。今日は手が進みます","なおさんは、休めてますか"]},
+   {me:"夜ふかし大丈夫なの？", reply:["大丈夫です！","なおさんが眠くなったら、起こしにいきます"]},
+   {me:"明日も忙しい？", reply:["はい。頑張ります","終わったら連絡しますね"]},
    {me:"おすすめの映画、教えて", reply:["あります！メモしてあります","今度、一緒に観ましょう"]}],
   worry:["なおさん、大丈夫ですか。写真の件、見ました","僕にできることは少ないですけど、ここにいます","返信は急がなくて大丈夫です"],
   after:["少し落ち着きました","…あの時、一緒にいてくれてありがとうございました。感想戦の続き、しましょう"]},
  sakuya:{
   steps:[
    { them:["なおさん、連絡先を交換できて嬉しいです","ゆっくり言葉を交わせる場所が、増えました"], choices:[
-     {me:"私も嬉しいです", reply:["ありがとうございます","今日、いいパンが焼けたので、なんだか良い日です"]},
+     {me:"私も。ゆっくり話せるの、嬉しい", reply:["ありがとうございます","今日、いいパンが焼けたので、なんだか良い日です"]},
      {me:"さくくんの言葉、好きです", reply:["…そう言ってもらえると、書くのが楽しくなります","大事に、言葉を選びますね"]}]},
    { them:["朝のパン屋さんの話、していいですか","開店前の匂いが、一番好きなんです"], choices:[
      {me:"匂い、想像できる", reply:["分かってもらえて嬉しいです","今度、焼きたてを一緒に食べたいです"]},
@@ -2204,9 +2204,9 @@ var LINETALK = {
      {me:"何て書いたの", reply:["…まだ、内緒です","渡せる日が来たら、最初になおさんに"]},
      {me:"『好き』って言葉は", reply:["大事にとってあります","…なおさんに渡す日のために"]}]}],
   loop:[
-   {me:"今なにしてる？", reply:["言葉を書いていました","なおさんのことを考えると、進みます"]},
-   {me:"眠くない？", reply:["少し眠いです。でも、この時間も好きです","なおさんは、無理しないでくださいね"]},
-   {me:"明日もレッスン？", reply:["はい。終わったら連絡します","パンの匂いのする朝に、また"]},
+   {me:"ノート、開いてる？", reply:["言葉を書いていました","なおさんのことを考えると、進みます"]},
+   {me:"そろそろ眠い時間じゃない？", reply:["少し眠いです。でも、この時間も好きです","なおさんは、無理しないでくださいね"]},
+   {me:"明日も朝早いの？", reply:["はい。終わったら連絡します","パンの匂いのする朝に、また"]},
    {me:"パン屋さん、行った？", reply:["行きました。焼きたてでした","…なおさんの分も、買っておけばよかったです"]}],
   worry:["なおさん、大丈夫ですか。写真の件、見ました","僕は大丈夫です。なおさんが心配です","言葉は急がなくていいです。待っています"],
   after:["少し、落ち着きました","…今日のページ、書けました。『隣にいてくれた日』です"]}
@@ -3672,7 +3672,7 @@ function renderMini(key){
     function tz(tzName){ try{ return new Intl.DateTimeFormat("ja-JP",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:tzName}).format(d2); }catch(e){ return "—"; } }
     html='<div class="m-big-clock"><div class="bt" id="miniBigClock">--:--:--</div><div class="bd">'+(d2.getMonth()+1)+'月'+d2.getDate()+'日 '+days[d2.getDay()]+' ・ 大阪</div></div>'
       +'<div class="sec-title">世界時計</div>'
-      +'<button class="m-row"><span style="flex:1"><b>大阪</b><span>今日</span></span><b style="font-size:21px" data-clock>--:--</b></button>'
+      +'<button class="m-row"><span style="flex:1"><b>大阪</b><span>今日</span></span><b style="font-size:21px">'+tz("Asia/Tokyo")+'</b></button>'
       +'<button class="m-row"><span style="flex:1"><b>ソウル</b><span>今日 ・ 時差なし</span></span><b style="font-size:21px">'+tz("Asia/Seoul")+'</b></button>'
       +'<button class="m-row"><span style="flex:1"><b>ニューヨーク</b><span>昨日 ・ 日本より-14時間</span></span><b style="font-size:21px">'+tz("America/New_York")+'</b></button>'
       +'<div class="m-stickybar" style="background:rgba(16,16,18,.96);border-top-color:#2c2c2e;margin-top:14px"><span class="on"><span class="ti">🌐</span>世界時計</span><span><span class="ti">⏰</span>アラーム</span><span><span class="ti">⏱</span>ストップウォッチ</span><span><span class="ti">⏲</span>タイマー</span></div>';
