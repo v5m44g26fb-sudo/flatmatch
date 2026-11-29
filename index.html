@@ -222,6 +222,7 @@ img{ -webkit-user-drag:none; }
 .modal-btns{ display:flex; flex-direction:column; gap:9px; }
 .btn-keep{ background:rgba(255,255,255,.14); color:#fff; border:1.5px solid rgba(255,255,255,.5); font-weight:800; padding:13px; border-radius:999px; min-height:48px; width:100%;}
 
+.lock-notif .ln-head,.lock-notif .ln-title,.lock-notif .ln-body{display:block}
 .toast{ position:fixed; left:50%; bottom:92px; transform:translateX(-50%) translateY(16px); background:#1F1518; color:#fff; padding:10px 17px; border-radius:999px; font-size:13px; font-weight:700; opacity:0; pointer-events:none; transition:.28s; z-index:95; max-width:88vw; text-align:center; box-shadow:0 10px 24px rgba(0,0,0,.25);}
 .toast.show{ opacity:1; transform:translateX(-50%) translateY(0);}
 @media (prefers-color-scheme: dark){ .toast{ background:#FFF3EF; color:#1F1518; } }
@@ -477,6 +478,156 @@ body{ background:linear-gradient(180deg, #FBF7F4 0%, var(--bg) 220px); }
 .boostbar{ background:linear-gradient(120deg,#3A2360,#2B1B3D); box-shadow:0 8px 20px rgba(43,27,61,.35); }
 .savecode:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3.5px rgba(255,68,88,.14); }
 input[type=range]{ cursor:pointer; }
+/* ===== v17: iPhone shell — lock screen / home screen / mini apps =====
+   Texture ported from the Tinder version's phone frame (statusbar with
+   difference blend, glass widget, 4-col icon grid, blur dock, push
+   banner, home bar). flatmatch keeps its own story and data; only the
+   phone chrome and mechanisms are shared. */
+.p-layer{ position:fixed; inset:0; max-width:440px; margin:0 auto; overflow:hidden; }
+.p-status{ position:relative; z-index:2; display:flex; align-items:flex-end; justify-content:space-between; padding:14px 26px 2px; font-size:14.5px; font-weight:700; color:#fff; text-shadow:0 1px 4px rgba(0,0,0,.35); font-variant-numeric:tabular-nums; flex:none; }
+.p-status .p-sicons{ display:flex; gap:6px; align-items:center; }
+.p-batt{ display:inline-flex; align-items:center; gap:3px; font-size:12px; }
+.p-batt .box{ width:24px; height:12px; border:1.5px solid rgba(255,255,255,.75); border-radius:4px; padding:1.5px; display:inline-block; }
+.p-batt .fill{ display:block; height:100%; width:72%; background:#fff; border-radius:2px; }
+.p-status.dark{ color:#1c1c1e; text-shadow:none; }
+.p-status.dark .p-batt .box{ border-color:rgba(0,0,0,.4); }
+.p-status.dark .p-batt .fill{ background:#1c1c1e; }
+.p-island{ position:absolute; top:11px; left:50%; transform:translateX(-50%); width:112px; height:29px; background:#000; border-radius:20px; z-index:5; }
+/* wallpaper: dusk sky over an Osaka-ish skyline silhouette */
+.p-wall{ position:absolute; inset:0; background:linear-gradient(180deg,#232c52 0%,#5b3a6e 30%,#b6506b 55%,#e88a5f 78%,#f7b267 100%); }
+.p-wall .sun{ position:absolute; left:50%; top:37%; transform:translateX(-50%); width:120px; height:120px; border-radius:50%; background:radial-gradient(circle,#ffe9c4 0%,#ffc98a 55%,rgba(255,180,110,0) 72%); opacity:.9; }
+.p-wall svg.sky{ position:absolute; left:0; right:0; bottom:0; width:100%; height:31%; display:block; }
+.p-wall::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,8,24,.20),rgba(10,8,24,0) 26%,rgba(10,8,24,0) 62%,rgba(10,8,24,.30)); }
+/* ---- lock screen ---- */
+#lockScreen{ z-index:130; display:flex; flex-direction:column; color:#fff; transition:transform .55s cubic-bezier(.32,.9,.3,1), opacity .45s ease; cursor:pointer; }
+#lockScreen.away{ transform:translateY(-102%); opacity:.4; pointer-events:none; }
+#lockScreen.gone{ display:none; }
+.lock-inner{ position:relative; z-index:2; flex:1; display:flex; flex-direction:column; padding:6px 22px calc(20px + env(safe-area-inset-bottom)); }
+.lock-date{ text-align:center; font-size:16.5px; font-weight:600; margin-top:44px; text-shadow:0 1px 8px rgba(0,0,0,.35); }
+.lock-time{ text-align:center; font-size:82px; font-weight:800; letter-spacing:-.02em; line-height:1.04; text-shadow:0 2px 14px rgba(0,0,0,.3); font-variant-numeric:tabular-nums; }
+.lock-notifs{ margin-top:26px; display:flex; flex-direction:column; gap:9px; }
+.lock-notif{ display:flex; gap:10px; background:rgba(38,34,48,.52); backdrop-filter:blur(16px); border-radius:22px; padding:11px 13px; text-align:left; color:#fff; width:100%; border:1px solid rgba(255,255,255,.10); animation:lockIn .5s ease both; }
+.lock-notif:nth-child(2){ animation-delay:.07s } .lock-notif:nth-child(3){ animation-delay:.14s }
+@keyframes lockIn{ from{ opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;} }
+.lock-notif .ln-ic{ width:34px; height:34px; border-radius:9px; flex:none; display:grid; place-items:center; overflow:hidden; }
+.lock-notif .ln-head{ display:flex; justify-content:space-between; font-size:11px; color:rgba(255,255,255,.75); }
+.lock-notif .ln-title{ font-size:13.5px; font-weight:700; margin-top:1px; }
+.lock-notif .ln-body{ font-size:12.5px; color:rgba(255,255,255,.88); line-height:1.45; margin-top:1px; }
+.lock-hint{ margin-top:auto; text-align:center; font-size:12.5px; color:rgba(255,255,255,.85); text-shadow:0 1px 6px rgba(0,0,0,.4); }
+.lock-quick{ display:flex; justify-content:space-between; padding:14px 26px 0; }
+.lock-quick span{ width:46px; height:46px; border-radius:50%; background:rgba(30,28,40,.5); backdrop-filter:blur(10px); display:grid; place-items:center; }
+/* ---- home screen ---- */
+#homeScreen{ z-index:45; display:flex; flex-direction:column; color:#fff; transition:transform .38s cubic-bezier(.32,.9,.35,1), opacity .3s ease; }
+#homeScreen.gone{ display:none; }
+#homeScreen.launching{ transform:scale(1.06); opacity:0; pointer-events:none; }
+.home-inner{ position:relative; z-index:2; flex:1; display:flex; flex-direction:column; padding:8px 20px calc(14px + env(safe-area-inset-bottom)); min-height:0; }
+.p-widget{ background:rgba(22,20,36,.55); backdrop-filter:blur(16px); border-radius:24px; padding:13px 16px 12px; border:1px solid rgba(255,255,255,.14); margin-bottom:15px; box-shadow:0 12px 28px rgba(10,6,24,.28); }
+.p-widget .w-title{ font-size:11px; color:#ffd60a; font-weight:800; letter-spacing:.06em; }
+.p-widget .w-main{ font-size:15.5px; font-weight:800; margin-top:3px; line-height:1.45; }
+.p-widget .w-row{ display:flex; gap:16px; margin-top:8px; font-size:11.5px; color:#dcd9e8; }
+.p-widget .w-row b{ color:#fff; font-size:13.5px; }
+.p-widget .w-meter{ height:6px; background:rgba(255,255,255,.22); border-radius:3px; margin-top:9px; overflow:hidden; }
+.p-widget .w-meter i{ display:block; height:100%; width:0%; background:linear-gradient(90deg,#ffd60a,#ff9500,#ff3b30); border-radius:3px; transition:width 1s ease; }
+.p-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:17px 12px; }
+.p-icon{ display:flex; flex-direction:column; align-items:center; gap:4px; position:relative; padding:0; }
+.p-icon .ic{ width:58px; height:58px; border-radius:14.5px; display:flex; align-items:center; justify-content:center; color:#fff; box-shadow:0 3px 9px rgba(10,6,24,.35), inset 0 0 0 1px rgba(255,255,255,.08); position:relative; overflow:hidden; transition:transform .13s ease; }
+.p-icon:active .ic{ transform:scale(.88); filter:brightness(1.18); }
+.p-icon .lb{ font-size:10.5px; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.65); font-weight:500; }
+.p-badge{ position:absolute; top:-5px; right:calc(50% - 36px); min-width:19px; height:19px; padding:0 5px; border-radius:10px; background:#ff3b30; color:#fff; font-size:11px; font-weight:800; display:none; align-items:center; justify-content:center; z-index:3; border:1.5px solid rgba(255,255,255,.85); }
+.p-badge.on{ display:flex; }
+.ic-fm{ background:linear-gradient(150deg,#ff7a59,#ff4458 60%,#e91e63); }
+.ic-x{ background:#000; }
+.ic-ig{ background:linear-gradient(45deg,#feda75,#fa7e1e 28%,#d62976 55%,#962fbf 80%,#4f5bd5); }
+.ic-news{ background:linear-gradient(180deg,#f43f5e,#be123c); }
+.ic-photo{ background:#fff; }
+.ic-cal{ background:#fff; color:#1c1c1e; flex-direction:column; gap:0; line-height:1; }
+.ic-cal .dow{ font-size:9.5px; font-weight:800; color:#ff3b30; letter-spacing:.08em; }
+.ic-cal .dnum{ font-size:27px; font-weight:400; color:#1c1c1e; }
+.ic-clock{ background:#000; }
+.ic-memo{ background:linear-gradient(180deg,#fff 26%,#fef9e7 26%); }
+.ic-camera{ background:linear-gradient(180deg,#a7a7ad,#636368); }
+.ic-weather{ background:linear-gradient(180deg,#3a7bd5,#5db9f5); }
+.ic-settings{ background:linear-gradient(180deg,#a2a2a8,#6d6d72); }
+.ic-maps{ background:#e8f5d8; }
+.ic-tel{ background:linear-gradient(180deg,#6fe86e,#23cc3e); }
+.ic-msg{ background:linear-gradient(180deg,#6fe86e,#23cc3e); }
+.ic-safari{ background:#fff; }
+.ic-music{ background:linear-gradient(180deg,#fc5c7d,#fa2d48); }
+.p-pages{ display:flex; align-items:center; justify-content:center; gap:7px; margin-top:auto; padding:10px 0 8px; }
+.p-pages i{ width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,.45); }
+.p-pages i.on{ background:#fff; }
+.p-pages .p-search{ margin-left:8px; background:rgba(255,255,255,.28); backdrop-filter:blur(10px); font-size:11px; font-weight:600; padding:4px 12px; border-radius:999px; color:#fff; display:inline-flex; gap:4px; align-items:center; }
+.p-dock{ background:rgba(255,255,255,.24); backdrop-filter:blur(18px); border-radius:27px; padding:11px 16px; display:flex; justify-content:space-between; border:1px solid rgba(255,255,255,.22); box-shadow:0 14px 30px rgba(10,6,24,.25); }
+.p-dock .p-icon .ic{ box-shadow:0 3px 9px rgba(10,6,24,.28); }
+/* ---- push banner ---- */
+#pushBanner{ position:fixed; top:calc(10px + env(safe-area-inset-top)); left:50%; transform:translate(-50%,-190%); width:min(calc(100% - 20px),420px); z-index:126; background:rgba(246,246,248,.93); backdrop-filter:blur(18px); border-radius:22px; padding:11px 13px; display:flex; gap:10px; box-shadow:0 12px 32px rgba(0,0,0,.35); transition:transform .55s cubic-bezier(.2,.9,.25,1); color:#111; text-align:left; border:1px solid rgba(255,255,255,.6); }
+#pushBanner.in{ transform:translate(-50%,0); }
+#pushBanner .p-ic{ width:34px; height:34px; border-radius:9px; flex:none; display:grid; place-items:center; color:#fff; overflow:hidden; }
+#pushBanner .p-head{ display:flex; justify-content:space-between; font-size:11px; color:#6e6e73; }
+#pushBanner .p-title{ font-size:13.5px; font-weight:800; margin-top:1px; }
+#pushBanner .p-body{ font-size:12.5px; color:#3a3a3c; line-height:1.45; margin-top:1px; }
+/* ---- home bar ---- */
+#homeBar{ position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:220px; height:calc(20px + env(safe-area-inset-bottom)); z-index:124; display:grid; place-items:end center; padding-bottom:calc(6px + env(safe-area-inset-bottom)); background:none; }
+#homeBar i{ width:134px; height:5px; border-radius:3px; background:#fff; mix-blend-mode:difference; display:block; box-shadow:0 0 3px rgba(0,0,0,.25); }
+/* ---- mini apps ---- */
+#miniApp{ z-index:96; background:#f2f2f7; color:#1c1c1e; display:none; flex-direction:column; }
+#miniApp.open{ display:flex; animation:viewIn .24s ease; }
+.mini-head{ background:#fff; border-bottom:1px solid #e5e5ea; flex:none; }
+.mini-bar{ display:flex; align-items:center; gap:9px; padding:7px 14px 9px; }
+.mini-bar .back{ color:#007aff; font-size:15px; font-weight:600; padding:4px 2px; min-height:36px; }
+.mini-bar .t{ font-size:16.5px; font-weight:800; }
+.mini-bar .s{ font-size:11px; color:#8e8e93; margin-left:auto; }
+.mini-body{ flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:14px 14px calc(26px + env(safe-area-inset-bottom)); }
+.mini-body::-webkit-scrollbar{ width:0 }
+.m-card{ background:#fff; border-radius:16px; padding:14px; margin-bottom:11px; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+.m-card h4{ margin:0 0 6px; font-size:14.5px; }
+.m-card p{ margin:0; font-size:13px; line-height:1.65; color:#3a3a3c; }
+.m-row{ display:flex; align-items:center; gap:11px; background:#fff; border-radius:14px; padding:12px 13px; margin-bottom:9px; width:100%; text-align:left; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+.m-row .mr-ic{ width:36px; height:36px; border-radius:10px; flex:none; display:grid; place-items:center; color:#fff; overflow:hidden; }
+.m-row b{ font-size:14px; display:block; }
+.m-row span{ font-size:11.5px; color:#8e8e93; }
+.m-row .chev{ margin-left:auto; color:#c7c7cc; font-size:17px; flex:none; }
+.m-photo-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:2.5px; }
+.m-photo-grid button{ padding:0; aspect-ratio:1; overflow:hidden; border-radius:3px; }
+.m-photo-grid img{ width:100%; height:100%; object-fit:cover; object-position:50% 18%; }
+.m-cal{ background:#fff; border-radius:16px; padding:14px; margin-bottom:11px; }
+.m-cal .cm{ font-size:15px; font-weight:800; margin-bottom:9px; }
+.m-cal .cm span{ color:#ff3b30; }
+.m-cal table{ width:100%; border-collapse:collapse; font-size:13px; text-align:center; }
+.m-cal th{ color:#8e8e93; font-size:10.5px; padding:3px 0; font-weight:700; }
+.m-cal td{ padding:5px 0; border-radius:50%; }
+.m-cal td.today{ background:#ff3b30; color:#fff; font-weight:800; border-radius:999px; }
+.m-cal td.dim{ color:#c7c7cc; }
+.m-big-clock{ text-align:center; padding:16px 0 4px; }
+.m-big-clock .bt{ font-size:64px; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums; line-height:1; }
+.m-big-clock .bd{ color:#8e8e93; font-size:13.5px; margin-top:7px; font-weight:600; }
+.m-keypad{ display:grid; grid-template-columns:repeat(3,1fr); gap:11px; max-width:250px; margin:14px auto 4px; }
+.m-keypad button{ height:58px; border-radius:50%; background:#fff; font-size:23px; font-weight:600; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+.m-keypad button:active{ background:#e5e5ea; }
+.m-num{ text-align:center; font-size:29px; font-weight:600; min-height:40px; letter-spacing:.04em; font-variant-numeric:tabular-nums; }
+.m-toggle{ width:51px; height:31px; border-radius:99px; background:#e9e9ea; position:relative; flex:none; transition:background .2s; }
+.m-toggle i{ position:absolute; top:2px; left:2px; width:27px; height:27px; border-radius:50%; background:#fff; box-shadow:0 2px 5px rgba(0,0,0,.22); transition:left .2s; }
+.m-toggle.on{ background:#34c759; } .m-toggle.on i{ left:22px; }
+.m-prog{ height:5px; background:#e5e5ea; border-radius:99px; overflow:hidden; margin-top:11px; }
+.m-prog i{ display:block; height:100%; width:0%; background:#fa2d48; border-radius:99px; }
+.m-prog.play i{ animation:mprog 30s linear forwards; }
+@keyframes mprog{ from{ width:0% } to{ width:100% } }
+.m-flash{ position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; }
+.m-flash.go{ animation:mflash .45s ease; }
+@keyframes mflash{ 0%{opacity:0} 25%{opacity:.95} 100%{opacity:0} }
+.m-shutter{ width:66px; height:66px; border-radius:50%; border:5px solid #fff; background:rgba(255,255,255,.25); display:block; margin:13px auto 2px; box-shadow:0 0 0 2px rgba(0,0,0,.15); }
+.m-shutter:active{ background:rgba(255,255,255,.6); }
+.m-xpost{ display:flex; gap:10px; background:#fff; border-radius:16px; padding:12px 13px; margin-bottom:9px; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+.m-ig-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:2.5px; margin-bottom:11px; }
+.m-ig-grid img{ width:100%; aspect-ratio:1; object-fit:cover; }
+.m-story-row{ display:flex; gap:13px; overflow-x:auto; padding:2px 2px 12px; scrollbar-width:none; }
+.m-story-row::-webkit-scrollbar{ display:none }
+.m-story{ flex:none; text-align:center; width:62px; }
+.m-story .ring{ width:58px; height:58px; border-radius:50%; padding:2.5px; background:linear-gradient(45deg,#feda75,#d62976,#962fbf); margin:0 auto; }
+.m-story .ring img{ width:100%; height:100%; border-radius:50%; object-fit:cover; border:2.5px solid #f2f2f7; object-position:50% 18%; }
+.m-story p{ font-size:10.5px; margin:4px 0 0; color:#3a3a3c; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+@media (max-height:740px){ .p-grid{ gap:12px 10px; } .p-icon .ic{ width:50px; height:50px; border-radius:13px; } .p-widget{ padding:10px 13px 9px; margin-bottom:11px; } .lock-time{ font-size:66px; } .lock-date{ margin-top:26px; } }
+@media (max-height:660px){ .p-grid{ gap:9px 9px; } .p-icon .ic{ width:45px; height:45px; border-radius:12px; } .p-pages{ padding:5px 0 5px; } .p-dock{ padding:8px 13px; } }
 </style>
 </head>
 <body>
@@ -687,6 +838,78 @@ input[type=range]{ cursor:pointer; }
   </div>
   <div class="bz-body" id="bzBody"></div>
 </div>
+
+<!-- ===== v17: iPhone shell (lock / home / mini apps / push / home bar) ===== -->
+<div class="p-layer" id="homeScreen">
+  <div class="p-wall"><span class="sun"></span><svg class="sky" viewBox="0 0 440 260" preserveAspectRatio="none" aria-hidden="true"><g fill="#17122b"><rect x="0" y="150" width="46" height="110"/><rect x="52" y="120" width="34" height="140"/><rect x="92" y="170" width="52" height="90"/><rect x="150" y="96" width="26" height="164"/><rect x="182" y="140" width="44" height="120"/><rect x="232" y="176" width="58" height="84"/><rect x="296" y="126" width="32" height="134"/><rect x="334" y="158" width="48" height="102"/><rect x="388" y="110" width="24" height="150"/><rect x="416" y="168" width="24" height="92"/><path d="M196 96 L202 40 L208 96 Z"/></g><g fill="#ffd60a" opacity=".85"><rect x="60" y="134" width="5" height="7"/><rect x="72" y="152" width="5" height="7"/><rect x="158" y="120" width="4" height="6"/><rect x="158" y="140" width="4" height="6"/><rect x="196" y="160" width="6" height="8"/><rect x="306" y="146" width="5" height="7"/><rect x="396" y="130" width="4" height="6"/><rect x="20" y="176" width="5" height="7"/></g><circle cx="352" cy="86" r="40" fill="none" stroke="#17122b" stroke-width="6" opacity=".75"/><circle cx="352" cy="86" r="7" fill="#17122b" opacity=".75"/><path d="M352 46 L352 126 M312 86 L392 86 M324 58 L380 114 M380 58 L324 114" stroke="#17122b" stroke-width="3.5" opacity=".6"/><path d="M330 260 L352 128 L374 260 Z" fill="#17122b" opacity=".85"/></svg></div>
+  <div class="p-island"></div>
+  <div class="p-status"><span data-clock>--:--</span><span class="p-sicons"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".4"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4a10 10 0 0 1 13 0"/><path d="M4 6.8a6.4 6.4 0 0 1 8 0"/><circle cx="8" cy="9.9" r="1.2" fill="currentColor" stroke="none"/></svg><span class="p-batt">72<span class="box"><span class="fill"></span></span></span></span></div>
+  <div class="home-inner">
+    <div class="p-widget">
+      <div class="w-title">FLATMATCH の様子</div>
+      <div class="w-main" id="hwMain">まずは flatmatch を開いてみて</div>
+      <div class="w-row"><span>マッチ <b id="hwMatch">0人</b></span><span>未読 <b id="hwUnread">0件</b></span><span>届いたいいね <b id="hwLikes">3件</b></span></div>
+      <div style="font-size:11px;color:#d7dbe4;margin-top:8px" id="hwFlameLabel">世間のざわつき： まだ静か</div>
+      <div class="w-meter"><i id="hwMeter"></i></div>
+    </div>
+    <div class="p-grid" id="homeGrid">
+      <button class="p-icon" data-app="flatmatch"><span class="ic ic-fm"><svg width="31" height="31" viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.4 5c3.4 0 5.3 3.6 3.6 6.7C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1,1)"/></svg></span><span class="lb">flatmatch</span><span class="p-badge" id="bdFm"></span></button>
+      <button class="p-icon" data-app="x"><span class="ic ic-x"><svg width="27" height="27" viewBox="0 0 24 24" fill="#fff"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H4.08l4.713 6.231 5.451-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644z"/></svg></span><span class="lb">X</span><span class="p-badge" id="bdX"></span></button>
+      <button class="p-icon" data-app="ig"><span class="ic ic-ig"><svg width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.15" fill="#fff" stroke="none"/></svg></span><span class="lb">Instagram</span><span class="p-badge" id="bdIg"></span></button>
+      <button class="p-icon" data-app="news"><span class="ic ic-news"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M5 4h13a1 1 0 0 1 1 1v13.5a2.5 2.5 0 0 1-2.5 2.5H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1zm2.2 3v4.4h4.4V7H7.2zm0 6v1.8h9.6V13H7.2zm0 3.4v1.8h9.6v-1.8H7.2zM13.4 7v4.4h3.4V7h-3.4z" opacity=".96"/></svg></span><span class="lb">ニュース</span><span class="p-badge" id="bdNews"></span></button>
+      <button class="p-icon" data-app="photos"><span class="ic ic-photo"><svg width="34" height="34" viewBox="0 0 60 60"><g fill-opacity=".55"><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#f7c948"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#f2994a" transform="rotate(45 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#eb5757" transform="rotate(90 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#bb6bd9" transform="rotate(135 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#2f80ed" transform="rotate(180 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#56ccf2" transform="rotate(225 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#219653" transform="rotate(270 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#6fcf97" transform="rotate(315 30 30)"/></g></svg></span><span class="lb">写真</span></button>
+      <button class="p-icon" data-app="calendar"><span class="ic ic-cal"><span class="dow" data-cal-dow>—</span><span class="dnum" data-cal-num>—</span></span><span class="lb">カレンダー</span></button>
+      <button class="p-icon" data-app="clock"><span class="ic ic-clock"><svg width="40" height="40" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21.5" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.6"/><g stroke="#fff" stroke-width="2" stroke-linecap="round"><line x1="24" y1="5.5" x2="24" y2="8.5"/><line x1="24" y1="39.5" x2="24" y2="42.5"/><line x1="5.5" y1="24" x2="8.5" y2="24"/><line x1="39.5" y1="24" x2="42.5" y2="24"/></g><line data-hand="h" x1="24" y1="24" x2="24" y2="14.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><line data-hand="m" x1="24" y1="24" x2="24" y2="9.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><line data-hand="s" x1="24" y1="27" x2="24" y2="8" stroke="#ff9500" stroke-width="1.3" stroke-linecap="round"/><circle cx="24" cy="24" r="2.2" fill="#ff9500"/></svg></span><span class="lb">時計</span></button>
+      <button class="p-icon" data-app="memo"><span class="ic ic-memo"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a8a29a" stroke-width="2" stroke-linecap="round"><path d="M5 8.5h14M5 12.5h14M5 16.5h9"/></svg></span><span class="lb">メモ</span></button>
+      <button class="p-icon" data-app="camera"><span class="ic ic-camera"><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M9.2 4.5 7.7 7H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2.7L14.8 4.5a1.4 1.4 0 0 0-1.1-.5H10.3a1.4 1.4 0 0 0-1.1.5zM12 17.2A4.4 4.4 0 1 1 12 8.4a4.4 4.4 0 0 1 0 8.8zm0-2.2a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z"/></svg></span><span class="lb">カメラ</span></button>
+      <button class="p-icon" data-app="weather"><span class="ic ic-weather"><svg width="32" height="32" viewBox="0 0 24 24"><circle cx="9" cy="9" r="4.4" fill="#ffd60a"/><path d="M8.5 20a4.8 4.8 0 0 1-.4-9.6 6 6 0 0 1 11.5 1.6A4.2 4.2 0 0 1 18.5 20h-10z" fill="#fff"/></svg></span><span class="lb">天気</span></button>
+      <button class="p-icon" data-app="settings"><span class="ic ic-settings"><svg width="34" height="34" viewBox="0 0 48 48" fill="#f5f5f7"><g><rect x="21.4" y="4" width="5.2" height="11" rx="2.4"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(45 24 24)"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(90 24 24)"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(135 24 24)"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(180 24 24)"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(225 24 24)"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(270 24 24)"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(315 24 24)"/></g><circle cx="24" cy="24" r="10.5" fill="#f5f5f7"/><circle cx="24" cy="24" r="5.4" fill="#8e8e93"/></svg></span><span class="lb">設定</span></button>
+      <button class="p-icon" data-app="maps"><span class="ic ic-maps"><svg width="36" height="36" viewBox="0 0 48 48"><path d="M4 12 L18 6 L30 12 L44 6 L44 36 L30 42 L18 36 L4 42 Z" fill="#cdeac0"/><path d="M18 6 L18 36 M30 12 L30 42" stroke="#fff" stroke-width="3.4"/><path d="M4 22 L44 16 M4 33 L44 27" stroke="#fff" stroke-width="2.6"/><path d="M6 40 C14 30 12 20 20 12" stroke="#8ec9ee" stroke-width="3.4" fill="none"/><path d="M24 8a7.5 7.5 0 0 1 7.5 7.5c0 5.2-7.5 12.5-7.5 12.5S16.5 20.7 16.5 15.5A7.5 7.5 0 0 1 24 8z" fill="#ff3b30"/><circle cx="24" cy="15.5" r="2.9" fill="#fff"/></svg></span><span class="lb">マップ</span></button>
+    </div>
+    <div class="p-pages"><i class="on"></i><i></i><span class="p-search"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>検索</span></div>
+    <div class="p-dock">
+      <button class="p-icon" data-app="phone"><span class="ic ic-tel"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span></button>
+      <button class="p-icon" data-app="messages"><span class="ic ic-msg"><svg width="32" height="32" viewBox="0 0 60 60" fill="#fff"><path d="M30 12c-9.4 0-17 6-17 13.4 0 4.2 2.4 7.9 6.2 10.3-.2 2-1 4.1-2.3 5.7-.3.4 0 .9.5.8 2.9-.4 5.4-1.5 7.2-2.7 1.7.4 3.5.6 5.4.6 9.4 0 17-6 17-13.4S39.4 12 30 12z"/></svg></span><span class="p-badge" id="bdMsg"></span></button>
+      <button class="p-icon" data-app="safari"><span class="ic ic-safari"><svg width="36" height="36" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="#0a84ff" stroke-width="2.2"/><path d="M31 17 L26.5 26.5 L17 31 L21.5 21.5 Z" fill="#ff3b30"/><path d="M17 31 L21.5 21.5 L26.5 26.5 Z" fill="#d1d1d6"/></svg></span></button>
+      <button class="p-icon" data-app="music"><span class="ic ic-music"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M9 18.6A2.6 2.6 0 1 1 6.4 16c.55 0 1.07.17 1.5.47V5.2L19 3v11.6a2.6 2.6 0 1 1-2-2.5V6.6L9 8.4v10.2z"/></svg></span></button>
+    </div>
+  </div>
+</div>
+
+<div class="p-layer" id="lockScreen">
+  <div class="p-wall"><span class="sun"></span><svg class="sky" viewBox="0 0 440 260" preserveAspectRatio="none" aria-hidden="true"><g fill="#17122b"><rect x="0" y="150" width="46" height="110"/><rect x="52" y="120" width="34" height="140"/><rect x="92" y="170" width="52" height="90"/><rect x="150" y="96" width="26" height="164"/><rect x="182" y="140" width="44" height="120"/><rect x="232" y="176" width="58" height="84"/><rect x="296" y="126" width="32" height="134"/><rect x="334" y="158" width="48" height="102"/><rect x="388" y="110" width="24" height="150"/><rect x="416" y="168" width="24" height="92"/><path d="M196 96 L202 40 L208 96 Z"/></g><circle cx="352" cy="86" r="40" fill="none" stroke="#17122b" stroke-width="6" opacity=".75"/><path d="M330 260 L352 128 L374 260 Z" fill="#17122b" opacity=".85"/></svg></div>
+  <div class="p-island"></div>
+  <div class="lock-inner">
+    <div class="lock-date" data-lockdate>—</div>
+    <div class="lock-time" data-clock>--:--</div>
+    <div class="lock-notifs" id="lockNotifs"></div>
+    <div class="lock-hint">タップしてロック解除</div>
+    <div class="lock-quick">
+      <span><svg width="21" height="21" viewBox="0 0 24 24" fill="#fff"><path d="M9.6 2h4.8c.5 0 .9.5.7 1L14 7H10L8.9 3c-.2-.5.2-1 .7-1zM10 8.6h4V20a2 2 0 0 1-2 2h0a2 2 0 0 1-2-2V8.6z"/></svg></span>
+      <span><svg width="21" height="21" viewBox="0 0 24 24" fill="#fff"><path d="M9.2 4.5 7.7 7H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2.7L14.8 4.5a1.4 1.4 0 0 0-1.1-.5H10.3a1.4 1.4 0 0 0-1.1.5zM12 17.2A4.4 4.4 0 1 1 12 8.4a4.4 4.4 0 0 1 0 8.8z"/></svg></span>
+    </div>
+  </div>
+</div>
+
+<div class="p-layer" id="miniApp">
+  <div class="mini-head">
+    <div class="p-status dark"><span data-clock>--:--</span><span class="p-sicons"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".4"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4a10 10 0 0 1 13 0"/><path d="M4 6.8a6.4 6.4 0 0 1 8 0"/><circle cx="8" cy="9.9" r="1.2" fill="currentColor" stroke="none"/></svg><span class="p-batt">72<span class="box"><span class="fill"></span></span></span></span></div>
+    <div class="mini-bar"><button class="back" id="miniBack">‹ ホーム</button><span class="t" id="miniTitle">アプリ</span><span class="s" id="miniSub"></span></div>
+  </div>
+  <div class="mini-body" id="miniBody"></div>
+  <div class="m-flash" id="miniFlash"></div>
+</div>
+
+<button id="pushBanner" aria-live="polite">
+  <span class="p-ic" id="pushIc"></span>
+  <span style="flex:1;min-width:0">
+    <span class="p-head" style="display:flex;justify-content:space-between;font-size:11px;color:#6e6e73"><span id="pushApp">ニュース</span><span>今</span></span>
+    <span class="p-title" id="pushTitle" style="display:block"></span>
+    <span class="p-body" id="pushBody" style="display:block"></span>
+  </span>
+</button>
+
+<button id="homeBar" aria-label="ホームへ戻る"><i></i></button>
 
 <div class="toast" id="toast"></div>
 
@@ -1939,6 +2162,8 @@ function finishAfter(st, p, c, ch){
       cc.msgs.push({from:"sys", text:"—— 数日後 ——"});
       cc.msgs.push({from:"them", text:A.flameLead, time:nowTime()}); cc.lastTime="今";
       cc.flameReady=true;
+      updatePhoneUI();
+      phonePush("news","速報：目撃写真が拡散中", p.name+"さんとの写真が出回っているみたい…", p.id);
       if(state.currentChat===p.id){ renderChatBody(); } else { cc.unread++; updateNavBadge(); }
       renderMatches();
     }, 6000);
@@ -1958,8 +2183,9 @@ function finishAfter(st, p, c, ch){
 }
 /* ============ BUZZ — the firestorm as seen on fake SNS / news ======== */
 var buzzTab="x";
-function openBuzz(tab){
-  if(!state.currentChat) return;
+function openBuzz(tab, id){
+  if(id) state.buzzId=id; else if(state.currentChat) state.buzzId=state.currentChat;
+  if(!state.buzzId && !state.currentChat) return;
   buzzTab=tab||"x";
   renderBuzz();
   $("#buzz").classList.add("open");
@@ -1972,7 +2198,7 @@ function bzPostHTML(post, i){
   return '<div class="xpost"><div class="xava" style="background:'+col+'">'+esc(post[0].slice(0,1))+'</div><div class="xmain"><div class="xname"><b>'+esc(post[0])+'</b>'+badge+' <span>'+esc(post[1])+' '+BZ_TIMES[Math.min(i||0, BZ_TIMES.length-1)]+'</span></div><div class="xtext">'+esc(post[2])+'</div><div class="xmeta"><span>💬 '+esc(post[3]||"0")+'</span><span>🔁 '+esc(post[4]||"0")+'</span><span>♥ '+esc(post[5]||"0")+'</span></div></div></div>';
 }
 function renderBuzz(){
-  var id=state.currentChat; if(!id) return;
+  var id=state.buzzId||state.currentChat; if(!id) return;
   var p=byId(id); var c=state.chats[id];
   var B=BUZZ[p.style] && BUZZ[p.style][c.route||"love"]; if(!B) return;
   var aft = c.flameDone? (BUZZ_AFTER[p.style] && BUZZ_AFTER[p.style][c.ending]) : null;
@@ -2269,6 +2495,7 @@ function matchedIds(){ return Object.keys(state.matches); }
 function updateNavBadge(){
   var total=0; matchedIds().forEach(function(id){ total+= (state.chats[id]?state.chats[id].unread:0); });
   var b=$("#navBadge"); if(total>0){ b.style.display="grid"; b.textContent=total; } else b.style.display="none";
+  updatePhoneUI();
   var dot=document.querySelector("#btnBell .dot");
   if(dot){ var pendingLikes=LIKED_YOU.some(function(id){ return !state.matches[id]; });
     dot.style.display = (total>0 || pendingLikes || matchedIds().length>0)? "" : "none"; }
@@ -2738,7 +2965,314 @@ document.addEventListener("keydown", function(e){
   }
 });
 
+
+/* ============ v17: iPhone shell — clock / badges / push / mini apps ====
+   The shell is a layer over flatmatch: lock screen -> home screen ->
+   apps. flatmatch itself is one of the apps on the phone. Badges and
+   the home widget read the live game state; the firestorm (BUZZ) can
+   be entered from the X / Instagram / news icons as well as from the
+   card inside the chat. No TikTok-style app exists on this phone. */
+var phone={ layer:"lock", mini:null, prevUnread:-1, prevFlame:-1, pushTimer:null, pushTarget:null, pushApp:null, camIdx:0, camShots:0, dial:"", playing:false };
+var MINI_TITLES={ photos:"写真", calendar:"カレンダー", clock:"時計", memo:"メモ", camera:"カメラ", weather:"天気", settings:"設定", maps:"マップ", phone:"電話", safari:"Safari", music:"ミュージック", x:"X", ig:"Instagram", news:"ニュース" };
+function totalUnread(){ var t=0; matchedIds().forEach(function(id){ t+=(state.chats[id]?state.chats[id].unread:0); }); return t; }
+function flameIds(){ return matchedIds().filter(function(id){ var c=state.chats[id]; return c && c.route && (c.flameReady||c.flameDone); }); }
+function flameTargetId(){ var ids=flameIds(); if(!ids.length) return null;
+  ids.sort(function(a,b){ var ca=state.chats[a], cb=state.chats[b]; return ((cb.flameReady&&!cb.flameDone)?1:0)-((ca.flameReady&&!ca.flameDone)?1:0); }); return ids[0]; }
+function latestUnreadId(){ var best=null; matchedIds().forEach(function(id){ if(state.chats[id]&&state.chats[id].unread>0) best=id; }); return best; }
+function setBadge(sel,n){ var b=$(sel); if(!b) return; if(n>0){ b.textContent=n; b.classList.add("on"); } else b.classList.remove("on"); }
+function cloneIcon(key,size){
+  var src=document.querySelector('#homeGrid [data-app="'+key+'"] .ic') || document.querySelector('.p-dock [data-app="'+key+'"] .ic');
+  var n=src? src.cloneNode(true) : document.createElement("span");
+  n.style.width=size+"px"; n.style.height=size+"px"; n.style.borderRadius=Math.round(size*0.26)+"px"; n.style.flex="none";
+  return n;
+}
+/* ---- live clock (status bars, lock screen, clock icon, calendar icon) ---- */
+function tickClock(){
+  var d=new Date(), h=d.getHours(), m=d.getMinutes(), s=d.getSeconds();
+  var t=h+":"+(m<10?"0"+m:m);
+  document.querySelectorAll("[data-clock]").forEach(function(e){ e.textContent=t; });
+  var days=["日曜日","月曜日","火曜日","水曜日","木曜日","金曜日","土曜日"];
+  document.querySelectorAll("[data-lockdate]").forEach(function(e){ e.textContent=(d.getMonth()+1)+"月"+d.getDate()+"日 "+days[d.getDay()]; });
+  document.querySelectorAll("[data-cal-dow]").forEach(function(e){ e.textContent=days[d.getDay()]; });
+  document.querySelectorAll("[data-cal-num]").forEach(function(e){ e.textContent=d.getDate(); });
+  var hh=document.querySelector("[data-hand='h']"), mm=document.querySelector("[data-hand='m']"), ss=document.querySelector("[data-hand='s']");
+  if(hh){ hh.setAttribute("transform","rotate("+(((h%12)+m/60)*30)+" 24 24)"); mm.setAttribute("transform","rotate("+((m+s/60)*6)+" 24 24)"); ss.setAttribute("transform","rotate("+(s*6)+" 24 24)"); }
+  var bc=document.getElementById("miniBigClock"); if(bc) bc.textContent=t+":"+(s<10?"0"+s:s);
+}
+setInterval(tickClock, 1000);
+/* ---- badges / widget / lock notifications, all from live state ---- */
+function updatePhoneUI(){
+  if(!window.__phoneInit) return;
+  var un=totalUnread(), fl=flameIds();
+  var pend=LIKED_YOU.filter(function(id){ return !state.matches[id]; }).length;
+  setBadge("#bdFm", un); setBadge("#bdMsg", un);
+  setBadge("#bdX", fl.length); setBadge("#bdIg", fl.length); setBadge("#bdNews", fl.length);
+  var hw;
+  if((hw=$("#hwMatch"))) hw.textContent=matchedIds().length+"人";
+  if((hw=$("#hwUnread"))) hw.textContent=un+"件";
+  if((hw=$("#hwLikes"))) hw.textContent=pend+"件";
+  var meter=$("#hwMeter"), label=$("#hwFlameLabel"), main=$("#hwMain");
+  if(meter && label && main){
+    if(fl.length){ var p=byId(fl[0]); var done=state.chats[fl[0]].flameDone;
+      label.textContent="世間のざわつき： "+(done? "余波が続いている":"炎上発生中");
+      meter.style.width= done? "55%":"92%";
+      main.textContent=p.name+"さんとの件が、SNSで広がっているみたい";
+    } else {
+      label.textContent="世間のざわつき： まだ静か";
+      meter.style.width= matchedIds().length? "18%":"4%";
+      main.textContent= matchedIds().length? "マッチした人とのトークが進んでいるよ" : "まずは flatmatch を開いてみて";
+    }
+  }
+  renderLockNotifs();
+  if(phone.layer==="home"){
+    if(phone.prevUnread>=0 && un>phone.prevUnread){ var nid=latestUnreadId(); if(nid){ var pp=byId(nid); phonePush("flatmatch", pp.name+"、"+pp.age, "新しいメッセージが届いています", null); } }
+    if(phone.prevFlame>=0 && fl.length>phone.prevFlame){ phonePush("news","速報：目撃情報が拡散中","SNSで写真が出回っているみたい…", flameTargetId()); }
+  }
+  phone.prevUnread=un; phone.prevFlame=fl.length;
+}
+function renderLockNotifs(){
+  var box=$("#lockNotifs"); if(!box) return;
+  var items=[]; var fl=flameIds();
+  if(fl.length){ var p=byId(fl[0]); items.push({app:"news", appName:"ニュース", title:"目撃写真が拡散中", body:p.name+"さんとの写真がSNSで出回っています", when:"今", act:"buzz:"+fl[0]}); }
+  var un=totalUnread();
+  if(un>0){ var nid=latestUnreadId(); var pp=nid? byId(nid):null;
+    items.push({app:"flatmatch", appName:"flatmatch", title:"新しいメッセージ", body:(pp? pp.name+"さんから ":"")+"未読が "+un+" 件あります", when:"今", act: nid? "chat:"+nid : "fm"}); }
+  var pend=LIKED_YOU.filter(function(id){ return !state.matches[id]; });
+  if(pend.length && !un) items.push({app:"flatmatch", appName:"flatmatch", title:"いいねが届いています", body:"あなたに「いいね」が "+pend.length+" 件届いています", when:"1時間前", act:"fm"});
+  if(!items.length) items.push({app:"weather", appName:"天気", title:"大阪市は晴れ", body:"このあとも晴れが続くよ。お出かけ日和", when:"今", act:"mini:weather"});
+  box.innerHTML=items.slice(0,3).map(function(it){
+    return '<button class="lock-notif" data-ln="'+it.act+'"><span class="ln-ic" data-ic="'+it.app+'"></span><span style="flex:1;min-width:0"><span class="ln-head"><span>'+esc(it.appName)+'</span><span>'+it.when+'</span></span><span class="ln-title">'+esc(it.title)+'</span><span class="ln-body">'+esc(it.body)+'</span></span></button>';
+  }).join("");
+  box.querySelectorAll("[data-ic]").forEach(function(el){ el.appendChild(cloneIcon(el.getAttribute("data-ic"),34)); });
+  box.querySelectorAll("[data-ln]").forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation(); unlockPhone(); routeLockAction(this.getAttribute("data-ln")); }); });
+}
+function routeLockAction(act){
+  var parts=String(act).split(":"), kind=parts[0], id=parts[1];
+  setTimeout(function(){
+    if(kind==="chat" && id && state.chats[id]){ launchApp(); openChat(id); }
+    else if(kind==="buzz" && id){ openBuzz("x", id); phone.layer="buzz"; }
+    else if(kind==="fm"){ launchApp(); }
+    else if(kind==="mini"){ openMini(id); }
+  }, 140);
+}
+/* ---- push banner ---- */
+function phonePush(appKey, title, body, buzzId){
+  if(phone.layer==="lock") return;
+  var b=$("#pushBanner"); if(!b) return;
+  $("#pushApp").textContent= appKey==="news"? "ニュース" : appKey==="x"? "X" : "flatmatch";
+  $("#pushTitle").textContent=title; $("#pushBody").textContent=body;
+  var ic=$("#pushIc"); ic.innerHTML=""; ic.appendChild(cloneIcon(appKey==="news"?"news":appKey==="x"?"x":"flatmatch",34));
+  phone.pushTarget=buzzId||null; phone.pushApp=appKey;
+  b.classList.add("in");
+  clearTimeout(phone.pushTimer);
+  phone.pushTimer=setTimeout(hidePush, 4600);
+}
+function hidePush(){ var b=$("#pushBanner"); if(b) b.classList.remove("in"); clearTimeout(phone.pushTimer); }
+/* ---- layer moves ---- */
+function showHome(){ $("#homeScreen").classList.remove("gone","launching"); phone.layer="home"; updatePhoneUI(); }
+function launchApp(){ var h=$("#homeScreen"); h.classList.add("launching"); phone.layer="app"; setTimeout(function(){ h.classList.add("gone"); h.classList.remove("launching"); },240); }
+function unlockPhone(){ var l=$("#lockScreen"); if(!l || l.classList.contains("gone")) return; l.classList.add("away"); phone.layer="home"; setTimeout(function(){ l.classList.add("gone"); },580); updatePhoneUI(); }
+function goHome(){
+  closeSheets();
+  if($("#viewer").classList.contains("open")) closeViewer();
+  $("#episode").classList.remove("open"); state.ep=null;
+  $("#buzz").classList.remove("open");
+  $("#matchModal").classList.remove("open");
+  closeMini();
+  if(state.currentChat) closeChat();
+  hidePush();
+  showHome();
+}
+function openPhoneApp(key){
+  if(key==="flatmatch"){ launchApp(); return; }
+  if(key==="messages"){ launchApp(); switchView("matches"); return; }
+  if(key==="x" || key==="ig" || key==="news"){
+    var t=flameTargetId();
+    if(t){ openBuzz(key==="ig"? "ig" : key==="news"? "news" : "x", t); phone.layer="buzz"; return; }
+    openMini(key); return;
+  }
+  openMini(key);
+}
+/* ---- mini apps ---- */
+function openMini(key){
+  phone.mini=key; phone.layer="mini";
+  $("#miniTitle").textContent=MINI_TITLES[key]||"アプリ";
+  $("#miniSub").textContent="";
+  renderMini(key);
+  $("#miniApp").classList.add("open");
+}
+function closeMini(){ $("#miniApp").classList.remove("open"); phone.mini=null; if(phone.layer==="mini") phone.layer= $("#homeScreen").classList.contains("gone")? "app":"home"; }
+function sceneSrcs(){ var out=[]; PEOPLE.forEach(function(p){ [30,60,90].forEach(function(k){ out.push({src:"assets/scenes/scene-"+p.style+k+".webp", cap:p.name+"とのエピソード（"+k+"%）の場面"}); }); }); return out; }
+function renderMini(key){
+  var body=$("#miniBody"); var html="";
+  if(key==="photos"){
+    html='<div class="m-photo-grid">'+ PEOPLE.map(function(p){ return p.photos.map(function(ph,i){ return '<button data-ph="'+p.id+":"+i+'"><img loading="lazy" src="'+ph.src+'" alt="'+esc(p.name)+'の写真"></button>'; }).join(""); }).join("") +'</div>'
+      +'<div class="sec-title" style="margin-top:16px;">エピソードの場面</div><div class="m-photo-grid">'
+      + sceneSrcs().map(function(sc,i){ return '<button data-sc="'+i+'"><img loading="lazy" src="'+sc.src+'" alt="エピソードの場面写真"></button>'; }).join("") +'</div>';
+    body.innerHTML=html;
+    body.querySelectorAll("[data-ph]").forEach(function(b){ b.addEventListener("click", function(){ var pr=this.getAttribute("data-ph").split(":"); closeMini(); state.photoIdx[pr[0]]=parseInt(pr[1],10); openViewer(pr[0]); }); });
+    body.querySelectorAll("[data-sc]").forEach(function(b){ b.addEventListener("click", function(){ var sc=sceneSrcs()[parseInt(this.getAttribute("data-sc"),10)]; miniSceneView(sc); }); });
+  }
+  else if(key==="calendar"){
+    var d=new Date(), y=d.getFullYear(), mo=d.getMonth(), today=d.getDate();
+    var first=new Date(y,mo,1).getDay(), days=new Date(y,mo+1,0).getDate(), prev=new Date(y,mo,0).getDate();
+    var cells=""; for(var i=0;i<first;i++) cells+='<td class="dim">'+(prev-first+1+i)+'</td>';
+    for(var dd=1; dd<=days; dd++) cells+='<td class="'+(dd===today?"today":"")+'">'+dd+'</td>';
+    var rows=""; var all="<th>日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th>";
+    var cellArr=cells.match(/<td[^>]*>[^<]*<\/td>/g)||[];
+    for(var r=0;r<cellArr.length;r+=7) rows+="<tr>"+cellArr.slice(r,r+7).join("")+"</tr>";
+    html='<div class="m-cal"><div class="cm"><span>'+(mo+1)+'月</span> '+y+'年</div><table><tr>'+all+'</tr>'+rows+'</table></div>'
+      +'<div class="m-card"><h4>今日の予定</h4><p>'+(matchedIds().length? "特に入ってないよ。マッチした人とのトークが進んでいる頃":"特に入ってないよ。まずは flatmatch を開いてみて")+'</p></div>'
+      +'<button class="m-row"><span class="mr-ic" style="background:#ff9500"><b>土</b></span><span style="flex:1"><b>サウナ</b><span>週末のいつものやつ</span></span></button>'
+      +'<button class="m-row"><span class="mr-ic" style="background:#34c759"><b>25</b></span><span style="flex:1"><b>給料日</b><span>毎月の楽しみ</span></span></button>';
+    body.innerHTML=html;
+  }
+  else if(key==="clock"){
+    var d2=new Date(); var days=["日曜日","月曜日","火曜日","水曜日","木曜日","金曜日","土曜日"];
+    function tz(tzName){ try{ return new Intl.DateTimeFormat("ja-JP",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:tzName}).format(d2); }catch(e){ return "—"; } }
+    html='<div class="m-big-clock"><div class="bt" id="miniBigClock">--:--:--</div><div class="bd">'+(d2.getMonth()+1)+'月'+d2.getDate()+'日 '+days[d2.getDay()]+' ・ 大阪</div></div>'
+      +'<div class="sec-title">世界時計</div>'
+      +'<button class="m-row"><span style="flex:1"><b>大阪</b><span>今日</span></span><b style="font-size:21px" data-clock>--:--</b></button>'
+      +'<button class="m-row"><span style="flex:1"><b>ソウル</b><span>今日 ・ 時差なし</span></span><b style="font-size:21px">'+tz("Asia/Seoul")+'</b></button>'
+      +'<button class="m-row"><span style="flex:1"><b>ニューヨーク</b><span>時差あり</span></span><b style="font-size:21px">'+tz("America/New_York")+'</b></button>';
+    body.innerHTML=html; tickClock();
+  }
+  else if(key==="memo"){ miniMemoList(); }
+  else if(key==="camera"){
+    var scs=sceneSrcs(); var cur=scs[phone.camIdx%scs.length];
+    html='<div style="position:relative;border-radius:18px;overflow:hidden;background:#000"><img id="camImg" src="'+cur.src+'" style="width:100%;height:320px;object-fit:cover" alt="カメラのプレビュー"><span style="position:absolute;top:10px;left:12px;background:rgba(0,0,0,.5);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px">写真モード</span><span style="position:absolute;top:10px;right:12px;background:rgba(0,0,0,.5);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px">HDR</span></div>'
+      +'<button class="m-shutter" id="camShutter" aria-label="シャッター"></button>'
+      +'<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px"><span style="font-size:12px;color:#8e8e93" id="camCount">撮影 '+phone.camShots+' 枚</span><img id="camThumb" style="width:38px;height:38px;border-radius:8px;object-fit:cover;visibility:hidden" alt="直前に撮った写真"></div>'
+      +'<p style="font-size:11.5px;color:#8e8e93;text-align:center;margin:2px 0 0">シャッターを押すと、次の場面に切り替わるよ（ダミー撮影）</p>';
+    body.innerHTML=html;
+    $("#camShutter").addEventListener("click", function(){
+      var f=$("#miniFlash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
+      var prevSrc=$("#camImg").src;
+      phone.camIdx++; phone.camShots++;
+      setTimeout(function(){ var nx=sceneSrcs()[phone.camIdx%sceneSrcs().length]; var im=$("#camImg"); if(im) im.src=nx.src; var th=$("#camThumb"); if(th){ th.src=prevSrc; th.style.visibility="visible"; } var cc=$("#camCount"); if(cc) cc.textContent="撮影 "+phone.camShots+" 枚"; },180);
+    });
+  }
+  else if(key==="weather"){
+    html='<div class="m-card" style="text-align:center;padding:20px 14px"><div style="font-size:14px;font-weight:700">大阪市</div><div style="font-size:56px;font-weight:800;line-height:1.1">18°</div><div style="color:#8e8e93;font-size:12.5px;font-weight:600">晴れ ・ 最高 21° / 最低 12°</div></div>'
+      +'<div class="m-card"><h4>このあと</h4><p>夕方まで晴れ。夜は少し冷えるから、上着があると安心。週末もおおむね晴れで、お出かけ日和が続きそう。</p></div>'
+      +'<div class="sec-title">週間</div>'
+      +[["今日","晴れ","21° / 12°"],["明日","晴れのちくもり","20° / 12°"],["明後日","くもり","19° / 11°"],["3日後","雨のち晴れ","18° / 10°"]].map(function(r){ return '<button class="m-row"><span style="flex:1"><b>'+r[0]+'</b><span>'+r[1]+'</span></span><b style="font-size:13.5px">'+r[2]+'</b></button>'; }).join("");
+    body.innerHTML=html;
+  }
+  else if(key==="settings"){
+    html='<button class="m-row"><img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'76\' height=\'76\'%3E%3Crect width=\'76\' height=\'76\' fill=\'%23FFB08A\'/%3E%3Ctext x=\'38\' y=\'50\' font-size=\'32\' text-anchor=\'middle\' fill=\'white\' font-family=\'sans-serif\' font-weight=\'bold\'%3E%E3%81%AA%3C/text%3E%3C/svg%3E" style="width:38px;height:38px;border-radius:50%" alt="なお"><span style="flex:1"><b>なお</b><span>この電話の持ち主</span></span><span class="chev">›</span></button>'
+      +[["通知","マッチ・メッセージ・速報を受け取る",true],["サウンド","着信音とタップ音",false],["バイブレーション","通知のときに震える",true]].map(function(r,i){ return '<div class="m-row"><span style="flex:1"><b>'+r[0]+'</b><span>'+r[1]+'</span></span><button class="m-toggle'+(r[2]?" on":"")+'" data-tgl="'+i+'" aria-label="'+r[0]+'の切り替え"><i></i></button></div>'; }).join("")
+      +'<button class="m-row"><span style="flex:1"><b>壁紙</b><span>夕景 ・ 大阪の空</span></span><span class="chev">›</span></button>'
+      +'<button class="m-row"><span style="flex:1"><b>バッテリー</b><span>72% ・ 省電力モード オフ</span></span><span class="chev">›</span></button>'
+      +'<button class="m-row"><span style="flex:1"><b>この電話について</b><span>体感フォン ・ バージョン 17.0</span></span><span class="chev">›</span></button>';
+    body.innerHTML=html;
+    body.querySelectorAll("[data-tgl]").forEach(function(b){ b.addEventListener("click", function(){ this.classList.toggle("on"); }); });
+  }
+  else if(key==="maps"){
+    html='<div class="m-card" style="padding:8px"><svg viewBox="0 0 360 240" style="width:100%;display:block;border-radius:10px"><rect width="360" height="240" fill="#e9f4dc"/><path d="M0 168 C70 150 120 178 190 158 C260 138 310 160 360 146 L360 240 L0 240 Z" fill="#bfe0f2"/><path d="M40 0 L70 240 M130 0 L140 240 M225 0 L215 240 M305 0 L320 240" stroke="#fff" stroke-width="13"/><path d="M0 52 L360 40 M0 104 L360 96" stroke="#fff" stroke-width="10"/><path d="M0 52 L360 40" stroke="#ffd60a" stroke-width="3" stroke-dasharray="10 8"/><g font-size="12.5" font-weight="700" fill="#3a3a3c"><text x="52" y="44">梅田</text><text x="150" y="96">心斎橋</text><text x="238" y="130">難波</text><text x="86" y="196" fill="#2f7fc4">淀川</text></g><g fill="#8e8e93"><circle cx="66" cy="50" r="4"/><circle cx="168" cy="102" r="4"/><circle cx="252" cy="136" r="4"/></g><circle cx="180" cy="76" r="16" fill="rgba(0,122,255,.18)"/><circle cx="180" cy="76" r="6.5" fill="#007aff" stroke="#fff" stroke-width="2.5"/></svg><p style="margin-top:9px">現在地： <b>大阪市内</b> ・ flatmatch の表示範囲（半径10km）と連動中</p></div>'
+      +'<button class="m-row"><span style="flex:1"><b>梅田</b><span>ここから約 2.1km</span></span><span class="chev">›</span></button>'
+      +'<button class="m-row"><span style="flex:1"><b>難波</b><span>ここから約 3.4km</span></span><span class="chev">›</span></button>';
+    body.innerHTML=html;
+  }
+  else if(key==="phone"){
+    html='<div class="m-num" id="dialNum">&nbsp;</div>'
+      +'<div class="m-keypad">'+ ["1","2","3","4","5","6","7","8","9","*","0","#"].map(function(n){ return '<button data-dial="'+n+'">'+n+'</button>'; }).join("") +'</div>'
+      +'<div style="display:flex;justify-content:center;gap:14px;align-items:center;margin-top:10px"><button id="dialCall" style="width:60px;height:60px;border-radius:50%;background:#34c759;display:grid;place-items:center"><svg width="27" height="27" viewBox="0 0 24 24" fill="#fff"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button><button id="dialDel" style="font-size:13px;font-weight:700;color:#007aff;padding:10px">消す</button></div>'
+      +'<p id="dialStat" style="text-align:center;font-size:12.5px;color:#8e8e93;min-height:19px;margin:10px 0 0">番号を押してみて（ダミーの発信画面）</p>';
+    body.innerHTML=html;
+    function drawDial(){ $("#dialNum").textContent= phone.dial || " "; }
+    body.querySelectorAll("[data-dial]").forEach(function(b){ b.addEventListener("click", function(){ if(phone.dial.length<15){ phone.dial+=this.getAttribute("data-dial"); drawDial(); } }); });
+    $("#dialDel").addEventListener("click", function(){ phone.dial=phone.dial.slice(0,-1); drawDial(); });
+    $("#dialCall").addEventListener("click", function(){ var st=$("#dialStat"); if(!phone.dial){ st.textContent="番号が入ってないよ"; return; } st.textContent="発信中…"; setTimeout(function(){ var s2=$("#dialStat"); if(s2) s2.textContent="応答なし（ダミーの番号だよ）"; },1800); });
+  }
+  else if(key==="safari"){
+    var t=flameTargetId(); var p=t? byId(t):null;
+    html='<div class="searchbox" style="margin:0 0 12px"><span style="font-size:13px;color:#8e8e93">🔍</span><input type="text" placeholder="検索またはWebサイト名を入力" readonly></div>'
+      +(t? '<button class="m-row" id="sfFlame"><span class="mr-ic" style="background:#be123c"><b>N</b></span><span style="flex:1"><b>速報： '+esc(p.name)+'さんとの目撃写真が拡散中</b><span>ゴシップ速報 ・ タップでニュースを開く</span></span><span class="chev">›</span></button>' : "")
+      +'<div class="sec-title">お気に入り</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">'
+      +[["news","ニュース"],["weather","天気"],["maps","マップ"],["photos","写真"]].map(function(f){ return '<button data-sf="'+f[0]+'" style="background:#fff;border-radius:14px;padding:11px 4px 8px;box-shadow:0 1px 3px rgba(0,0,0,.05)"><span data-ic="'+f[0]+'" style="display:flex;justify-content:center"></span><span style="font-size:11px;font-weight:700;display:block;margin-top:6px">'+f[1]+'</span></button>'; }).join("")
+      +'</div><div class="sec-title">リーディングリスト</div>'
+      +'<button class="m-row"><span style="flex:1"><b>大阪・御堂筋のイルミネーション点灯</b><span>週末は混雑予想 ・ 地域ニュース</span></span><span class="chev">›</span></button>'
+      +'<button class="m-row"><span style="flex:1"><b>人気パン屋の新作まとめ</b><span>大阪のベーカリー特集</span></span><span class="chev">›</span></button>';
+    body.innerHTML=html;
+    body.querySelectorAll("[data-ic]").forEach(function(el){ el.appendChild(cloneIcon(el.getAttribute("data-ic"),36)); });
+    body.querySelectorAll("[data-sf]").forEach(function(b){ b.addEventListener("click", function(){ renderMini(this.getAttribute("data-sf")); $("#miniTitle").textContent=MINI_TITLES[this.getAttribute("data-sf")]; phone.mini=this.getAttribute("data-sf"); }); });
+    var sf=$("#sfFlame"); if(sf) sf.addEventListener("click", function(){ closeMini(); openBuzz("news", t); phone.layer="buzz"; });
+  }
+  else if(key==="music"){
+    html='<div class="m-card" style="text-align:center;padding:20px 14px"><div style="width:110px;height:110px;border-radius:16px;margin:0 auto;background:linear-gradient(140deg,#fc5c7d,#fa2d48);display:grid;place-items:center"><svg width="52" height="52" viewBox="0 0 24 24" fill="#fff"><path d="M9 18.6A2.6 2.6 0 1 1 6.4 16c.55 0 1.07.17 1.5.47V5.2L19 3v11.6a2.6 2.6 0 1 1-2-2.5V6.6L9 8.4v10.2z"/></svg></div>'
+      +'<div style="font-weight:800;font-size:16.5px;margin-top:13px">朝のコーヒー</div><div style="color:#8e8e93;font-size:12.5px">通勤ミックス ・ プレイリスト</div>'
+      +'<div class="m-prog" id="muProg"><i></i></div>'
+      +'<button id="muPlay" style="margin-top:14px;width:56px;height:56px;border-radius:50%;background:#1c1c1e;color:#fff;font-size:19px">▶</button></div>'
+      +'<div class="sec-title">プレイリスト</div>'
+      +[["朝のコーヒー","通勤ミックス"],["夜のドライブ","チル系まとめ"],["帰り道のプレイリスト","ゆっくりしたい夜に"],["サウナ帰り","整ったあとの一曲"]].map(function(r,i){ return '<button class="m-row"><span class="mr-ic" style="background:'+(i%2? "#5b6b7c":"#fa2d48")+'"><b>'+(i+1)+'</b></span><span style="flex:1"><b>'+r[0]+'</b><span>'+r[1]+'</span></span></button>'; }).join("");
+    body.innerHTML=html;
+    $("#muPlay").addEventListener("click", function(){ phone.playing=!phone.playing; this.textContent= phone.playing? "⏸":"▶"; var pr=$("#muProg"); pr.classList.toggle("play", phone.playing); if(!phone.playing){ var cp=pr.cloneNode(true); pr.parentNode.replaceChild(cp,pr); cp.classList.remove("play"); } });
+  }
+  else if(key==="x"){
+    var posts=[["大阪グルメ速報","@osaka_gourmet","大阪の海鮮カウンターで食べたカンジャンセウが忘れられない…。醤油漬けのエビ、優勝です","128","342","2,418"],["パン屋の店主","@bakery_morning","明日の朝焼きクロワッサン、いつもより多めに焼きます。焼きたての匂いで起きてほしい","46","210","1,873"],["大阪おでかけ情報","@osaka_dekake","御堂筋のイルミネーション、今年も点灯しました。週末は早めの時間がおすすめ","89","402","3,105"],["映画好きのつぶやき","@movie_diary","昨日の映画、席が2つ空いてたのが気になって仕方ない。次は誰かと行きたい","12","38","296"]];
+    html='<div class="xtrend" style="margin-bottom:10px"><small>トレンド</small><b>#大阪グルメ</b><span>2.4万件のポスト</span></div>'
+      + posts.map(function(pt,i){ return bzPostHTML([pt[0],pt[1],pt[2],pt[3],pt[4],pt[5]], i); }).join("");
+    body.innerHTML=html;
+  }
+  else if(key==="ig"){
+    var scs2=sceneSrcs();
+    html='<div class="m-story-row">'+ [["osaka_gourmet",scs2[1].src],["bakery_morning",scs2[19].src],["cafe_hopping",scs2[4].src],["osaka_night",scs2[10].src]].map(function(st){ return '<div class="m-story"><div class="ring"><img src="'+st[1]+'" alt=""></div><p>'+st[0]+'</p></div>'; }).join("") +'</div>'
+      +'<div class="igpost" style="background:#fff;border-radius:16px;overflow:hidden;margin-bottom:11px"><div class="ig-head" style="padding:10px 12px"><span class="ig-ring"><span class="xava" style="background:#E8871E">パ</span></span><span><b>bakery_morning</b></span></div>'
+      +'<img class="ig-photo" src="'+scs2[19].src+'" alt="朝のパン屋">'
+      +'<div style="padding:4px 12px 12px"><div class="ig-acts">いいね！1,208件</div><div class="ig-cap"><b>bakery_morning</b> 焼きたての朝。クロワッサンの層、今日は特にきれいに焼けました</div><div class="ig-viewall">コメント42件をすべて見る</div></div></div>'
+      +'<div class="m-ig-grid">'+ scs2.slice(0,9).map(function(sc){ return '<img loading="lazy" src="'+sc.src+'" alt="投稿写真">'; }).join("") +'</div>';
+    body.innerHTML=html;
+  }
+  else if(key==="news"){
+    html='<div class="news-hero"><img src="'+sceneSrcs()[1].src+'" alt=""><div class="in"><span class="tag">地域</span><h3>大阪の海鮮カウンターが人気　週末は予約で満席</h3><p>醤油漬けの海鮮を求めて、開店前から行列ができる店も…</p></div></div>'
+      +'<div class="newsart"><div class="n-cat">天気・交通</div><h3>週末は広く晴れ　行楽日和に</h3><div class="n-meta">本日配信 · 地域ニュース</div><p>高気圧に覆われ、週末は広い範囲で晴れる見込み。日中は上着いらずの陽気になりそうだ。</p></div>'
+      +'<div class="bz-note">— 関連記事 —</div>'
+      +[["人気パン屋の新作まとめ、大阪のベーカリー特集","2時間前",19],["大阪の海鮮カウンター特集、行列のできる店","5時間前",1],["映画館の週末イベント、レイトショー特集","8時間前",16]].map(function(r){ return '<div class="newsrow"><img src="'+sceneSrcs()[r[2]].src+'" alt=""><div><div class="h">'+r[0]+'</div><div class="m">地域ニュース · '+r[1]+'</div></div></div>'; }).join("");
+    body.innerHTML=html;
+  }
+}
+var MEMOS=[
+  { t:"買い物リスト", w:"今日", d:"コーラ\nカフェオレ\nエビ（カンジャンセウ用）\nパン\nシャンプーの詰め替え" },
+  { t:"やること", w:"昨日", d:"・プロフィール写真を増やす\n・セーブコードを控えておく\n・次の予定を確認する" },
+  { t:"韓国旅行メモ", w:"先週", d:"釜山： カンジャンセウ、オリーブヤング、スーパーでお菓子。\n移動は短めに、現地で食べ物と買い物をゆっくり。" }
+];
+function miniMemoList(){
+  var body=$("#miniBody");
+  body.innerHTML= MEMOS.map(function(m,i){ return '<button class="m-row" data-memo="'+i+'"><span style="flex:1"><b>'+esc(m.t)+'</b><span>'+m.w+' ・ '+esc(m.d.split("\n")[0])+'</span></span><span class="chev">›</span></button>'; }).join("");
+  body.querySelectorAll("[data-memo]").forEach(function(b){ b.addEventListener("click", function(){ var m=MEMOS[parseInt(this.getAttribute("data-memo"),10)];
+    body.innerHTML='<button class="back" id="memoBack" style="color:#007aff;font-size:14.5px;font-weight:600;padding:4px 0 10px">‹ メモ一覧</button><div class="m-card"><h4>'+esc(m.t)+'</h4><p style="white-space:pre-line">'+esc(m.d)+'</p><p style="color:#8e8e93;font-size:11.5px;margin-top:9px">'+m.w+'に編集</p></div>';
+    $("#memoBack").addEventListener("click", miniMemoList);
+  }); });
+}
+function miniSceneView(sc){
+  var body=$("#miniBody");
+  body.innerHTML='<button class="back" id="scBack" style="color:#007aff;font-size:14.5px;font-weight:600;padding:4px 0 10px">‹ 写真にもどる</button><img src="'+sc.src+'" style="width:100%;border-radius:16px" alt="エピソードの場面写真"><div class="m-card" style="margin-top:11px"><p>'+esc(sc.cap)+'</p></div>';
+  $("#scBack").addEventListener("click", function(){ renderMini("photos"); });
+}
+/* ---- boot ---- */
+function initPhone(){
+  window.__phoneInit=true;
+  tickClock();
+  document.querySelectorAll("#homeGrid .p-icon, .p-dock .p-icon").forEach(function(b){ b.addEventListener("click", function(){ openPhoneApp(this.getAttribute("data-app")); }); });
+  $("#lockScreen").addEventListener("click", function(){ unlockPhone(); });
+  $("#homeBar").addEventListener("click", function(){ if(phone.layer==="lock") unlockPhone(); else goHome(); });
+  var hb=$("#homeBar"), hy=null;
+  hb.addEventListener("pointerdown", function(e){ hy=e.clientY; });
+  hb.addEventListener("pointerup", function(e){ if(hy!==null && hy-e.clientY>24){ if(phone.layer==="lock") unlockPhone(); else goHome(); } hy=null; });
+  $("#miniBack").addEventListener("click", function(){ closeMini(); phone.layer="home"; });
+  $("#pushBanner").addEventListener("click", function(){ hidePush();
+    if(phone.pushTarget){ openBuzz(phone.pushApp==="ig"? "ig" : phone.pushApp==="news"? "news" : "x", phone.pushTarget); phone.layer="buzz"; }
+    else if(phone.pushApp==="flatmatch"){ launchApp(); switchView("matches"); }
+  });
+  $("#bzClose").addEventListener("click", function(){ phone.layer= $("#homeScreen").classList.contains("gone")? "app":"home"; });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape" && $("#miniApp").classList.contains("open")){ closeMini(); phone.layer="home"; } });
+  phone.prevUnread=totalUnread(); phone.prevFlame=flameIds().length;
+  updatePhoneUI();
+}
+
 renderStack(); renderMatches(); renderStats(); updateNavBadge(); updateCounts();
+initPhone();
 </script>
 </body>
 </html>
