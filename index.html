@@ -106,16 +106,16 @@ img{ -webkit-user-drag:none; }
 .empty-state{ text-align:center; padding:44px 20px; }
 .empty-state h3{ font-family:"M PLUS Rounded 1c"; font-size:20px; margin:12px 0 6px;}
 .empty-state p{ color:var(--ink2); font-size:13.5px; line-height:1.7;}
-.btn-primary{ background:var(--accent); color:#fff; font-weight:800; padding:13px 22px; border-radius:999px; font-size:15px; min-height:48px; box-shadow:0 10px 22px rgba(255,68,88,.32); transition:transform .12s ease;}
-.btn-primary:active{ transform:scale(.965);}
-.btn-ghost:active{ transform:scale(.98);}
+.btn-primary{ background:var(--accent); color:#fff; font-weight:800; padding:13px 22px; border-radius:999px; font-size:15px; min-height:48px; box-shadow:0 10px 22px rgba(255,68,88,.32); transition:transform .15s ease-out;}
+.btn-primary:active{ transform:scale(.96);}
+.btn-ghost:active{ transform:scale(.96);}
 .btn-ghost{ transition:transform .12s ease;}
 .btn-ghost{ background:var(--surface); border:1.5px solid var(--line); font-weight:800; padding:12px 18px; border-radius:999px; font-size:14px; min-height:48px; width:100%;}
 
 /* action buttons */
 .actions{ display:flex; justify-content:center; align-items:center; gap:12px; padding:12px 0 4px; }
 .act{ border-radius:50%; display:grid; place-items:center; background:var(--surface); box-shadow:0 6px 16px rgba(90,30,40,.13); border:1px solid var(--line); transition:transform .15s; position:relative;}
-.act:active{ transform:scale(.9);}
+.act:active{ transform:scale(.96);}
 .act.rewind{ width:46px;height:46px; color:#FFB020;}
 .act.nope{ width:58px;height:58px; color:var(--accent);}
 .act.super{ width:46px;height:46px; color:var(--blue);}
@@ -205,7 +205,7 @@ img{ -webkit-user-drag:none; }
 .quick{ display:flex; flex-direction:column; gap:7px; padding:8px 12px calc(10px + env(safe-area-inset-bottom)); background:var(--bg); border-top:1px solid var(--line); }
 .choice-label{ margin:0; font-size:11px; color:var(--ink3); font-weight:700; }
 .choice-btn{ text-align:left; background:var(--surface); border:1.5px solid var(--line); color:var(--ink); font-weight:600; font-size:13.5px; padding:11px 14px; border-radius:14px; min-height:44px; transition:transform .12s ease, border-color .12s ease; }
-.choice-btn:active{ transform:scale(.98); border-color:var(--accent); }
+.choice-btn:active{ transform:scale(.96); border-color:var(--accent); }
 .choice-wait{ margin:0; font-size:12px; color:var(--ink3); padding:10px 2px; }
 
 /* match modal */
@@ -222,7 +222,7 @@ img{ -webkit-user-drag:none; }
 .modal-btns{ display:flex; flex-direction:column; gap:9px; }
 .btn-keep{ background:rgba(255,255,255,.14); color:#fff; border:1.5px solid rgba(255,255,255,.5); font-weight:800; padding:13px; border-radius:999px; min-height:48px; width:100%;}
 
-.lock-notif .ln-head,.lock-notif .ln-title,.lock-notif .ln-body{display:block}
+.lock-notif .lkn-head,.lock-notif .lkn-title,.lock-notif .lkn-body{display:block}
 .toast{ position:fixed; left:50%; bottom:92px; transform:translateX(-50%) translateY(16px); background:#1F1518; color:#fff; padding:10px 17px; border-radius:999px; font-size:13px; font-weight:700; opacity:0; pointer-events:none; transition:.28s; z-index:95; max-width:88vw; text-align:center; box-shadow:0 10px 24px rgba(0,0,0,.25);}
 .toast.show{ opacity:1; transform:translateX(-50%) translateY(0);}
 @media (prefers-color-scheme: dark){ .toast{ background:#FFF3EF; color:#1F1518; } }
@@ -284,7 +284,7 @@ img{ -webkit-user-drag:none; }
 .viewer .v-cap{ color:#fff; font-size:13px; padding:12px 16px calc(16px + env(safe-area-inset-bottom)); line-height:1.65; }
 /* episode cards inside chat + episode overlay */
 .ep-card{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; margin:10px 0 2px; background:linear-gradient(120deg, var(--accent-soft), var(--surface2)); border:1.5px solid var(--accent); border-radius:16px; padding:12px 14px; min-height:52px; transition:transform .12s ease; }
-.ep-card:active{ transform:scale(.98); }
+.ep-card:active{ transform:scale(.96); }
 .ep-card .ep-ic{ font-size:20px; flex:none; }
 .ep-card b{ font-size:13.5px; display:block; }
 .ep-card small{ font-size:11px; color:var(--ink2); font-weight:600; }
@@ -377,7 +377,7 @@ img{ -webkit-user-drag:none; }
 .ep-me{ align-self:flex-end; max-width:85%; background:var(--accent); color:#fff; border-radius:16px 16px 4px 16px; padding:10px 13px; font-size:14px; line-height:1.7; animation:viewIn .3s ease; }
 .episode .ep-foot{ padding:12px 16px calc(14px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:8px; }
 .ep-choice{ background:#2C2128; color:#FFF4F0; border:1.5px solid var(--accent); font-weight:700; font-size:14px; padding:13px 16px; border-radius:999px; min-height:48px; transition:transform .12s ease; }
-.ep-choice:active{ transform:scale(.98); }
+.ep-choice:active{ transform:scale(.96); }
 .confetti{ position:absolute; width:9px; height:14px; border-radius:2px; top:-16px; animation:fall linear forwards; z-index:5;}
 @keyframes fall{ to{ transform:translateY(320px) rotate(560deg); opacity:0; } }
 @media (prefers-reduced-motion: reduce){ *{ animation-duration:.01ms !important; transition-duration:.01ms !important; } }
@@ -420,10 +420,10 @@ body{ background:linear-gradient(180deg, #FBF7F4 0%, var(--bg) 220px); }
 .logo em{ -webkit-text-fill-color:var(--ink); }
 .topbar{ padding-top:calc(10px + env(safe-area-inset-top)); }
 .icon-btn{ transition:background .15s ease, transform .12s ease; }
-.icon-btn:active{ transform:scale(.92); }
+.icon-btn:active{ transform:scale(.96); }
 .filter-row{ -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent); mask-image:linear-gradient(90deg,#000 88%,transparent); }
-.fchip{ transition:all .16s ease; box-shadow:0 1px 3px rgba(90,30,40,.05); }
-.fchip:active{ transform:scale(.95); }
+.fchip{ transition:background-color .16s ease, color .16s ease, border-color .16s ease, transform .15s ease-out; box-shadow:0 1px 3px rgba(90,30,40,.05); }
+.fchip:active{ transform:scale(.96); }
 .fchip.on{ background:linear-gradient(120deg,#2A1D22,#1F1518); box-shadow:0 5px 14px rgba(31,21,24,.28); }
 @media (prefers-color-scheme: dark){ .fchip.on{ background:linear-gradient(120deg,#FFF4F0,#E9D8D2); } }
 .pcard{ border-radius:24px; box-shadow:0 2px 6px rgba(90,30,40,.07), 0 18px 38px rgba(90,30,40,.16), 0 34px 64px rgba(90,30,40,.08); }
@@ -431,7 +431,7 @@ body{ background:linear-gradient(180deg, #FBF7F4 0%, var(--bg) 220px); }
 .photo-bars i{ height:3.5px; box-shadow:0 1px 3px rgba(0,0,0,.25); }
 .photo-count{ backdrop-filter:blur(6px); background:rgba(0,0,0,.48); }
 .expand-btn{ backdrop-filter:blur(6px); background:rgba(0,0,0,.42); transition:transform .12s ease; }
-.expand-btn:active{ transform:scale(.9); }
+.expand-btn:active{ transform:scale(.96); }
 .tweet{ background:linear-gradient(120deg, var(--accent-soft), rgba(255,240,241,.55)); box-shadow:inset 0 0 0 1px rgba(255,68,88,.07); }
 @media (prefers-color-scheme: dark){ .tweet{ background:linear-gradient(120deg, var(--accent-soft), rgba(51,32,39,.6)); } }
 .compat{ background:linear-gradient(120deg, var(--surface2), rgba(243,236,233,.6)); }
@@ -531,9 +531,9 @@ input[type=range]{ cursor:pointer; }
 .lock-notif:nth-child(2){ animation-delay:.07s } .lock-notif:nth-child(3){ animation-delay:.14s }
 @keyframes lockIn{ from{ opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;} }
 .lock-notif .ln-ic{ width:36px; height:36px; border-radius:9px; flex:none; display:grid; place-items:center; overflow:hidden; }
-.lock-notif .ln-head{ display:flex; justify-content:space-between; font-size:11px; color:rgba(255,255,255,.75); }
-.lock-notif .ln-title{ font-size:13.5px; font-weight:700; margin-top:1px; }
-.lock-notif .ln-body{ font-size:12.5px; color:rgba(255,255,255,.88); line-height:1.5; margin-top:1px; }
+.lock-notif .lkn-head{ display:flex; justify-content:space-between; font-size:11px; color:rgba(255,255,255,.75); }
+.lock-notif .lkn-title{ font-size:13.5px; font-weight:700; margin-top:1px; }
+.lock-notif .lkn-body{ font-size:12.5px; color:rgba(255,255,255,.88); line-height:1.5; margin-top:1px; }
 .lock-hint{ margin-top:auto; text-align:center; font-size:13px; letter-spacing:.04em; color:rgba(255,255,255,.92); text-shadow:0 1px 6px rgba(0,0,0,.4); animation:pulseHint 2.2s ease infinite; }
 @keyframes pulseHint{ 0%,100%{ opacity:.55 } 50%{ opacity:1 } }
 #lockFlash{ position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; transition:opacity .45s ease; z-index:40; }
@@ -556,7 +556,7 @@ input[type=range]{ cursor:pointer; }
 .p-widget .w-meter i{ display:block; height:100%; width:0%; background:linear-gradient(90deg,#ffd60a,#ff9500,#ff3b30); border-radius:3px; transition:width 1.2s ease; }
 .p-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:17px 12px; }
 .p-icon{ display:flex; flex-direction:column; align-items:center; gap:4px; position:relative; padding:0; transition:transform .12s ease; }
-.p-icon:active{ transform:scale(.88); }
+.p-icon:active{ transform:scale(.96); }
 .p-icon .ic{ width:58px; height:58px; border-radius:15.5px; display:flex; align-items:center; justify-content:center; color:#fff; box-shadow:0 4px 12px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.28); position:relative; overflow:hidden; }
 .p-icon .lb{ font-size:10.5px; color:#fff; text-shadow:0 1px 5px rgba(0,0,0,.55); font-weight:600; }
 .p-badge{ position:absolute; top:-5px; right:calc(50% - 36px); min-width:19px; height:19px; padding:0 5px; border-radius:10px; background:#ff3b30; color:#fff; font-size:11px; font-weight:700; display:none; align-items:center; justify-content:center; z-index:3; border:1.5px solid rgba(0,0,0,.15); }
@@ -684,6 +684,41 @@ input[type=range]{ cursor:pointer; }
 .flush .igpost img.ig-photo{ height:auto; aspect-ratio:4/3; }
 .flush .m-story-row{ padding:10px 14px 12px; }
 .flush .m-story .ring img{ border-color:#fff; }
+/* ---- v22: stories + X profiles ---- */
+button.m-story{ background:none; font-family:inherit; cursor:pointer; }
+.m-story .ring.seen{ background:#d1d1d6; }
+#storyView{ position:fixed; inset:0; max-width:440px; margin:0 auto; background:#000; z-index:99; display:none; flex-direction:column; overflow:hidden; }
+#storyView.open{ display:flex; }
+.sv-segs{ display:flex; gap:4px; padding:calc(10px + env(safe-area-inset-top)) 12px 0; flex:none; }
+.sv-segs span{ flex:1; height:2.5px; border-radius:99px; background:rgba(255,255,255,.35); overflow:hidden; }
+.sv-segs span i{ display:block; height:100%; width:0; background:#fff; border-radius:99px; }
+.sv-segs span.done i{ width:100%; }
+.sv-segs span.now i{ animation:svprog 5s linear forwards; }
+@keyframes svprog{ from{ width:0 } to{ width:100% } }
+.sv-head{ display:flex; align-items:center; gap:9px; padding:11px 14px; color:#fff; flex:none; }
+.sv-head img{ width:34px; height:34px; border-radius:50%; object-fit:cover; }
+.sv-head b{ font-size:14px; }
+.sv-head .tm{ font-size:12px; color:rgba(255,255,255,.75); }
+.sv-head button{ margin-left:auto; color:#fff; font-size:16px; padding:8px; background:none; }
+.sv-stage{ flex:1; position:relative; min-height:0; }
+.sv-stage img.main{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.sv-cap{ position:absolute; left:0; right:0; bottom:0; padding:36px 18px calc(20px + env(safe-area-inset-bottom)); background:linear-gradient(180deg,transparent,rgba(0,0,0,.72)); color:#fff; font-size:15px; font-weight:600; line-height:1.6; }
+.sv-zone{ position:absolute; top:0; bottom:0; width:38%; background:none; }
+.sv-zone.left{ left:0 } .sv-zone.right{ right:0 }
+.bz-storyrow{ padding:10px 14px 4px; background:#fff; border-bottom:1px solid #e5e5ea; display:flex; }
+.xprof{ }
+.xp-banner{ height:96px; }
+.xp-head{ display:flex; align-items:flex-end; justify-content:space-between; padding:0 16px; margin-top:-27px; }
+.xp-ava{ width:57px; height:57px; border-radius:50%; border:3.5px solid #fff; display:grid; place-items:center; color:#fff; font-weight:800; font-size:22px; }
+.xp-follow{ background:#0f1419; color:#fff; font-size:13px; font-weight:700; border-radius:99px; padding:7px 15px; font-family:inherit; }
+.xp-name{ padding:8px 16px 0; font-size:19px; font-weight:800; display:flex; align-items:center; gap:5px; }
+.xp-name .verified{ width:19px; height:19px; }
+.xp-handle{ padding:0 16px; color:#536471; font-size:13.5px; }
+.xp-bio{ padding:7px 16px 0; font-size:14px; line-height:1.55; }
+.xp-meta{ padding:6px 16px 0; color:#536471; font-size:12.5px; }
+.xp-counts{ display:flex; gap:18px; padding:8px 16px 12px; font-size:13px; color:#536471; }
+.xp-counts b{ color:#0f1419; }
+.xp-pin{ padding:10px 16px 0; font-size:12px; color:#536471; font-weight:700; }
 .m-ig-grid{ gap:2px; }
 .m-photo-grid{ gap:2px; }
 .flush .m-photo-grid button{ border-radius:0; }
@@ -768,6 +803,26 @@ input[type=range]{ cursor:pointer; }
 .ln-plus.on{ display:grid; }
 .ln-plus button{ display:flex; flex-direction:column; align-items:center; gap:5px; font-size:11px; color:#3a3a3c; font-weight:600; }
 .ln-plus .pi{ width:52px; height:52px; border-radius:16px; background:#fff; border:1px solid #e5e5ea; display:grid; place-items:center; font-size:21px; }
+/* ---- v22: LINE media — photo / stamp / location / file are real ---- */
+.ln-panel{ flex:none; background:#f7f7f9; border-top:1px solid #e5e5ea; padding:12px 14px calc(12px + env(safe-area-inset-bottom)); display:none; }
+.ln-panel.on{ display:block; }
+.ln-panel .lp-head{ font-size:11.5px; color:#8e8e93; font-weight:700; margin:0 2px 9px; }
+.ln-album{ display:grid; grid-template-columns:repeat(4,1fr); gap:3px; max-height:238px; overflow-y:auto; }
+.ln-album button{ padding:0; aspect-ratio:1; overflow:hidden; border-radius:4px; }
+.ln-album img{ width:100%; height:100%; object-fit:cover; display:block; }
+.ln-stamps{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.ln-stamps button{ background:#fff; border:1px solid #e5e5ea; border-radius:16px; font-size:34px; padding:10px 0 8px; line-height:1.15; }
+.ln-stamps button:active{ background:#eef7ee; }
+.ln-photo{ display:block; width:186px; max-width:62vw; border-radius:14px; overflow:hidden; }
+.ln-photo img{ width:100%; display:block; }
+.ln-msg.me .ln-photo{ border-bottom-right-radius:4px; }
+.ln-stamp{ font-size:56px; line-height:1.1; padding:2px 4px; }
+.ln-card{ display:flex; gap:10px; align-items:center; background:#fff; border-radius:14px; padding:11px 12px; min-width:196px; text-align:left; }
+.ln-msg.me .ln-card{ background:#fff; }
+.ln-card .ci{ font-size:24px; flex:none; }
+.ln-card b{ display:block; font-size:13.5px; color:#1c1c1e; }
+.ln-card span{ display:block; font-size:11.5px; color:#8e8e93; margin-top:1px; }
+.ln-card .mapthumb{ width:52px; height:52px; border-radius:9px; flex:none; background:linear-gradient(150deg,#cdeac0,#a8d8f0); display:grid; place-items:center; font-size:22px; }
 .ln-input{ flex:none; background:#fff; display:flex; gap:8px; align-items:center; padding:8px 10px calc(10px + env(safe-area-inset-bottom)); border-top:1px solid #e5e5ea; }
 .ln-input .plus{ font-size:22px; color:#3a3a3c; padding:2px 4px; line-height:1; }
 .ln-input .field{ flex:1; background:#f0f0f3; border-radius:18px; padding:9px 13px; font-size:14px; color:#8e8e93; }
@@ -807,6 +862,17 @@ input[type=range]{ cursor:pointer; }
 @media (min-height:741px) and (max-height:900px){ .home-inner{ padding-top:10px; } .p-widget{ padding:10px 12px; margin-bottom:10px; } .p-icon .ic{ width:52px; height:52px; border-radius:13px; } .p-grid{ gap:11px 10px; } .p-dock{ padding:11px 12px; } .p-badge{ right:calc(50% - 33px); } }
 @media (max-height:740px){ .p-grid{ gap:12px 10px; } .p-icon .ic{ width:50px; height:50px; border-radius:13px; } .p-widget{ padding:10px 12px; margin-bottom:10px; } .p-dock{ padding:8px 12px; border-radius:22px; } .p-badge{ right:calc(50% - 32px); } .lock-pad{ margin-top:30px; } }
 @media (max-height:640px){ .p-grid{ gap:9px 8px; } .p-icon{ gap:2px; } .p-icon .ic{ width:44px; height:44px; border-radius:12px; } .p-widget{ padding:8px 10px; } .p-widget .w-main{ font-size:13.5px; } .p-widget .w-row{ margin-top:4px; } .p-widget .w-meter{ margin-top:5px; } .p-pages{ padding:5px 0 5px; } .p-badge{ right:calc(50% - 29px); } }
+
+/* ===== polish pass: better-ui / better-motion values ===== */
+button{ -webkit-tap-highlight-color:transparent; }
+.cr-body,.sheet-body,.bz-body,.ep-body,.mini-body,.ln-body,.ln-scroll,.ln-choices,.ln-album{ overscroll-behavior:contain; }
+.ln-photo img,.m-photo-grid img,.m-ig-grid img,.ig-photo,.news-hero img,.ln-album img{ outline:1px solid oklch(0 0 0 / .1); outline-offset:-1px; }
+.ep-img,.sv-stage img.main{ outline:1px solid oklch(1 0 0 / .12); outline-offset:-1px; }
+.sv-stage img.main.sv-in{ animation:svFadeIn .3s ease-out; }
+@keyframes svFadeIn{ from{ opacity:.3 } }
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
 </style>
 </head>
 <body>
@@ -990,7 +1056,7 @@ input[type=range]{ cursor:pointer; }
 
 <!-- FULLSCREEN PHOTO VIEWER -->
 <div class="viewer" id="viewer">
-  <div class="v-head"><b id="vName">—</b><span id="vCount"></span><button class="icon-btn" id="vClose" aria-label="閉じる" style="color:#fff;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="v-head"><b id="vName">—</b><span id="vCount"></span><button class="icon-btn" id="vClose" aria-label="閉じる" style="color:#fff;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
   <div class="v-stage">
     <img id="vImg" alt="プロフィール写真（全画面）">
     <button class="tapzone left" id="vPrev" aria-label="前の写真"></button>
@@ -1001,7 +1067,7 @@ input[type=range]{ cursor:pointer; }
 
 <!-- EPISODE OVERLAY -->
 <div class="episode" id="episode">
-  <div class="ep-head"><b id="epTitle">エピソード</b><span id="epProg"></span><button class="icon-btn" id="epClose" aria-label="閉じる" style="color:#fff;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="ep-head"><b id="epTitle">エピソード</b><span id="epProg"></span><button class="icon-btn" id="epClose" aria-label="閉じる" style="color:#fff;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
   <img class="ep-img" id="epImg" alt="エピソードの写真">
   <div class="ep-body" id="epBody"></div>
   <div class="ep-foot" id="epFoot"></div>
@@ -1009,13 +1075,20 @@ input[type=range]{ cursor:pointer; }
 
 <!-- BUZZ OVERLAY (fake SNS / news during the firestorm) -->
 <div class="buzz" id="buzz">
-  <div class="bz-head"><b>世間の様子</b><span id="bzPhase"></span><button class="icon-btn" id="bzClose" aria-label="閉じる"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="bz-head"><b>世間の様子</b><span id="bzPhase"></span><button class="icon-btn" id="bzClose" aria-label="閉じる"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
   <div class="bz-tabs">
     <button data-bztab="x" class="on">X</button>
     <button data-bztab="ig">Instagram</button>
     <button data-bztab="news">ニュース</button>
   </div>
   <div class="bz-body" id="bzBody"></div>
+</div>
+
+<!-- ===== v22: fullscreen story viewer (mini IG + BUZZ IG share it) ===== -->
+<div id="storyView">
+  <div class="sv-segs" id="svSegs"></div>
+  <div class="sv-head"><img id="svAva" alt=""><b id="svName"></b><span class="tm" id="svTime"></span><button id="svClose" aria-label="ストーリーを閉じる">✕</button></div>
+  <div class="sv-stage"><img class="main" id="svImg" alt="ストーリー"><div class="sv-cap" id="svCap"></div><button class="sv-zone left" id="svPrev" aria-label="前のストーリー"></button><button class="sv-zone right" id="svNext" aria-label="次のストーリー"></button></div>
 </div>
 
 <!-- ===== v17: iPhone shell (lock / home / mini apps / push / home bar) ===== -->
@@ -1106,6 +1179,8 @@ input[type=range]{ cursor:pointer; }
       <button data-lnplus="ファイル"><span class="pi">📎</span>ファイル</button>
       <button data-lnplus="位置情報"><span class="pi">📍</span>位置情報</button>
     </div>
+    <div class="ln-panel" id="lnAlbum"><p class="lp-head">あなたのアルバム — 送る写真を選んでね</p><div class="ln-album" id="lnAlbumGrid"></div></div>
+    <div class="ln-panel" id="lnStamps"><p class="lp-head">スタンプ</p><div class="ln-stamps" id="lnStampGrid"></div></div>
     <div class="ln-input"><button class="plus" id="lnPlusBtn" aria-label="その他">＋</button><span class="field" id="lnField">メッセージを入力</span><span class="send">➤</span></div>
   </div>
 </div>
@@ -1155,8 +1230,8 @@ var PEOPLE = [
     {src:"assets/sion-2.webp", pos:"50% 0%", cap:"楽屋でコーヒーを淹れた朝。ラテアートは任せてください"},
     {src:"assets/sion-3.webp", pos:"50% 5%", cap:"休みの日はドライブ。海沿いを走るのが好きです"}],
   one:"普段は周りをまとめる役が多いです。落ち着いて話せる人が好きです。急がなくていいので、ゆっくりと",
-  bio:"ㅇㅅㅇです。歌の仕事をしています。レッスンや収録、ツアーで移動も多い生活です。\n大人数より、少人数でじっくり話す方が好きです。相手の話を聞くのは得意な方だと思います。まとめ役っぽく頼られることは多いけど、甘えるのは下手です。\nオフの日はドライブか、美味しいパンを探しに行くことが多いです。\n無理に盛り上げたりしません。自然体で話せたら嬉しいです。",
-  tags:["落ち着いてる","聞き上手","まとめ役","ドライブ","パン","誠実"],
+  bio:"ㅇㅅㅇです。歌の仕事をしています。レッスンや収録、ツアーで移動も多い生活です。\n大人数より、少人数でじっくり話す方が好きです。相手の話を聞くのは得意な方だと思います。まとめ役っぽく頼られることは多いけど、甘えるのは下手です。\nオフの日はドライブで、海を見に行くことが多いです。\n無理に盛り上げたりしません。自然体で話せたら嬉しいです。",
+  tags:["落ち着いてる","聞き上手","まとめ役","ドライブ","海","誠実"],
   openers:["マッチありがとうございます、ㅇㅅㅇです。無理のないペースで話せたら嬉しいです","こんばんは。プロフィール見ました。サウナ好きなんですね、僕も気になってました","はじめまして。よかったら、好きな飲み物の話からでもどうですか？","仕事の合間での返信になりますが、ちゃんと読みますね"],
   style:"sion" },
 { id:"yushi", name:"ゆう", full:"ゆうし yushi", age:22, color:"#3B5BDB",
@@ -1420,7 +1495,7 @@ var FLOW = {
 };
 var LOOP = {
  hiroto:[["今、何食いたい気分？","俺はもう腹減ってるわ。なおの答え次第で店決まるで",6],["マロン自慢、聞く？","聞いてくれるんや。…自慢の前に、なおの話も聞かせて",6],["明日レッスンやねんけど、応援して","その一言で頑張れるわ。ほんまに",7],["大阪で行きたいとこ、ある？","メモしとくわ。案内する時のために",7],["最近、声出して笑ったことある？","なおの笑い声、聞いてみたいわ",6],["寝る前のルーティンある？","俺はコーラ…は我慢して水やな。たまに破るけど",6],["コーラの次に好きな飲み物は？","コーヒーやな。…なおはカフェオレ派やったっけ",6],["マロンの散歩コース、どこ行くの？","近所の公園やで。なおも今度、一緒に来る？",7],["ひろの休み、空いてる日ある？","あるで。…なおのためなら、作るけどな",7]],
- sion:[["朝ごはん、ちゃんと食べましたか","偉いですね。僕はパンとコーヒーでした",6],["今日の自分を、一言で言うと？","なるほど。なおさんらしい表現ですね",6],["疲れた時の回復法、教えてください","今度試してみます。なおさんの真似ですね",6],["次の休み、どんな計画を立てたいですか","立てるの手伝いますよ。段取りは任せてください",7],["雨の日は、家派ですか外派ですか","僕は家派です。静かな雨の音、好きですよ",6],["最近、誰かに感謝したことは？","そういう話を聞くと、なおさんの人柄が分かります",6],["朝のルーティン、教えてください","コーヒーを淹れて、窓を開けることです。静かな時間ですね",6],["計画立てるの、苦手な人にも優しい？","もちろんです。無理のない計画にしますよ",7]],
+ sion:[["朝ごはん、ちゃんと食べましたか","偉いですね。僕はコーヒーだけでした",6],["今日の自分を、一言で言うと？","なるほど。なおさんらしい表現ですね",6],["疲れた時の回復法、教えてください","今度試してみます。なおさんの真似ですね",6],["次の休み、どんな計画を立てたいですか","立てるの手伝いますよ。段取りは任せてください",7],["雨の日は、家派ですか外派ですか","僕は家派です。静かな雨の音、好きですよ",6],["最近、誰かに感謝したことは？","そういう話を聞くと、なおさんの人柄が分かります",6],["朝のルーティン、教えてください","コーヒーを淹れて、窓を開けることです。静かな時間ですね",6],["計画立てるの、苦手な人にも優しい？","もちろんです。無理のない計画にしますよ",7]],
  yushi:[["…猫の動画、見すぎた日ある？","…あります。気づいたら1時間経ってました",6],["…今日の帰り道、曲聴いた？","…僕もです。同じ曲、聴いてたりして",6],["…静かな場所、新しく見つけた？","…教えてください。今度行ってみます",7],["…ゲームする時、一人派？誰かと派？","…僕は一人派です。…なおさんとなら、誰かと派もいいかも",7],["…緊張する場面、明日ある？","…大丈夫です。僕が応援してます",7],["…好きな飲み物、変わった？","…僕は最近、カフェオレです",6],["…好きな季節は？","…秋です。静かで、少し涼しくて",6],["…セルカ、上達した？","…まだです。でも、なおさんに送る用は頑張ってます",7]],
  jaehee:[["今日のハイライト、発表して！","いいですね！僕は美味しいエビフライに出会いました",6],["テンション上げたい時、何する？","僕は歌います！なおさんの方法、今度試します",6],["カラオケで絶対歌う曲、決めてる？","決めましょう！デュエットも考えておきます",7],["疲れた日、自分を甘やかす方法は？","大事です！僕は美味しいものを食べます",6],["最近覚えた歌い方、聞く？","聞いてください！…あ、僕が歌う側でした笑",7],["明日の自分に一言、言うなら？","いい言葉ですね。僕も言っておきます！",6],["元気がない日、どうやって分かる？","分かりますよ、声のトーンで。…僕には隠せません",7],["新しい曲、練習進んでる？","進んでます！なおさんに聞かせる日が楽しみです",7]],
  riku:[["服、今日はどんな感じ？","ええやん。なおのセンス、信用してる",6],["古着で一番の掘り出し物、何？","マジか。それは自慢していいやつやな",7],["ラップの言葉遊び、一個聞く？","…どう？ なおの感想、辛口で頼むわ",7],["会いたい気持ち、何％？","俺はもう100やで。…直球すぎ？",8],["休みの日、誘ったら来る？","即答、嬉しいわ。店、決めとく",7],["最近買ってよかったものは？","なおの買い物、センス出るな",6],["服を選ぶ基準って何？","着た時の気分やな。なおもそうやろ？",6],["音源、感想まだ聞いてへんけど","…焦らすなって。待ってる時間も悪くないわ",6],["今夜、電話する？","…する。なおの声、聞きたいねん。…長くなるかもやけどな",7],["私のこと、本気？冗談？","…半分本気って言ったら、引く？",7],["終電、逃したらどうする？","…その時は俺が何とかするわ。…なんて、冗談やで。半分",6]],
@@ -2745,6 +2820,7 @@ function renderBuzz(){
     var fep = c.route==="love"? AFTER[p.style].flameLove : AFTER[p.style].flamePlay;
     var img = fep.imgSrc || p.photos[fep.img||0].src;
     var cmts = B.ig.concat(aft? aft.ig : []);
+    html+='<div class="bz-storyrow"><button class="m-story" data-bzstory="1"><div class="ring'+(state.storySeen && state.storySeen["bz:"+id]? " seen":"")+'"><img src="'+img+'" alt=""></div><p>'+esc(B.igUser)+'</p></button></div>';
     html+='<div class="igpost"><div class="ig-head"><span class="ig-ring"><span class="xava" style="background:#5B6B7C">目</span></span><span><b>'+esc(B.igUser)+'</b></span></div>'
       +'<img class="ig-photo" src="'+img+'" alt="目撃された場所">'
       +'<div class="ig-acts-row"><span>♡</span><span>💬</span><span>✈</span><span class="bm">🔖</span></div>'
@@ -2765,6 +2841,7 @@ function renderBuzz(){
     html+='<div class="bz-note">— 関連記事 —</div>' + B.newsRel.map(function(t,i){ return '<div class="newsrow"><img src="'+thumbs[i%3]+'" alt=""><div><div class="h">'+esc(t)+'</div><div class="m">ゴシップ速報 · '+(2+i*3)+'時間前</div></div></div>'; }).join("");
   }
   body.innerHTML=html; body.scrollTop=0;
+  var bst=body.querySelector("[data-bzstory]"); if(bst) bst.addEventListener("click", function(){ openBuzzStory(id); });
 }
 function stepEpisode(){
   var st=state.ep; if(!st) return;
@@ -2812,7 +2889,7 @@ function chooseEpisode(i){
 }
 
 /* ============ STATE ============ */
-var state = { deck:[], filteredOut:[], history:[], matches:{}, chats:{}, currentChat:null, totalLikes:0, totalPass:0, likedOnce:{}, passedOnce:{}, superLeft:3, rewindLeft:3, boostLeft:1, boostUntil:0, matchTab:"all", matchQuery:"", detailId:null, detailPhoto:0, viewerId:null, viewerIdx:0, photoIdx:{}, ep:null };
+var state = { deck:[], filteredOut:[], history:[], matches:{}, chats:{}, currentChat:null, totalLikes:0, totalPass:0, likedOnce:{}, passedOnce:{}, superLeft:3, rewindLeft:3, boostLeft:1, boostUntil:0, matchTab:"all", matchQuery:"", detailId:null, detailPhoto:0, viewerId:null, viewerIdx:0, photoIdx:{}, ep:null, storySeen:{} };
 PEOPLE.forEach(function(p){ state.deck.push(p.id); state.photoIdx[p.id]=0; });
 for(var i=state.deck.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=state.deck[i]; state.deck[i]=state.deck[j]; state.deck[j]=t; }
 function byId(id){ for(var k=0;k<PEOPLE.length;k++) if(PEOPLE[k].id===id) return PEOPLE[k]; return null; }
@@ -3367,7 +3444,7 @@ function resetFilters(){
 
 /* ============ SAVE CODE ============ */
 function buildSaveCode(){
-  var d={ v:1, deck:state.deck, filteredOut:state.filteredOut, history:state.history, matches:state.matches, chats:state.chats, totalLikes:state.totalLikes, totalPass:state.totalPass, likedOnce:state.likedOnce, passedOnce:state.passedOnce, superLeft:state.superLeft, rewindLeft:state.rewindLeft, boostLeft:state.boostLeft, photoIdx:state.photoIdx };
+  var d={ v:1, deck:state.deck, filteredOut:state.filteredOut, history:state.history, matches:state.matches, chats:state.chats, totalLikes:state.totalLikes, totalPass:state.totalPass, likedOnce:state.likedOnce, passedOnce:state.passedOnce, superLeft:state.superLeft, rewindLeft:state.rewindLeft, boostLeft:state.boostLeft, photoIdx:state.photoIdx, storySeen:state.storySeen };
   return btoa(unescape(encodeURIComponent(JSON.stringify(d))));
 }
 function applySaveCode(code){
@@ -3380,6 +3457,7 @@ function applySaveCode(code){
   state.totalLikes=d.totalLikes||0; state.totalPass=d.totalPass||0;
   state.superLeft=(d.superLeft!=null? d.superLeft:3); state.rewindLeft=(d.rewindLeft!=null? d.rewindLeft:3); state.boostLeft=(d.boostLeft!=null? d.boostLeft:1);
   if(d.photoIdx) state.photoIdx=d.photoIdx;
+  state.storySeen=d.storySeen||{};
   updateCounts(); updateNavBadge(); renderStack(); renderMatches(); renderStats();
 }
 
@@ -3574,7 +3652,7 @@ function renderLockNotifs(){
   if(pend.length && !un) items.push({app:"flatmatch", appName:"flatmatch", title:"いいねが届いています", body:"あなたに「いいね」が "+pend.length+" 件届いています", when:"1時間前", act:"fm"});
   if(!items.length) items.push({app:"weather", appName:"天気", title:"大阪市は晴れ", body:"このあとも晴れが続くよ。お出かけ日和", when:"今", act:"mini:weather"});
   box.innerHTML=items.slice(0,3).map(function(it){
-    return '<button class="lock-notif" data-ln="'+it.act+'"><span class="ln-ic" data-ic36="'+it.app+'"></span><span style="flex:1;min-width:0"><span class="ln-head"><span>'+esc(it.appName)+'</span><span>'+it.when+'</span></span><span class="ln-title">'+esc(it.title)+'</span><span class="ln-body">'+esc(it.body)+'</span></span></button>';
+    return '<button class="lock-notif" data-ln="'+it.act+'"><span class="ln-ic" data-ic36="'+it.app+'"></span><span style="flex:1;min-width:0"><span class="lkn-head"><span>'+esc(it.appName)+'</span><span>'+it.when+'</span></span><span class="lkn-title">'+esc(it.title)+'</span><span class="lkn-body">'+esc(it.body)+'</span></span></button>';
   }).join("");
   box.querySelectorAll("[data-ic36]").forEach(function(el){ el.appendChild(cloneIcon(el.getAttribute("data-ic36"),36)); });
   box.querySelectorAll("[data-ln]").forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation(); unlockPhone(); routeLockAction(this.getAttribute("data-ln")); }); });
@@ -3635,7 +3713,7 @@ function openMini(key){
   renderMini(key);
   $("#miniApp").classList.add("open");
 }
-function closeMini(){ $("#miniApp").classList.remove("open"); phone.mini=null; if(phone.layer==="mini") phone.layer= $("#homeScreen").classList.contains("gone")? "app":"home"; }
+function closeMini(){ closeStory(); phone.xprof=null; $("#miniApp").classList.remove("open"); phone.mini=null; if(phone.layer==="mini") phone.layer= $("#homeScreen").classList.contains("gone")? "app":"home"; }
 function sceneSrcs(){ var out=[]; PEOPLE.forEach(function(p){ [30,60,90].forEach(function(k){ out.push({src:"assets/scenes/scene-"+p.style+k+".webp", cap:p.name+"とのエピソード（"+k+"%）の場面"}); }); }); return out; }
 var MINI_THEMES={ photos:"flush", x:"flush", ig:"flush", news:"flush", memo:"flush", maps:"flush", clock:"dark", weather:"weather", phone:"white", safari:"white", music:"white" };
 var MINI_FLUSH={ photos:1, x:1, ig:1, news:1, memo:1, maps:1 };
@@ -3744,19 +3822,23 @@ function renderMini(key){
     $("#muPlay").addEventListener("click", function(){ phone.playing=!phone.playing; this.textContent= phone.playing? "⏸":"▶"; var pr=$("#muProg"); pr.classList.toggle("play", phone.playing); if(!phone.playing){ var cp=pr.cloneNode(true); pr.parentNode.replaceChild(cp,pr); cp.classList.remove("play"); } });
   }
   else if(key==="x"){
-    var posts=[["大阪グルメ速報","@osaka_gourmet","大阪の海鮮カウンターで食べたカンジャンセウが忘れられない…。醤油漬けのエビ、優勝です","128","342","2,418"],["パン屋の店主","@bakery_morning","明日の朝焼きクロワッサン、いつもより多めに焼きます。焼きたての匂いで起きてほしい","46","210","1,873"],["大阪おでかけ情報","@osaka_dekake","御堂筋のイルミネーション、今年も点灯しました。週末は早めの時間がおすすめ","89","402","3,105"],["映画好きのつぶやき","@movie_diary","昨日の映画、席が2つ空いてたのが気になって仕方ない。次は誰かと行きたい","12","38","296"]];
+    var feed=X_FEED.slice();
+    if(!flameTargetId() && matchedIds().some(function(id){ var c=state.chats[id]; return c && c.route; }))
+      feed.unshift(["ネットまとめ","@net_matome","最近、若い男性の目撃情報が増えているらしい。詳細はまだ出ていない","3","9","41"]);
     html='<div class="m-xtabs"><b class="on">おすすめ</b><b>フォロー中</b></div><div class="xtrend" style="margin-bottom:10px"><small>トレンド</small><b>#大阪グルメ</b><span>2.4万件のポスト</span></div>'
-      + posts.map(function(pt,i){ return bzPostHTML([pt[0],pt[1],pt[2],pt[3],pt[4],pt[5]], i); }).join("");
+      + feed.map(function(pt,i){ return '<div data-xprof="'+pt[1]+'" style="cursor:pointer">'+bzPostHTML([pt[0],pt[1],pt[2],pt[3],pt[4],pt[5]], i)+'</div>'; }).join("");
     body.innerHTML=html;
+    body.querySelectorAll("[data-xprof]").forEach(function(w){ w.addEventListener("click", function(){ renderXProfile(this.getAttribute("data-xprof")); }); });
   }
   else if(key==="ig"){
     var scs2=sceneSrcs();
-    html='<div class="m-story-row">'+ [["osaka_gourmet",scs2[1].src],["bakery_morning",scs2[19].src],["cafe_hopping",scs2[4].src],["osaka_night",scs2[10].src]].map(function(st){ return '<div class="m-story"><div class="ring"><img src="'+st[1]+'" alt=""></div><p>'+st[0]+'</p></div>'; }).join("") +'</div>'
+    html='<div class="m-story-row">'+ storyList().map(function(k){ var st=STORIES[k]; var seen=state.storySeen && state.storySeen[k]; return '<button class="m-story" data-story="'+k+'"><div class="ring'+(seen?" seen":"")+'"><img src="'+st.frames[0].src+'" alt=""></div><p>'+esc(st.name)+'</p></button>'; }).join("") +'</div>'
       +'<div class="igpost" style="background:#fff;border-radius:16px;overflow:hidden;margin-bottom:11px"><div class="ig-head" style="padding:10px 12px"><span class="ig-ring"><span class="xava" style="background:#E8871E">パ</span></span><span><b>bakery_morning</b></span></div>'
       +'<img class="ig-photo" src="'+scs2[19].src+'" alt="朝のパン屋">'
       +'<div style="padding:4px 12px 12px"><div class="ig-acts-row" style="padding:5px 0 0"><span>♡</span><span>💬</span><span>✈</span><span class="bm">🔖</span></div><div class="ig-acts" style="padding:7px 0 0">いいね！1,208件</div><div class="ig-cap"><b>bakery_morning</b> 焼きたての朝。クロワッサンの層、今日は特にきれいに焼けました</div><div class="ig-viewall">コメント42件をすべて見る</div></div></div>'
       +'<div class="m-ig-grid">'+ scs2.slice(0,9).map(function(sc){ return '<img loading="lazy" src="'+sc.src+'" alt="投稿写真">'; }).join("") +'</div>';
     body.innerHTML=html;
+    body.querySelectorAll("[data-story]").forEach(function(b){ b.addEventListener("click", function(){ openStory(this.getAttribute("data-story")); }); });
   }
   else if(key==="news"){
     html='<div class="news-hero"><img src="'+sceneSrcs()[1].src+'" alt=""><div class="in"><span class="tag">地域</span><h3>大阪の海鮮カウンターが人気　週末は予約で満席</h3><p>醤油漬けの海鮮を求めて、開店前から行列ができる店も…</p></div></div>'
@@ -3784,6 +3866,97 @@ function miniSceneView(sc){
   body.innerHTML='<button class="back" id="scBack" style="color:#007aff;font-size:14.5px;font-weight:600;padding:4px 0 10px">‹ 写真にもどる</button><img src="'+sc.src+'" style="width:100%;border-radius:16px" alt="エピソードの場面写真"><div class="m-card" style="margin-top:11px"><p>'+esc(sc.cap)+'</p></div>';
   $("#scBack").addEventListener("click", function(){ renderMini("photos"); });
 }
+/* ============ v22: stories + X profiles ============
+   Daily Instagram stories: tap a ring for the fullscreen viewer
+   (segmented progress, auto-advance, tap zones); finishing an
+   account's last frame greys its ring, and the seen set rides the
+   save code (state.storySeen). The BUZZ Instagram tab gets the
+   witness account's story too — one frame while the firestorm
+   spreads, a follow-up frame once it has landed, so the story
+   layer follows the firestorm before and after. X posts open a
+   profile screen (banner, counts, pinned post) for each account. */
+var STORIES = {
+ osaka_gourmet:{ name:"osaka_gourmet", frames:[
+   {src:"assets/scenes/scene-hiroto60.webp", cap:"今日のカンジャンセウ。並んだ甲斐があった", time:"2時間前"},
+   {src:"assets/scenes/scene-sion60.webp", cap:"食後は静かなカフェでラテ", time:"1時間前"} ]},
+ bakery_morning:{ name:"bakery_morning", frames:[
+   {src:"assets/scenes/scene-sakuya60.webp", cap:"焼きたての朝。クロワッサンの層、見て", time:"3時間前"} ]},
+ cafe_hopping:{ name:"cafe_hopping", frames:[
+   {src:"assets/scenes/scene-sion60.webp", cap:"ラテアートがきれいな店、見つけた", time:"5時間前"},
+   {src:"assets/scenes/scene-yushi60.webp", cap:"猫のいるカフェ。癒された", time:"4時間前"} ]},
+ osaka_night:{ name:"osaka_night", frames:[
+   {src:"assets/scenes/scene-ryo90.webp", cap:"窓辺からの夜景", time:"6時間前"},
+   {src:"assets/scenes/scene-hiroto90.webp", cap:"ライブ後の会場、余韻がすごい", time:"6時間前"} ]}
+};
+function storyList(){ return ["osaka_gourmet","bakery_morning","cafe_hopping","osaka_night"]; }
+var sv={ key:null, idx:0, timer:null };
+function openStory(key){ if(!STORIES[key]) return; sv.key=key; sv.idx=0; $("#storyView").classList.add("open"); showStoryFrame(); }
+function showStoryFrame(){
+  var st=STORIES[sv.key]; if(!st){ closeStory(); return; }
+  var f=st.frames[sv.idx]; if(!f){ closeStory(); return; }
+  $("#svSegs").innerHTML= st.frames.map(function(_,i){ return '<span class="'+(i<sv.idx?"done":i===sv.idx?"now":"")+'"><i></i></span>'; }).join("");
+  $("#svAva").src=f.src; $("#svName").textContent=st.name; $("#svTime").textContent=f.time;
+  var _svi=$("#svImg"); _svi.src=f.src; $("#svCap").textContent=f.cap; _svi.classList.remove("sv-in"); void _svi.offsetWidth; _svi.classList.add("sv-in");
+  if(sv.idx>=st.frames.length-1) markStorySeen(sv.key);
+  clearTimeout(sv.timer); sv.timer=setTimeout(storyNext, 5000);
+}
+function storyNext(){
+  var st=STORIES[sv.key]; if(!st){ closeStory(); return; }
+  if(sv.idx < st.frames.length-1){ sv.idx++; showStoryFrame(); return; }
+  var list=storyList(); var at=list.indexOf(sv.key);
+  if(at>=0 && at<list.length-1){ sv.key=list[at+1]; sv.idx=0; showStoryFrame(); }
+  else closeStory();
+}
+function storyPrev(){ if(sv.idx>0){ sv.idx--; showStoryFrame(); } else showStoryFrame(); }
+function markStorySeen(key){
+  if(!state.storySeen) state.storySeen={};
+  state.storySeen[key]=true;
+  document.querySelectorAll('[data-story="'+key+'"] .ring, [data-bzstory] .ring').forEach(function(r){ r.classList.add("seen"); });
+}
+function closeStory(){ clearTimeout(sv.timer); sv.key=null; var v=$("#storyView"); if(v) v.classList.remove("open"); }
+function openBuzzStory(id){
+  var p=byId(id); var c=state.chats[id]; if(!p || !c) return;
+  var B=BUZZ[p.style] && BUZZ[p.style][c.route||"love"]; if(!B) return;
+  var fep = c.route==="play"? AFTER[p.style].flamePlay : AFTER[p.style].flameLove;
+  var img = fep.imgSrc || p.photos[fep.img||0].src;
+  var frames=[{src:img, cap:B.igCap, time:"5時間前"}];
+  if(c.flameDone){
+    var aft=BUZZ_AFTER[p.style] && BUZZ_AFTER[p.style][c.ending];
+    frames.push({src:"assets/scenes/scene-"+p.style+"90.webp", cap: aft? aft.news : "その後の様子", time:"1時間前"});
+  }
+  STORIES["bz:"+id]={ name:B.igUser, frames:frames };
+  openStory("bz:"+id);
+}
+var X_FEED=[["大阪グルメ速報","@osaka_gourmet","大阪の海鮮カウンターで食べたカンジャンセウが忘れられない…。醤油漬けのエビ、優勝です","128","342","2,418"],["パン屋の店主","@bakery_morning","明日の朝焼きクロワッサン、いつもより多めに焼きます。焼きたての匂いで起きてほしい","46","210","1,873"],["大阪おでかけ情報","@osaka_dekake","御堂筋のイルミネーション、今年も点灯しました。週末は早めの時間がおすすめ","89","402","3,105"],["映画好きのつぶやき","@movie_diary","昨日の映画、席が2つ空いてたのが気になって仕方ない。次は誰かと行きたい","12","38","296"]];
+var XPROFILES={
+ osaka_gourmet:{ name:"大阪グルメ速報", bio:"大阪のうまいものを毎日追いかけるアカウント。海鮮とパンが主戦場です", loc:"大阪", since:"2021年4月", following:312, followers:"4.8万", color:"#E8871E", banner:"linear-gradient(120deg,#f2994a,#eb5757)", verified:true, pinned:"今月の一皿： 海鮮カウンターのカンジャンセウ。醤油漬けのエビは優勝でした", extra:[["大阪グルメ速報","@osaka_gourmet","週末のパン特集、まとめました。焼きたて情報はインスタのストーリーでも流しています","64","188","1,204"]] },
+ bakery_morning:{ name:"パン屋の店主", bio:"小さなパン屋の店主。朝4時起き。焼きたての匂いで人を起こすのが仕事だと思っています", loc:"大阪・天満", since:"2022年9月", following:158, followers:"3,214", color:"#B26BFF", banner:"linear-gradient(120deg,#f7c948,#f2994a)", verified:false, pinned:"明日の朝焼きはクロワッサン多め。数に限りがあるのでお早めにどうぞ", extra:[["パン屋の店主","@bakery_morning","今日の層、特にきれいに焼けました。写真はインスタに上げています","23","97","842"]] },
+ osaka_dekake:{ name:"大阪おでかけ情報", bio:"大阪のイベント・イルミネーション・週末のおでかけ情報をまとめます", loc:"大阪", since:"2020年11月", following:421, followers:"6.2万", color:"#43A673", banner:"linear-gradient(120deg,#219653,#56ccf2)", verified:true, pinned:"御堂筋イルミネーション完全ガイド。混雑回避ルートつきです", extra:[["大阪おでかけ情報","@osaka_dekake","今週末は広く晴れ予報。おでかけ計画は今のうちに","31","156","968"]] },
+ movie_diary:{ name:"映画好きのつぶやき", bio:"年間100本観る映画好き。感想はネタバレなしで。レイトショー派です", loc:"映画館", since:"2023年2月", following:96, followers:"512", color:"#5B8DEF", banner:"linear-gradient(120deg,#2f80ed,#56ccf2)", verified:false, pinned:"今年のベスト3はメディア欄に。感想の言い合いはいつでも歓迎です", extra:[["映画好きのつぶやき","@movie_diary","昨日のレイトショー、客席の静けさまで含めて良かった","4","11","73"]] },
+ net_matome:{ name:"ネットまとめ", bio:"ネットの目撃情報と話題を淡々とまとめます。真偽不明のものはその旨を書きます", loc:"ネット", since:"2024年6月", following:54, followers:"1.1万", color:"#5B6B7C", banner:"linear-gradient(120deg,#3a4a5c,#5b6b7c)", verified:false, pinned:"目撃情報は随時更新。続報が出たらここに足します", extra:[["ネットまとめ","@net_matome","目撃情報のまとめ方は固定ポストに。憶測は憶測と書きます","18","52","301"]] }
+};
+function renderXProfile(handle){
+  var pr=XPROFILES[String(handle).replace("@","")]; if(!pr) return;
+  phone.xprof=handle;
+  var body=$("#miniBody"); if(!body) return;
+  var mine=X_FEED.filter(function(pt){ return pt[1]===handle; });
+  var html='<div class="xprof">'
+    +'<div class="xp-banner" style="background:'+pr.banner+'"></div>'
+    +'<div class="xp-head"><span class="xp-ava" style="background:'+pr.color+'">'+esc(pr.name.slice(0,1))+'</span><button class="xp-follow">フォロー中</button></div>'
+    +'<div class="xp-name">'+esc(pr.name)+(pr.verified? VERIFIED_SVG : "")+'</div>'
+    +'<div class="xp-handle">'+esc(handle)+'</div>'
+    +'<div class="xp-bio">'+esc(pr.bio)+'</div>'
+    +'<div class="xp-meta">📍 '+esc(pr.loc)+' ・ '+esc(pr.since)+'から利用しています</div>'
+    +'<div class="xp-counts"><span><b>'+pr.following+'</b> フォロー中</span><span><b>'+pr.followers+'</b> フォロワー</span></div>'
+    +'<div class="m-xtabs"><b class="on">ポスト</b><b>返信</b><b>メディア</b><b>いいね</b></div>'
+    +'<div class="xp-pin">📌 固定済みポスト</div>'
+    + bzPostHTML([pr.name, handle, pr.pinned, "12","48","320"], 0)
+    + (pr.extra||[]).map(function(pt,i){ return bzPostHTML(pt, i+1); }).join("")
+    + mine.map(function(pt,i){ return bzPostHTML(pt, i+2); }).join("")
+    +'</div>';
+  body.innerHTML=html; body.scrollTop=0;
+}
+
 /* ============ v21: LINE-style app — engine ============
    Independent from the flatmatch chat: this is the "after exchanging
    contacts" layer. A person's room unlocks once the date invite has
@@ -3801,7 +3974,7 @@ function openLineApp(){
   $("#lineApp").classList.add("open");
   updatePhoneUI();
 }
-function closeLineApp(){ $("#lineApp").classList.remove("open"); lnCurrent=null; lnBusy=false; $("#lnTyping").classList.remove("on"); $("#lnChoices").classList.remove("on"); $("#lnPlus").classList.remove("on"); $("#lnRoom").classList.remove("open"); $("#lnListWrap").style.display="flex"; if(phone.layer==="line") phone.layer="home"; updatePhoneUI(); }
+function closeLineApp(){ $("#lineApp").classList.remove("open"); lnCurrent=null; lnBusy=false; $("#lnTyping").classList.remove("on"); $("#lnChoices").classList.remove("on"); lnPanels(null); $("#lnRoom").classList.remove("open"); $("#lnListWrap").style.display="flex"; if(phone.layer==="line") phone.layer="home"; updatePhoneUI(); }
 function maybeLineEvents(id){
   var c=state.chats[id]; if(!c || !lineUnlocked(c)) return;
   var L=lineOf(c); var p=byId(id); var T=LINETALK[p.style]; if(!T) return;
@@ -3843,8 +4016,14 @@ function renderLineList(){
 }
 function lnMsgHTML(m, p){
   if(m.from==="sys") return '<div class="ln-sys">'+esc(m.text)+'</div>';
-  if(m.from==="me") return '<div class="ln-msg me"><span class="ln-meta">'+(m.read? "既読<br>":"")+esc(m.time||"")+'</span><span class="ln-bub">'+esc(m.text)+'</span></div>';
-  return '<div class="ln-msg him"><img class="ava" loading="lazy" src="'+p.photos[0].src+'" alt=""><span><div class="who">'+esc(p.name)+'</div><span class="ln-bub">'+esc(m.text)+'</span></span><span class="ln-meta">'+esc(m.time||"")+'</span></div>';
+  var inner;
+  if(m.img) inner='<span class="ln-photo"><img src="'+m.img+'" alt="送った写真"></span>';
+  else if(m.stamp) inner='<span class="ln-stamp">'+m.stamp+'</span>';
+  else if(m.loc) inner='<span class="ln-card"><span class="mapthumb">📍</span><span><b>'+esc(m.loc)+'</b><span>現在地を共有しました</span></span></span>';
+  else if(m.file) inner='<span class="ln-card"><span class="ci">📄</span><span><b>'+esc(m.file)+'</b><span>ファイル</span></span></span>';
+  else inner='<span class="ln-bub">'+esc(m.text)+'</span>';
+  if(m.from==="me") return '<div class="ln-msg me"><span class="ln-meta">'+(m.read? "既読<br>":"")+esc(m.time||"")+'</span>'+inner+'</div>';
+  return '<div class="ln-msg him"><img class="ava" loading="lazy" src="'+p.photos[0].src+'" alt=""><span><div class="who">'+esc(p.name)+'</div>'+inner+'</span><span class="ln-meta">'+esc(m.time||"")+'</span></div>';
 }
 function renderLineRoom(){
   var id=lnCurrent; if(!id) return;
@@ -3901,7 +4080,7 @@ function openLineRoom(id){
 }
 function closeLineRoom(){
   lnCurrent=null; lnBusy=false;
-  $("#lnTyping").classList.remove("on"); $("#lnChoices").classList.remove("on"); $("#lnPlus").classList.remove("on");
+  $("#lnTyping").classList.remove("on"); $("#lnChoices").classList.remove("on"); lnPanels(null);
   $("#lnRoom").classList.remove("open");
   $("#lnListWrap").style.display="flex";
   renderLineList();
@@ -3925,6 +4104,94 @@ function chooseLineChoice(i){
 }
 
 
+/* ---- v22: LINE media engine — the + panel actually sends.
+   Photo: pick from the album (the episode scene photos, as the
+   player's own album). Stamp: big LINE-style stamp, no bubble.
+   Location / file: share cards. Every send gets an in-voice reply
+   from LINE_MEDIA, rotated per kind, and the flow mirrors
+   chooseLineChoice: read receipt lands when his reply arrives,
+   then the choice pills come back. Counters live on L so the
+   save code carries them. */
+var LINE_MEDIA = {
+ hiroto:{
+  photo:["お、写真ありがとう","…うまそうな顔してるな、それ。俺も腹減ってきた","今度は一緒に食いに行こ。写真の店、目星つけとく"],
+  stamp:["お、スタンプ使いこなしてるな","…なんやその顔。可愛いやつ選ぶなあ"],
+  loc:["場所、共有してくれたんやな","その辺、土地勘あるで。今度案内したる"],
+  file:["旅行メモ、届いたで","釜山か…。エビのとこ、二重丸つけてるの笑った。計画立てるの、任せて"]},
+ sion:{
+  photo:["写真、ありがとうございます","…きれいに撮りますね。見ていて落ち着きます","今度は、同じ景色を隣で見たいです"],
+  stamp:["スタンプ、届きました","…少し、笑ってしまいました。ありがとうございます"],
+  loc:["共有、ありがとうございます","その辺り、静かでいい場所ですね。…迎えに行ける距離です"],
+  file:["ファイル、受け取りました","釜山のメモですね。…行程、僕も考えてみていいですか"]},
+ yushi:{
+  photo:["…写真、ありがとう","…きれい。なおさんが見た景色なんだね","…今度は、隣で見たいな"],
+  stamp:["…スタンプ、かわいい","…僕も、送っていい？ …今度にする"],
+  loc:["…場所、教えてくれてありがとう","…その辺、静かそうでいいね"],
+  file:["…ファイル、届いたよ","…釜山、行ってみたい。なおさんと、なら"]},
+ jaehee:{
+  photo:["写真ありがとうございます！","わ、美味しそう…！ お腹鳴りました","今度その店、連れて行ってください！ 僕が奢ります"],
+  stamp:["スタンプきた！","そのスタンプ、なおさんっぽいです。好きです"],
+  loc:["共有ありがとうございます！","その辺、僕も詳しくなりたいです。一緒に歩きましょう"],
+  file:["メモ、届きました！","釜山の計画、完璧じゃないですか。…僕も混ぜてください"]},
+ riku:{
+  photo:["お、写真","…センスあるな、その切り取り方","今度、俺も撮ったやつ送るわ"],
+  stamp:["スタンプで返すの、ずるいな","…まあ、可愛いから許すわ"],
+  loc:["場所、共有してくれたんや","その辺なら迎え行けるで。…ほんまに行きそうで怖い？"],
+  file:["ファイル見たで","釜山か。…二人で行く前提のメモなん、嬉しいわ"]},
+ ryo:{
+  photo:["写真、ありがとうございます！","きれいですね…。なおさんの見る景色、好きです","今度は一緒に見たいです。約束、増えましたね"],
+  stamp:["スタンプ、届きました！","…可愛いの選びますね。僕も覚えます"],
+  loc:["共有、ありがとうございます","その辺、映画のロケ地みたいですね。今度歩きましょう"],
+  file:["ファイル、受け取りました！","旅行メモ、細かくて尊敬します。…僕は付いていく専門でいいですか"]},
+ sakuya:{
+  photo:["写真、ありがとうございます","…言葉が浮かびました。いい景色ですね","今度は、同じ場所の匂いも一緒に感じたいです"],
+  stamp:["スタンプ、届きました","…ほっとする絵ですね。なおさんらしいです"],
+  loc:["共有、ありがとうございます","その場所の言葉、探してみます。…静かで、良さそうです"],
+  file:["ファイル、受け取りました","釜山のメモ…。エビの店の行、二重丸でしたね。楽しみが増えました"]}
+};
+var LN_STAMPS=["🐶","🐱","❤️","😆","😴","👍","🥺","✨","🍞","☕","🎤","🌙"];
+function lnPanels(which){
+  ["#lnPlus","#lnAlbum","#lnStamps"].forEach(function(sel){ var el=$(sel); if(el) el.classList.toggle("on", sel===which); });
+  var sc=$("#lnScroll"); if(sc && which) setTimeout(function(){ sc.scrollTop=sc.scrollHeight; }, 60);
+}
+function lnBuildAlbum(){
+  var g=$("#lnAlbumGrid"); if(!g || g.childNodes.length) return;
+  g.innerHTML= sceneSrcs().map(function(sc){ return '<button data-lnphoto="'+sc.src+'"><img loading="lazy" src="'+sc.src+'" alt="アルバムの写真"></button>'; }).join("");
+  g.querySelectorAll("[data-lnphoto]").forEach(function(b){ b.addEventListener("click", function(){ lnSendMedia("photo", this.getAttribute("data-lnphoto")); }); });
+  var sg=$("#lnStampGrid");
+  sg.innerHTML= LN_STAMPS.map(function(e){ return '<button data-lnstamp="'+e+'">'+e+'</button>'; }).join("");
+  sg.querySelectorAll("[data-lnstamp]").forEach(function(b){ b.addEventListener("click", function(){ lnSendMedia("stamp", this.getAttribute("data-lnstamp")); }); });
+}
+function lnPlusAction(kind){
+  if(kind==="写真"){ lnBuildAlbum(); lnPanels($("#lnAlbum").classList.contains("on")? null : "#lnAlbum"); return; }
+  if(kind==="スタンプ"){ lnBuildAlbum(); lnPanels($("#lnStamps").classList.contains("on")? null : "#lnStamps"); return; }
+  lnPanels(null);
+  if(kind==="位置情報") lnSendMedia("loc", "大阪市北区・現在地");
+  else if(kind==="ファイル") lnSendMedia("file", "韓国旅行メモ.txt");
+}
+function lnSendMedia(kind, val){
+  var id=lnCurrent; if(!id || lnBusy) return;
+  var p=byId(id); var c=state.chats[id]; var L=lineOf(c); var M=LINE_MEDIA[p.style]; if(!M) return;
+  lnPanels(null); $("#lnChoices").classList.remove("on");
+  var msg={from:"me", time:nowTime(), read:false}, lastTxt="";
+  if(kind==="photo"){ msg.img=val; lastTxt="📷 写真"; }
+  else if(kind==="stamp"){ msg.stamp=val; lastTxt=val+" スタンプ"; }
+  else if(kind==="loc"){ msg.loc=val; lastTxt="📍 位置情報"; }
+  else { msg.file=val; lastTxt="📎 ファイル"; }
+  L.msgs.push(msg); L.last=lastTxt; L.lastTime="今";
+  renderLineRoom();
+  var pool=M[kind]||[]; if(!pool.length){ lnShowChoices(); return; }
+  var key={photo:"pmAt",stamp:"smAt",loc:"lcAt",file:"flAt"}[kind];
+  var at=L[key]||0; L[key]=at+1;
+  var lines=[pool[at%pool.length]];
+  if(kind==="photo" && pool.length>1 && at%2===1) lines.push(pool[(at+1)%pool.length]);
+  lnDeliver(lines, function(){
+    L.msgs.forEach(function(m){ if(m.from==="me") m.read=true; });
+    if(lnCurrent===id) renderLineRoom();
+    lnShowChoices();
+  });
+}
+
 /* ---- boot ---- */
 function initPhone(){
   window.__phoneInit=true;
@@ -3941,12 +4208,15 @@ function initPhone(){
   var hb=$("#homeBar"), hy=null;
   hb.addEventListener("pointerdown", function(e){ hy=e.clientY; });
   hb.addEventListener("pointerup", function(e){ if(hy!==null && hy-e.clientY>24){ if(phone.layer==="lock") unlockPhone(); else goHome(); } hy=null; });
-  $("#miniBack").addEventListener("click", function(){ closeMini(); phone.layer="home"; });
+  $("#miniBack").addEventListener("click", function(){ if($("#storyView").classList.contains("open")){ closeStory(); return; } if(phone.mini==="x" && phone.xprof){ phone.xprof=null; renderMini("x"); return; } closeMini(); phone.layer="home"; });
+  $("#svClose").addEventListener("click", function(){ closeStory(); });
+  $("#svNext").addEventListener("click", function(){ storyNext(); });
+  $("#svPrev").addEventListener("click", function(){ storyPrev(); });
   $("#lnBackList").addEventListener("click", function(){ closeLineApp(); });
   $("#lnRoomBack").addEventListener("click", function(){ closeLineRoom(); });
   document.querySelectorAll("[data-lntab]").forEach(function(b){ b.addEventListener("click", function(){ lnTab=this.getAttribute("data-lntab"); renderLineList(); }); });
-  $("#lnPlusBtn").addEventListener("click", function(){ $("#lnPlus").classList.toggle("on"); });
-  document.querySelectorAll("[data-lnplus]").forEach(function(b){ b.addEventListener("click", function(){ $("#lnPlus").classList.remove("on"); toast(this.getAttribute("data-lnplus")+"は体感版ではお休み中だよ"); }); });
+  $("#lnPlusBtn").addEventListener("click", function(){ lnPanels($("#lnPlus").classList.contains("on")? null : "#lnPlus"); });
+  document.querySelectorAll("[data-lnplus]").forEach(function(b){ b.addEventListener("click", function(){ lnPlusAction(this.getAttribute("data-lnplus")); }); });
   $("#lnField").addEventListener("click", function(){ if(lnCurrent && !lnBusy && !$("#lnChoices").classList.contains("on")) lnShowChoices(); });
   $("#pushBanner").addEventListener("click", function(){ hidePush();
     if(phone.pushTarget){ openBuzz(phone.pushApp==="ig"? "ig" : phone.pushApp==="news"? "news" : "x", phone.pushTarget); phone.layer="buzz"; }
