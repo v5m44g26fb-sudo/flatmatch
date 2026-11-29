@@ -490,8 +490,9 @@ input[type=range]{ cursor:pointer; }
    reference), island 112x30 at top:10, lock screen gains the padlock
    glyph, 88px clock with -1.5px tracking, zero-padded time, TD v67
    notification cards (r20, blur20 saturate(1.5), 36px icons), pulsing
-   hint, 47px flashlight/camera tools (flashlight flashes, camera opens
-   the camera mini app), widget recoloured to rgba(20,22,30,.55) with
+   hint, 47px flashlight/camera tools (flashlight flashes; the camera
+   button is a visual-only prop since v21 — there is no camera app),
+   widget recoloured to rgba(20,22,30,.55) with
    TD type sizes, icons take the TD height bands (52px/r13 at
    741-900px, 50px at <=740px, 44px at <=640px) with the v98 shadow and
    whole-icon press scale, dock 26px radius with TD blur/border/shadow,
@@ -570,7 +571,6 @@ input[type=range]{ cursor:pointer; }
 .ic-cal .dnum{ font-size:27px; font-weight:400; color:#1c1c1e; }
 .ic-clock{ background:#000; }
 .ic-memo{ background:linear-gradient(180deg,#fff 26%,#fef9e7 26%); }
-.ic-camera{ background:linear-gradient(180deg,#a7a7ad,#636368); }
 .ic-weather{ background:linear-gradient(180deg,#3a7bd5,#5db9f5); }
 .ic-settings{ background:linear-gradient(180deg,#a2a2a8,#6d6d72); }
 .ic-maps{ background:#e8f5d8; }
@@ -637,11 +637,6 @@ input[type=range]{ cursor:pointer; }
 .m-prog i{ display:block; height:100%; width:0%; background:#fa2d48; border-radius:99px; }
 .m-prog.play i{ animation:mprog 30s linear forwards; }
 @keyframes mprog{ from{ width:0% } to{ width:100% } }
-.m-flash{ position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; }
-.m-flash.go{ animation:mflash .45s ease; }
-@keyframes mflash{ 0%{opacity:0} 25%{opacity:.95} 100%{opacity:0} }
-.m-shutter{ width:66px; height:66px; border-radius:50%; border:5px solid #fff; background:rgba(255,255,255,.25); display:block; margin:13px auto 2px; box-shadow:0 0 0 2px rgba(0,0,0,.15); }
-.m-shutter:active{ background:rgba(255,255,255,.6); }
 .m-xpost{ display:flex; gap:10px; background:#fff; border-radius:16px; padding:12px 13px; margin-bottom:9px; box-shadow:0 1px 3px rgba(0,0,0,.05); }
 .m-ig-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:2.5px; margin-bottom:11px; }
 .m-ig-grid img{ width:100%; aspect-ratio:1; object-fit:cover; }
@@ -944,7 +939,6 @@ input[type=range]{ cursor:pointer; }
       <button class="p-icon" data-app="calendar"><span class="ic ic-cal"><span class="dow" data-cal-dow>—</span><span class="dnum" data-cal-num>—</span></span><span class="lb">カレンダー</span></button>
       <button class="p-icon" data-app="clock"><span class="ic ic-clock"><svg width="40" height="40" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21.5" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.6"/><g stroke="#fff" stroke-width="2" stroke-linecap="round"><line x1="24" y1="5.5" x2="24" y2="8.5"/><line x1="24" y1="39.5" x2="24" y2="42.5"/><line x1="5.5" y1="24" x2="8.5" y2="24"/><line x1="39.5" y1="24" x2="42.5" y2="24"/></g><line data-hand="h" x1="24" y1="24" x2="24" y2="14.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><line data-hand="m" x1="24" y1="24" x2="24" y2="9.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><line data-hand="s" x1="24" y1="27" x2="24" y2="8" stroke="#ff9500" stroke-width="1.3" stroke-linecap="round"/><circle cx="24" cy="24" r="2.2" fill="#ff9500"/></svg></span><span class="lb">時計</span></button>
       <button class="p-icon" data-app="memo"><span class="ic ic-memo"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a8a29a" stroke-width="2" stroke-linecap="round"><path d="M5 8.5h14M5 12.5h14M5 16.5h9"/></svg></span><span class="lb">メモ</span></button>
-      <button class="p-icon" data-app="camera"><span class="ic ic-camera"><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M9.2 4.5 7.7 7H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2.7L14.8 4.5a1.4 1.4 0 0 0-1.1-.5H10.3a1.4 1.4 0 0 0-1.1.5zM12 17.2A4.4 4.4 0 1 1 12 8.4a4.4 4.4 0 0 1 0 8.8zm0-2.2a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z"/></svg></span><span class="lb">カメラ</span></button>
       <button class="p-icon" data-app="weather"><span class="ic ic-weather"><svg width="32" height="32" viewBox="0 0 24 24"><circle cx="9" cy="9" r="4.4" fill="#ffd60a"/><path d="M8.5 20a4.8 4.8 0 0 1-.4-9.6 6 6 0 0 1 11.5 1.6A4.2 4.2 0 0 1 18.5 20h-10z" fill="#fff"/></svg></span><span class="lb">天気</span></button>
       <button class="p-icon" data-app="settings"><span class="ic ic-settings"><svg width="34" height="34" viewBox="0 0 48 48" fill="#f5f5f7"><g><rect x="21.4" y="4" width="5.2" height="11" rx="2.4"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(45 24 24)"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(90 24 24)"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(135 24 24)"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(180 24 24)"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(225 24 24)"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(270 24 24)"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(315 24 24)"/></g><circle cx="24" cy="24" r="10.5" fill="#f5f5f7"/><circle cx="24" cy="24" r="5.4" fill="#8e8e93"/></svg></span><span class="lb">設定</span></button>
       <button class="p-icon" data-app="maps"><span class="ic ic-maps"><svg width="36" height="36" viewBox="0 0 48 48"><path d="M4 12 L18 6 L30 12 L44 6 L44 36 L30 42 L18 36 L4 42 Z" fill="#cdeac0"/><path d="M18 6 L18 36 M30 12 L30 42" stroke="#fff" stroke-width="3.4"/><path d="M4 22 L44 16 M4 33 L44 27" stroke="#fff" stroke-width="2.6"/><path d="M6 40 C14 30 12 20 20 12" stroke="#8ec9ee" stroke-width="3.4" fill="none"/><path d="M24 8a7.5 7.5 0 0 1 7.5 7.5c0 5.2-7.5 12.5-7.5 12.5S16.5 20.7 16.5 15.5A7.5 7.5 0 0 1 24 8z" fill="#ff3b30"/><circle cx="24" cy="15.5" r="2.9" fill="#fff"/></svg></span><span class="lb">マップ</span></button>
@@ -983,7 +977,6 @@ input[type=range]{ cursor:pointer; }
     <div class="mini-bar"><button class="back" id="miniBack">‹ ホーム</button><span class="t" id="miniTitle">アプリ</span><span class="s" id="miniSub"></span></div>
   </div>
   <div class="mini-body" id="miniBody"></div>
-  <div class="m-flash" id="miniFlash"></div>
 </div>
 
 <button id="pushBanner" aria-live="polite">
@@ -3058,8 +3051,8 @@ document.addEventListener("keydown", function(e){
    the home widget read the live game state; the firestorm (BUZZ) can
    be entered from the X / Instagram / news icons as well as from the
    card inside the chat. No TikTok-style app exists on this phone. */
-var phone={ layer:"lock", mini:null, prevUnread:-1, prevFlame:-1, pushTimer:null, pushTarget:null, pushApp:null, camIdx:0, camShots:0, dial:"", playing:false };
-var MINI_TITLES={ photos:"写真", calendar:"カレンダー", clock:"時計", memo:"メモ", camera:"カメラ", weather:"天気", settings:"設定", maps:"マップ", phone:"電話", safari:"Safari", music:"ミュージック", x:"X", ig:"Instagram", news:"ニュース" };
+var phone={ layer:"lock", mini:null, prevUnread:-1, prevFlame:-1, pushTimer:null, pushTarget:null, pushApp:null, dial:"", playing:false };
+var MINI_TITLES={ photos:"写真", calendar:"カレンダー", clock:"時計", memo:"メモ", weather:"天気", settings:"設定", maps:"マップ", phone:"電話", safari:"Safari", music:"ミュージック", x:"X", ig:"Instagram", news:"ニュース" };
 function totalUnread(){ var t=0; matchedIds().forEach(function(id){ t+=(state.chats[id]?state.chats[id].unread:0); }); return t; }
 function flameIds(){ return matchedIds().filter(function(id){ var c=state.chats[id]; return c && c.route && (c.flameReady||c.flameDone); }); }
 function flameTargetId(){ var ids=flameIds(); if(!ids.length) return null;
@@ -3189,8 +3182,8 @@ function openMini(key){
 }
 function closeMini(){ $("#miniApp").classList.remove("open"); phone.mini=null; if(phone.layer==="mini") phone.layer= $("#homeScreen").classList.contains("gone")? "app":"home"; }
 function sceneSrcs(){ var out=[]; PEOPLE.forEach(function(p){ [30,60,90].forEach(function(k){ out.push({src:"assets/scenes/scene-"+p.style+k+".webp", cap:p.name+"とのエピソード（"+k+"%）の場面"}); }); }); return out; }
-var MINI_THEMES={ photos:"flush", x:"flush", ig:"flush", news:"flush", memo:"flush", maps:"flush", camera:"dark", clock:"dark", weather:"weather", phone:"white", safari:"white", music:"white" };
-var MINI_FLUSH={ photos:1, x:1, ig:1, news:1, memo:1, maps:1, camera:1 };
+var MINI_THEMES={ photos:"flush", x:"flush", ig:"flush", news:"flush", memo:"flush", maps:"flush", clock:"dark", weather:"weather", phone:"white", safari:"white", music:"white" };
+var MINI_FLUSH={ photos:1, x:1, ig:1, news:1, memo:1, maps:1 };
 function renderMini(key){
   var body=$("#miniBody"); var html="";
   var th=MINI_THEMES[key]||"grey";
@@ -3229,20 +3222,6 @@ function renderMini(key){
     body.innerHTML=html; tickClock();
   }
   else if(key==="memo"){ miniMemoList(); }
-  else if(key==="camera"){
-    var scs=sceneSrcs(); var cur=scs[phone.camIdx%scs.length];
-    html='<div style="position:relative;overflow:hidden;background:#000"><img id="camImg" src="'+cur.src+'" style="width:100%;height:400px;object-fit:cover" alt="カメラのプレビュー"><span style="position:absolute;top:10px;left:12px;background:rgba(0,0,0,.5);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px">写真モード</span><span style="position:absolute;top:10px;right:12px;background:rgba(0,0,0,.5);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px">HDR</span></div>'
-      +'<button class="m-shutter" id="camShutter" aria-label="シャッター"></button>'
-      +'<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px"><span style="font-size:12px;color:#8e8e93" id="camCount">撮影 '+phone.camShots+' 枚</span><img id="camThumb" style="width:38px;height:38px;border-radius:8px;object-fit:cover;visibility:hidden" alt="直前に撮った写真"></div>'
-      +'<p style="font-size:11.5px;color:#8e8e93;text-align:center;margin:2px 0 0">シャッターを押すと、次の場面に切り替わるよ（ダミー撮影）</p>';
-    body.innerHTML=html;
-    $("#camShutter").addEventListener("click", function(){
-      var f=$("#miniFlash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
-      var prevSrc=$("#camImg").src;
-      phone.camIdx++; phone.camShots++;
-      setTimeout(function(){ var nx=sceneSrcs()[phone.camIdx%sceneSrcs().length]; var im=$("#camImg"); if(im) im.src=nx.src; var th=$("#camThumb"); if(th){ th.src=prevSrc; th.style.visibility="visible"; } var cc=$("#camCount"); if(cc) cc.textContent="撮影 "+phone.camShots+" 枚"; },180);
-    });
-  }
   else if(key==="weather"){
     html='<div class="m-card" style="text-align:center;padding:20px 14px"><div style="font-size:14px;font-weight:700">大阪市</div><div style="font-size:56px;font-weight:800;line-height:1.1">18°</div><div style="color:rgba(255,255,255,.88);font-size:12.5px;font-weight:600">晴れ ・ 最高 21° / 最低 12°</div></div>'
       +'<div class="m-card"><h4>このあと</h4><p>夕方まで晴れ。夜は少し冷えるから、上着があると安心。週末もおおむね晴れで、お出かけ日和が続きそう。</p></div>'
@@ -3349,7 +3328,9 @@ function initPhone(){
   $("#lockScreen").addEventListener("click", function(){ unlockPhone(); });
   document.querySelectorAll(".lock-quick [data-lq]").forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation();
     if(this.getAttribute("data-lq")==="flash"){ var fl=$("#lockFlash"); if(fl){ fl.style.opacity="0.92"; setTimeout(function(){ fl.style.opacity="0"; },130); } }
-    else { unlockPhone(); setTimeout(function(){ openMini("camera"); },200); }
+    /* the camera quick button stays as a visual prop of the lock
+       screen (as on a real iPhone) but there is no camera app on
+       this phone since v21 — tapping it intentionally does nothing */
   }); });
   $("#homeBar").addEventListener("click", function(){ if(phone.layer==="lock") unlockPhone(); else goHome(); });
   var hb=$("#homeBar"), hy=null;
