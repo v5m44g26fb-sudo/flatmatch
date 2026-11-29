@@ -575,7 +575,7 @@ input[type=range]{ cursor:pointer; }
 .ic-settings{ background:linear-gradient(180deg,#a2a2a8,#6d6d72); }
 .ic-maps{ background:#e8f5d8; }
 .ic-tel{ background:linear-gradient(180deg,#6fe86e,#23cc3e); }
-.ic-msg{ background:linear-gradient(180deg,#6fe86e,#23cc3e); }
+.ic-line{ background:#06c755; }
 .ic-safari{ background:#fff; }
 .ic-music{ background:linear-gradient(180deg,#fc5c7d,#fa2d48); }
 .p-pages{ display:flex; align-items:center; justify-content:center; gap:7px; margin-top:auto; padding:10px 0 8px; }
@@ -703,6 +703,76 @@ input[type=range]{ cursor:pointer; }
 .m-row b{ color:#1c1c1e; }
 [data-th="dark"] .m-row b{ color:#fff; }
 [data-th="weather"] .m-row b{ color:#fff; }
+/* ---- v21: LINE-style messages app (independent of the in-app chat) —
+   structure and values照合 against the Tinder version's LINE view:
+   white list with hairline rows, #8ba6c9 chat background, white /
+   #a7e28f bubbles with the small-radius tail corner, 既読+time meta,
+   day chip, typing bubble, green choice pills, + panel input bar. */
+#lineApp{ z-index:96; background:#fff; color:#1c1c1e; display:none; flex-direction:column; }
+#lineApp.open{ display:flex; animation:ovView .34s cubic-bezier(.22,.9,.28,1); }
+.ln-head{ display:flex; align-items:center; gap:6px; padding:6px 12px 8px; background:#fff; flex:none; }
+.ln-back{ font-size:24px; line-height:1; color:#1c1c1e; padding:6px 8px 6px 2px; font-weight:400; }
+.ln-title{ font-size:17px; font-weight:800; }
+.ln-head-ic{ margin-left:auto; display:flex; gap:14px; font-size:16px; color:#1c1c1e; align-items:center; }
+.ln-search{ margin:2px 14px 8px; background:#f0f0f3; border-radius:9px; display:flex; align-items:center; gap:6px; padding:7px 10px; color:#8e8e93; font-size:13px; flex:none; }
+.ln-body{ flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; background:#fff; }
+.ln-body::-webkit-scrollbar{ width:0 }
+.ln-row{ display:flex; gap:11px; padding:11px 14px; align-items:center; width:100%; text-align:left; background:#fff; }
+.ln-row:active{ background:#f2f2f7; }
+.ln-row img.ava{ width:50px; height:50px; border-radius:50%; object-fit:cover; object-position:50% 15%; flex:none; }
+.ln-row .mid{ flex:1; min-width:0; }
+.ln-row .nm{ font-size:15px; font-weight:700; display:flex; align-items:center; gap:7px; }
+.ln-row .pv{ font-size:12.5px; color:#8e8e93; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px; }
+.ln-row .tm{ margin-left:auto; font-size:11px; color:#8e8e93; text-align:right; flex:none; align-self:flex-start; padding-top:3px; }
+.ln-badge{ min-width:19px; height:19px; border-radius:10px; background:#06c755; color:#fff; font-size:11px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; padding:0 5px; flex:none; }
+.ln-sec{ font-size:12px; color:#8e8e93; font-weight:700; padding:14px 16px 4px; }
+.ln-me{ display:flex; gap:11px; padding:12px 14px; align-items:center; }
+.ln-me .ava-txt{ width:50px; height:50px; border-radius:50%; background:#FFB08A; color:#fff; display:grid; place-items:center; font-size:21px; font-weight:800; flex:none; }
+.ln-empty{ padding:34px 26px; text-align:center; color:#8e8e93; font-size:13px; line-height:1.9; }
+.ln-tabs{ flex:none; display:flex; background:#fff; border-top:1px solid #e5e5ea; padding:6px 4px calc(8px + env(safe-area-inset-bottom)); }
+.ln-tabs button{ flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:10px; font-weight:700; color:#8e8e93; position:relative; padding:3px 0; }
+.ln-tabs button .ti{ font-size:19px; line-height:1.1; }
+.ln-tabs button.on{ color:#1c1c1e; }
+.ln-tabs button.dim{ opacity:.55; }
+.ln-tab-badge{ position:absolute; top:-2px; right:calc(50% - 19px); min-width:17px; height:17px; border-radius:9px; background:#06c755; color:#fff; font-size:10px; font-weight:700; display:none; align-items:center; justify-content:center; padding:0 4px; }
+.ln-tab-badge.on{ display:inline-flex; }
+/* room */
+.ln-room{ flex:1; display:none; flex-direction:column; min-height:0; background:#8ba6c9; }
+.ln-room.open{ display:flex; }
+.ln-rhead{ display:flex; align-items:center; gap:4px; padding:6px 12px 8px; background:#fff; flex:none; border-bottom:1px solid #e5e5ea; }
+.ln-rtitle{ font-size:15.5px; font-weight:800; }
+.ln-scroll{ flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:14px 12px 10px; display:flex; flex-direction:column; gap:9px; }
+.ln-scroll::-webkit-scrollbar{ width:0 }
+.ln-day{ align-self:center; background:rgba(0,0,0,.22); color:#fff; font-size:11px; border-radius:11px; padding:3px 11px; }
+.ln-sys{ align-self:center; background:rgba(0,0,0,.16); color:#fff; font-size:11px; border-radius:11px; padding:3px 11px; text-align:center; max-width:88%; line-height:1.5; }
+.ln-msg{ display:flex; gap:7px; max-width:84%; animation:lnUp .3s ease; }
+@keyframes lnUp{ from{ opacity:0; transform:translateY(7px);} to{opacity:1; transform:none;} }
+.ln-msg.me{ align-self:flex-end; flex-direction:row-reverse; }
+.ln-msg img.ava{ width:34px; height:34px; border-radius:50%; object-fit:cover; object-position:50% 15%; flex:none; }
+.ln-msg .who{ font-size:11px; color:rgba(255,255,255,.95); text-shadow:0 1px 2px rgba(0,0,0,.25); margin-bottom:3px; }
+.ln-bub{ padding:8px 12px; border-radius:16px; font-size:14.5px; line-height:1.55; background:#fff; white-space:pre-wrap; word-break:break-word; }
+.ln-msg.him .ln-bub{ border-bottom-left-radius:4px; }
+.ln-msg.me .ln-bub{ background:#a7e28f; border-bottom-right-radius:4px; }
+.ln-meta{ align-self:flex-end; font-size:10px; color:rgba(255,255,255,.95); text-shadow:0 1px 2px rgba(0,0,0,.25); flex:none; text-align:center; line-height:1.35; }
+.ln-typing{ align-self:flex-start; background:#fff; border-radius:16px; border-bottom-left-radius:4px; padding:11px 14px; display:none; gap:4px; margin:0 12px 8px; width:max-content; }
+.ln-typing.on{ display:flex; }
+.ln-typing i{ width:7px; height:7px; border-radius:50%; background:#b0b0b5; animation:lnTy 1s infinite; }
+.ln-typing i:nth-child(2){ animation-delay:.15s } .ln-typing i:nth-child(3){ animation-delay:.3s }
+@keyframes lnTy{ 0%,100%{ transform:translateY(0); opacity:.5 } 50%{ transform:translateY(-4px); opacity:1 } }
+.ln-choices{ flex:none; background:rgba(255,255,255,.97); border-top:1px solid #ddd; padding:10px 12px 12px; display:none; flex-direction:column; gap:8px; max-height:52%; overflow-y:auto; }
+.ln-choices.on{ display:flex; }
+.ln-choices .q{ font-size:11.5px; color:#8e8e93; text-align:center; }
+.ln-choices button{ border:1.5px solid #06c755; color:#07873a; background:#f2fdf5; border-radius:20px; padding:10px; font-size:14px; font-weight:700; font-family:inherit; }
+.ln-choices button:active{ background:#dcf5e3; }
+.ln-plus{ flex:none; background:#f7f7f9; border-top:1px solid #e5e5ea; padding:14px 16px calc(12px + env(safe-area-inset-bottom)); display:none; grid-template-columns:repeat(4,1fr); gap:14px; }
+.ln-plus.on{ display:grid; }
+.ln-plus button{ display:flex; flex-direction:column; align-items:center; gap:5px; font-size:11px; color:#3a3a3c; font-weight:600; }
+.ln-plus .pi{ width:52px; height:52px; border-radius:16px; background:#fff; border:1px solid #e5e5ea; display:grid; place-items:center; font-size:21px; }
+.ln-input{ flex:none; background:#fff; display:flex; gap:8px; align-items:center; padding:8px 10px calc(10px + env(safe-area-inset-bottom)); border-top:1px solid #e5e5ea; }
+.ln-input .plus{ font-size:22px; color:#3a3a3c; padding:2px 4px; line-height:1; }
+.ln-input .field{ flex:1; background:#f0f0f3; border-radius:18px; padding:9px 13px; font-size:14px; color:#8e8e93; }
+.ln-input .send{ color:#06c755; font-size:19px; padding:2px 4px; }
+
 @media (min-height:741px) and (max-height:900px){ .home-inner{ padding-top:10px; } .p-widget{ padding:10px 12px; margin-bottom:10px; } .p-icon .ic{ width:52px; height:52px; border-radius:13px; } .p-grid{ gap:11px 10px; } .p-dock{ padding:9px 12px; } .p-badge{ right:calc(50% - 33px); } }
 @media (max-height:740px){ .p-grid{ gap:12px 10px; } .p-icon .ic{ width:50px; height:50px; border-radius:13px; } .p-widget{ padding:10px 12px; margin-bottom:10px; } .p-dock{ padding:8px 12px; border-radius:22px; } .p-badge{ right:calc(50% - 32px); } .lock-pad{ margin-top:30px; } }
 @media (max-height:640px){ .p-grid{ gap:9px 8px; } .p-icon{ gap:2px; } .p-icon .ic{ width:44px; height:44px; border-radius:12px; } .p-widget{ padding:8px 10px; } .p-widget .w-main{ font-size:13.5px; } .p-widget .w-row{ margin-top:4px; } .p-widget .w-meter{ margin-top:5px; } .p-pages{ padding:5px 0 5px; } .p-badge{ right:calc(50% - 29px); } }
@@ -946,7 +1016,7 @@ input[type=range]{ cursor:pointer; }
     <div class="p-pages"><i class="on"></i><i></i><span class="p-search"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>検索</span></div>
     <div class="p-dock">
       <button class="p-icon" data-app="phone"><span class="ic ic-tel"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span></button>
-      <button class="p-icon" data-app="messages"><span class="ic ic-msg"><svg width="32" height="32" viewBox="0 0 60 60" fill="#fff"><path d="M30 12c-9.4 0-17 6-17 13.4 0 4.2 2.4 7.9 6.2 10.3-.2 2-1 4.1-2.3 5.7-.3.4 0 .9.5.8 2.9-.4 5.4-1.5 7.2-2.7 1.7.4 3.5.6 5.4.6 9.4 0 17-6 17-13.4S39.4 12 30 12z"/></svg></span><span class="p-badge" id="bdMsg"></span></button>
+      <button class="p-icon" data-app="messages"><span class="ic ic-line"><svg width="34" height="34" viewBox="0 0 60 60"><path d="M30 8.5c11.6 0 21 7.6 21 17s-9.4 17-21 17c-2.6 0-5-.4-7.3-1.2L13.5 46l1.4-6.4C12 36.4 9 31.2 9 25.5c0-9.4 9.4-17 21-17z" fill="#fff"/><text x="30" y="30.5" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="900" letter-spacing=".2" fill="#06c755">LINE</text></svg></span><span class="p-badge" id="bdMsg"></span></button>
       <button class="p-icon" data-app="safari"><span class="ic ic-safari"><svg width="36" height="36" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="#0a84ff" stroke-width="2.2"/><path d="M31 17 L26.5 26.5 L17 31 L21.5 21.5 Z" fill="#ff3b30"/><path d="M17 31 L21.5 21.5 L26.5 26.5 Z" fill="#d1d1d6"/></svg></span></button>
       <button class="p-icon" data-app="music"><span class="ic ic-music"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M9 18.6A2.6 2.6 0 1 1 6.4 16c.55 0 1.07.17 1.5.47V5.2L19 3v11.6a2.6 2.6 0 1 1-2-2.5V6.6L9 8.4v10.2z"/></svg></span></button>
     </div>
@@ -977,6 +1047,36 @@ input[type=range]{ cursor:pointer; }
     <div class="mini-bar"><button class="back" id="miniBack">‹ ホーム</button><span class="t" id="miniTitle">アプリ</span><span class="s" id="miniSub"></span></div>
   </div>
   <div class="mini-body" id="miniBody"></div>
+</div>
+
+<!-- ===== v21: LINE-style messages app (independent from the flatmatch chat) ===== -->
+<div class="p-layer" id="lineApp">
+  <div class="p-status dark"><span data-clock>--:--</span><span class="p-sicons"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".4"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4a10 10 0 0 1 13 0"/><path d="M4 6.8a6.4 6.4 0 0 1 8 0"/><circle cx="8" cy="9.9" r="1.2" fill="currentColor" stroke="none"/></svg><span class="p-batt">72<span class="box"><span class="fill"></span></span></span></span></div>
+  <div id="lnListWrap" style="flex:1;display:flex;flex-direction:column;min-height:0;background:#fff">
+    <div class="ln-head"><button class="ln-back" id="lnBackList" aria-label="ホームへ戻る">‹</button><span class="ln-title" id="lnHeadTitle">トーク</span><span class="ln-head-ic"><span>🔍</span><span>👤</span><span>☰</span></span></div>
+    <div class="ln-search"><span>🔍</span><span>検索</span></div>
+    <div class="ln-body" id="lnBody"></div>
+    <div class="ln-tabs">
+      <button data-lntab="friends"><span class="ti">🏠</span>ホーム</button>
+      <button data-lntab="talks" class="on"><span class="ti">💬</span>トーク<span class="ln-tab-badge" id="lnTabBadge"></span></button>
+      <button class="dim"><span class="ti">📰</span>ニュース</button>
+      <button class="dim"><span class="ti">👛</span>ウォレット</button>
+      <button class="dim"><span class="ti">⚙️</span>設定</button>
+    </div>
+  </div>
+  <div class="ln-room" id="lnRoom">
+    <div class="ln-rhead"><button class="ln-back" id="lnRoomBack" aria-label="トーク一覧へ戻る">‹</button><span class="ln-rtitle" id="lnRoomName">—</span><span class="ln-head-ic"><span>🔍</span><span>📞</span><span>☰</span></span></div>
+    <div class="ln-scroll" id="lnScroll"></div>
+    <div class="ln-typing" id="lnTyping"><i></i><i></i><i></i></div>
+    <div class="ln-choices" id="lnChoices"></div>
+    <div class="ln-plus" id="lnPlus">
+      <button data-lnplus="写真"><span class="pi">🖼️</span>写真</button>
+      <button data-lnplus="スタンプ"><span class="pi">😊</span>スタンプ</button>
+      <button data-lnplus="ファイル"><span class="pi">📎</span>ファイル</button>
+      <button data-lnplus="位置情報"><span class="pi">📍</span>位置情報</button>
+    </div>
+    <div class="ln-input"><button class="plus" id="lnPlusBtn" aria-label="その他">＋</button><span class="field" id="lnField">メッセージを入力</span><span class="send">➤</span></div>
+  </div>
 </div>
 
 <button id="pushBanner" aria-live="polite">
@@ -1946,6 +2046,142 @@ var AFTER_ECHO = {
  sakuya:{ solid:"少し、落ち着きました。…今日のページ、書けました。『隣にいてくれた日』です", cool:"お元気ですか。…パンの匂いがする朝は、やっぱり連絡したくなります。落ち着いたら、また", secret:"表では、何もなかったことになっています。…ノートの中では、二人のままです" }
 };
 
+/* ============ v21: LINE-style daily talk — the conversation AFTER
+   exchanging contacts, so the temperature differs from the in-app
+   chat: shorter, more everyday, in each person's own voice. Steps
+   advance in order; after the steps, loop lines rotate. The worry /
+   after sets arrive once the firestorm starts / lands. Stored inside
+   state.chats[id].line, so the save code carries it automatically. */
+var LINETALK = {
+ hiroto:{
+  steps:[
+   { them:["なお、こっちでも話そな","レッスン終わったとこ。へとへとや"], choices:[
+     {me:"おつかれさま！", reply:["おおきに。…この一言で結構回復するわ","マロンが玄関で待ってた。写真、今度送るな"]},
+     {me:"今日も長かった？", reply:["まあな。でも終わったし、今はなおと話す時間や","コーラ開けた。至福や"]}]},
+   { them:["なあ、飯の話していい？","今日の賄い、唐揚げやった。優勝"], choices:[
+     {me:"からあげは正義", reply:["分かってるやん。なおの好きなやつやろ","次は一緒に食いに行こ。店、目星つけてる"]},
+     {me:"何個食べたの", reply:["数えてへん。気づいたら皿空やった","…食う量なら、まだ負けへんで"]}]},
+   { them:["そういや、マロンの写真送る言うてたな","ほい。今日のマロン。ソファ占領されとる"], choices:[
+     {me:"かわいい…", reply:["やろ。俺より人気あるねん、この家では","今度会った時、紹介するわ。たぶん懐くで"]},
+     {me:"ひろより場所取ってる", reply:["ほんまそれ。俺、端っこで寝てる","…なおが来たら、真ん中空けるのにな"]}]}],
+  loop:[
+   {me:"今なにしてる？", reply:["マロンとゴロゴロ。平和や","なおは？ ちゃんと休めてる？"]},
+   {me:"眠くない？", reply:["正直眠い。でももうちょい話したいねん","…声聞いたら眠気飛ぶタイプやねん、俺"]},
+   {me:"明日も仕事？", reply:["レッスンやな。終わったら連絡するわ","なおも無理すんなよ"]},
+   {me:"コーラ飲んだ？", reply:["もちろん。今日の分は確保済みや","なおはカフェオレの時間ちゃう？"]}],
+  worry:["なお、見たか？ 写真、出回ってるやつ","俺は平気や。心配なんは、なおの方や","一人で抱え込むなよ。こっちでも話聞くからな"],
+  after:["少し落ち着いてきたな","…なあ、なお。あの時逃げんかったの、嬉しかったで"]},
+ sion:{
+  steps:[
+   { them:["なおさん、連絡先を交換できて嬉しいです","こちらでは、もう少しだけ素の話ができそうですね"], choices:[
+     {me:"私も嬉しいです", reply:["ありがとうございます","朝、一杯淹れるのが日課なんです。今朝は少し濃いめでした"]},
+     {me:"素のㅇㅅㅇさん、楽しみ", reply:["…あまり変わらないかもしれません","でも、なおさんには少しだけ、弱いところも見せたいです"]}]},
+   { them:["今日は収録が長引きました","帰り道、海沿いを少しだけドライブしてきました"], choices:[
+     {me:"おつかれさまです", reply:["ありがとうございます。…その言葉で、だいぶ軽くなります","次は、助手席に乗せたいです"]},
+     {me:"海、いいですね", reply:["はい。静かで、頭が整います","なおさんは、落ち着く場所ってありますか"]}]},
+   { them:["そういえば、朝のコーヒーの話の続きです","なおさんの分も淹れられるように、豆を二種類用意しました"], choices:[
+     {me:"楽しみにしてます", reply:["はい。…約束です","休みの日、半日だけ空けておいてもらえませんか"]},
+     {me:"二種類も？", reply:["浅煎りと深煎りです。気分で選べるように","…こういう準備は、苦じゃないんです"]}]}],
+  loop:[
+   {me:"今なにしてますか？", reply:["明日の段取りを確認していました","なおさんは、もう休めそうですか"]},
+   {me:"眠くないですか？", reply:["少し。でも、この時間は静かで好きです","無理のない範囲で、付き合います"]},
+   {me:"明日は早いんですか？", reply:["収録で、少し早いです","なおさんも、温かくして寝てくださいね"]},
+   {me:"コーヒー飲みました？", reply:["朝の一杯だけです。夜は控えています","…なおさんの分は、明日の朝に"]}],
+  worry:["なおさん、大丈夫ですか。写真の件、見ました","僕のことは気にしないでください。心配なのは、なおさんです","返信は急がなくて大丈夫です。ここにいます"],
+  after:["少しずつ、落ち着いてきました","…あの時、隣にいてくれてありがとうございました"]},
+ yushi:{
+  steps:[
+   { them:["…連絡先、交換できたね","こっちの方が、少し話しやすいかも"], choices:[
+     {me:"私もそう思う", reply:["…よかった","今、猫の動画見てた。…送ってもいい？"]},
+     {me:"ゆうくんから話しかけてくれた", reply:["…うん。今日は、自分からって決めてた","緊張は、してるけど"]}]},
+   { them:["レッスン終わった","…帰り道、猫いた。塀の上"], choices:[
+     {me:"写真撮った？", reply:["撮った。…ぶれてたけど","なおさんには、見せたいなって思った"]},
+     {me:"猫に好かれるタイプ？", reply:["…たぶん、静かだから","なおさんも、静かな場所好きだよね"]}]},
+   { them:["あのさ","こういう感じなの、なおさんとだけです"], choices:[
+     {me:"…ありがとう", reply:["…うん","他の人と楽しそうに話してたら、少しだけ拗ねるかもしれません"]},
+     {me:"どういう感じ？", reply:["…言葉にするのは、まだ難しい","でも、特別なのは本当です"]}]}],
+  loop:[
+   {me:"今なにしてる？", reply:["…ゲーム、少しだけ","なおさんは？ 無理してない？"]},
+   {me:"眠くない？", reply:["…まだ大丈夫","なおさんが眠くなったら、言ってね"]},
+   {me:"明日もレッスン？", reply:["うん。…帰りに、連絡する","待ってて、くれる？"]},
+   {me:"猫の写真、また見せて", reply:["…いいよ","今度は、ぶれてないやつを"]}],
+  worry:["…見た。写真のやつ","…大丈夫？ 返事は、急がなくていいから","…僕は、ここにいるよ"],
+  after:["…少し、落ち着きました","…あの時、逃げなかったこと。…ずっと、覚えてます"]},
+ jaehee:{
+  steps:[
+   { them:["なおさん！こっちでもよろしくお願いします！","交換できて嬉しいです、ほんとに"], choices:[
+     {me:"こちらこそ！", reply:["やった！テンション上がります","今日はボイトレ帰りです。声、絶好調です"]},
+     {me:"元気だね", reply:["はい！なおさんと話せる日は特に","…欲張りですか？ 全部知りたいです"]}]},
+   { them:["そういえば聞いてください","今日の昼、エビフライ定食でした。勝ちです"], choices:[
+     {me:"エビフライは正義だもんね", reply:["分かってくれる！嬉しいです","なおさんの好きなエビの店も、今度教えてください"]},
+     {me:"何本食べたの", reply:["3本です。…足りなかったです","次は一緒に行きましょう。僕が奢ります"]}]},
+   { them:["カラオケの話、していいですか","十八番、練習してるんです。聴かせたい人ができたので"], choices:[
+     {me:"楽しみにしてる", reply:["ほんとですか！嬉しいです","帰りたくないの、僕だけですか…って、まだ先の話ですね"]},
+     {me:"誰に聴かせたいの", reply:["…決まってるじゃないですか","なおさんです。最初の一曲は、なおさんに"]}]}],
+  loop:[
+   {me:"今なにしてる？", reply:["曲、聴いてました。なおさんに合いそうなやつ","今度、共有しますね"]},
+   {me:"眠くない？", reply:["まだ元気です！","なおさんが眠くなったら、子守唄枠になります"]},
+   {me:"明日もレッスン？", reply:["はい！歌います","終わったら、真っ先に連絡します"]},
+   {me:"ごはん食べた？", reply:["食べました！しっかり","なおさんも、ちゃんと食べてくださいね"]}],
+  worry:["なおさん、大丈夫ですか！？ 写真、出回ってます","僕は平気です。なおさんが心配で","一人で見ないでください。こっちで話しましょう"],
+  after:["少し落ち着きました！","…あの時、一緒にいてくれてありがとうございました。歌、届いてますか"]},
+ riku:{
+  steps:[
+   { them:["よ、こっちでも話そ","アプリより、こっちの方が早いし楽やな"], choices:[
+     {me:"だね", reply:["やろ","今スタジオ帰り。音源、少し進んだわ"]},
+     {me:"連絡先、早かったね", reply:["気になったらすぐ、やからな","…なおには、最初からそうやったけど"]}]},
+   { them:["今日、古着屋で掘り出し物あった","デニムジャケット。サイズ、ぴったりやった"], choices:[
+     {me:"今度見せて", reply:["いいよ。着たとこ、写真送るわ","なおの服の好みも、今度聞かせて"]},
+     {me:"古着屋、一緒に行きたい", reply:["行こ。休みの日、空けとく","…デートみたいやな、それ"]}]},
+   { them:["なあ、今度の休み","夜とか、空いてる？"], choices:[
+     {me:"…軽く見てない？正直に言って", reply:["……最初は軽い気持ちもあった。でも話してたら変わってきた","なおには、ちゃんとしたいわ"]},
+     {me:"何するつもり？", reply:["飯食って、少し歩く。それだけ","…それだけ、のつもりやったけどな"]}]}],
+  loop:[
+   {me:"今なにしてる？", reply:["音源いじってる。フレーズ、浮かんだ","なおの声、思い出しながらやけどな"]},
+   {me:"眠くない？", reply:["眠くはない。なおは？","無理すんなよ。倒れたら迎えに行くわ"]},
+   {me:"明日はスタジオ？", reply:["うん。終わったら連絡する","返信、遅れたらごめんな"]},
+   {me:"古着屋、また行った？", reply:["行った。なおに似合いそうなやつ、あったで","今度、一緒に選ぼな"]}],
+  worry:["見たか、あの写真","俺はどう言われても平気や。なおが心配やねん","連絡、待ってる。無理にとは言わんけど"],
+  after:["騒ぎ、収まってきたな","…あの時、信じてくれてありがとう。音源、最後のフレーズ変えたわ。なおのことで"]},
+ ryo:{
+  steps:[
+   { them:["なおさん、こっちでも話せて嬉しいです","年下ですけど、頼りにしてくださいね"], choices:[
+     {me:"頼りにしてるよ", reply:["ほんとですか！頑張ります","今日、レッスンで褒められました。…報告したくて"]},
+     {me:"りょくんから連絡くれた", reply:["はい、自分からって決めてました","緊張したけど、送ってよかったです"]}]},
+   { them:["映画の話、していいですか","昨日観たやつ、感想戦したいです"], choices:[
+     {me:"感想戦、受けて立つ", reply:["やった！じゃあ僕から","ラストの解釈、なおさんはどう思いますか"]},
+     {me:"何観たの", reply:["内緒です。…今度、一緒に観たいので","二人で観て、帰りに話すのが夢です"]}]},
+   { them:["絵も、少しずつ描いてます","なおさんの仕事の話も、聞きたいです"], choices:[
+     {me:"SEの仕事、難しいよ", reply:["尊敬します。僕には分からない世界なので","教えてもらえるの、嬉しいです"]},
+     {me:"絵、見せて", reply:["…まだ下手ですけど","なおさんにだけ、見せます"]}]}],
+  loop:[
+   {me:"今なにしてる？", reply:["絵を描いてました。今日は手が進みます","なおさんは、休めてますか"]},
+   {me:"眠くない？", reply:["大丈夫です！","なおさんが眠くなったら、起こしにいきます"]},
+   {me:"明日もレッスン？", reply:["はい。頑張ります","終わったら連絡しますね"]},
+   {me:"おすすめの映画、教えて", reply:["あります！メモしてあります","今度、一緒に観ましょう"]}],
+  worry:["なおさん、大丈夫ですか。写真の件、見ました","僕にできることは少ないですけど、ここにいます","返信は急がなくて大丈夫です"],
+  after:["少し落ち着きました","…あの時、一緒にいてくれてありがとうございました。感想戦の続き、しましょう"]},
+ sakuya:{
+  steps:[
+   { them:["なおさん、連絡先を交換できて嬉しいです","ゆっくり言葉を交わせる場所が、増えました"], choices:[
+     {me:"私も嬉しいです", reply:["ありがとうございます","今日、いいパンが焼けたので、なんだか良い日です"]},
+     {me:"さくくんの言葉、好きです", reply:["…そう言ってもらえると、書くのが楽しくなります","大事に、言葉を選びますね"]}]},
+   { them:["朝のパン屋さんの話、していいですか","開店前の匂いが、一番好きなんです"], choices:[
+     {me:"匂い、想像できる", reply:["分かってもらえて嬉しいです","今度、焼きたてを一緒に食べたいです"]},
+     {me:"おすすめは？", reply:["クロワッサンです。層がきれいで","…なおさんの分、取り置きしておきます"]}]},
+   { them:["日記みたいに言葉を書くのが、好きです","今日のページには、なおさんのことを書きました"], choices:[
+     {me:"何て書いたの", reply:["…まだ、内緒です","渡せる日が来たら、最初になおさんに"]},
+     {me:"『好き』って言葉は", reply:["大事にとってあります","…なおさんに渡す日のために"]}]}],
+  loop:[
+   {me:"今なにしてる？", reply:["言葉を書いていました","なおさんのことを考えると、進みます"]},
+   {me:"眠くない？", reply:["少し眠いです。でも、この時間も好きです","なおさんは、無理しないでくださいね"]},
+   {me:"明日もレッスン？", reply:["はい。終わったら連絡します","パンの匂いのする朝に、また"]},
+   {me:"パン屋さん、行った？", reply:["行きました。焼きたてでした","…なおさんの分も、買っておけばよかったです"]}],
+  worry:["なおさん、大丈夫ですか。写真の件、見ました","僕は大丈夫です。なおさんが心配です","言葉は急がなくていいです。待っています"],
+  after:["少し、落ち着きました","…今日のページ、書けました。『隣にいてくれた日』です"]}
+};
+
+
 /* ============ BUZZ DATA — how the firestorm looks from the outside ====
 Per person, per route: an X-style timeline (sighting -> quotes ->
 trending, criticism AND defense), an Instagram-style sighting post
@@ -2241,6 +2477,7 @@ function finishAfter(st, p, c, ch){
       cc.msgs.push({from:"sys", text:"—— 数日後 ——"});
       cc.msgs.push({from:"them", text:A.flameLead, time:nowTime()}); cc.lastTime="今";
       cc.flameReady=true;
+      if(typeof maybeLineEvents==="function") maybeLineEvents(p.id);
       updatePhoneUI();
       phonePush("news","速報：目撃写真が拡散中", p.name+"さんとの写真が出回っているみたい…", p.id);
       if(state.currentChat===p.id){ renderChatBody(); } else { cc.unread++; updateNavBadge(); }
@@ -2248,6 +2485,7 @@ function finishAfter(st, p, c, ch){
     }, 6000);
   } else if(st.key==="flame"){
     c.flameDone=true; c.ending=ch.end||"solid";
+    if(typeof maybeLineEvents==="function") setTimeout(function(){ maybeLineEvents(p.id); }, 4200);
     var echoLine = AFTER_ECHO[p.style] && AFTER_ECHO[p.style][c.ending];
     if(echoLine){
       setTimeout(function(){
@@ -3084,7 +3322,7 @@ function updatePhoneUI(){
   if(!window.__phoneInit) return;
   var un=totalUnread(), fl=flameIds();
   var pend=LIKED_YOU.filter(function(id){ return !state.matches[id]; }).length;
-  setBadge("#bdFm", un); setBadge("#bdMsg", un);
+  setBadge("#bdFm", un); setBadge("#bdMsg", (typeof lineUnreadTotal==="function")? lineUnreadTotal() : un);
   setBadge("#bdX", fl.length); setBadge("#bdIg", fl.length); setBadge("#bdNews", fl.length);
   var hw;
   if((hw=$("#hwMatch"))) hw.textContent=matchedIds().length+"人";
@@ -3138,9 +3376,9 @@ function routeLockAction(act){
 function phonePush(appKey, title, body, buzzId){
   if(phone.layer==="lock") return;
   var b=$("#pushBanner"); if(!b) return;
-  $("#pushApp").textContent= appKey==="news"? "ニュース" : appKey==="x"? "X" : "flatmatch";
+  $("#pushApp").textContent= appKey==="news"? "ニュース" : appKey==="x"? "X" : appKey==="line"? "LINE" : "flatmatch";
   $("#pushTitle").textContent=title; $("#pushBody").textContent=body;
-  var ic=$("#pushIc"); ic.innerHTML=""; ic.appendChild(cloneIcon(appKey==="news"?"news":appKey==="x"?"x":"flatmatch",34));
+  var ic=$("#pushIc"); ic.innerHTML=""; ic.appendChild(cloneIcon(appKey==="news"?"news":appKey==="x"?"x":appKey==="line"?"messages":"flatmatch",34));
   phone.pushTarget=buzzId||null; phone.pushApp=appKey;
   b.classList.add("in");
   clearTimeout(phone.pushTimer);
@@ -3157,6 +3395,7 @@ function goHome(){
   $("#episode").classList.remove("open"); state.ep=null;
   $("#buzz").classList.remove("open");
   $("#matchModal").classList.remove("open");
+  closeLineApp();
   closeMini();
   if(state.currentChat) closeChat();
   hidePush();
@@ -3164,7 +3403,7 @@ function goHome(){
 }
 function openPhoneApp(key){
   if(key==="flatmatch"){ launchApp(); return; }
-  if(key==="messages"){ launchApp(); switchView("matches"); return; }
+  if(key==="messages"){ openLineApp(); return; }
   if(key==="x" || key==="ig" || key==="news"){
     var t=flameTargetId();
     if(t){ openBuzz(key==="ig"? "ig" : key==="news"? "news" : "x", t); phone.layer="buzz"; return; }
@@ -3320,6 +3559,147 @@ function miniSceneView(sc){
   body.innerHTML='<button class="back" id="scBack" style="color:#007aff;font-size:14.5px;font-weight:600;padding:4px 0 10px">‹ 写真にもどる</button><img src="'+sc.src+'" style="width:100%;border-radius:16px" alt="エピソードの場面写真"><div class="m-card" style="margin-top:11px"><p>'+esc(sc.cap)+'</p></div>';
   $("#scBack").addEventListener("click", function(){ renderMini("photos"); });
 }
+/* ============ v21: LINE-style app — engine ============
+   Independent from the flatmatch chat: this is the "after exchanging
+   contacts" layer. A person's room unlocks once the date invite has
+   happened (c.dateSent). State lives in c.line so the save code
+   carries it. Delivery is lazy and guarded, like the rest of the app:
+   lines are appended to state first, rendered if the room is open. */
+var lnTab="talks", lnCurrent=null, lnBusy=false;
+function lineOf(c){ if(!c.line) c.line={ msgs:[], step:0, loopAt:0, unread:0, started:false, worryDone:false, afterDone:false, last:"", lastTime:"" }; return c.line; }
+function lineUnlocked(c){ return !!(c && c.dateSent); }
+function lineUnreadTotal(){ var t=0; matchedIds().forEach(function(id){ var c=state.chats[id]; if(c && c.line) t+=c.line.unread||0; }); return t; }
+function openLineApp(){
+  phone.layer="line";
+  matchedIds().forEach(function(id){ maybeLineEvents(id); });
+  renderLineList();
+  $("#lineApp").classList.add("open");
+  updatePhoneUI();
+}
+function closeLineApp(){ $("#lineApp").classList.remove("open"); lnCurrent=null; lnBusy=false; $("#lnTyping").classList.remove("on"); $("#lnChoices").classList.remove("on"); $("#lnPlus").classList.remove("on"); $("#lnRoom").classList.remove("open"); $("#lnListWrap").style.display="flex"; if(phone.layer==="line") phone.layer="home"; updatePhoneUI(); }
+function maybeLineEvents(id){
+  var c=state.chats[id]; if(!c || !lineUnlocked(c)) return;
+  var L=lineOf(c); var p=byId(id); var T=LINETALK[p.style]; if(!T) return;
+  function deliver(lines){
+    lines.forEach(function(t){ L.msgs.push({from:"them", text:t, time:nowTime()}); });
+    L.last=lines[lines.length-1]; L.lastTime="今";
+    if(lnCurrent!==id){ L.unread+=lines.length; if(phone.layer==="home") phonePush("line", p.name, lines[lines.length-1], null); }
+    else renderLineRoom();
+    renderLineList(); updatePhoneUI();
+  }
+  if(c.flameReady && !c.flameDone && !L.worryDone){ L.worryDone=true; deliver(T.worry); }
+  else if(c.flameDone && !L.afterDone){ L.afterDone=true; deliver(T.after); }
+}
+function renderLineList(){
+  document.querySelectorAll("[data-lntab]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-lntab")===lnTab); });
+  var tb=$("#lnTabBadge"); var un=lineUnreadTotal();
+  if(tb){ tb.textContent=un; tb.classList.toggle("on", un>0); }
+  $("#lnHeadTitle").textContent = lnTab==="talks"? "トーク" : "ホーム";
+  var body=$("#lnBody"); var ids=matchedIds();
+  if(lnTab==="friends"){
+    var html='<div class="ln-me"><span class="ava-txt">な</span><span style="flex:1;min-width:0"><b style="font-size:15.5px">なお</b><div style="font-size:12px;color:#8e8e93;margin-top:2px">大阪住み。サウナとエビと、推し活</div></span><span style="color:#c7c7cc;font-size:17px">›</span></div>';
+    html+='<div class="ln-sec">友だち '+ids.length+'</div>';
+    if(!ids.length) html+='<div class="ln-empty">まだ友だちがいないよ。<br>flatmatchでマッチすると、ここに増えていくよ。</div>';
+    html+= ids.map(function(id){ var p=byId(id); var c=state.chats[id]; var un2=lineUnlocked(c);
+      return '<button class="ln-row" data-lnfriend="'+id+'"><img class="ava" loading="lazy" src="'+p.photos[0].src+'" alt="'+esc(p.name)+'"><span class="mid"><span class="nm">'+esc(p.name)+'</span><div class="pv">'+esc(un2? p.one : "まだ連絡先を交換していない")+'</div></span></button>';
+    }).join("");
+    body.innerHTML=html;
+    body.querySelectorAll("[data-lnfriend]").forEach(function(b){ b.addEventListener("click", function(){ var id=this.getAttribute("data-lnfriend"); var c=state.chats[id];
+      if(lineUnlocked(c)) openLineRoom(id); else toast("まだ連絡先を交換していないよ。会う約束をすると交換できるよ"); }); });
+    return;
+  }
+  var open=ids.filter(function(id){ return lineUnlocked(state.chats[id]); });
+  if(!open.length){ body.innerHTML='<div class="ln-empty">まだ、連絡先を交換した人がいないよ。<br>マッチした人と会う約束をすると（仲良し度60%のお誘いのあと）、<br>ここにトークが増えていくよ。</div>'; return; }
+  body.innerHTML= open.map(function(id){ var p=byId(id); var L=lineOf(state.chats[id]);
+    var pv = L.last || "連絡先を交換しました。話しかけてみよう";
+    return '<button class="ln-row" data-lnroom="'+id+'"><img class="ava" loading="lazy" src="'+p.photos[0].src+'" alt="'+esc(p.name)+'"><span class="mid"><span class="nm">'+esc(p.name)+(L.unread>0? ' <span class="ln-badge">'+L.unread+'</span>':"")+'</span><div class="pv">'+esc(pv)+'</div></span><span class="tm">'+esc(L.lastTime||"")+'</span></button>';
+  }).join("");
+  body.querySelectorAll("[data-lnroom]").forEach(function(b){ b.addEventListener("click", function(){ openLineRoom(this.getAttribute("data-lnroom")); }); });
+}
+function lnMsgHTML(m, p){
+  if(m.from==="sys") return '<div class="ln-sys">'+esc(m.text)+'</div>';
+  if(m.from==="me") return '<div class="ln-msg me"><span class="ln-meta">'+(m.read? "既読<br>":"")+esc(m.time||"")+'</span><span class="ln-bub">'+esc(m.text)+'</span></div>';
+  return '<div class="ln-msg him"><img class="ava" loading="lazy" src="'+p.photos[0].src+'" alt=""><span><div class="who">'+esc(p.name)+'</div><span class="ln-bub">'+esc(m.text)+'</span></span><span class="ln-meta">'+esc(m.time||"")+'</span></div>';
+}
+function renderLineRoom(){
+  var id=lnCurrent; if(!id) return;
+  var p=byId(id); var c=state.chats[id]; var L=lineOf(c);
+  $("#lnRoomName").textContent=p.name;
+  var html='<div class="ln-day">今日</div>' + L.msgs.map(function(m){ return lnMsgHTML(m, p); }).join("");
+  var sc=$("#lnScroll"); sc.innerHTML=html; sc.scrollTop=sc.scrollHeight;
+}
+function lnShowChoices(){
+  var id=lnCurrent; if(!id || lnBusy) return;
+  var p=byId(id); var c=state.chats[id]; var L=lineOf(c); var T=LINETALK[p.style]; if(!T) return;
+  var box=$("#lnChoices"); var chs;
+  if(L.step < T.steps.length) chs=T.steps[L.step].choices;
+  else { var pool=T.loop; var off=(L.loopAt*2)%pool.length; chs=[pool[off%pool.length], pool[(off+1)%pool.length]]; }
+  box.innerHTML='<p class="q">返信を選んでね</p>'+chs.map(function(ch,i){ return '<button data-lnchoice="'+i+'">'+esc(ch.me)+'</button>'; }).join("");
+  box.classList.add("on");
+  box.querySelectorAll("[data-lnchoice]").forEach(function(b){ b.addEventListener("click", function(){ chooseLineChoice(parseInt(this.getAttribute("data-lnchoice"),10)); }); });
+}
+function lnDeliver(lines, done){
+  var id=lnCurrent; if(!id){ if(done) done(); return; }
+  var c=state.chats[id]; var L=lineOf(c); var i=0;
+  lnBusy=true; $("#lnChoices").classList.remove("on");
+  function next(){
+    if(i>=lines.length){ lnBusy=false; $("#lnTyping").classList.remove("on"); if(done) done(); return; }
+    if(lnCurrent!==id){ /* room closed mid-delivery: keep the rest in state, as unread */
+      var rest=0; for(; i<lines.length; i++){ L.msgs.push({from:"them", text:lines[i], time:nowTime()}); rest++; }
+      L.last=lines[lines.length-1]; L.lastTime="今"; L.unread+=rest; lnBusy=false; $("#lnTyping").classList.remove("on"); renderLineList(); updatePhoneUI(); if(done) done(); return;
+    }
+    $("#lnTyping").classList.add("on"); var sc=$("#lnScroll"); sc.scrollTop=sc.scrollHeight;
+    var t=lines[i]; i++;
+    setTimeout(function(){
+      $("#lnTyping").classList.remove("on");
+      L.msgs.push({from:"them", text:t, time:nowTime()}); L.last=t; L.lastTime="今";
+      if(lnCurrent===id) renderLineRoom();
+      setTimeout(next, 260);
+    }, 650+Math.min(900, t.length*22));
+  }
+  next();
+}
+function openLineRoom(id){
+  var c=state.chats[id]; if(!c || !lineUnlocked(c)) return;
+  var p=byId(id); var L=lineOf(c); var T=LINETALK[p.style]; if(!T) return;
+  lnCurrent=id; L.unread=0;
+  maybeLineEvents(id);
+  $("#lnListWrap").style.display="none";
+  $("#lnRoom").classList.add("open");
+  renderLineRoom(); updatePhoneUI();
+  if(!L.started){
+    L.started=true;
+    L.msgs.push({from:"sys", text:"連絡先を交換しました"});
+    renderLineRoom();
+    lnDeliver(T.steps[0].them, lnShowChoices);
+  } else if(!lnBusy) lnShowChoices();
+}
+function closeLineRoom(){
+  lnCurrent=null; lnBusy=false;
+  $("#lnTyping").classList.remove("on"); $("#lnChoices").classList.remove("on"); $("#lnPlus").classList.remove("on");
+  $("#lnRoom").classList.remove("open");
+  $("#lnListWrap").style.display="flex";
+  renderLineList();
+}
+function chooseLineChoice(i){
+  var id=lnCurrent; if(!id || lnBusy) return;
+  var p=byId(id); var c=state.chats[id]; var L=lineOf(c); var T=LINETALK[p.style]; if(!T) return;
+  var inSteps = L.step < T.steps.length;
+  var ch = inSteps? T.steps[L.step].choices[i] : (function(){ var pool=T.loop; var off=(L.loopAt*2)%pool.length; return [pool[off%pool.length], pool[(off+1)%pool.length]][i]; })();
+  if(!ch) return;
+  $("#lnChoices").classList.remove("on");
+  L.msgs.push({from:"me", text:ch.me, time:nowTime(), read:false}); L.last=ch.me; L.lastTime="今";
+  renderLineRoom();
+  if(inSteps) L.step++; else L.loopAt++;
+  lnDeliver(ch.reply, function(){
+    L.msgs.forEach(function(m){ if(m.from==="me") m.read=true; });
+    if(lnCurrent===id) renderLineRoom();
+    if(L.step < T.steps.length){ lnDeliver(T.steps[L.step].them, lnShowChoices); }
+    else lnShowChoices();
+  });
+}
+
+
 /* ---- boot ---- */
 function initPhone(){
   window.__phoneInit=true;
@@ -3337,8 +3717,15 @@ function initPhone(){
   hb.addEventListener("pointerdown", function(e){ hy=e.clientY; });
   hb.addEventListener("pointerup", function(e){ if(hy!==null && hy-e.clientY>24){ if(phone.layer==="lock") unlockPhone(); else goHome(); } hy=null; });
   $("#miniBack").addEventListener("click", function(){ closeMini(); phone.layer="home"; });
+  $("#lnBackList").addEventListener("click", function(){ closeLineApp(); });
+  $("#lnRoomBack").addEventListener("click", function(){ closeLineRoom(); });
+  document.querySelectorAll("[data-lntab]").forEach(function(b){ b.addEventListener("click", function(){ lnTab=this.getAttribute("data-lntab"); renderLineList(); }); });
+  $("#lnPlusBtn").addEventListener("click", function(){ $("#lnPlus").classList.toggle("on"); });
+  document.querySelectorAll("[data-lnplus]").forEach(function(b){ b.addEventListener("click", function(){ $("#lnPlus").classList.remove("on"); toast(this.getAttribute("data-lnplus")+"は体感版ではお休み中だよ"); }); });
+  $("#lnField").addEventListener("click", function(){ if(lnCurrent && !lnBusy && !$("#lnChoices").classList.contains("on")) lnShowChoices(); });
   $("#pushBanner").addEventListener("click", function(){ hidePush();
     if(phone.pushTarget){ openBuzz(phone.pushApp==="ig"? "ig" : phone.pushApp==="news"? "news" : "x", phone.pushTarget); phone.layer="buzz"; }
+    else if(phone.pushApp==="line"){ openLineApp(); }
     else if(phone.pushApp==="flatmatch"){ launchApp(); switchView("matches"); }
   });
   $("#bzClose").addEventListener("click", function(){ phone.layer= $("#homeScreen").classList.contains("gone")? "app":"home"; });
