@@ -651,6 +651,63 @@ input[type=range]{ cursor:pointer; }
 .m-story .ring{ width:58px; height:58px; border-radius:50%; padding:2.5px; background:linear-gradient(45deg,#feda75,#d62976,#962fbf); margin:0 auto; }
 .m-story .ring img{ width:100%; height:100%; border-radius:50%; object-fit:cover; border:2.5px solid #f2f2f7; object-position:50% 18%; }
 .m-story p{ font-size:10.5px; margin:4px 0 0; color:#3a3a3c; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+/* ---- v20: per-app realism — each mini app gets the structure of the
+   real app (and of the Tinder-version in-app UIs): full-bleed feeds with
+   hairline separators instead of floating cards on grey, a black Clock /
+   Camera, a gradient Weather, grouped inset Settings lists. ---- */
+#miniApp[data-th="flush"]{ background:#fff; }
+#miniApp[data-th="white"]{ background:#fff; }
+#miniApp[data-th="dark"]{ background:#000; color:#f2f2f7; }
+#miniApp[data-th="weather"]{ background:linear-gradient(180deg,#2b5ea7 0%,#6f9fd8 55%,#a9c7ea 100%); color:#fff; }
+.mini-body.flush{ padding:0 0 calc(26px + env(safe-area-inset-bottom)); }
+[data-th="dark"] .mini-head{ background:#000; border-bottom:1px solid #26262b; }
+[data-th="dark"] .mini-bar .t{ color:#fff; } [data-th="dark"] .mini-bar .s{ color:#98989f; }
+[data-th="weather"] .mini-head{ background:transparent; border-bottom:none; }
+[data-th="weather"] .mini-bar .t{ color:#fff; } [data-th="weather"] .mini-bar .back{ color:#fff; } [data-th="weather"] .mini-bar .s{ color:rgba(255,255,255,.8); }
+[data-th="dark"] .m-row{ background:#1c1c1e; color:#fff; box-shadow:none; }
+[data-th="dark"] .m-row span{ color:#98989f; }
+[data-th="dark"] .m-big-clock .bd{ color:#98989f; }
+[data-th="dark"] .sec-title{ color:#98989f; }
+[data-th="weather"] .m-card{ background:rgba(255,255,255,.16); box-shadow:none; color:#fff; }
+[data-th="weather"] .m-card p{ color:rgba(255,255,255,.88); }
+[data-th="weather"] .m-row{ background:rgba(255,255,255,.16); box-shadow:none; color:#fff; }
+[data-th="weather"] .m-row span{ color:rgba(255,255,255,.78); }
+[data-th="weather"] .sec-title{ color:rgba(255,255,255,.85); }
+[data-th="white"] .m-card{ box-shadow:none; }
+[data-th="white"] .m-row{ box-shadow:none; border-radius:0; margin-bottom:0; border-bottom:1px solid #e9e9ee; }
+[data-th="white"] [data-sf]{ background:#f2f2f7 !important; box-shadow:none !important; }
+[data-th="white"] .m-keypad button{ background:transparent; box-shadow:none; }
+[data-th="white"] .m-keypad button:active{ background:#e5e5ea; }
+.flush .xpost{ border:none; border-bottom:1px solid #eff3f4; border-radius:0; box-shadow:none; padding:12px 16px; margin-bottom:0; }
+.flush .xtrend{ background:#fff; color:#0f1419; border-radius:0; box-shadow:none; border-bottom:1px solid #eff3f4; padding:12px 16px; margin-bottom:0 !important; }
+.flush .xtrend small{ color:#536471; opacity:1; } .flush .xtrend span{ color:#536471; opacity:1; }
+.m-xtabs{ display:flex; border-bottom:1px solid #eff3f4; }
+.m-xtabs b{ flex:1; text-align:center; padding:11px 0 9px; font-size:14.5px; color:#536471; position:relative; }
+.m-xtabs b.on{ color:#0f1419; }
+.m-xtabs b.on::after{ content:""; position:absolute; left:50%; transform:translateX(-50%); bottom:0; width:56px; height:4px; border-radius:99px; background:#1d9bf0; }
+.flush .igpost{ border:none !important; border-radius:0 !important; margin-bottom:0 !important; }
+.flush .igpost img.ig-photo{ height:auto; aspect-ratio:4/3; }
+.flush .m-story-row{ padding:10px 14px 12px; }
+.flush .m-story .ring img{ border-color:#fff; }
+.m-ig-grid{ gap:2px; }
+.m-photo-grid{ gap:2px; }
+.flush .m-photo-grid button{ border-radius:0; }
+.flush .sec-title{ margin-left:16px; margin-right:16px; }
+.flush .newsart{ border:none; border-radius:0; border-bottom:1px solid #e5e5ea; box-shadow:none; margin-bottom:0; }
+.flush .newsrow{ border:none; border-radius:0; border-bottom:1px solid #e5e5ea; box-shadow:none; margin:0; padding:11px 16px; }
+.flush .news-hero{ border-radius:0; margin-bottom:0; }
+.flush .m-row{ margin-left:14px; margin-right:14px; }
+.flush .m-note{ margin:0; border-radius:0; box-shadow:none; border-bottom:1px solid #e5e5ea; padding:12px 16px; }
+.flush .m-mapcard{ margin:0 0 6px; border-radius:0; box-shadow:none; padding:0; }
+.flush .m-mapcard svg{ border-radius:0; }
+.flush .m-mapcard p{ padding:2px 14px 10px; }
+.m-group{ background:#fff; border-radius:10px; overflow:hidden; margin-bottom:18px; }
+.m-group .m-row{ border-radius:0; box-shadow:none; margin-bottom:0; border-bottom:1px solid #e5e5ea; width:100%; }
+.m-group .m-row:last-child{ border-bottom:none; }
+.m-cal th:first-child{ color:#ff3b30; } .m-cal th:last-child{ color:#007aff; }
+.m-row b{ color:#1c1c1e; }
+[data-th="dark"] .m-row b{ color:#fff; }
+[data-th="weather"] .m-row b{ color:#fff; }
 @media (min-height:741px) and (max-height:900px){ .home-inner{ padding-top:10px; } .p-widget{ padding:10px 12px; margin-bottom:10px; } .p-icon .ic{ width:52px; height:52px; border-radius:13px; } .p-grid{ gap:11px 10px; } .p-dock{ padding:9px 12px; } .p-badge{ right:calc(50% - 33px); } }
 @media (max-height:740px){ .p-grid{ gap:12px 10px; } .p-icon .ic{ width:50px; height:50px; border-radius:13px; } .p-widget{ padding:10px 12px; margin-bottom:10px; } .p-dock{ padding:8px 12px; border-radius:22px; } .p-badge{ right:calc(50% - 32px); } .lock-pad{ margin-top:30px; } }
 @media (max-height:640px){ .p-grid{ gap:9px 8px; } .p-icon{ gap:2px; } .p-icon .ic{ width:44px; height:44px; border-radius:12px; } .p-widget{ padding:8px 10px; } .p-widget .w-main{ font-size:13.5px; } .p-widget .w-row{ margin-top:4px; } .p-widget .w-meter{ margin-top:5px; } .p-pages{ padding:5px 0 5px; } .p-badge{ right:calc(50% - 29px); } }
@@ -3132,8 +3189,13 @@ function openMini(key){
 }
 function closeMini(){ $("#miniApp").classList.remove("open"); phone.mini=null; if(phone.layer==="mini") phone.layer= $("#homeScreen").classList.contains("gone")? "app":"home"; }
 function sceneSrcs(){ var out=[]; PEOPLE.forEach(function(p){ [30,60,90].forEach(function(k){ out.push({src:"assets/scenes/scene-"+p.style+k+".webp", cap:p.name+"とのエピソード（"+k+"%）の場面"}); }); }); return out; }
+var MINI_THEMES={ photos:"flush", x:"flush", ig:"flush", news:"flush", memo:"flush", maps:"flush", camera:"dark", clock:"dark", weather:"weather", phone:"white", safari:"white", music:"white" };
+var MINI_FLUSH={ photos:1, x:1, ig:1, news:1, memo:1, maps:1, camera:1 };
 function renderMini(key){
   var body=$("#miniBody"); var html="";
+  var th=MINI_THEMES[key]||"grey";
+  $("#miniApp").setAttribute("data-th", th);
+  body.classList.toggle("flush", !!MINI_FLUSH[key]);
   if(key==="photos"){
     html='<div class="m-photo-grid">'+ PEOPLE.map(function(p){ return p.photos.map(function(ph,i){ return '<button data-ph="'+p.id+":"+i+'"><img loading="lazy" src="'+ph.src+'" alt="'+esc(p.name)+'の写真"></button>'; }).join(""); }).join("") +'</div>'
       +'<div class="sec-title" style="margin-top:16px;">エピソードの場面</div><div class="m-photo-grid">'
@@ -3169,7 +3231,7 @@ function renderMini(key){
   else if(key==="memo"){ miniMemoList(); }
   else if(key==="camera"){
     var scs=sceneSrcs(); var cur=scs[phone.camIdx%scs.length];
-    html='<div style="position:relative;border-radius:18px;overflow:hidden;background:#000"><img id="camImg" src="'+cur.src+'" style="width:100%;height:320px;object-fit:cover" alt="カメラのプレビュー"><span style="position:absolute;top:10px;left:12px;background:rgba(0,0,0,.5);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px">写真モード</span><span style="position:absolute;top:10px;right:12px;background:rgba(0,0,0,.5);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px">HDR</span></div>'
+    html='<div style="position:relative;overflow:hidden;background:#000"><img id="camImg" src="'+cur.src+'" style="width:100%;height:400px;object-fit:cover" alt="カメラのプレビュー"><span style="position:absolute;top:10px;left:12px;background:rgba(0,0,0,.5);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px">写真モード</span><span style="position:absolute;top:10px;right:12px;background:rgba(0,0,0,.5);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px">HDR</span></div>'
       +'<button class="m-shutter" id="camShutter" aria-label="シャッター"></button>'
       +'<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px"><span style="font-size:12px;color:#8e8e93" id="camCount">撮影 '+phone.camShots+' 枚</span><img id="camThumb" style="width:38px;height:38px;border-radius:8px;object-fit:cover;visibility:hidden" alt="直前に撮った写真"></div>'
       +'<p style="font-size:11.5px;color:#8e8e93;text-align:center;margin:2px 0 0">シャッターを押すと、次の場面に切り替わるよ（ダミー撮影）</p>';
@@ -3182,23 +3244,23 @@ function renderMini(key){
     });
   }
   else if(key==="weather"){
-    html='<div class="m-card" style="text-align:center;padding:20px 14px"><div style="font-size:14px;font-weight:700">大阪市</div><div style="font-size:56px;font-weight:800;line-height:1.1">18°</div><div style="color:#8e8e93;font-size:12.5px;font-weight:600">晴れ ・ 最高 21° / 最低 12°</div></div>'
+    html='<div class="m-card" style="text-align:center;padding:20px 14px"><div style="font-size:14px;font-weight:700">大阪市</div><div style="font-size:56px;font-weight:800;line-height:1.1">18°</div><div style="color:rgba(255,255,255,.88);font-size:12.5px;font-weight:600">晴れ ・ 最高 21° / 最低 12°</div></div>'
       +'<div class="m-card"><h4>このあと</h4><p>夕方まで晴れ。夜は少し冷えるから、上着があると安心。週末もおおむね晴れで、お出かけ日和が続きそう。</p></div>'
       +'<div class="sec-title">週間</div>'
       +[["今日","晴れ","21° / 12°"],["明日","晴れのちくもり","20° / 12°"],["明後日","くもり","19° / 11°"],["3日後","雨のち晴れ","18° / 10°"]].map(function(r){ return '<button class="m-row"><span style="flex:1"><b>'+r[0]+'</b><span>'+r[1]+'</span></span><b style="font-size:13.5px">'+r[2]+'</b></button>'; }).join("");
     body.innerHTML=html;
   }
   else if(key==="settings"){
-    html='<button class="m-row"><img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'76\' height=\'76\'%3E%3Crect width=\'76\' height=\'76\' fill=\'%23FFB08A\'/%3E%3Ctext x=\'38\' y=\'50\' font-size=\'32\' text-anchor=\'middle\' fill=\'white\' font-family=\'sans-serif\' font-weight=\'bold\'%3E%E3%81%AA%3C/text%3E%3C/svg%3E" style="width:38px;height:38px;border-radius:50%" alt="なお"><span style="flex:1"><b>なお</b><span>この電話の持ち主</span></span><span class="chev">›</span></button>'
-      +[["通知","マッチ・メッセージ・速報を受け取る",true],["サウンド","着信音とタップ音",false],["バイブレーション","通知のときに震える",true]].map(function(r,i){ return '<div class="m-row"><span style="flex:1"><b>'+r[0]+'</b><span>'+r[1]+'</span></span><button class="m-toggle'+(r[2]?" on":"")+'" data-tgl="'+i+'" aria-label="'+r[0]+'の切り替え"><i></i></button></div>'; }).join("")
-      +'<button class="m-row"><span style="flex:1"><b>壁紙</b><span>夕景 ・ ポートレート</span></span><span class="chev">›</span></button>'
+    html='<div class="m-group"><button class="m-row"><img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'76\' height=\'76\'%3E%3Crect width=\'76\' height=\'76\' fill=\'%23FFB08A\'/%3E%3Ctext x=\'38\' y=\'50\' font-size=\'32\' text-anchor=\'middle\' fill=\'white\' font-family=\'sans-serif\' font-weight=\'bold\'%3E%E3%81%AA%3C/text%3E%3C/svg%3E" style="width:52px;height:52px;border-radius:50%" alt="なお"><span style="flex:1"><b style="font-size:16.5px">なお</b><span>Appleアカウント ・ この電話の持ち主</span></span><span class="chev">›</span></button></div>'
+      +'<div class="m-group">'+[["通知","マッチ・メッセージ・速報を受け取る",true],["サウンド","着信音とタップ音",false],["バイブレーション","通知のときに震える",true]].map(function(r,i){ return '<div class="m-row"><span style="flex:1"><b>'+r[0]+'</b><span>'+r[1]+'</span></span><button class="m-toggle'+(r[2]?" on":"")+'" data-tgl="'+i+'" aria-label="'+r[0]+'の切り替え"><i></i></button></div>'; }).join("")+'</div>'
+      +'<div class="m-group"><button class="m-row"><span style="flex:1"><b>壁紙</b><span>夕景 ・ ポートレート</span></span><span class="chev">›</span></button>'
       +'<button class="m-row"><span style="flex:1"><b>バッテリー</b><span>72% ・ 省電力モード オフ</span></span><span class="chev">›</span></button>'
-      +'<button class="m-row"><span style="flex:1"><b>この電話について</b><span>体感フォン ・ バージョン 17.0</span></span><span class="chev">›</span></button>';
+      +'<button class="m-row"><span style="flex:1"><b>この電話について</b><span>体感フォン ・ バージョン 17.0</span></span><span class="chev">›</span></button></div>';
     body.innerHTML=html;
     body.querySelectorAll("[data-tgl]").forEach(function(b){ b.addEventListener("click", function(){ this.classList.toggle("on"); }); });
   }
   else if(key==="maps"){
-    html='<div class="m-card" style="padding:8px"><svg viewBox="0 0 360 240" style="width:100%;display:block;border-radius:10px"><rect width="360" height="240" fill="#e9f4dc"/><path d="M0 168 C70 150 120 178 190 158 C260 138 310 160 360 146 L360 240 L0 240 Z" fill="#bfe0f2"/><path d="M40 0 L70 240 M130 0 L140 240 M225 0 L215 240 M305 0 L320 240" stroke="#fff" stroke-width="13"/><path d="M0 52 L360 40 M0 104 L360 96" stroke="#fff" stroke-width="10"/><path d="M0 52 L360 40" stroke="#ffd60a" stroke-width="3" stroke-dasharray="10 8"/><g font-size="12.5" font-weight="700" fill="#3a3a3c"><text x="52" y="44">梅田</text><text x="150" y="96">心斎橋</text><text x="238" y="130">難波</text><text x="86" y="196" fill="#2f7fc4">淀川</text></g><g fill="#8e8e93"><circle cx="66" cy="50" r="4"/><circle cx="168" cy="102" r="4"/><circle cx="252" cy="136" r="4"/></g><circle cx="180" cy="76" r="16" fill="rgba(0,122,255,.18)"/><circle cx="180" cy="76" r="6.5" fill="#007aff" stroke="#fff" stroke-width="2.5"/></svg><p style="margin-top:9px">現在地： <b>大阪市内</b> ・ flatmatch の表示範囲（半径10km）と連動中</p></div>'
+    html='<div class="m-card m-mapcard"><svg viewBox="0 0 360 240" style="width:100%;display:block;border-radius:10px"><rect width="360" height="240" fill="#e9f4dc"/><path d="M0 168 C70 150 120 178 190 158 C260 138 310 160 360 146 L360 240 L0 240 Z" fill="#bfe0f2"/><path d="M40 0 L70 240 M130 0 L140 240 M225 0 L215 240 M305 0 L320 240" stroke="#fff" stroke-width="13"/><path d="M0 52 L360 40 M0 104 L360 96" stroke="#fff" stroke-width="10"/><path d="M0 52 L360 40" stroke="#ffd60a" stroke-width="3" stroke-dasharray="10 8"/><g font-size="12.5" font-weight="700" fill="#3a3a3c"><text x="52" y="44">梅田</text><text x="150" y="96">心斎橋</text><text x="238" y="130">難波</text><text x="86" y="196" fill="#2f7fc4">淀川</text></g><g fill="#8e8e93"><circle cx="66" cy="50" r="4"/><circle cx="168" cy="102" r="4"/><circle cx="252" cy="136" r="4"/></g><circle cx="180" cy="76" r="16" fill="rgba(0,122,255,.18)"/><circle cx="180" cy="76" r="6.5" fill="#007aff" stroke="#fff" stroke-width="2.5"/></svg><p style="margin-top:9px">現在地： <b>大阪市内</b> ・ flatmatch の表示範囲（半径10km）と連動中</p></div>'
       +'<button class="m-row"><span style="flex:1"><b>梅田</b><span>ここから約 2.1km</span></span><span class="chev">›</span></button>'
       +'<button class="m-row"><span style="flex:1"><b>難波</b><span>ここから約 3.4km</span></span><span class="chev">›</span></button>';
     body.innerHTML=html;
@@ -3240,7 +3302,7 @@ function renderMini(key){
   }
   else if(key==="x"){
     var posts=[["大阪グルメ速報","@osaka_gourmet","大阪の海鮮カウンターで食べたカンジャンセウが忘れられない…。醤油漬けのエビ、優勝です","128","342","2,418"],["パン屋の店主","@bakery_morning","明日の朝焼きクロワッサン、いつもより多めに焼きます。焼きたての匂いで起きてほしい","46","210","1,873"],["大阪おでかけ情報","@osaka_dekake","御堂筋のイルミネーション、今年も点灯しました。週末は早めの時間がおすすめ","89","402","3,105"],["映画好きのつぶやき","@movie_diary","昨日の映画、席が2つ空いてたのが気になって仕方ない。次は誰かと行きたい","12","38","296"]];
-    html='<div class="xtrend" style="margin-bottom:10px"><small>トレンド</small><b>#大阪グルメ</b><span>2.4万件のポスト</span></div>'
+    html='<div class="m-xtabs"><b class="on">おすすめ</b><b>フォロー中</b></div><div class="xtrend" style="margin-bottom:10px"><small>トレンド</small><b>#大阪グルメ</b><span>2.4万件のポスト</span></div>'
       + posts.map(function(pt,i){ return bzPostHTML([pt[0],pt[1],pt[2],pt[3],pt[4],pt[5]], i); }).join("");
     body.innerHTML=html;
   }
@@ -3249,7 +3311,7 @@ function renderMini(key){
     html='<div class="m-story-row">'+ [["osaka_gourmet",scs2[1].src],["bakery_morning",scs2[19].src],["cafe_hopping",scs2[4].src],["osaka_night",scs2[10].src]].map(function(st){ return '<div class="m-story"><div class="ring"><img src="'+st[1]+'" alt=""></div><p>'+st[0]+'</p></div>'; }).join("") +'</div>'
       +'<div class="igpost" style="background:#fff;border-radius:16px;overflow:hidden;margin-bottom:11px"><div class="ig-head" style="padding:10px 12px"><span class="ig-ring"><span class="xava" style="background:#E8871E">パ</span></span><span><b>bakery_morning</b></span></div>'
       +'<img class="ig-photo" src="'+scs2[19].src+'" alt="朝のパン屋">'
-      +'<div style="padding:4px 12px 12px"><div class="ig-acts">いいね！1,208件</div><div class="ig-cap"><b>bakery_morning</b> 焼きたての朝。クロワッサンの層、今日は特にきれいに焼けました</div><div class="ig-viewall">コメント42件をすべて見る</div></div></div>'
+      +'<div style="padding:4px 12px 12px"><div class="ig-acts-row" style="padding:5px 0 0"><span>♡</span><span>💬</span><span>✈</span><span class="bm">🔖</span></div><div class="ig-acts" style="padding:7px 0 0">いいね！1,208件</div><div class="ig-cap"><b>bakery_morning</b> 焼きたての朝。クロワッサンの層、今日は特にきれいに焼けました</div><div class="ig-viewall">コメント42件をすべて見る</div></div></div>'
       +'<div class="m-ig-grid">'+ scs2.slice(0,9).map(function(sc){ return '<img loading="lazy" src="'+sc.src+'" alt="投稿写真">'; }).join("") +'</div>';
     body.innerHTML=html;
   }
@@ -3268,7 +3330,7 @@ var MEMOS=[
 ];
 function miniMemoList(){
   var body=$("#miniBody");
-  body.innerHTML= MEMOS.map(function(m,i){ return '<button class="m-row" data-memo="'+i+'"><span style="flex:1"><b>'+esc(m.t)+'</b><span>'+m.w+' ・ '+esc(m.d.split("\n")[0])+'</span></span><span class="chev">›</span></button>'; }).join("");
+  body.innerHTML= MEMOS.map(function(m,i){ return '<button class="m-row m-note" data-memo="'+i+'"><span style="flex:1"><b>'+esc(m.t)+'</b><span>'+m.w+' ・ '+esc(m.d.split("\n")[0])+'</span></span><span class="chev">›</span></button>'; }).join("");
   body.querySelectorAll("[data-memo]").forEach(function(b){ b.addEventListener("click", function(){ var m=MEMOS[parseInt(this.getAttribute("data-memo"),10)];
     body.innerHTML='<button class="back" id="memoBack" style="color:#007aff;font-size:14.5px;font-weight:600;padding:4px 0 10px">‹ メモ一覧</button><div class="m-card"><h4>'+esc(m.t)+'</h4><p style="white-space:pre-line">'+esc(m.d)+'</p><p style="color:#8e8e93;font-size:11.5px;margin-top:9px">'+m.w+'に編集</p></div>';
     $("#memoBack").addEventListener("click", miniMemoList);
