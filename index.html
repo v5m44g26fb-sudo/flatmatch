@@ -292,8 +292,8 @@ img{ -webkit-user-drag:none; }
 .ep-card.after .ep-go{ color:#7A5CD6; }
 .ep-card.flame{ border-color:#FF9F1A; background:linear-gradient(120deg,#FFF1DE,var(--surface2)); box-shadow:0 8px 20px rgba(255,159,26,.22); }
 .ep-card.flame .ep-go{ color:#E07B00; }
-.ep-card.buzz{ border-color:#5B6B7C; background:linear-gradient(120deg,#E9EEF3,var(--surface2)); box-shadow:0 8px 20px rgba(91,107,124,.20); }
-.ep-card.buzz .ep-go{ color:#41556B; }
+.ep-card.bzcard{ border-color:#5B6B7C; background:linear-gradient(120deg,#E9EEF3,var(--surface2)); box-shadow:0 8px 20px rgba(91,107,124,.20); }
+.ep-card.bzcard .ep-go{ color:#41556B; }
 /* ---- BUZZ: fake SNS / news during the firestorm ---- */
 .buzz{ position:fixed; inset:0; background:#F4F1F4; z-index:97; display:none; flex-direction:column; color:#241A20; }
 .buzz.open{ display:flex; }
@@ -2394,7 +2394,7 @@ function renderChatBody(){
     if(c.routeChosen && !c.routeEpDone) html+='<button class="ep-card after" data-after="'+c.route+'"><span class="ep-ic">💌</span><span><b>'+(c.route==="love"?"付き合う二人のはじまり":"あそびのままの二人")+'</b><small>'+esc(A[c.route].title)+' — 選んだ関係の、その先へ</small></span><span class="ep-go">読む ›</span></button>';
     if(c.flameReady && !c.flameDone) html+='<button class="ep-card flame" data-after="flame"><span class="ep-ic">🔥</span><span><b>緊急 — 写真が出回っているよ</b><small>'+esc((c.route==="love"? A.flameLove : A.flamePlay).title)+'</small></span><span class="ep-go">読む ›</span></button>';
     if(c.flameDone) html+='<div class="msg sys">'+(c.route==="love"?"交際中":"あそび継続中")+" — 炎上の着地："+(c.ending==="solid"?"乗り越えて、関係は固まった":c.ending==="cool"?"少し距離を置いている":"表向きは秘密のまま")+'</div>';
-    if(c.flameReady || c.flameDone) html+='<button class="ep-card buzz" data-buzz="1"><span class="ep-ic">📱</span><span><b>SNSの様子を見る</b><small>'+(c.flameDone?"炎上の余波 — X・Instagram・ニュース":"炎上の広がり — X・Instagram・ニュース")+'</small></span><span class="ep-go">見る ›</span></button>';
+    if(c.flameReady || c.flameDone) html+='<button class="ep-card bzcard" data-buzz="1"><span class="ep-ic">📱</span><span><b>SNSの様子を見る</b><small>'+(c.flameDone?"炎上の余波 — X・Instagram・ニュース":"炎上の広がり — X・Instagram・ニュース")+'</small></span><span class="ep-go">見る ›</span></button>';
   }
   html+='<div class="typing" id="typing"><i></i><i></i><i></i></div>';
   body.innerHTML=html; body.scrollTop=body.scrollHeight;
