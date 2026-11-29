@@ -39,7 +39,7 @@ img{display:block}
 .locbar .chev{ margin-left:auto; font-size:11px; font-weight:700; color:var(--accent); background:var(--accent-soft); padding:4px 10px; border-radius:999px; border:none;}
 .filter-row{ display:flex; gap:7px; padding:4px 2px 10px; overflow-x:auto; scrollbar-width:none; flex:none;}
 .filter-row::-webkit-scrollbar{display:none}
-.fchip{ flex:none; font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink2);}
+.fchip{ flex:none; font-size:12.5px; font-weight:700; padding:7px 13px; border-radius:999px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink2); min-height:40px; display:inline-flex; align-items:center; }
 .fchip.on{ background:var(--ink); color:var(--bg); border-color:var(--ink);}
 .fchip.hot{ color:var(--accent); border-color:var(--accent); }
 
@@ -236,7 +236,7 @@ img{ -webkit-user-drag:none; }
 .boostbar.show{ display:flex; }
 .seg{ display:flex; gap:6px; margin:8px 0 2px; overflow-x:auto; scrollbar-width:none; }
 .seg::-webkit-scrollbar{display:none}
-.seg button{ flex:none; font-size:12.5px; font-weight:800; padding:7px 13px; border-radius:999px; background:var(--surface); border:1.5px solid var(--line); color:var(--ink2); min-height:36px;}
+.seg button{ flex:none; font-size:12.5px; font-weight:800; padding:7px 13px; border-radius:999px; background:var(--surface); border:1.5px solid var(--line); color:var(--ink2); min-height:40px;}
 .seg button.on{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
 .searchbox{ display:flex; align-items:center; gap:8px; background:var(--surface); border:1.5px solid var(--line); border-radius:999px; padding:9px 14px; margin-top:8px; color:var(--ink3);}
 .searchbox input{ flex:1; border:none; outline:none; background:none; color:var(--ink); font-size:14px; min-width:0; }
@@ -252,8 +252,8 @@ img{ -webkit-user-drag:none; }
 .foot-row .mid{ flex:1; min-width:0; }
 .foot-row b{ font-size:14px; }
 .foot-row p{ margin:1px 0 0; font-size:12px; color:var(--ink2); }
-.sheet-bg{ position:fixed; inset:0; background:rgba(15,5,8,.55); z-index:60; display:none; }
-.sheet-bg.open{ display:block; }
+.sheet-bg{ position:fixed; inset:0; background:rgba(15,5,8,.55); z-index:60; opacity:0; visibility:hidden; transition:opacity .3s ease, visibility 0s linear .3s; }
+.sheet-bg.open{ opacity:1; visibility:visible; transition:opacity .3s ease; }
 .sheet{ position:fixed; left:50%; transform:translate(-50%,106%); bottom:0; width:100%; max-width:440px; max-height:88dvh; background:var(--surface); z-index:61; border-radius:22px 22px 0 0; transition:transform .34s cubic-bezier(.32,.9,.35,1); display:flex; flex-direction:column; overflow:hidden; }
 .sheet.open{ transform:translate(-50%,0); }
 .sheet .grab{ width:42px; height:5px; border-radius:99px; background:var(--line); margin:9px auto 2px; flex:none; }
@@ -288,12 +288,12 @@ img{ -webkit-user-drag:none; }
 .ep-card b{ font-size:13.5px; display:block; }
 .ep-card small{ font-size:11px; color:var(--ink2); font-weight:600; }
 .ep-card .ep-go{ margin-left:auto; flex:none; color:var(--accent); font-weight:900; font-size:12px; }
-.episode{ position:fixed; inset:0; background:#171014; z-index:95; display:none; flex-direction:column; color:#FFF4F0; }
+.episode{ position:fixed; inset:0; background:#171014; z-index:98; display:none; flex-direction:column; color:#FFF4F0; }
 .episode.open{ display:flex; }
 .episode .ep-head{ display:flex; align-items:center; gap:10px; padding:10px 14px; }
 .episode .ep-head b{ flex:1; font-size:15px; }
 .episode .ep-head span{ font-size:12px; opacity:.7; font-weight:700; }
-.episode .ep-img{ width:100%; height:34%; object-fit:cover; object-position:50% 20%; flex:none; }
+.episode .ep-img{ width:100%; height:34%; object-fit:cover; object-position:50% 20%; flex:none; animation:imgIn .35s ease; }
 .episode .ep-body{ flex:1; overflow-y:auto; padding:16px 18px; display:flex; flex-direction:column; gap:12px; }
 .ep-narr{ text-align:center; font-size:12.5px; color:#C4ADB4; line-height:1.8; animation:viewIn .3s ease; }
 .ep-line{ align-self:flex-start; max-width:85%; background:#2C2128; border-radius:16px 16px 16px 4px; padding:10px 13px; font-size:14px; line-height:1.7; animation:viewIn .3s ease; }
@@ -953,7 +953,7 @@ var EPISODES = {
    choices:[
     {label:"「ほんまに美味しい！」と伝える", me:"ほんまに美味しい！", reply:"やろ？ この顔見たくて店選んだねん。…また連れてきたいわ", heart:5},
     {label:"ひろの行きつけを次々に聞く", me:"大阪の店、よく知ってるんやね", reply:"地元やからな。次は俺の行きつけ、全部案内するわ", heart:4}]},
-  90:{ title:"エピソード：ライブのあと", img:2, scenes:[
+  90:{ title:"エピソード：ライブのあと", img:2, imgSrc:"assets/scenes/scene-hiroto90.webp", scenes:[
     ["n","ライブ終わりの夜。ひろから、いつもより短いメッセージが届いた。"],
     ["t","…今日、ステージで一瞬だけ頭真っ白なったねん"],
     ["t","誰にも言ってへん。こういうの、なおにだけやわ"],
@@ -972,7 +972,7 @@ var EPISODES = {
    choices:[
     {label:"「可愛いハート」と伝える", me:"可愛いハートやね", reply:"…よかった。次は、もっと綺麗なのを淹れられるようになります", heart:5},
     {label:"次のカフェ巡りの約束を取り付ける", me:"またカフェ巡りしよう", reply:"ぜひ。なおさんと行く店、もう何軒か目星をつけています", heart:4}]},
-  90:{ title:"エピソード：収録の帰り道", img:2, scenes:[
+  90:{ title:"エピソード：収録の帰り道", img:2, imgSrc:"assets/scenes/scene-sion90.webp", scenes:[
     ["n","夜遅く、ㅇㅅㅇからの電話。収録が長引いた帰り道だという。"],
     ["t","すみません、急に。少しだけ、声が聞きたくて"],
     ["t","周りをまとめる役だと、弱いところは見せられなくて。…なおさんの前では、つい"],
@@ -982,7 +982,7 @@ var EPISODES = {
     {label:"「いつでも聞くよ」と伝える", me:"いつでも聞くよ", reply:"…その一言に、何度も助けられると思います", heart:5},
     {label:"温かい飲み物を勧める", me:"帰ったら温かいもの飲んでね", reply:"はい。なおさんの分まで、ゆっくり休みます", heart:4}]}},
  yushi:{
-  60:{ title:"エピソード：猫のいるカフェ", img:0, scenes:[
+  60:{ title:"エピソード：猫のいるカフェ", img:0, imgSrc:"assets/scenes/scene-yushi60.webp", scenes:[
     ["n","約束の日。ゆうが選んだのは、看板猫のいる小さなカフェだった。"],
     ["t","…ここなら、静かだと思って。あ、猫…来ましたね"],
     ["n","ゆうの膝に猫が乗る。本人も猫も、少しだけ緊張している。"],
@@ -991,7 +991,7 @@ var EPISODES = {
    choices:[
     {label:"「好かれてるよ」と伝える", me:"好かれてるよ", reply:"…よかった。じゃあ、また誘っても…いいですか", heart:5},
     {label:"猫と並んでいるところを眺める", me:"猫と一緒に写真撮って", reply:"…分かりました。僕も…一緒に、いいですか", heart:4}]},
-  90:{ title:"エピソード：ステージの前", img:2, scenes:[
+  90:{ title:"エピソード：ステージの前", img:2, imgSrc:"assets/scenes/scene-yushi90.webp", scenes:[
     ["n","ステージ当日の朝。ゆうから珍しく長めのメッセージ。"],
     ["t","…今日、本番です。正直、緊張で眠れませんでした"],
     ["t","なおさんが見てくれると思うと…怖いけど、頑張れます"],
@@ -1001,7 +1001,7 @@ var EPISODES = {
     {label:"「楽しみにしてる」と伝える", me:"楽しみにしてる", reply:"…はい。絶対、見つけます。客席のなおさんを", heart:5},
     {label:"深呼吸を勧める", me:"深呼吸して、いつも通りで大丈夫", reply:"…ふふ。なおさんの言う通りですね。…行ってきます", heart:5}]}},
  jaehee:{
-  60:{ title:"エピソード：エビフライとカラオケ", img:2, scenes:[
+  60:{ title:"エピソード：エビフライとカラオケ", img:2, imgSrc:"assets/scenes/scene-jaehee60.webp", scenes:[
     ["n","約束の日。ㅈㅎおすすめの定食屋で、山盛りのエビフライが運ばれてきた。"],
     ["t","すごいでしょ！ここのエビフライ、僕の元気の源なんです！"],
     ["n","帰り道、カラオケの看板の前でㅈㅎが足を止めた。"],
@@ -1010,7 +1010,7 @@ var EPISODES = {
    choices:[
     {label:"カラオケに行く", me:"行こ！聞きたい", reply:"やった！今日の曲、なおさんのために選んだんです！", heart:5},
     {label:"エビフライをおかわりする", me:"エビフライ、おかわりしよ", reply:"分かります！ここのは止まらないんですよね！", heart:4}]},
-  90:{ title:"エピソード：本気の歌", img:0, scenes:[
+  90:{ title:"エピソード：本気の歌", img:0, imgSrc:"assets/scenes/scene-jaehee90.webp", scenes:[
     ["n","夜、ㅈㅎから短い音声メッセージが届いた。まだ誰にも聞かせていない歌だという。"],
     ["t","なおさんにだけ、先に聞いてほしくて"],
     ["t","元気な僕ばっかり見せたいけど…歌の話になると、真剣なんです"],
@@ -1020,7 +1020,7 @@ var EPISODES = {
     {label:"感想をまっすぐ伝える", me:"すごくよかった。本気で", reply:"…！ありがとうございます。その言葉、ずっと大事にします", heart:5},
     {label:"「また聞かせて」と頼む", me:"また聞かせて", reply:"もちろんです！なおさん専用の、増やしていきますね", heart:5}]}},
  riku:{
-  60:{ title:"エピソード：古着屋巡り", img:1, scenes:[
+  60:{ title:"エピソード：古着屋巡り", img:1, imgSrc:"assets/scenes/scene-riku60.webp", scenes:[
     ["n","約束の日。ㄹㅋの案内で、古着屋を3軒はしごした。"],
     ["t","これ、なおに似合うと思うねんけど。…どう？"],
     ["n","鏡の前で合わせるたび、ㄹㅋが真剣な顔で頷いたり首を傾げたりする。"],
@@ -1029,7 +1029,7 @@ var EPISODES = {
    choices:[
     {label:"「ありがとう」と着て帰る", me:"ありがとう、着て帰る", reply:"お、似合ってる。…今日のなお、連れて歩くの自慢やわ", heart:5},
     {label:"ㄹㅋの分も一緒に選ぶ", me:"ㄹㅋの分も選ばせて", reply:"俺の？ …ええよ。なおの選ぶやつなら着るわ", heart:5}]},
-  90:{ title:"エピソード：できたての音源", img:2, scenes:[
+  90:{ title:"エピソード：できたての音源", img:2, imgSrc:"assets/scenes/scene-riku90.webp", scenes:[
     ["n","レコーディング帰り。ㄹㅋから音源ファイルと短いメッセージが届いた。"],
     ["t","できたて。まだメンバーにも聞かせてへん"],
     ["t","最初に聞くのは、なおがいいと思って"],
@@ -1048,7 +1048,7 @@ var EPISODES = {
    choices:[
     {label:"カフェで感想の続きを話す", me:"カフェで続き話そ", reply:"本当ですか！？行きます行きます！", heart:5},
     {label:"次に観る映画を決める", me:"次に観る映画、決めよ", reply:"もう決めていいんですか…！候補、3つ考えてきます", heart:5}]},
-  90:{ title:"エピソード：年下の本音", img:0, scenes:[
+  90:{ title:"エピソード：年下の本音", img:0, imgSrc:"assets/scenes/scene-ryo90.webp", scenes:[
     ["n","夜、りょから珍しく真剣な文面のメッセージが届いた。"],
     ["t","なおさん。僕、年下だからって、頼りなく見えてますか？"],
     ["t","ステージに立つ時は、客席になおさんがいるって思うだけで背筋が伸びるんです"],
@@ -1067,61 +1067,61 @@ var EPISODES = {
    choices:[
     {label:"「もっと聞きたい」と伝える", me:"もっと聞きたい", reply:"…いいんですか。じゃあ、次のお店では焼き方の話をしますね", heart:5},
     {label:"カフェオレで休憩を提案する", me:"カフェオレ飲んで休憩しよ", reply:"はい。…甘い匂いと、なおさんの言葉。いい朝です", heart:4}]},
-  90:{ title:"エピソード：言葉のノート", img:2, scenes:[
+  90:{ title:"エピソード：言葉のノート", img:2, imgSrc:"assets/scenes/scene-sakuya90.webp", scenes:[
     ["n","夜、さくから写真が1枚届いた。ノートのページに、丁寧な字が並んでいる。"],
     ["t","なおさんの言葉を、書き留めているノートです"],
     ["t","言葉って、消えてしまうから。…大事なものは、残しておきたくて"],
     ["n","ページの隅に、小さく今日の日付と「いい日だった」と書かれていた。"],
     ["t","いつか、なおさんにも読んでほしいです。…まだ恥ずかしいけど"]],
    choices:[
-    {label:"「楽しみにしてる」と伝える", me:"読める日、楽しみにしてる", reply:"…はい。その日まで、もっと大事な言葉を集めます", heart:5},
+    {label:"「いつか読ませて」と伝える", me:"読める日、楽しみにしてる", reply:"…はい。その日まで、もっと大事な言葉を集めます", heart:5},
     {label:"今日の言葉も書いてと頼む", me:"今日の言葉も書いておいて", reply:"もちろんです。…今日は、特別なページになりそうです", heart:5}]}}
 };
 /* ============ 30% MINI EPISODES — a small scene once you get closer === */
 var EP30 = {
- hiroto:{ title:"エピソード：レッスンの合間", img:0, scenes:[
+ hiroto:{ title:"エピソード：レッスンの合間", img:0, imgSrc:"assets/scenes/scene-hiroto30.webp", scenes:[
     ["n","レッスンの休憩中、ひろから写真が届いた。鏡の前で、タオルを首にかけている。"],
     ["t","見て、この汗。今日の振り、やっと揃ったねん"],
     ["t","休憩5分やねんけど、なおに報告したくなって"]],
    choices:[
     {label:"「お疲れさま、頑張ったね」と送る", me:"お疲れさま、頑張ったね", reply:"…そういうの、弱いねん。ありがとう、なお", heart:4},
     {label:"コーラ解禁を言い当てる", me:"今日はコーラ解禁でしょ", reply:"分かってるな、なおは。…解禁するわ、今日だけ", heart:5}]},
- sion:{ title:"エピソード：朝の一杯", img:1, scenes:[
+ sion:{ title:"エピソード：朝の一杯", img:1, imgSrc:"assets/scenes/scene-sion30.webp", scenes:[
     ["n","朝、ㅇㅅㅇから写真が届いた。少し歪んだハートのラテアート。"],
     ["t","練習中の一杯です。まだ歪みますが…"],
     ["t","最初に見せるのは、なおさんがいいと思って"]],
    choices:[
     {label:"「歪んでても可愛い」と伝える", me:"歪んでても可愛いよ", reply:"…よかった。次は、もっと綺麗なのを淹れられるように", heart:5},
     {label:"上達したら淹れてと頼む", me:"上達したら淹れてね", reply:"はい、約束します。その日まで練習します", heart:4}]},
- yushi:{ title:"エピソード：帰り道の猫", img:0, scenes:[
+ yushi:{ title:"エピソード：帰り道の猫", img:0, imgSrc:"assets/scenes/scene-yushi30.webp", scenes:[
     ["n","夕方、ゆうから短いメッセージと、塀の上の猫の写真が届いた。"],
     ["t","…帰り道で会いました。目が合って、しばらく見つめ合いました"],
     ["t","…こういうの、送りたくなったのは、なおさんが初めてです"]],
    choices:[
     {label:"「写真ありがとう」と伝える", me:"写真ありがとう", reply:"…どういたしまして。また会えたら、送ります", heart:4},
     {label:"見つめ合う姿を想像したと送る", me:"猫と見つめ合うの、想像できる", reply:"…ふふ。想像されてるの、少し恥ずかしいです", heart:5}]},
- jaehee:{ title:"エピソード：ボイトレ帰り", img:0, scenes:[
+ jaehee:{ title:"エピソード：ボイトレ帰り", img:0, imgSrc:"assets/scenes/scene-jaehee30.webp", scenes:[
     ["n","夜、ㅈㅎから短い音声が届いた。今日練習したフレーズだという。"],
     ["t","どうでした！？今日のボイトレの成果です！"],
     ["t","一番に聞いてほしくて、帰り道で録りました"]],
    choices:[
-    {label:"感想をまっすぐ伝える", me:"すごくよかったよ", reply:"ありがとうございます！その言葉で明日も頑張れます！", heart:5},
+    {label:"ボイトレの成果をしっかり褒める", me:"すごくよかったよ", reply:"ありがとうございます！その言葉で明日も頑張れます！", heart:5},
     {label:"帰り道を心配する", me:"帰り道、気をつけてね", reply:"はい！…心配してくれるの、嬉しいです", heart:4}]},
- riku:{ title:"エピソード：掘り出し物", img:1, scenes:[
+ riku:{ title:"エピソード：掘り出し物", img:1, imgSrc:"assets/scenes/scene-riku30.webp", scenes:[
     ["n","休日、ㄹㅋから古着のジャケットの写真が届いた。"],
     ["t","見てこれ。掘り出し物やねん"],
     ["t","なおに似合いそうって思って、つい撮ったわ"]],
    choices:[
     {label:"「私に似合うと思う？」と聞く", me:"私に似合うと思う？", reply:"思うで。…今度、試着しに行こ", heart:5},
     {label:"センスを褒める", me:"センスいいね", reply:"やろ？ なおに褒められると調子乗るわ", heart:4}]},
- ryo:{ title:"エピソード：描きかけ", img:0, scenes:[
+ ryo:{ title:"エピソード：描きかけ", img:0, imgSrc:"assets/scenes/scene-ryo30.webp", scenes:[
     ["n","夜、りょからスケッチの写真が届いた。描きかけの横顔。"],
     ["t","集中しすぎて、気づいたらこんな時間でした"],
     ["t","…誰の横顔かは、内緒です"]],
    choices:[
     {label:"誰の横顔か、突っ込む", me:"誰の横顔か気になる", reply:"…バレましたか。内緒って言ったのに", heart:5},
     {label:"無理しないでと伝える", me:"無理しないでね", reply:"はい。なおさんの言葉で、今日はここまでにします", heart:4}]},
- sakuya:{ title:"エピソード：焼きたての朝", img:1, scenes:[
+ sakuya:{ title:"エピソード：焼きたての朝", img:1, imgSrc:"assets/scenes/scene-sakuya30.webp", scenes:[
     ["n","朝早く、さくから写真が届いた。まだ誰もいないパン屋に、パンが並んでいく。"],
     ["t","この時間の匂いが、一番好きです"],
     ["t","なおさんにも届けばいいのに、と思って撮りました"]],
@@ -1138,17 +1138,23 @@ var CALLBACKS = {
  hiroto:[ {atTopic:3, pickTopic:2, pickIdx:2, line:"そういやマロンの写真、選んどいたで。あとで送るわ", gain:3},
           {atTopic:5, pickTopic:4, pickIdx:0, line:"大阪案内の約束、覚えてるで。コース、半分できたわ", gain:3},
           {atTopic:4, pickTopic:1, pickIdx:1, line:"食う量の話したやん。なおの限界、今度見せてな", gain:3} ],
- sion:[ {atTopic:5, pickTopic:2, pickIdx:2, line:"ラテアート、今日はハートが少し綺麗にできました。…約束、守れそうです", gain:3},
+ sion:[ {atTopic:5, pickTopic:4, pickIdx:1, line:"この前、弱音の話をしましたね。…あれから少し、肩の力が抜けました。なおさんのおかげです", gain:3},
+          {atTopic:5, pickTopic:2, pickIdx:2, line:"ラテアート、今日はハートが少し綺麗にできました。…約束、守れそうです", gain:3},
           {atTopic:5, pickTopic:3, pickIdx:2, line:"ドライブの助手席、まだ空けてありますよ。…約束みたいなものです", gain:3} ],
- yushi:[ {atTopic:5, pickTopic:1, pickIdx:0, line:"…この前話した猫カフェ、今度は入ってみようと思います。…一緒なら、勇気出ます", gain:3},
+ yushi:[ {atTopic:5, pickTopic:3, pickIdx:0, line:"…この前送った曲、聴いてくれましたか。…なおさんの感想、ずっと気になってて", gain:3},
+          {atTopic:5, pickTopic:1, pickIdx:0, line:"…この前話した猫カフェ、今度は入ってみようと思います。…一緒なら、勇気出ます", gain:3},
           {atTopic:4, pickTopic:2, pickIdx:1, line:"…図書館のおすすめの席、今度本当に教えます。…なおさん専用です", gain:3} ],
- jaehee:[ {atTopic:4, pickTopic:2, pickIdx:1, line:"店リスト、更新しておきました！なおさん専用バージョンです", gain:3},
+ jaehee:[ {atTopic:5, pickTopic:3, pickIdx:2, line:"悔しい日の話、しましたね。…聞いてもらえたから、今日は前を向けています", gain:3},
+          {atTopic:4, pickTopic:2, pickIdx:1, line:"店リスト、更新しておきました！なおさん専用バージョンです", gain:3},
           {atTopic:5, pickTopic:1, pickIdx:0, line:"十八番、内緒って言いましたけど…なおさんには、次の機会に聞かせますね", gain:3} ],
- riku:[ {atTopic:5, pickTopic:3, pickIdx:1, line:"早めに会うって言ってくれたの、覚えてるで。…日程、本気で決めよか", gain:3},
+ riku:[ {atTopic:4, pickTopic:2, pickIdx:0, line:"会話をネタにするって言ったやん。…なおとの話、一節できたわ。今度聞かせる", gain:3},
+          {atTopic:5, pickTopic:3, pickIdx:1, line:"早めに会うって言ってくれたの、覚えてるで。…日程、本気で決めよか", gain:3},
           {atTopic:4, pickTopic:1, pickIdx:2, line:"掘り出し物の見つけ方、話したやん。今度、なおの勘を試させて", gain:3} ],
- ryo:[ {atTopic:5, pickTopic:1, pickIdx:2, line:"映画の感想戦、相手は僕って決まってますからね。候補、考えてきました", gain:3},
+ ryo:[ {atTopic:5, pickTopic:4, pickIdx:1, line:"釜山の話、しましたね。…カンジャンセウ、調べちゃいました。いつか一緒に食べたいです", gain:3},
+          {atTopic:5, pickTopic:1, pickIdx:2, line:"映画の感想戦、相手は僕って決まってますからね。候補、考えてきました", gain:3},
           {atTopic:4, pickTopic:2, pickIdx:2, line:"絵、見せてって言ってくれたの覚えてます。…新しいの描いたら、まず見せます", gain:3} ],
- sakuya:[ {atTopic:5, pickTopic:1, pickIdx:2, line:"パン屋巡りのコース、考えておきました。…約束、覚えています", gain:3},
+ sakuya:[ {atTopic:4, pickTopic:2, pickIdx:2, line:"印象に残った言葉の話、しましたね。…なおさんの言葉、あれからも増えています", gain:3},
+          {atTopic:5, pickTopic:1, pickIdx:2, line:"パン屋巡りのコース、考えておきました。…約束、覚えています", gain:3},
           {atTopic:3, pickTopic:1, pickIdx:0, line:"クロワッサンの話、しましたね。…今朝も、焼きたてを食べました", gain:3} ]
 };
 /* EP_ECHO: a short follow-up message that arrives after an episode ends,
