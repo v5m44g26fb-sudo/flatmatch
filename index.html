@@ -307,7 +307,8 @@ img{ -webkit-user-drag:none; }
 .buzz .bz-tabs button.on{ background:#241A20; color:#fff; border-color:#241A20; }
 .buzz .bz-body{ flex:1; overflow-y:auto; padding:10px 14px calc(16px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:10px; }
 .xpost{ background:#fff; border:1px solid #E7DFE5; border-radius:14px; padding:11px 12px; display:flex; gap:10px; }
-.xpost .xava{ width:38px; height:38px; border-radius:50%; flex:none; display:grid; place-items:center; font-weight:900; color:#fff; font-size:15px; }
+.xpost .xava{ width:38px; height:38px; border-radius:50%; flex:none; display:grid; place-items:center; font-weight:900; color:#fff; font-size:15px; overflow:hidden; }
+.xpost .xava img{ width:100%; height:100%; border-radius:50%; object-fit:cover; object-position:50% 22%; display:block; }
 .xpost .xmain{ flex:1; min-width:0; }
 .xpost .xname{ font-size:13px; } .xpost .xname span{ color:#8A7680; font-weight:600; font-size:12px; }
 .xpost .xtext{ font-size:13.5px; line-height:1.65; margin-top:2px; white-space:pre-wrap; }
@@ -370,7 +371,14 @@ img{ -webkit-user-drag:none; }
 .igx-tabbar{ position:sticky; bottom:0; display:flex; background:rgba(255,255,255,.97); backdrop-filter:blur(14px); border-top:1px solid #dbdbdb; padding:6px 4px calc(8px + env(safe-area-inset-bottom)); z-index:4; }
 .igx-tabbar button{ flex:1; height:44px; display:grid; place-items:center; color:#111; transition:transform .15s ease-out; }
 .igx-tabbar button:active{ transform:scale(.92); }
-.igx-tabbar .igx-tava{ width:26px; height:26px; border-radius:50%; display:grid; place-items:center; color:#fff; font-size:11px; font-weight:800; }
+.igx-tabbar .igx-tava{ width:26px; height:26px; border-radius:50%; display:grid; place-items:center; color:#fff; font-size:11px; font-weight:800; overflow:hidden; }
+.igx-tava img{ width:100%; height:100%; border-radius:50%; object-fit:cover; object-position:50% 22%; display:block; }
+.xp-ava img{ width:100%; height:100%; border-radius:50%; object-fit:cover; object-position:50% 22%; display:block; }
+.x-selfrow{ display:flex; align-items:center; gap:12px; padding:0 2px 10px; }
+.x-selfrow button{ flex:none; border-radius:50%; overflow:hidden; }
+.x-selfrow img{ width:32px; height:32px; border-radius:50%; object-fit:cover; object-position:50% 22%; display:block; }
+.x-selfrow b{ flex:1; text-align:center; font-size:16px; }
+.ln-me .ava-img{ width:50px; height:50px; border-radius:50%; object-fit:cover; object-position:50% 22%; flex:none; display:block; }
 .igx-searchbar{ margin:10px 14px 12px; background:#efefef; border-radius:10px; padding:8px 12px; font-size:13.5px; color:#737373; display:flex; gap:7px; align-items:center; }
 .igx-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
 .igx-grid button{ padding:0; aspect-ratio:1; overflow:hidden; position:relative; }
@@ -2986,7 +2994,8 @@ function bzPostHTML(post, i){
   var colors=["#5B8DEF","#E56B9F","#43A673","#B26BFF","#E8871E","#5B6B7C"];
   var col=colors[(post[0].charCodeAt(0)+post[1].length)%colors.length];
   var badge=/速報|まとめ|目撃|情報/.test(post[0])? VERIFIED_SVG : "";
-  return '<div class="xpost"><div class="xava" style="background:'+col+'">'+esc(post[0].slice(0,1))+'</div><div class="xmain"><div class="xname"><b>'+esc(post[0])+'</b>'+badge+' <span>'+esc(post[1])+' '+BZ_TIMES[Math.min(i||0, BZ_TIMES.length-1)]+'</span></div><div class="xtext">'+esc(post[2])+'</div><div class="xmeta"><span>💬 '+esc(post[3]||"0")+'</span><span>🔁 '+esc(post[4]||"0")+'</span><span>♥ '+esc(post[5]||"0")+'</span></div></div></div>';
+  var ava = (post[1]==="@nao_days")? '<div class="xava"><img src="'+NAO_ICON+'" alt=""></div>' : '<div class="xava" style="background:'+col+'">'+esc(post[0].slice(0,1))+'</div>';
+  return '<div class="xpost">'+ava+'<div class="xmain"><div class="xname"><b>'+esc(post[0])+'</b>'+badge+' <span>'+esc(post[1])+' '+BZ_TIMES[Math.min(i||0, BZ_TIMES.length-1)]+'</span></div><div class="xtext">'+esc(post[2])+'</div><div class="xmeta"><span>💬 '+esc(post[3]||"0")+'</span><span>🔁 '+esc(post[4]||"0")+'</span><span>♥ '+esc(post[5]||"0")+'</span></div></div></div>';
 }
 function renderBuzz(){
   var id=state.buzzId||state.currentChat; if(!id) return;
@@ -4162,9 +4171,10 @@ function renderMini(key){
     var feed=X_FEED.slice();
     if(!flameTargetId() && matchedIds().some(function(id){ var c=state.chats[id]; return c && c.route; }))
       feed.unshift(["ネットまとめ","@net_matome","最近、若い男性の目撃情報が増えているらしい。詳細はまだ出ていない","3","9","41"]);
-    html='<div class="m-xtabs"><b class="on">おすすめ</b><b>フォロー中</b></div><div class="xtrend" style="margin-bottom:10px"><small>トレンド</small><b>#大阪グルメ</b><span>2.4万件のポスト</span></div>'
+    html='<div class="x-selfrow"><button data-xself="1" aria-label="自分のプロフィール"><img src="'+NAO_ICON+'" alt=""></button><b>ホーム</b><span style="width:32px;flex:none"></span></div><div class="m-xtabs"><b class="on">おすすめ</b><b>フォロー中</b></div><div class="xtrend" style="margin-bottom:10px"><small>トレンド</small><b>#大阪グルメ</b><span>2.4万件のポスト</span></div>'
       + feed.map(function(pt,i){ return '<div data-xprof="'+pt[1]+'" style="cursor:pointer">'+bzPostHTML([pt[0],pt[1],pt[2],pt[3],pt[4],pt[5]], i)+'</div>'; }).join("");
     body.innerHTML=html;
+    var xs=body.querySelector("[data-xself]"); if(xs) xs.addEventListener("click", function(){ renderXProfile("@nao_days"); });
     body.querySelectorAll("[data-xprof]").forEach(function(w){ w.addEventListener("click", function(){ renderXProfile(this.getAttribute("data-xprof")); }); });
   }
   else if(key==="ig"){ miniIg(); }
@@ -4270,6 +4280,15 @@ var IGX_SVG = {
  grid:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/></svg>',
  burst:'<svg width="88" height="88" viewBox="0 0 24 24" fill="#fff" style="filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'
 };
+/* v25: the player's own SNS icon — a generated portrait of Nao,
+   used only as her avatar in the in-world SNS apps (user-approved
+   2026-12-01, SNS-icon use only). Swap by replacing the file. */
+var NAO_ICON = "assets/nao-icon.webp";
+function igxAvaHTML(user){
+  if(user==="nao_days") return '<span class="igx-ava"><img src="'+NAO_ICON+'" alt="nao_days" style="object-position:50% 22%"></span>';
+  var a = igxAcc(user);
+  return '<span class="igx-ava" style="background:'+a.color+'">'+esc(a.letter)+'</span>';
+}
 var IGX_ACC = {
  nao_days:{ name:"nao_days", color:"#F2994A", letter:"な" },
  bakery_morning:{ name:"bakery_morning", color:"#E8871E", letter:"パ" },
@@ -4321,7 +4340,7 @@ function igxPostHTML(post, delay){
   var cmts = igxCommentsOf(post);
   var shown = cmts.slice(0,2);
   var h = '<article class="igx-post" data-igpost="'+post.id+'" style="animation-delay:'+((delay||0)*0.1)+'s">'
-    + '<div class="igx-phead"><span class="igx-ring-s"><span class="igx-ava" style="background:'+acc.color+'">'+esc(acc.letter)+'</span></span>'
+    + '<div class="igx-phead"><span class="igx-ring-s">'+igxAvaHTML(post.user)+'</span>'
     + '<div class="igx-pname"><b>'+esc(post.user)+'</b>'+(post.loc? '<span>'+esc(post.loc)+'</span>' : '')+'</div>'
     + '<span class="igx-more">'+IGX_SVG.more+'</span></div>'
     + '<div class="igx-ph" data-igact="dbl"><img src="'+post.img+'" alt="'+esc(post.user)+'の投稿写真" loading="lazy"><div class="igx-burst">'+IGX_SVG.burst+'</div></div>'
@@ -4333,7 +4352,7 @@ function igxPostHTML(post, delay){
     + '<div class="igx-cap"><b>'+esc(post.user)+'</b>'+esc(post.cap)+'</div>';
   if(cmts.length>2) h += '<button class="igx-viewall" data-igact="cmt">コメント'+cmts.length+'件をすべて見る</button>';
   else if(shown.length) h += shown.map(function(cm){ return '<div class="igx-cap"><b>'+esc(cm[0])+'</b>'+esc(cm[1])+'</div>'; }).join("");
-  h += '<button class="igx-addrow" data-igact="cmt"><span class="igx-ava" style="background:'+IGX_ACC.nao_days.color+'">な</span><span>コメントを追加…</span></button>'
+  h += '<button class="igx-addrow" data-igact="cmt"><span class="igx-ava"><img src="'+NAO_ICON+'" alt="" style="object-position:50% 22%"></span><span>コメントを追加…</span></button>'
     + '<div class="igx-ptime">'+esc(post.time)+'</div></article>';
   return h;
 }
@@ -4388,13 +4407,13 @@ function renderIgxComments(){
   var post = igxcPost; if(!post) return;
   var cmts = igxCommentsOf(post);
   var times = ["2時間前","1時間前","46分前","23分前","12分前","5分前","たった今"];
-  var html = '<div class="igxc"><span class="igx-ava" style="background:'+igxAcc(post.user).color+'">'+esc(igxAcc(post.user).letter)+'</span><div class="tx"><b>'+esc(post.user)+'</b>'+esc(post.cap)+'<div class="meta"><span>'+esc(post.time)+'</span></div></div></div>'
+  var html = '<div class="igxc">'+igxAvaHTML(post.user)+'<div class="tx"><b>'+esc(post.user)+'</b>'+esc(post.cap)+'<div class="meta"><span>'+esc(post.time)+'</span></div></div></div>'
     + '<div style="border-bottom:1px solid #efefef; margin:4px 0 2px;"></div>'
     + cmts.map(function(cm, i){
         var acc = igxAcc(cm[0]);
         var lk = cm[2] || 0; var key = post.id+":"+i; var on = !!(state.ig && state.ig.clikes[key]);
         if(on) lk += 1;
-        return '<div class="igxc"><span class="igx-ava" style="background:'+acc.color+'">'+esc(acc.letter)+'</span>'
+        return '<div class="igxc">'+igxAvaHTML(cm[0])
           + '<div class="tx"><b>'+esc(cm[0])+'</b>'+esc(cm[1])+'<div class="meta"><span>'+times[Math.min(i, times.length-1)]+'</span><span>いいね！'+lk+'件</span><span>返信する</span></div></div>'
           + '<div class="lk'+(on? " on":"")+'"><button data-igclk="'+i+'" aria-label="コメントにいいね"><svg width="13" height="13" viewBox="0 0 24 24" fill="'+(on? "currentColor":"none")+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>'+(lk||"")+'</div></div>';
       }).join("");
@@ -4469,7 +4488,7 @@ function showStoryFrame(){
   var st=STORIES[sv.key]; if(!st){ closeStory(); return; }
   var f=st.frames[sv.idx]; if(!f){ closeStory(); return; }
   $("#svSegs").innerHTML= st.frames.map(function(_,i){ return '<span class="'+(i<sv.idx?"done":i===sv.idx?"now":"")+'"><i></i></span>'; }).join("");
-  $("#svAva").src=f.src; $("#svName").textContent=st.name; $("#svTime").textContent=f.time;
+  $("#svAva").src= (sv.key==="nao_days")? NAO_ICON : f.src; $("#svName").textContent=st.name; $("#svTime").textContent=f.time;
   var _svi=$("#svImg"); _svi.src=f.src; $("#svCap").textContent=f.cap; _svi.classList.remove("sv-in"); void _svi.offsetWidth; _svi.classList.add("sv-in");
   if(sv.idx>=st.frames.length-1) markStorySeen(sv.key);
   clearTimeout(sv.timer); sv.timer=setTimeout(storyNext, 5000);
@@ -4503,6 +4522,7 @@ function openBuzzStory(id){
 }
 var X_FEED=[["大阪グルメ速報","@osaka_gourmet","大阪の海鮮カウンターで食べたカンジャンセウが忘れられない…。醤油漬けのエビ、優勝です","128","342","2,418"],["パン屋の店主","@bakery_morning","明日の朝焼きクロワッサン、いつもより多めに焼きます。焼きたての匂いで起きてほしい","46","210","1,873"],["大阪おでかけ情報","@osaka_dekake","御堂筋のイルミネーション、今年も点灯しました。週末は早めの時間がおすすめ","89","402","3,105"],["映画好きのつぶやき","@movie_diary","昨日の映画、席が2つ空いてたのが気になって仕方ない。次は誰かと行きたい","12","38","296"]];
 var XPROFILES={
+ nao_days:{ name:"なお", bio:"大阪住み。仕事はSE。エビとからあげとサウナ、韓国旅行（釜山）と推し活の記録。写真はインスタに多め", loc:"大阪", since:"2023年5月", following:186, followers:"342", color:"#F2994A", banner:"linear-gradient(120deg,#ffd9a0,#f2994a)", verified:false, pinned:"週末の記録はインスタに。こちらは日常のつぶやき置き場です", extra:[["なお","@nao_days","釜山の下調べ、だいたい終わった。あとは食べるだけ", "3","11","58"]] },
  osaka_gourmet:{ name:"大阪グルメ速報", bio:"大阪のうまいものを毎日追いかけるアカウント。海鮮とパンが主戦場です", loc:"大阪", since:"2021年4月", following:312, followers:"4.8万", color:"#E8871E", banner:"linear-gradient(120deg,#f2994a,#eb5757)", verified:true, pinned:"今月の一皿： 海鮮カウンターのカンジャンセウ。醤油漬けのエビは優勝でした", extra:[["大阪グルメ速報","@osaka_gourmet","週末のパン特集、まとめました。焼きたて情報はインスタのストーリーでも流しています","64","188","1,204"]] },
  bakery_morning:{ name:"パン屋の店主", bio:"小さなパン屋の店主。朝4時起き。焼きたての匂いで人を起こすのが仕事だと思っています", loc:"大阪・天満", since:"2022年9月", following:158, followers:"3,214", color:"#B26BFF", banner:"linear-gradient(120deg,#f7c948,#f2994a)", verified:false, pinned:"明日の朝焼きはクロワッサン多め。数に限りがあるのでお早めにどうぞ", extra:[["パン屋の店主","@bakery_morning","今日の層、特にきれいに焼けました。写真はインスタに上げています","23","97","842"]] },
  osaka_dekake:{ name:"大阪おでかけ情報", bio:"大阪のイベント・イルミネーション・週末のおでかけ情報をまとめます", loc:"大阪", since:"2020年11月", following:421, followers:"6.2万", color:"#43A673", banner:"linear-gradient(120deg,#219653,#56ccf2)", verified:true, pinned:"御堂筋イルミネーション完全ガイド。混雑回避ルートつきです", extra:[["大阪おでかけ情報","@osaka_dekake","今週末は広く晴れ予報。おでかけ計画は今のうちに","31","156","968"]] },
@@ -4516,7 +4536,7 @@ function renderXProfile(handle){
   var mine=X_FEED.filter(function(pt){ return pt[1]===handle; });
   var html='<div class="xprof">'
     +'<div class="xp-banner" style="background:'+pr.banner+'"></div>'
-    +'<div class="xp-head"><span class="xp-ava" style="background:'+pr.color+'">'+esc(pr.name.slice(0,1))+'</span><button class="xp-follow">フォロー中</button></div>'
+    +'<div class="xp-head">'+(String(handle).replace("@","")==="nao_days"? '<span class="xp-ava" style="overflow:hidden"><img src="'+NAO_ICON+'" alt="なおのアイコン"></span><button class="xp-follow">プロフィールを編集</button>' : '<span class="xp-ava" style="background:'+pr.color+'">'+esc(pr.name.slice(0,1))+'</span><button class="xp-follow">フォロー中</button>')+'</div>'
     +'<div class="xp-name">'+esc(pr.name)+(pr.verified? VERIFIED_SVG : "")+'</div>'
     +'<div class="xp-handle">'+esc(handle)+'</div>'
     +'<div class="xp-bio">'+esc(pr.bio)+'</div>'
@@ -4550,7 +4570,7 @@ function igxTabbarHTML(){
     + '<button data-igtab="home" style="position:relative" aria-label="ホーム">'+(t==="home"? IGX_SVG.homeFill : IGX_SVG.home)+'</button>'
     + '<button data-igtab="search" style="position:relative" aria-label="検索">'+IGX_SVG.search+dot(t==="search")+'</button>'
     + '<button data-igtab="reels" style="position:relative" aria-label="リール">'+IGX_SVG.reel+dot(t==="reels")+'</button>'
-    + '<button data-igtab="profile" style="position:relative" aria-label="プロフィール"><span class="igx-tava" style="background:'+IGX_ACC.nao_days.color+(t==="profile"? ';box-shadow:0 0 0 2px #fff,0 0 0 3.5px #111' : '')+'">な</span></button>'
+    + '<button data-igtab="profile" style="position:relative" aria-label="プロフィール"><span class="igx-tava"'+(t==="profile"? ' style="box-shadow:0 0 0 2px #fff,0 0 0 3.5px #111"' : '')+'><img src="'+NAO_ICON+'" alt=""></span></button>'
     + '</div>';
 }
 function miniIg(){
@@ -4576,7 +4596,7 @@ function renderIgxTab(){
       + '<button class="igx-icobtn" data-igx="notif" aria-label="お知らせ">'+IGX_SVG.heart+'<span class="dot"></span></button>'
       + '<button class="igx-icobtn" data-igx="dm" aria-label="メッセージ">'+IGX_SVG.share+'<span class="cnt">2</span></button></div>'
       + '<div class="igx-stories">'
-      + '<button class="igx-story" data-story="nao_days"><div class="igx-ring plain"><img src="assets/scenes/scene-sakuya30.webp" alt=""><span class="plus">+</span></div><p>nao_days</p></button>'
+      + '<button class="igx-story" data-story="nao_days"><div class="igx-ring plain"><img src="'+NAO_ICON+'" alt="" style="object-position:50% 22%"><span class="plus">+</span></div><p>nao_days</p></button>'
       + storyList().map(function(k){ var st=STORIES[k]; var seen=state.storySeen && state.storySeen[k]; return '<button class="igx-story" data-story="'+k+'"><div class="igx-ring'+(seen? " seen":"")+'"><img src="'+st.frames[0].src+'" alt=""></div><p>'+esc(st.name)+'</p></button>'; }).join("")
       + '</div>'
       + IGX_POSTS.map(function(p, i){ return igxPostHTML(p, i); }).join("")
@@ -4620,7 +4640,7 @@ function renderIgxTab(){
     var scs2=sceneSrcs().slice(2,14);
     html='<div class="igx"><div class="igx-profhead"><b>nao_days</b>'
       + '<button class="igx-icobtn" data-igx="dm" aria-label="メッセージ">'+IGX_SVG.share+'</button></div>'
-      + '<div class="igx-stats"><div class="igx-ring"><img src="assets/scenes/scene-sakuya30.webp" alt="nao_daysのプロフィール写真"></div>'
+      + '<div class="igx-stats"><div class="igx-ring"><img src="'+NAO_ICON+'" alt="nao_daysのプロフィール写真" style="object-position:50% 22%"></div>'
       + '<div class="igx-nums"><div><b>12</b><span>投稿</span></div><div><b>342</b><span>フォロワー</span></div><div><b>186</b><span>フォロー中</span></div></div></div>'
       + '<div class="igx-bio">大阪 / 仕事はSE\n好き： エビ、からあげ、サウナ、韓国旅行（釜山）\n日々の記録と、好きなものの置き場</div>'
       + '<div class="igx-profbtns"><span>プロフィールを編集</span><span>プロフィールをシェア</span></div>'
@@ -4691,7 +4711,7 @@ function renderLineList(){
   $("#lnHeadTitle").textContent = lnTab==="talks"? "トーク" : "ホーム";
   var body=$("#lnBody"); var ids=matchedIds();
   if(lnTab==="friends"){
-    var html='<div class="ln-me"><span class="ava-txt">な</span><span style="flex:1;min-width:0"><b style="font-size:15.5px">なお</b><div style="font-size:12px;color:#8e8e93;margin-top:2px">大阪住み。サウナとエビと、推し活</div></span><span style="color:#c7c7cc;font-size:17px">›</span></div>';
+    var html='<div class="ln-me"><img class="ava-img" src="'+NAO_ICON+'" alt="なおのアイコン"><span style="flex:1;min-width:0"><b style="font-size:15.5px">なお</b><div style="font-size:12px;color:#8e8e93;margin-top:2px">大阪住み。サウナとエビと、推し活</div></span><span style="color:#c7c7cc;font-size:17px">›</span></div>';
     html+='<div class="ln-sec">友だち '+ids.length+'</div>';
     if(!ids.length) html+='<div class="ln-empty">まだ友だちがいないよ。<br>flatmatchでマッチすると、ここに増えていくよ。</div>';
     html+= ids.map(function(id){ var p=byId(id); var c=state.chats[id]; var un2=lineUnlocked(c);
