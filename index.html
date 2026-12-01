@@ -1031,6 +1031,41 @@ button.igx-story:active,.match-circle:active{ transform:scale(.96); }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
+
+/* ===== v26: SVG icon alignment (emoji-free UI) ===== */
+.ln-head-ic span, .ln-search span, .m-searchpill span{ display:inline-flex; align-items:center; }
+.ln-head-ic svg{ display:block; }
+.ln-tabs button .ti, .m-stickybar span .ti{ display:inline-flex; align-items:center; justify-content:center; }
+.ln-tabs button .ti svg, .m-stickybar span .ti svg{ display:block; }
+.ln-plus .pi svg{ display:block; }
+.ln-input .send{ display:inline-flex; align-items:center; }
+.ep-card .ep-ic{ display:inline-flex; align-items:center; }
+.xpost .xmeta span{ display:inline-flex; align-items:center; gap:4px; }
+.x-search .xs-pill svg{ vertical-align:-2px; }
+.heart-meter .hm-ic{ display:inline-flex; align-items:center; }
+#crHeartLabel{ display:inline-flex; align-items:center; gap:3px; }
+.m-hours .hh .ic{ display:flex; align-items:center; justify-content:center; }
+.wx-ic{ display:inline-flex; align-items:center; flex:none; }
+.phv-badge{ text-shadow:none; filter:drop-shadow(0 1px 3px rgba(0,0,0,.55)); display:inline-flex; }
+.ln-card .ci{ color:#7a7a80; display:inline-flex; align-items:center; }
+.mapthumb svg{ display:block; }
+.ln-stamps button{ font-size:0; padding:8px 0 6px; display:grid; place-items:center; }
+.ln-stamps button svg{ display:block; }
+.ln-stamp{ font-size:0; line-height:0; }
+.ln-stamp svg{ display:block; }
+.ln-row .pv svg{ vertical-align:-2px; margin-right:2px; }
+.xp-meta{ display:flex; align-items:center; gap:4px; }
+.xp-pin{ display:flex; align-items:center; gap:5px; }
+.m-addrbar .pill svg{ vertical-align:-1px; }
+.mr-ic svg{ display:block; }
+.kv .row span{ display:inline-flex; align-items:center; gap:4px; }
+.mu-eq svg{ display:block; }
+.mu-eq .eqb{ transform-origin:center bottom; transform-box:fill-box; animation:eqB .9s ease-in-out infinite alternate; }
+.mu-eq .eqb:nth-child(2){ animation-delay:.25s; }
+.mu-eq .eqb:nth-child(3){ animation-delay:.5s; }
+@keyframes eqB{ from{ transform:scaleY(.45); } to{ transform:scaleY(1); } }
+@media (prefers-reduced-motion: reduce){ .mu-eq .eqb{ animation:none; } }
+#svClose{ display:grid; place-items:center; }
 </style>
 </head>
 <body>
@@ -1116,7 +1151,7 @@ button.igx-story:active,.match-circle:active{ transform:scale(.96); }
       <div>もらった「いいね」<span id="gotLikes">—</span></div>
       <div>足あと<span>今日 6件</span></div>
       <div>お気に入り<span>—</span></div>
-      <div>本人確認・年齢確認<span>完了 ✓</span></div>
+      <div>本人確認・年齢確認<span>完了 <svg width="13" height="13" viewBox="0 0 24 24" style="vertical-align:-2px"><circle cx="12" cy="12" r="9.4" fill="#0AA5FF"/><path d="m8.2 12.4 2.6 2.6 5-5.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div>通知設定<span>マッチ・メッセージ ON</span></div>
     </div>
     <div style="background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:16px; margin-top:12px;">
@@ -1142,7 +1177,7 @@ button.igx-story:active,.match-circle:active{ transform:scale(.96); }
     <button class="icon-btn" id="crBack" aria-label="もどる"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
     <img class="ava" id="crAva" alt="">
     <div class="who"><b id="crName">—</b><span id="crStatus">オンライン中</span></div>
-    <div class="heart-meter" style="margin:0; flex:none;"><span id="crHeartLabel">♥ 0%</span><div class="track"><span class="fill" id="crHeartFill" style="width:0%"></span></div></div>
+    <div class="heart-meter" style="margin:0; flex:none;"><span id="crHeartLabel"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span id="crHeartPct">0%</span></span><div class="track"><span class="fill" id="crHeartFill" style="width:0%"></span></div></div>
     <button class="icon-btn" id="crCall" aria-label="通話"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></button>
   </div>
   <div class="safe-bar">連絡先の交換は、お互いをよく知ってから。違和感があればブロック・通報できます。</div>
@@ -1245,7 +1280,7 @@ button.igx-story:active,.match-circle:active{ transform:scale(.96); }
 <!-- ===== v22: fullscreen story viewer (mini IG + BUZZ IG share it) ===== -->
 <div id="storyView">
   <div class="sv-segs" id="svSegs"></div>
-  <div class="sv-head"><img id="svAva" alt=""><b id="svName"></b><span class="tm" id="svTime"></span><button id="svClose" aria-label="ストーリーを閉じる">✕</button></div>
+  <div class="sv-head"><img id="svAva" alt=""><b id="svName"></b><span class="tm" id="svTime"></span><button id="svClose" aria-label="ストーリーを閉じる"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
   <div class="sv-stage"><img class="main" id="svImg" alt="ストーリー"><div class="sv-cap" id="svCap"></div><button class="sv-zone left" id="svPrev" aria-label="前のストーリー"></button><button class="sv-zone right" id="svNext" aria-label="次のストーリー"></button></div>
 </div>
 
@@ -1322,31 +1357,31 @@ button.igx-story:active,.match-circle:active{ transform:scale(.96); }
 <div class="p-layer" id="lineApp">
   <div class="p-status dark"><span data-clock>--:--</span><span class="p-sicons"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".4"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4a10 10 0 0 1 13 0"/><path d="M4 6.8a6.4 6.4 0 0 1 8 0"/><circle cx="8" cy="9.9" r="1.2" fill="currentColor" stroke="none"/></svg><span class="p-batt">72<span class="box"><span class="fill"></span></span></span></span></div>
   <div id="lnListWrap" style="flex:1;display:flex;flex-direction:column;min-height:0;background:#fff">
-    <div class="ln-head"><button class="ln-back" id="lnBackList" aria-label="ホームへ戻る">‹</button><span class="ln-title" id="lnHeadTitle">トーク</span><span class="ln-head-ic"><span>🔍</span><span>👤</span><span>☰</span></span></div>
-    <div class="ln-search"><span>🔍</span><span>検索</span></div>
+    <div class="ln-head"><button class="ln-back" id="lnBackList" aria-label="ホームへ戻る">‹</button><span class="ln-title" id="lnHeadTitle">トーク</span><span class="ln-head-ic"><span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.6"/><path d="M4.6 19.4c.7-2.9 2.8-4.4 5.4-4.4 1.1 0 2.2.25 3.1.8"/><path d="M18.6 8.2v5.6M15.8 11h5.6"/></svg></span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></span></div>
+    <div class="ln-search"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span>検索</span></div>
     <div class="ln-body" id="lnBody"></div>
     <div class="ln-tabs">
-      <button data-lntab="friends"><span class="ti">🏠</span>ホーム</button>
-      <button data-lntab="talks" class="on"><span class="ti">💬</span>トーク<span class="ln-tab-badge" id="lnTabBadge"></span></button>
-      <button class="dim"><span class="ti">📰</span>ニュース</button>
-      <button class="dim"><span class="ti">👛</span>ウォレット</button>
-      <button class="dim"><span class="ti">⚙️</span>設定</button>
+      <button data-lntab="friends"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-7 8 7"/><path d="M6.2 9.3V20h11.6V9.3"/><path d="M10 20v-5h4v5"/></svg></span>ホーム</button>
+      <button data-lntab="talks" class="on"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></span>トーク<span class="ln-tab-badge" id="lnTabBadge"></span></button>
+      <button class="dim"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="15" height="16" rx="2"/><path d="M18 9.5h1.2A1.8 1.8 0 0 1 21 11.3V19a1.8 1.8 0 0 1-1.8 1.8H6.5"/><path d="M6.5 8.5h8M6.5 12h8M6.5 15.5h8"/></svg></span>ニュース</button>
+      <button class="dim"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="16.8" cy="12.5" r="1.25" fill="currentColor" stroke="none"/></svg></span>ウォレット</button>
+      <button class="dim"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span>設定</button>
     </div>
   </div>
   <div class="ln-room" id="lnRoom">
-    <div class="ln-rhead"><button class="ln-back" id="lnRoomBack" aria-label="トーク一覧へ戻る">‹</button><span class="ln-rtitle" id="lnRoomName">—</span><span class="ln-head-ic"><span>🔍</span><span>📞</span><span>☰</span></span></div>
+    <div class="ln-rhead"><button class="ln-back" id="lnRoomBack" aria-label="トーク一覧へ戻る">‹</button><span class="ln-rtitle" id="lnRoomName">—</span><span class="ln-head-ic"><span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></span></div>
     <div class="ln-scroll" id="lnScroll"></div>
     <div class="ln-typing" id="lnTyping"><i></i><i></i><i></i></div>
     <div class="ln-choices" id="lnChoices"></div>
     <div class="ln-plus" id="lnPlus">
-      <button data-lnplus="写真"><span class="pi">🖼️</span>写真</button>
-      <button data-lnplus="スタンプ"><span class="pi">😊</span>スタンプ</button>
-      <button data-lnplus="ファイル"><span class="pi">📎</span>ファイル</button>
-      <button data-lnplus="位置情報"><span class="pi">📍</span>位置情報</button>
+      <button data-lnplus="写真"><span class="pi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>写真</button>
+      <button data-lnplus="スタンプ"><span class="pi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.2c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><circle cx="9" cy="9.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="15" cy="9.5" r="1.15" fill="currentColor" stroke="none"/></svg></span>スタンプ</button>
+      <button data-lnplus="ファイル"><span class="pi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></span>ファイル</button>
+      <button data-lnplus="位置情報"><span class="pi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-6.8-5.8-6.8-10.6a6.8 6.8 0 0 1 13.6 0c0 4.8-6.8 10.6-6.8 10.6z"/><circle cx="12" cy="10.6" r="2.5"/></svg></span>位置情報</button>
     </div>
     <div class="ln-panel" id="lnAlbum"><p class="lp-head">あなたのアルバム — 送る写真を選んでね</p><div class="ln-album" id="lnAlbumGrid"></div></div>
     <div class="ln-panel" id="lnStamps"><p class="lp-head">スタンプ</p><div class="ln-stamps" id="lnStampGrid"></div></div>
-    <div class="ln-input"><button class="plus" id="lnPlusBtn" aria-label="その他">＋</button><span class="field" id="lnField">メッセージを入力</span><span class="send">➤</span></div>
+    <div class="ln-input"><button class="plus" id="lnPlusBtn" aria-label="その他">＋</button><span class="field" id="lnField">メッセージを入力</span><span class="send"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21.85 12.6a.9.9 0 0 0 0-1.66L3.4 3.6a.9.9 0 0 0-1.4.9L2 9.1c0 .5.37.93.87 1L17 12 2.87 13.9c-.5.07-.87.5-.87 1l.01 4.6c0 .72.73 1.2 1.39.9z"/></svg></span></div>
   </div>
 </div>
 
@@ -2995,7 +3030,7 @@ function bzPostHTML(post, i){
   var col=colors[(post[0].charCodeAt(0)+post[1].length)%colors.length];
   var badge=/速報|まとめ|目撃|情報/.test(post[0])? VERIFIED_SVG : "";
   var ava = (post[1]==="@nao_days")? '<div class="xava"><img src="'+NAO_ICON+'" alt=""></div>' : '<div class="xava" style="background:'+col+'">'+esc(post[0].slice(0,1))+'</div>';
-  return '<div class="xpost">'+ava+'<div class="xmain"><div class="xname"><b>'+esc(post[0])+'</b>'+badge+' <span>'+esc(post[1])+' '+BZ_TIMES[Math.min(i||0, BZ_TIMES.length-1)]+'</span></div><div class="xtext">'+esc(post[2])+'</div><div class="xmeta"><span>💬 '+esc(post[3]||"0")+'</span><span>🔁 '+esc(post[4]||"0")+'</span><span>♥ '+esc(post[5]||"0")+'</span></div></div></div>';
+  return '<div class="xpost">'+ava+'<div class="xmain"><div class="xname"><b>'+esc(post[0])+'</b>'+badge+' <span>'+esc(post[1])+' '+BZ_TIMES[Math.min(i||0, BZ_TIMES.length-1)]+'</span></div><div class="xtext">'+esc(post[2])+'</div><div class="xmeta"><span>'+ico('chat',14)+' '+esc(post[3]||"0")+'</span><span>'+ico('repeat',14)+' '+esc(post[4]||"0")+'</span><span>'+ico('heart',14)+' '+esc(post[5]||"0")+'</span></div></div></div>';
 }
 function renderBuzz(){
   var id=state.buzzId||state.currentChat; if(!id) return;
@@ -3007,7 +3042,7 @@ function renderBuzz(){
   var body=$("#bzBody"); var html="";
   body.classList.toggle("bz-flush", buzzTab!=="news");
   if(buzzTab==="x"){
-    html+='<div class="x-search"><div class="xs-pill">🔍 '+esc(B.trend)+'</div><div class="xs-btn">検索</div></div>';
+    html+='<div class="x-search"><div class="xs-pill">'+ico('search',13)+' '+esc(B.trend)+'</div><div class="xs-btn">検索</div></div>';
     html+='<div class="xtrend"><small>トレンド入り</small><b>'+esc(B.trend)+'</b><span>'+esc(B.trendSub)+'</span></div>';
     if(aft){ html+='<div class="bz-note">— その後の投稿 —</div>' + aft.x.map(bzPostHTML).join(""); }
     html+= B.x.map(bzPostHTML).join("");
@@ -3097,6 +3132,82 @@ function commonTags(p){ return p.tags.filter(function(t){ return MY_TAGS.indexOf
 
 /* ============ CARD ============ */
 var VERIFIED_SVG = '<svg class="verified" viewBox="0 0 24 24" fill="#0095F6"><path d="M12 1.8 14.5 4l3.3-.3 1 3.1 3 1.4-1.2 3.1 1.2 3.1-3 1.4-1 3.1-3.3-.3L12 22.2 9.5 19.9l-3.3.3-1-3.1-3-1.4L3.4 12 2.2 8.9l3-1.4 1-3.1 3.3.3z"/><path d="m9 12.2 2.2 2.2L15.4 10" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/* ===== v26: SVG icon library (emoji-free UI) ===== */
+var ICO={
+search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+userplus:'<circle cx="10" cy="8" r="3.6"/><path d="M4.6 19.4c.7-2.9 2.8-4.4 5.4-4.4 1.1 0 2.2.25 3.1.8"/><path d="M18.6 8.2v5.6M15.8 11h5.6"/>',
+menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/>',
+home:'<path d="m4 11 8-7 8 7"/><path d="M6.2 9.3V20h11.6V9.3"/><path d="M10 20v-5h4v5"/>',
+chat:'<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>',
+news:'<rect x="3" y="4.5" width="15" height="16" rx="2"/><path d="M18 9.5h1.2A1.8 1.8 0 0 1 21 11.3V19a1.8 1.8 0 0 1-1.8 1.8H6.5"/><path d="M6.5 8.5h8M6.5 12h8M6.5 15.5h8"/>',
+wallet:'<rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="16.8" cy="12.5" r="1.25" fill="currentColor" stroke="none"/>',
+gear:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.2c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><circle cx="9" cy="9.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="15" cy="9.5" r="1.15" fill="currentColor" stroke="none"/>',
+clip:'<path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/>',
+pin:'<path d="M12 21.5s-6.8-5.8-6.8-10.6a6.8 6.8 0 0 1 13.6 0c0 4.8-6.8 10.6-6.8 10.6z"/><circle cx="12" cy="10.6" r="2.5"/>',
+file:'<path d="M13.5 2.8H6.8A1.8 1.8 0 0 0 5 4.6v14.8A1.8 1.8 0 0 0 6.8 21.2h10.4a1.8 1.8 0 0 0 1.8-1.8V8.3z"/><path d="M13.5 2.8v5.5H19"/>',
+camera:'<path d="M4 8h2.6l2-2.8h6.8L17.4 8H20a1.8 1.8 0 0 1 1.8 1.8V18a1.8 1.8 0 0 1-1.8 1.8H4A1.8 1.8 0 0 1 2.2 18V9.8A1.8 1.8 0 0 1 4 8z"/><circle cx="12" cy="13.4" r="3.4"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14.5 14.5 0 0 1 3.8 9 14.5 14.5 0 0 1-3.8 9 14.5 14.5 0 0 1-3.8-9A14.5 14.5 0 0 1 12 3z"/>',
+alarm:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.8v3.7l2.6 2.6"/><path d="M5.6 3.4 3.2 6M18.4 3.4 20.8 6"/><path d="M7 20.5 5.4 22M17 20.5l1.6 1.5"/>',
+stopwatch:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.8v3.7l2.6 2.6"/><path d="M12 3v3"/><path d="M9.5 3h5"/><path d="m18.6 5.6 1.2-1.2"/>',
+timer:'<path d="M10.2 2.5h3.6"/><path d="M12 5v1.5"/><path d="M18.5 5.2a9 9 0 1 0 2.3 6.3"/><path d="M12 10.5V14l2.4 2"/>',
+mic:'<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.8 11.5a6.2 6.2 0 0 0 12.4 0"/><path d="M12 17.7V21"/><path d="M8.5 21h7"/>',
+lock:'<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.2 10.5V7.6a3.8 3.8 0 0 1 7.6 0v2.9"/><circle cx="12" cy="15.2" r="1.35" fill="currentColor" stroke="none"/>',
+albums:'<rect x="8.5" y="8.5" width="13" height="13" rx="2.5"/><path d="M15.5 8.5v-2A2.5 2.5 0 0 0 13 4H5.5A2.5 2.5 0 0 0 3 6.5v8A2.5 2.5 0 0 0 5.5 17h3"/>',
+repeat:'<path d="m17 1.5 4 4-4 4"/><path d="M3 11V9.5A2.5 2.5 0 0 1 5.5 7H21"/><path d="m7 22.5-4-4 4-4"/><path d="M21 13v1.5a2.5 2.5 0 0 1-2.5 2.5H3"/>',
+heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+check:'<path d="m4.5 12.5 5 5L19.5 7"/>',
+clapper:'<path d="M3 10h18v8.5A1.5 1.5 0 0 1 19.5 20h-15A1.5 1.5 0 0 1 3 18.5z"/><path d="M3.4 10 4.9 4.6A1.5 1.5 0 0 1 6.7 3.6l12.7 2.3a1.5 1.5 0 0 1 1.2 1.9L20.3 10"/><path d="m9.4 4.6 1.2 5M14.8 5.6l1.2 5"/>',
+smart:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.8 18.8h2.4"/>',
+sunrise:'<path d="M17 18a5 5 0 0 0-10 0"/><path d="M12 9V2"/><path d="m8 6 4-4 4 4"/><path d="M4.2 10.2l1.4 1.4M19.8 10.2l-1.4 1.4"/><path d="M1 18h2M21 18h2"/><path d="M23 22H1"/>',
+wifi:'<path d="M2.5 10a15 15 0 0 1 19 0"/><path d="M5.6 13.6a10.2 10.2 0 0 1 12.8 0"/><path d="M8.7 17.1a5.4 5.4 0 0 1 6.6 0"/><circle cx="12" cy="19.8" r="1.25" fill="currentColor" stroke="none"/>'
+};
+var ICOF={
+heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+flame:'<path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>',
+send:'<path d="M3.4 20.4 21.85 12.6a.9.9 0 0 0 0-1.66L3.4 3.6a.9.9 0 0 0-1.4.9L2 9.1c0 .5.37.93.87 1L17 12 2.87 13.9c-.5.07-.87.5-.87 1l.01 4.6c0 .72.73 1.2 1.39.9z"/>',
+plane:'<path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>',
+signal:'<rect x="2" y="14" width="3.4" height="7" rx="1"/><rect x="7.5" y="10.5" width="3.4" height="10.5" rx="1"/><rect x="13" y="7" width="3.4" height="14" rx="1"/><rect x="18.5" y="3.5" width="3.4" height="17.5" rx="1"/>',
+pin:'<path d="M12 21.5s-6.8-5.8-6.8-10.6a6.8 6.8 0 0 1 13.6 0c0 4.8-6.8 10.6-6.8 10.6z"/><circle cx="12" cy="10.6" r="2.9" fill="#fff"/>',
+letter:'<rect x="2.8" y="5.5" width="18.4" height="13.5" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4.2 7.6 7.8 5.8 7.8-5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 18.9s-3.2-2.1-3.2-4.1c0-1.2.9-2 1.9-2 .5 0 1 .25 1.3.65.3-.4.8-.65 1.3-.65 1 0 1.9.8 1.9 2 0 2-3.2 4.1-3.2 4.1z" fill="#FF4458"/>',
+sparkle:'<path d="M11 3c.5 4.8 1.9 7 7 8-5.1 1-6.5 3.2-7 8-.5-4.8-1.9-7-7-8 5.1-1 6.5-3.2 7-8z"/><circle cx="19.2" cy="17.6" r="1.6"/><circle cx="4.8" cy="18.2" r="1.15"/>'
+};
+function ico(name,size){ size=size||24; return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICO[name]||'')+'</svg>'; }
+function icoF(name,size){ size=size||24; return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'+(ICOF[name]||'')+'</svg>'; }
+function badgeSVG(size){ size=size||13; return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9.4" fill="#0AA5FF"/><path d="m8.2 12.4 2.6 2.6 5-5.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
+/* weather icons (iOS-style colours) */
+var WX_CLOUD='M7 19a4.2 4.2 0 0 1-.6-8.35A6 6 0 0 1 18.2 12 3.4 3.4 0 0 1 17.4 19z';
+function wxIcon(key,size){ size=size||24; var b='';
+  if(key==='sun') b='<circle cx="12" cy="12" r="4.6" fill="#FFCC02"/><g stroke="#FFCC02" stroke-width="2" stroke-linecap="round"><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></g>';
+  else if(key==='suncloud') b='<circle cx="7.5" cy="7" r="3" fill="#FFCC02"/><g stroke="#FFCC02" stroke-width="1.8" stroke-linecap="round"><path d="M7.5 1.6v1.3M1.7 7h1.3M3.4 2.9l.9.9"/></g><path d="M9.8 20a3.8 3.8 0 0 1-.5-7.55A5.4 5.4 0 0 1 19.6 13.6a3 3 0 0 1-.7 6.4z" fill="#fff"/>';
+  else if(key==='cloud') b='<path d="'+WX_CLOUD+'" fill="#EDF1F6"/>';
+  else if(key==='rain') b='<g transform="translate(0 -1.6)"><path d="'+WX_CLOUD+'" fill="#D8E1EC"/></g><g stroke="#3D8BFD" stroke-width="2" stroke-linecap="round"><path d="M9 19.8 8.2 22M13.4 19.8l-.8 2.2M17.8 19.8l-.8 2.2"/></g>';
+  else if(key==='moon') b='<path d="M19.5 15.5A8 8 0 1 1 8.5 4.5a6.5 6.5 0 0 0 11 11z" fill="#FFD60A"/><path d="M18.6 3.2c.25 1.9.9 2.8 2.7 3.2-1.8.4-2.45 1.3-2.7 3.2-.25-1.9-.9-2.8-2.7-3.2 1.8-.4 2.45-1.3 2.7-3.2z" fill="#FFD60A"/>';
+  else if(key==='sunset') b='<path d="M6.8 16.5a5.2 5.2 0 0 1 10.4 0z" fill="#FFB340"/><g stroke="#FF9500" stroke-width="1.9" stroke-linecap="round"><path d="M12 6.8V4.4M5.6 9.9 4.4 8.7M18.4 9.9l1.2-1.2M2.5 16.5h19M5 20.5h14"/></g>';
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" aria-hidden="true">'+b+'</svg>';
+}
+/* LINE stamps, drawn as SVG (keys; legacy emoji values still resolve) */
+var STAMP_ART={
+dog:'<ellipse cx="13" cy="27" rx="7.5" ry="13" fill="#A9743F" transform="rotate(12 13 27)"/><ellipse cx="51" cy="27" rx="7.5" ry="13" fill="#A9743F" transform="rotate(-12 51 27)"/><circle cx="32" cy="35" r="20.5" fill="#F5E3C2"/><ellipse cx="32" cy="43" rx="10" ry="7.8" fill="#FFF8EC"/><circle cx="24.5" cy="31" r="2.6" fill="#33302B"/><circle cx="39.5" cy="31" r="2.6" fill="#33302B"/><ellipse cx="32" cy="38.5" rx="4.1" ry="3.1" fill="#33302B"/><path d="M32 41.5v2.6M32 44.1c-1.4 1.9-4.2 2.3-6.2 1.1M32 44.1c1.4 1.9 4.2 2.3 6.2 1.1" stroke="#33302B" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M28.5 46.8c1 1.5 6 1.5 7 0l-.8 3.8a3.2 3.2 0 0 1-5.4 0z" fill="#FF8FA3"/>',
+cat:'<path d="M14.5 25 11 9.5 25.5 16z" fill="#FFB65C"/><path d="M49.5 25 53 9.5 38.5 16z" fill="#FFB65C"/><path d="M16.8 21.5 15.2 13l6.8 3.4z" fill="#FF9EBB"/><path d="M47.2 21.5 48.8 13l-6.8 3.4z" fill="#FF9EBB"/><circle cx="32" cy="36.5" r="20.5" fill="#FFC978"/><path d="M25.5 19v4.6M32 17.6v5M38.5 19v4.6" stroke="#E8944A" stroke-width="2.4" stroke-linecap="round"/><circle cx="24.5" cy="34.5" r="2.6" fill="#33302B"/><circle cx="39.5" cy="34.5" r="2.6" fill="#33302B"/><path d="M29.6 41.2h4.8L32 44.4z" fill="#FF7D9C"/><path d="M32 44.4c-1 1.7-3.3 2.1-4.9 1.1M32 44.4c1 1.7 3.3 2.1 4.9 1.1" stroke="#33302B" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M5 38.5l10.5 2M6 45.5 16.5 44M59 38.5l-10.5 2M58 45.5 47.5 44" stroke="#C98A3D" stroke-width="2" stroke-linecap="round"/><ellipse cx="19" cy="41.5" rx="3.4" ry="2.2" fill="#FFAF9E" opacity=".85"/><ellipse cx="45" cy="41.5" rx="3.4" ry="2.2" fill="#FFAF9E" opacity=".85"/>',
+heart:'<path d="M32 55.5S9.5 39.8 9.5 24.9C9.5 17 15.5 11.8 22.2 11.8c4 0 7.8 2.1 9.8 5.5 2-3.4 5.8-5.5 9.8-5.5 6.7 0 12.7 5.2 12.7 13.1C54.5 39.8 32 55.5 32 55.5z" fill="#FF4458"/><ellipse cx="20.5" cy="20.5" rx="4.8" ry="2.9" fill="#fff" opacity=".45" transform="rotate(-24 20.5 20.5)"/><circle cx="25.5" cy="29" r="2.3" fill="#7A1220"/><circle cx="38.5" cy="29" r="2.3" fill="#7A1220"/><path d="M27.5 36c1.2 1.7 2.8 2.5 4.5 2.5s3.3-.8 4.5-2.5" stroke="#7A1220" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="21.5" cy="34.5" rx="3" ry="1.9" fill="#FF8FA3" opacity=".9"/><ellipse cx="42.5" cy="34.5" rx="3" ry="1.9" fill="#FF8FA3" opacity=".9"/>',
+laugh:'<circle cx="32" cy="32" r="23" fill="#FFD93B"/><path d="M14.5 26.5 22 31l-7.5 4.5M49.5 26.5 42 31l7.5 4.5" stroke="#33302B" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 40.5h24c0 6.8-5.2 11.5-12 11.5s-12-4.7-12-11.5z" fill="#7A3B12"/><path d="M24.8 47.8c1.9-1.5 12.5-1.5 14.4 0-.9 2.3-3.9 3.7-7.2 3.7s-6.3-1.4-7.2-3.7z" fill="#FF8FA3"/><ellipse cx="16.5" cy="38.5" rx="3.6" ry="2.3" fill="#FFAF9E" opacity=".9"/><ellipse cx="47.5" cy="38.5" rx="3.6" ry="2.3" fill="#FFAF9E" opacity=".9"/>',
+sleep:'<circle cx="30" cy="35" r="21.5" fill="#FFE066"/><path d="M17.5 34q3.5 3.2 7 0M35.5 34q3.5 3.2 7 0" stroke="#33302B" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="30" cy="43.5" r="3.1" fill="#C98A3D"/><circle cx="47" cy="44" r="4.6" fill="#BFE3FF" opacity=".85"/><text x="42" y="17" font-family="sans-serif" font-size="13" font-weight="800" fill="#5B8DEF">Z</text><text x="52" y="10" font-family="sans-serif" font-size="9.5" font-weight="800" fill="#5B8DEF">Z</text><ellipse cx="20" cy="41" rx="3.2" ry="2" fill="#FFAF9E" opacity=".85"/><ellipse cx="40" cy="41" rx="3.2" ry="2" fill="#FFAF9E" opacity=".85"/>',
+thumb:'<path d="M19 27.5V52a2.5 2.5 0 0 1-2.5 2.5h-5A2.5 2.5 0 0 1 9 52V30a2.5 2.5 0 0 1 2.5-2.5H19z" fill="#FFCF9E" stroke="#D89A55" stroke-width="2.2" stroke-linejoin="round"/><path d="M19 52.5v-25c4.8-2 7.2-6.3 8.4-12 .5-2.5 1.4-4.9 3.9-4.9 3 0 4.2 2.8 3.6 5.8-.6 3.5-2 6.2-3.6 8.9h13.2a5 5 0 0 1 5 6.1l-1.8 13.8a6.5 6.5 0 0 1-6.5 5.7H19z" fill="#FFD9A8" stroke="#D89A55" stroke-width="2.2" stroke-linejoin="round"/><path d="M42 33.5l-1.2 9M45.5 33.5l-1.2 9" stroke="#D89A55" stroke-width="2" stroke-linecap="round"/>',
+plead:'<circle cx="32" cy="32" r="23" fill="#FFE066"/><path d="M17 21.8c2.1-1.9 4.7-2.5 7.3-1.9M39.3 19.9c2.6-.6 5.2 0 7.3 1.9" stroke="#B5772B" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="23" cy="30.5" r="5.6" fill="#33302B"/><circle cx="41" cy="30.5" r="5.6" fill="#33302B"/><circle cx="24.9" cy="28.2" r="2" fill="#fff"/><circle cx="42.9" cy="28.2" r="2" fill="#fff"/><circle cx="21.4" cy="33" r="1.05" fill="#fff"/><circle cx="39.4" cy="33" r="1.05" fill="#fff"/><path d="M28 44c1.3-1.5 2.7-1.5 4 0s2.7 1.5 4 0" stroke="#33302B" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="18.5" cy="38.5" rx="3.4" ry="2.2" fill="#FFAF9E" opacity=".9"/><ellipse cx="45.5" cy="38.5" rx="3.4" ry="2.2" fill="#FFAF9E" opacity=".9"/>',
+sparkle:'<path d="M29 5c.9 8.3 3.4 12.2 12.5 13.8C32.4 20.4 29.9 24.3 29 32.6c-.9-8.3-3.4-12.2-12.5-13.8C25.6 17.2 28.1 13.3 29 5z" fill="#FFC93B" stroke="#E8A90C" stroke-width="1.6" stroke-linejoin="round"/><path d="M49 33c.5 4.6 1.9 6.8 7 7.7-5.1.9-6.5 3.1-7 7.7-.5-4.6-1.9-6.8-7-7.7 5.1-.9 6.5-3.1 7-7.7z" fill="#FFD93B" stroke="#E8A90C" stroke-width="1.4" stroke-linejoin="round"/><circle cx="14" cy="44" r="2.6" fill="#FF9F2E"/><circle cx="52" cy="14" r="2.2" fill="#FF9F2E"/><circle cx="10" cy="16" r="1.8" fill="#FFC93B"/>',
+bread:'<path d="M10 27.5C10 18.6 19.8 12 32 12s22 6.6 22 15.5c0 3-1.3 5.5-3.5 7.1V45a6 6 0 0 1-6 6h-25a6 6 0 0 1-6-6V34.6C11.3 33 10 30.5 10 27.5z" fill="#EBAF5F"/><path d="M13.5 34.6V45a6 6 0 0 0 6 6h25a6 6 0 0 0 6-6V34.6c-5.5 3.4-12 5-18.5 5s-13-1.6-18.5-5z" fill="#DE9A3E" opacity=".5"/><path d="M23.5 21.5l4.2 5.2M33 19.8l4.2 5.2M42.5 21.5l4 4.8" stroke="#C97F2E" stroke-width="3.2" stroke-linecap="round"/><circle cx="25" cy="31" r="2" fill="#7A4A16"/><circle cx="39" cy="31" r="2" fill="#7A4A16"/><path d="M28 35.4c1.1 1.4 2.5 2.1 4 2.1s2.9-.7 4-2.1" stroke="#7A4A16" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
+coffee:'<path d="M25 5.5c-2.2 3 2.2 4.6 0 7.6M35 5.5c-2.2 3 2.2 4.6 0 7.6M45 5.5c-2.2 3 2.2 4.6 0 7.6" stroke="#B9C4CE" stroke-width="2.6" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="55.5" rx="19" ry="3.1" fill="#E3E9F0"/><path d="M11 21h38l-3.2 23.4a6 6 0 0 1-6 5.1H20.2a6 6 0 0 1-6-5.1z" fill="#fff" stroke="#D8DEE6" stroke-width="2.2"/><path d="M49 26.5h1.8a6.8 6.8 0 0 1 0 13.6h-3.4" fill="none" stroke="#D8DEE6" stroke-width="3.6"/><ellipse cx="30" cy="21" rx="19" ry="3.6" fill="#8A5A33"/><ellipse cx="30" cy="20.4" rx="13" ry="2.2" fill="#A9743F" opacity=".7"/><path d="M30 41.6s-6.8-4.4-6.8-8.4c0-2 1.6-3.4 3.4-3.4 1.3 0 2.6.7 3.4 1.9.8-1.2 2.1-1.9 3.4-1.9 1.8 0 3.4 1.4 3.4 3.4 0 4-6.8 8.4-6.8 8.4z" fill="#FF6B81"/>',
+mic:'<rect x="24.5" y="3.5" width="15" height="27" rx="7.5" fill="#4A4A52"/><path d="M24.5 11.5h15M24.5 17.5h15M24.5 23.5h15" stroke="#2E2E35" stroke-width="2.2"/><rect x="27.8" y="7" width="3.2" height="9" rx="1.6" fill="#fff" opacity=".45"/><path d="M16.5 24a15.5 15.5 0 0 0 31 0" fill="none" stroke="#4A4A52" stroke-width="4.4" stroke-linecap="round"/><path d="M32 42.5V53M22.5 57.5h19" stroke="#4A4A52" stroke-width="4.4" stroke-linecap="round"/>',
+moon:'<path d="M41 4.5a25.5 25.5 0 1 0 18.5 36A20.5 20.5 0 0 1 41 4.5z" fill="#FFC93B" stroke="#E8A90C" stroke-width="1.8" stroke-linejoin="round"/><path d="M17.5 33.5q4 3.6 8 0" stroke="#B57E0C" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M50 8.5c.35 2.9 1.3 4.2 4.2 4.7-2.9.5-3.85 1.8-4.2 4.7-.35-2.9-1.3-4.2-4.2-4.7 2.9-.5 3.85-1.8 4.2-4.7z" fill="#FFD93B"/>'
+};
+var STAMP_LEGACY={"🐶":"dog","🐱":"cat","❤️":"heart","❤":"heart","😆":"laugh","😴":"sleep","👍":"thumb","🥺":"plead","✨":"sparkle","🍞":"bread","☕":"coffee","🎤":"mic","🌙":"moon"};
+function stampSVG(key,size){ size=size||64; if(!STAMP_ART[key]) return ''; return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 64 64" aria-hidden="true">'+STAMP_ART[key]+'</svg>'; }
+function lnStampHTML(v){ var k=STAMP_ART[v]? v : STAMP_LEGACY[v]; if(k) return stampSVG(k,68); return esc(v); }
+
 function cardHTML(p, isTop){
   var idx = state.photoIdx[p.id]||0;
   var bars = p.photos.map(function(_,k){ return '<i class="'+(k===idx?"on":"")+'"></i>'; }).join("");
@@ -3122,7 +3233,7 @@ function cardHTML(p, isTop){
 function renderStack(){
   var wrap=$("#stackWrap"); wrap.innerHTML="";
   if(state.deck.length===0){
-    wrap.innerHTML='<div class="empty-state"><div style="font-size:42px;">🎉</div><h3>近くのメンバーは全員見たよ</h3><p>7人全員チェック完了。<br>マッチした人とは「トーク」からいつでも話せるよ。<br>条件を変えてもう一周もできるよ。</p><br><button class="btn-primary" id="btnAgain">もう一周する</button></div>';
+    wrap.innerHTML='<div class="empty-state"><div style="color:#FF9F2E;line-height:0;">'+icoF('sparkle',46)+'</div><h3>近くのメンバーは全員見たよ</h3><p>7人全員チェック完了。<br>マッチした人とは「トーク」からいつでも話せるよ。<br>条件を変えてもう一周もできるよ。</p><br><button class="btn-primary" id="btnAgain">もう一周する</button></div>';
     $("#actionBar").style.display="none";
     var b=$("#btnAgain"); if(b) b.addEventListener("click", resetDeck);
   } else {
@@ -3331,7 +3442,7 @@ function renderMatches(){
     var heart = Math.min(100, c.heart);
     return '<button class="chat-row" data-open="'+id+'"><img loading="lazy" decoding="async" class="ava" src="'+p.photos[0].src+'" alt="'+esc(p.name)+'">'
     +'<span class="mid"><span class="r1"><b>'+esc(p.name)+'、'+p.age+'</b><time>'+esc(c.lastTime)+'</time></span><p class="'+(c.unread>0?"unread-p":"")+'">'+esc(last)+'</p>'
-    +'<span class="heart-meter"><span>♥</span><span class="track"><span class="fill" style="width:'+heart+'%"></span></span><span>'+heart+'%</span></span></span>'
+    +'<span class="heart-meter"><span class="hm-ic">'+icoF('heart',10)+'</span><span class="track"><span class="fill" style="width:'+heart+'%"></span></span><span>'+heart+'%</span></span></span>'
     +(c.unread>0?'<span class="unread">'+c.unread+'</span>':'')+'</button>';
   }).join("") : '<p style="color:var(--ink2); font-size:13px; padding:4px 2px;">条件に合うトークがないよ。タブや検索を変えてみて。</p>';
   document.querySelectorAll("[data-open]").forEach(function(el){ el.addEventListener("click", function(){ openChat(this.getAttribute("data-open")); }); });
@@ -3377,7 +3488,7 @@ function renderStats(){
       if(c.flameReady && !c.flameDone) phase += "・炎上発生中";
       if(c.flameDone) phase += "・" + (c.ending==="solid"? "炎上を乗り越えた" : c.ending==="cool"? "少し距離を置いている" : "秘密のまま");
       if(c.after2Done) phase += "・その後の日常まで";
-      return '<button class="chat-row" data-popen="'+id+'"><img loading="lazy" decoding="async" class="ava" src="'+p.photos[0].src+'" alt="'+esc(p.name)+'"><span class="mid"><span class="r1"><b>'+esc(p.name)+'、'+p.age+'</b><time>'+esc(phase)+'</time></span><span class="heart-meter"><span>♥</span><span class="track"><span class="fill" style="width:'+h+'%"></span></span><span>'+h+'%</span></span></span></button>';
+      return '<button class="chat-row" data-popen="'+id+'"><img loading="lazy" decoding="async" class="ava" src="'+p.photos[0].src+'" alt="'+esc(p.name)+'"><span class="mid"><span class="r1"><b>'+esc(p.name)+'、'+p.age+'</b><time>'+esc(phase)+'</time></span><span class="heart-meter"><span class="hm-ic">'+icoF('heart',10)+'</span><span class="track"><span class="fill" style="width:'+h+'%"></span></span><span>'+h+'%</span></span></span></button>';
     }).join("") : '<p style="color:var(--ink2); font-size:13px; margin:2px 6px 8px;">まだマッチがないよ。マッチするとここに進み具合が出るよ。</p>';
     pl.querySelectorAll("[data-popen]").forEach(function(el){ el.addEventListener("click", function(){ openChat(this.getAttribute("data-popen")); }); });
   }
@@ -3403,7 +3514,7 @@ function setCrStatus(typing){
 function updateHeartUI(){
   var c=state.chats[state.currentChat]; if(!c) return;
   var h=Math.min(100,c.heart);
-  $("#crHeartFill").style.width=h+"%"; $("#crHeartLabel").textContent="♥ "+h+"%";
+  $("#crHeartFill").style.width=h+"%"; var cp=$("#crHeartPct"); if(cp) cp.textContent=h+"%";
 }
 function renderChatBody(){
   var id=state.currentChat; var c=state.chats[id]; var body=$("#crBody"); var p=byId(id);
@@ -3414,18 +3525,18 @@ function renderChatBody(){
     html+='<div class="msg-wrap '+m.from+'"><div class="msg '+m.from+'">'+esc(m.text)+'</div><div class="msg-meta">'+(m.from==="me"&&m.read?'<span class="read">既読</span>':"")+'<span>'+esc(m.time||"")+'</span></div></div>';
   });
   if(p && EPISODES[p.style]){
-    if(c.heart>=30 && !c.ep30done && EPISODES[p.style][30]) html+='<button class="ep-card" data-ep="30"><span class="ep-ic">🎬</span><span><b>小さなエピソードが解放されたよ</b><small>'+esc(EPISODES[p.style][30].title)+' — 距離が縮まってきた頃</small></span><span class="ep-go">読む ›</span></button>';
-    if(c.dateSent && c.heart>=60 && !c.ep60done && EPISODES[p.style][60]) html+='<button class="ep-card" data-ep="60"><span class="ep-ic">🎬</span><span><b>エピソードが解放されたよ</b><small>'+esc(EPISODES[p.style][60].title)+' — お誘いの、その先へ</small></span><span class="ep-go">読む ›</span></button>';
-    if(c.heart>=90 && !c.ep90done && EPISODES[p.style][90]) html+='<button class="ep-card" data-ep="90"><span class="ep-ic">🎬</span><span><b>エピソードが解放されたよ</b><small>'+esc(EPISODES[p.style][90].title)+' — ここだけの話</small></span><span class="ep-go">読む ›</span></button>';
+    if(c.heart>=30 && !c.ep30done && EPISODES[p.style][30]) html+='<button class="ep-card" data-ep="30"><span class="ep-ic">'+ico('clapper',21)+'</span><span><b>小さなエピソードが解放されたよ</b><small>'+esc(EPISODES[p.style][30].title)+' — 距離が縮まってきた頃</small></span><span class="ep-go">読む ›</span></button>';
+    if(c.dateSent && c.heart>=60 && !c.ep60done && EPISODES[p.style][60]) html+='<button class="ep-card" data-ep="60"><span class="ep-ic">'+ico('clapper',21)+'</span><span><b>エピソードが解放されたよ</b><small>'+esc(EPISODES[p.style][60].title)+' — お誘いの、その先へ</small></span><span class="ep-go">読む ›</span></button>';
+    if(c.heart>=90 && !c.ep90done && EPISODES[p.style][90]) html+='<button class="ep-card" data-ep="90"><span class="ep-ic">'+ico('clapper',21)+'</span><span><b>エピソードが解放されたよ</b><small>'+esc(EPISODES[p.style][90].title)+' — ここだけの話</small></span><span class="ep-go">読む ›</span></button>';
   }
   if(p && AFTER[p.style]){
     var A=AFTER[p.style];
-    if((c.ep90done || c.heart>=100) && !c.routeChosen) html+='<button class="ep-card after" data-after="choice"><span class="ep-ic">💌</span><span><b>その後が解放されたよ</b><small>'+esc(A.choice.title)+' — この関係、どうする？</small></span><span class="ep-go">読む ›</span></button>';
-    if(c.routeChosen && !c.routeEpDone) html+='<button class="ep-card after" data-after="'+c.route+'"><span class="ep-ic">💌</span><span><b>'+(c.route==="love"?"付き合う二人のはじまり":"あそびのままの二人")+'</b><small>'+esc(A[c.route].title)+' — 選んだ関係の、その先へ</small></span><span class="ep-go">読む ›</span></button>';
-    if(c.flameReady && !c.flameDone) html+='<button class="ep-card flame" data-after="flame"><span class="ep-ic">🔥</span><span><b>緊急 — 写真が出回っているよ</b><small>'+esc((c.route==="love"? A.flameLove : A.flamePlay).title)+'</small></span><span class="ep-go">読む ›</span></button>';
+    if((c.ep90done || c.heart>=100) && !c.routeChosen) html+='<button class="ep-card after" data-after="choice"><span class="ep-ic">'+icoF('letter',22)+'</span><span><b>その後が解放されたよ</b><small>'+esc(A.choice.title)+' — この関係、どうする？</small></span><span class="ep-go">読む ›</span></button>';
+    if(c.routeChosen && !c.routeEpDone) html+='<button class="ep-card after" data-after="'+c.route+'"><span class="ep-ic">'+icoF('letter',22)+'</span><span><b>'+(c.route==="love"?"付き合う二人のはじまり":"あそびのままの二人")+'</b><small>'+esc(A[c.route].title)+' — 選んだ関係の、その先へ</small></span><span class="ep-go">読む ›</span></button>';
+    if(c.flameReady && !c.flameDone) html+='<button class="ep-card flame" data-after="flame"><span class="ep-ic" style="color:#FF6A00">'+icoF('flame',21)+'</span><span><b>緊急 — 写真が出回っているよ</b><small>'+esc((c.route==="love"? A.flameLove : A.flamePlay).title)+'</small></span><span class="ep-go">読む ›</span></button>';
     if(c.flameDone) html+='<div class="msg sys">'+(c.route==="love"?"交際中":"あそび継続中")+" — 炎上の着地："+(c.ending==="solid"?"乗り越えて、関係は固まった":c.ending==="cool"?"少し距離を置いている":"表向きは秘密のまま")+'</div>';
-    if(c.flameDone && !c.after2Done && typeof AFTER2!=="undefined" && AFTER2[p.style]) html+='<button class="ep-card after" data-after="after2"><span class="ep-ic">🌅</span><span><b>その後の日常が解放されたよ</b><small>'+esc(AFTER2[p.style].title)+' — 炎上の、その先の二人</small></span><span class="ep-go">読む ›</span></button>';
-    if(c.flameReady || c.flameDone) html+='<button class="ep-card bzcard" data-buzz="1"><span class="ep-ic">📱</span><span><b>SNSの様子を見る</b><small>'+(c.flameDone?"炎上の余波 — X・Instagram・ニュース":"炎上の広がり — X・Instagram・ニュース")+'</small></span><span class="ep-go">見る ›</span></button>';
+    if(c.flameDone && !c.after2Done && typeof AFTER2!=="undefined" && AFTER2[p.style]) html+='<button class="ep-card after" data-after="after2"><span class="ep-ic" style="color:#FF9500">'+ico('sunrise',21)+'</span><span><b>その後の日常が解放されたよ</b><small>'+esc(AFTER2[p.style].title)+' — 炎上の、その先の二人</small></span><span class="ep-go">読む ›</span></button>';
+    if(c.flameReady || c.flameDone) html+='<button class="ep-card bzcard" data-buzz="1"><span class="ep-ic">'+ico('smart',21)+'</span><span><b>SNSの様子を見る</b><small>'+(c.flameDone?"炎上の余波 — X・Instagram・ニュース":"炎上の広がり — X・Instagram・ニュース")+'</small></span><span class="ep-go">見る ›</span></button>';
   }
   html+='<div class="typing" id="typing"><i></i><i></i><i></i></div>';
   body.innerHTML=html; body.scrollTop=body.scrollHeight;
@@ -3534,8 +3645,8 @@ function chooseReply(i){
 function openSheet(el){ document.querySelectorAll(".sheet").forEach(function(s){ s.classList.remove("open"); }); $("#sheetBg").classList.add("open"); el.classList.add("open"); }
 function closeSheets(){ document.querySelectorAll(".sheet").forEach(function(s){ s.classList.remove("open"); }); $("#sheetBg").classList.remove("open"); }
 function kvRows(p){
-  var rows=[["居住地",p.live],["出身地",p.from],["身長 / 体型",p.height+" / "+p.body],["職業",p.job],["休日",p.holiday],["MBTI",p.mbti],["お酒 / タバコ",p.drink+" / "+p.smoke],["結婚への意向",p.marry],["出会うまでの希望",p.meet],["本人確認","確認済み ✓"]];
-  return rows.map(function(r){ return '<div class="row"><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></div>'; }).join("");
+  var rows=[["居住地",p.live],["出身地",p.from],["身長 / 体型",p.height+" / "+p.body],["職業",p.job],["休日",p.holiday],["MBTI",p.mbti],["お酒 / タバコ",p.drink+" / "+p.smoke],["結婚への意向",p.marry],["出会うまでの希望",p.meet],["本人確認","確認済み"]];
+  return rows.map(function(r){ return '<div class="row"><b>'+esc(r[0])+'</b><span>'+esc(r[1])+(r[0]==="本人確認"? badgeSVG(13):"")+'</span></div>'; }).join("");
 }
 function openDetail(id){ state.detailId=id; state.detailPhoto=state.photoIdx[id]||0; renderDetail(); openSheet($("#detailSheet")); }
 function renderDetail(){
@@ -3950,13 +4061,13 @@ function closeMini(){ closeStory(); muStopTimer(); phone.xprof=null; $("#miniApp
 function sceneSrcs(){ var out=[]; PEOPLE.forEach(function(p){ [30,60,90].forEach(function(k){ out.push({src:"assets/scenes/scene-"+p.style+k+".webp", cap:p.name+"とのエピソード（"+k+"%）の場面"}); }); }); return out; }
 /* ---- v23 mini data: 7-day weather, music tracks, news articles ---- */
 var WX7=[
- { d:"今日", ic:"☀️", cond:"晴れ", hi:21, lo:12, note:"夕方まで晴れ。夜は少し冷えるから、上着があると安心。週末もおおむね晴れで、お出かけ日和が続きそう" },
- { d:"明日", ic:"🌤", cond:"晴れのちくもり", hi:20, lo:12, note:"午前は晴れ、午後から雲が広がる。洗濯ものは午前中に干すのがおすすめ" },
- { d:"明後日", ic:"☁️", cond:"くもり", hi:19, lo:11, note:"一日くもり。気温は少し下がるけど、過ごしやすい一日になりそう" },
- { d:"3日後", ic:"🌧", cond:"雨のち晴れ", hi:18, lo:10, note:"朝は雨、昼から回復する見込み。傘は折りたたみで十分そう" },
- { d:"4日後", ic:"☀️", cond:"晴れ", hi:20, lo:11, note:"朝から快晴。洗濯にもお出かけにも向く一日" },
- { d:"5日後", ic:"☀️", cond:"晴れ", hi:22, lo:13, note:"この先一週間で一番暖かい日。日中は薄着でもいけるかも" },
- { d:"6日後", ic:"🌤", cond:"晴れのちくもり", hi:19, lo:12, note:"夕方から雲が増える。夜のお出かけは上着を忘れずに" }
+ { d:"今日", ic:"sun", cond:"晴れ", hi:21, lo:12, note:"夕方まで晴れ。夜は少し冷えるから、上着があると安心。週末もおおむね晴れで、お出かけ日和が続きそう" },
+ { d:"明日", ic:"suncloud", cond:"晴れのちくもり", hi:20, lo:12, note:"午前は晴れ、午後から雲が広がる。洗濯ものは午前中に干すのがおすすめ" },
+ { d:"明後日", ic:"cloud", cond:"くもり", hi:19, lo:11, note:"一日くもり。気温は少し下がるけど、過ごしやすい一日になりそう" },
+ { d:"3日後", ic:"rain", cond:"雨のち晴れ", hi:18, lo:10, note:"朝は雨、昼から回復する見込み。傘は折りたたみで十分そう" },
+ { d:"4日後", ic:"sun", cond:"晴れ", hi:20, lo:11, note:"朝から快晴。洗濯にもお出かけにも向く一日" },
+ { d:"5日後", ic:"sun", cond:"晴れ", hi:22, lo:13, note:"この先一週間で一番暖かい日。日中は薄着でもいけるかも" },
+ { d:"6日後", ic:"suncloud", cond:"晴れのちくもり", hi:19, lo:12, note:"夕方から雲が増える。夜のお出かけは上着を忘れずに" }
 ];
 var MU_TRACKS=[
  { t:"朝のコーヒー", s:"通勤ミックス ・ プレイリスト", dur:204, c:"linear-gradient(140deg,#fc5c7d,#fa2d48)" },
@@ -4025,7 +4136,7 @@ function miniMusic(){
     +'<div class="m-prog"><i id="muBar"></i></div><div class="mu-times"><span id="muCur">0:00</span><span id="muTot">'+muFmt(tr.dur)+'</span></div>'
     +'<button class="mu-btn" id="muPlay" aria-label="再生・停止"><span class="mu-ic" id="muIcPlay"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="mu-ic off" id="muIcPause"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></span></button></div>'
     +'<div class="sec-title">プレイリスト</div>'
-    + MU_TRACKS.map(function(r,i){ return '<button class="m-row mu-row" data-mutrack="'+i+'"><span class="mr-ic" style="background:'+(i%2? "#5b6b7c":"#fa2d48")+'"><b>'+(i+1)+'</b></span><span style="flex:1"><b>'+r.t+'</b><span>'+r.s+' ・ '+muFmt(r.dur)+'</span></span><span class="mu-eq" data-mueq="'+i+'" style="display:none">♪</span></button>'; }).join("");
+    + MU_TRACKS.map(function(r,i){ return '<button class="m-row mu-row" data-mutrack="'+i+'"><span class="mr-ic" style="background:'+(i%2? "#5b6b7c":"#fa2d48")+'"><b>'+(i+1)+'</b></span><span style="flex:1"><b>'+r.t+'</b><span>'+r.s+' ・ '+muFmt(r.dur)+'</span></span><span class="mu-eq" data-mueq="'+i+'" style="display:none"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect class="eqb" x="4" y="11" width="3.6" height="9" rx="1.5"/><rect class="eqb" x="10.2" y="5" width="3.6" height="15" rx="1.5"/><rect class="eqb" x="16.4" y="8.5" width="3.6" height="11.5" rx="1.5"/></svg></span></button>'; }).join("");
   $("#muPlay").addEventListener("click", function(){
     phone.music.playing=!phone.music.playing; phone.playing=phone.music.playing;
     if(phone.music.playing) muStartTimer(); else muStopTimer();
@@ -4091,17 +4202,17 @@ function renderMini(key){
       +'<button class="m-row"><span style="flex:1"><b>大阪</b><span>今日</span></span><b style="font-size:21px">'+tz("Asia/Tokyo")+'</b></button>'
       +'<button class="m-row"><span style="flex:1"><b>ソウル</b><span>今日 ・ 時差なし</span></span><b style="font-size:21px">'+tz("Asia/Seoul")+'</b></button>'
       +'<button class="m-row"><span style="flex:1"><b>ニューヨーク</b><span>昨日 ・ 日本より-14時間</span></span><b style="font-size:21px">'+tz("America/New_York")+'</b></button>'
-      +'<div class="m-stickybar" style="background:rgba(16,16,18,.96);border-top-color:#2c2c2e;margin-top:14px"><span class="on"><span class="ti">🌐</span>世界時計</span><span><span class="ti">⏰</span>アラーム</span><span><span class="ti">⏱</span>ストップウォッチ</span><span><span class="ti">⏲</span>タイマー</span></div>';
+      +'<div class="m-stickybar" style="background:rgba(16,16,18,.96);border-top-color:#2c2c2e;margin-top:14px"><span class="on"><span class="ti">'+ico('globe',19)+'</span>世界時計</span><span><span class="ti">'+ico('alarm',19)+'</span>アラーム</span><span><span class="ti">'+ico('stopwatch',19)+'</span>ストップウォッチ</span><span><span class="ti">'+ico('timer',19)+'</span>タイマー</span></div>';
     body.innerHTML=html; tickClock();
   }
   else if(key==="memo"){ miniMemoList(); }
   else if(key==="weather"){
     html='<div class="m-card" style="text-align:center;padding:20px 14px"><div style="font-size:14px;font-weight:700">大阪市</div><div style="font-size:56px;font-weight:800;line-height:1.1">18°</div><div style="color:rgba(255,255,255,.88);font-size:12.5px;font-weight:600">晴れ ・ 最高 21° / 最低 12°</div></div>'
-      +'<div class="m-card" style="padding:10px 4px 8px"><h4 style="padding:0 10px">時間ごとの予報</h4><div class="m-hours">'+[["現在","☀️","18°"],["15時","☀️","20°"],["16時","☀️","21°"],["17時","🌤","20°"],["18時","🌆","18°"],["19時","🌙","16°"],["20時","🌙","15°"],["21時","🌙","14°"]].map(function(h){ return '<div class="hh"><span>'+h[0]+'</span><div class="ic">'+h[1]+'</div><b>'+h[2]+'</b></div>'; }).join("")+'</div></div>'
+      +'<div class="m-card" style="padding:10px 4px 8px"><h4 style="padding:0 10px">時間ごとの予報</h4><div class="m-hours">'+[["現在","sun","18°"],["15時","sun","20°"],["16時","sun","21°"],["17時","suncloud","20°"],["18時","sunset","18°"],["19時","moon","16°"],["20時","moon","15°"],["21時","moon","14°"]].map(function(h){ return '<div class="hh"><span>'+h[0]+'</span><div class="ic">'+wxIcon(h[1],20)+'</div><b>'+h[2]+'</b></div>'; }).join("")+'</div></div>'
       +'<div class="m-card" id="wxDetail"></div>'
       +'<div class="sec-title">週間予報</div>'
       + WX7.map(function(r,i){ var left=((r.lo-8)/16*100).toFixed(1), w=((r.hi-r.lo)/16*100).toFixed(1);
-          return '<button class="m-row wx-row'+(i===0?" on":"")+'" data-wx="'+i+'"><b style="width:44px;flex:none">'+r.d+'</b><span style="font-size:15px;flex:none">'+r.ic+'</span><span style="color:rgba(255,255,255,.8);font-weight:700;flex:none">'+r.lo+'°</span><span class="wx-bar"><i style="left:'+left+'%;width:'+w+'%"></i></span><b style="flex:none">'+r.hi+'°</b></button>'; }).join("");
+          return '<button class="m-row wx-row'+(i===0?" on":"")+'" data-wx="'+i+'"><b style="width:44px;flex:none">'+r.d+'</b><span class="wx-ic">'+wxIcon(r.ic,19)+'</span><span style="color:rgba(255,255,255,.8);font-weight:700;flex:none">'+r.lo+'°</span><span class="wx-bar"><i style="left:'+left+'%;width:'+w+'%"></i></span><b style="flex:none">'+r.hi+'°</b></button>'; }).join("");
     body.innerHTML=html;
     function drawWx(i){
       var r=WX7[i];
@@ -4113,10 +4224,10 @@ function renderMini(key){
   }
   else if(key==="settings"){
     html='<div class="m-group"><button class="m-row"><img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'76\' height=\'76\'%3E%3Crect width=\'76\' height=\'76\' fill=\'%23FFB08A\'/%3E%3Ctext x=\'38\' y=\'50\' font-size=\'32\' text-anchor=\'middle\' fill=\'white\' font-family=\'sans-serif\' font-weight=\'bold\'%3E%E3%81%AA%3C/text%3E%3C/svg%3E" style="width:52px;height:52px;border-radius:50%" alt="なお"><span style="flex:1"><b style="font-size:16.5px">なお</b><span>Appleアカウント ・ この電話の持ち主</span></span><span class="chev">›</span></button></div>'
-      +'<div class="m-group"><div class="m-row"><span class="mr-ic" style="background:#ff9500"><b>✈</b></span><span style="flex:1"><b>機内モード</b></span><button class="m-toggle" data-tgl="air" aria-label="機内モードの切り替え"><i></i></button></div>'
-      +'<button class="m-row"><span class="mr-ic" style="background:#007aff"><b>≋</b></span><span style="flex:1"><b>Wi-Fi</b><span>osaka-home-5g</span></span><span class="chev">›</span></button>'
+      +'<div class="m-group"><div class="m-row"><span class="mr-ic" style="background:#ff9500"><b>'+icoF('plane',16)+'</b></span><span style="flex:1"><b>機内モード</b></span><button class="m-toggle" data-tgl="air" aria-label="機内モードの切り替え"><i></i></button></div>'
+      +'<button class="m-row"><span class="mr-ic" style="background:#007aff"><b>'+ico('wifi',17)+'</b></span><span style="flex:1"><b>Wi-Fi</b><span>osaka-home-5g</span></span><span class="chev">›</span></button>'
       +'<button class="m-row"><span class="mr-ic" style="background:#007aff"><b>ᛒ</b></span><span style="flex:1"><b>Bluetooth</b><span>オン</span></span><span class="chev">›</span></button>'
-      +'<button class="m-row"><span class="mr-ic" style="background:#34c759"><b>📶</b></span><span style="flex:1"><b>モバイル通信</b><span>楽天モバイル</span></span><span class="chev">›</span></button></div>'
+      +'<button class="m-row"><span class="mr-ic" style="background:#34c759"><b>'+icoF('signal',15)+'</b></span><span style="flex:1"><b>モバイル通信</b><span>楽天モバイル</span></span><span class="chev">›</span></button></div>'
       +'<div class="m-group">'+[["通知","マッチ・メッセージ・速報を受け取る",true],["サウンド","着信音とタップ音",false],["バイブレーション","通知のときに震える",true]].map(function(r,i){ return '<div class="m-row"><span style="flex:1"><b>'+r[0]+'</b><span>'+r[1]+'</span></span><button class="m-toggle'+(r[2]?" on":"")+'" data-tgl="'+i+'" aria-label="'+r[0]+'の切り替え"><i></i></button></div>'; }).join("")+'</div>'
       +'<div class="m-group"><button class="m-row"><span style="flex:1"><b>壁紙</b><span>夕景 ・ ポートレート</span></span><span class="chev">›</span></button>'
       +'<button class="m-row"><span style="flex:1"><b>バッテリー</b><span>72% ・ 省電力モード オフ</span></span><span class="chev">›</span></button>'
@@ -4125,7 +4236,7 @@ function renderMini(key){
     body.querySelectorAll("[data-tgl]").forEach(function(b){ b.addEventListener("click", function(){ this.classList.toggle("on"); }); });
   }
   else if(key==="maps"){
-    html='<div class="m-searchpill"><span>🔍</span><span style="flex:1">場所や住所を検索</span><span>🎙</span></div>'
+    html='<div class="m-searchpill"><span>'+ico('search',15)+'</span><span style="flex:1">場所や住所を検索</span><span>'+ico('mic',15)+'</span></div>'
       +'<div class="m-card m-mapcard"><svg viewBox="0 0 360 240" style="width:100%;display:block;border-radius:10px"><rect width="360" height="240" fill="#e9f4dc"/><path d="M0 168 C70 150 120 178 190 158 C260 138 310 160 360 146 L360 240 L0 240 Z" fill="#bfe0f2"/><path d="M40 0 L70 240 M130 0 L140 240 M225 0 L215 240 M305 0 L320 240" stroke="#fff" stroke-width="13"/><path d="M0 52 L360 40 M0 104 L360 96" stroke="#fff" stroke-width="10"/><path d="M0 52 L360 40" stroke="#ffd60a" stroke-width="3" stroke-dasharray="10 8"/><g font-size="12.5" font-weight="700" fill="#3a3a3c"><text x="52" y="44">梅田</text><text x="150" y="96">心斎橋</text><text x="238" y="130">難波</text><text x="86" y="196" fill="#2f7fc4">淀川</text></g><g fill="#8e8e93"><circle cx="66" cy="50" r="4"/><circle cx="168" cy="102" r="4"/><circle cx="252" cy="136" r="4"/></g><circle cx="180" cy="76" r="16" fill="rgba(0,122,255,.18)"/><circle cx="180" cy="76" r="6.5" fill="#007aff" stroke="#fff" stroke-width="2.5"/></svg><p style="margin-top:9px">現在地： <b>大阪市内</b> ・ flatmatch の表示範囲（半径10km）と連動中</p></div>'
       +'<div class="m-card" id="mapDetail" style="display:none"></div>'
       +'<button class="m-row" data-map="0"><span style="flex:1"><b>梅田</b><span>ここから約 2.1km</span></span><span class="chev">›</span></button>'
@@ -4153,14 +4264,14 @@ function renderMini(key){
   }
   else if(key==="safari"){
     var t=flameTargetId(); var p=t? byId(t):null;
-    html='<div class="searchbox" style="margin:0 0 12px"><span style="font-size:13px;color:#8e8e93">🔍</span><input type="text" placeholder="検索またはWebサイト名を入力" readonly></div>'
+    html='<div class="searchbox" style="margin:0 0 12px"><span style="color:#8e8e93;display:inline-flex">'+ico('search',14)+'</span><input type="text" placeholder="検索またはWebサイト名を入力" readonly></div>'
       +(t? '<button class="m-row" id="sfFlame"><span class="mr-ic" style="background:#be123c"><b>N</b></span><span style="flex:1"><b>速報： '+esc(p.name)+'さんとの目撃写真が拡散中</b><span>ゴシップ速報 ・ タップでニュースを開く</span></span><span class="chev">›</span></button>' : "")
       +'<div class="sec-title">お気に入り</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">'
       +[["news","ニュース"],["weather","天気"],["maps","マップ"],["photos","写真"]].map(function(f){ return '<button data-sf="'+f[0]+'" style="background:#fff;border-radius:14px;padding:11px 4px 8px;box-shadow:0 1px 3px rgba(0,0,0,.05)"><span data-ic="'+f[0]+'" style="display:flex;justify-content:center"></span><span style="font-size:11px;font-weight:700;display:block;margin-top:6px">'+f[1]+'</span></button>'; }).join("")
       +'</div><div class="sec-title">リーディングリスト</div>'
       +'<button class="m-row"><span style="flex:1"><b>大阪・御堂筋のイルミネーション点灯</b><span>週末は混雑予想 ・ 地域ニュース</span></span><span class="chev">›</span></button>'
       +'<button class="m-row"><span style="flex:1"><b>人気パン屋の新作まとめ</b><span>大阪のベーカリー特集</span></span><span class="chev">›</span></button>'
-      +'<div class="m-addrbar"><div class="pill">🔒 osaka-guide.example</div></div>';
+      +'<div class="m-addrbar"><div class="pill">'+ico('lock',11)+' osaka-guide.example</div></div>';
     body.innerHTML=html;
     body.querySelectorAll("[data-ic]").forEach(function(el){ el.appendChild(cloneIcon(el.getAttribute("data-ic"),36)); });
     body.querySelectorAll("[data-sf]").forEach(function(b){ b.addEventListener("click", function(){ renderMini(this.getAttribute("data-sf")); $("#miniTitle").textContent=MINI_TITLES[this.getAttribute("data-sf")]; phone.mini=this.getAttribute("data-sf"); }); });
@@ -4215,7 +4326,7 @@ function photoList(){
 var phv={ list:[], idx:0 };
 function miniPhotos(mode){
   var body=$("#miniBody"); var all=photoList(); var favs=state.favs||{};
-  function cell(x){ var gi=all.indexOf(x); return '<button data-phv="'+gi+'"><img loading="lazy" src="'+x.src+'" alt="'+esc(x.cap)+'">'+(favs[x.key]? '<span class="phv-badge">♥</span>':"")+'</button>'; }
+  function cell(x){ var gi=all.indexOf(x); return '<button data-phv="'+gi+'"><img loading="lazy" src="'+x.src+'" alt="'+esc(x.cap)+'">'+(favs[x.key]? '<span class="phv-badge">'+icoF('heart',13)+'</span>':"")+'</button>'; }
   var html="";
   if(mode==="fav"){
     var favList=all.filter(function(x){ return favs[x.key]; });
@@ -4227,7 +4338,7 @@ function miniPhotos(mode){
       +'<div class="sec-title" style="margin:16px 16px 8px;">エピソードの場面</div><div class="m-photo-grid">'
       + all.slice(np).map(cell).join("") +'</div>';
   }
-  html+='<div class="m-stickybar"><span data-phtab="all" class="'+(mode==="all"?"on":"")+'"><span class="ti">🖼</span>ライブラリ</span><span data-phtab="fav" class="'+(mode==="fav"?"on":"")+'"><span class="ti">♡</span>For You</span><span><span class="ti">🗂</span>アルバム</span><span><span class="ti">🔍</span>検索</span></div>';
+  html+='<div class="m-stickybar"><span data-phtab="all" class="'+(mode==="all"?"on":"")+'"><span class="ti">'+ico('image',19)+'</span>ライブラリ</span><span data-phtab="fav" class="'+(mode==="fav"?"on":"")+'"><span class="ti">'+ico('heart',19)+'</span>For You</span><span><span class="ti">'+ico('albums',19)+'</span>アルバム</span><span><span class="ti">'+ico('search',19)+'</span>検索</span></div>';
   body.innerHTML=html;
   body.querySelectorAll("[data-phv]").forEach(function(b){ b.addEventListener("click", function(){ miniPhotoView(parseInt(this.getAttribute("data-phv"),10)); }); });
   body.querySelectorAll("[data-phtab]").forEach(function(b){ b.addEventListener("click", function(){ miniPhotos(this.getAttribute("data-phtab")); }); });
@@ -4540,10 +4651,10 @@ function renderXProfile(handle){
     +'<div class="xp-name">'+esc(pr.name)+(pr.verified? VERIFIED_SVG : "")+'</div>'
     +'<div class="xp-handle">'+esc(handle)+'</div>'
     +'<div class="xp-bio">'+esc(pr.bio)+'</div>'
-    +'<div class="xp-meta">📍 '+esc(pr.loc)+' ・ '+esc(pr.since)+'から利用しています</div>'
+    +'<div class="xp-meta">'+ico('pin',13)+' '+esc(pr.loc)+' ・ '+esc(pr.since)+'から利用しています</div>'
     +'<div class="xp-counts"><span><b>'+pr.following+'</b> フォロー中</span><span><b>'+pr.followers+'</b> フォロワー</span></div>'
     +'<div class="m-xtabs"><b class="on">ポスト</b><b>返信</b><b>メディア</b><b>いいね</b></div>'
-    +'<div class="xp-pin">📌 固定済みポスト</div>'
+    +'<div class="xp-pin">'+icoF('pin',12)+' 固定済みポスト</div>'
     + bzPostHTML([pr.name, handle, pr.pinned, "12","48","320"], 0)
     + (pr.extra||[]).map(function(pt,i){ return bzPostHTML(pt, i+1); }).join("")
     + mine.map(function(pt,i){ return bzPostHTML(pt, i+2); }).join("")
@@ -4604,7 +4715,7 @@ function renderIgxTab(){
   }
   else if(igxView.tab==="search"){
     var scs=sceneSrcs();
-    html='<div class="igx"><div class="igx-searchbar"><span>🔍</span><span>検索</span></div>'
+    html='<div class="igx"><div class="igx-searchbar"><span>'+ico('search',15)+'</span><span>検索</span></div>'
       + '<div class="igx-grid">'+ scs.map(function(sc, i){ return '<button data-iggrid="'+i+'"><img loading="lazy" src="'+sc.src+'" alt="おすすめの投稿"></button>'; }).join("") +'</div></div>' + igxTabbarHTML();
     body.innerHTML=html; body.scrollTop=0;
     body.querySelectorAll("[data-iggrid]").forEach(function(b){ b.addEventListener("click", function(){
@@ -4726,7 +4837,9 @@ function renderLineList(){
   if(!open.length){ body.innerHTML='<div class="ln-empty">まだ、連絡先を交換した人がいないよ。<br>マッチした人と会う約束をすると（仲良し度60%のお誘いのあと）、<br>ここにトークが増えていくよ。</div>'; return; }
   body.innerHTML= open.map(function(id){ var p=byId(id); var L=lineOf(state.chats[id]);
     var pv = L.last || "連絡先を交換しました。話しかけてみよう";
-    return '<button class="ln-row" data-lnroom="'+id+'"><img class="ava" loading="lazy" src="'+p.photos[0].src+'" alt="'+esc(p.name)+'"><span class="mid"><span class="nm">'+esc(p.name)+(L.unread>0? ' <span class="ln-badge">'+L.unread+'</span>':"")+'</span><div class="pv">'+esc(pv)+'</div></span><span class="tm">'+esc(L.lastTime||"")+'</span></button>';
+    var pvIc="", lm=L.msgs && L.msgs[L.msgs.length-1];
+    if(lm && lm.from==="me"){ if(lm.img) pvIc=ico('camera',13); else if(lm.stamp) pvIc=ico('smile',13); else if(lm.loc) pvIc=ico('pin',13); else if(lm.file) pvIc=ico('clip',13); }
+    return '<button class="ln-row" data-lnroom="'+id+'"><img class="ava" loading="lazy" src="'+p.photos[0].src+'" alt="'+esc(p.name)+'"><span class="mid"><span class="nm">'+esc(p.name)+(L.unread>0? ' <span class="ln-badge">'+L.unread+'</span>':"")+'</span><div class="pv">'+pvIc+esc(pv)+'</div></span><span class="tm">'+esc(L.lastTime||"")+'</span></button>';
   }).join("");
   body.querySelectorAll("[data-lnroom]").forEach(function(b){ b.addEventListener("click", function(){ openLineRoom(this.getAttribute("data-lnroom")); }); });
 }
@@ -4734,9 +4847,9 @@ function lnMsgHTML(m, p){
   if(m.from==="sys") return '<div class="ln-sys">'+esc(m.text)+'</div>';
   var inner;
   if(m.img) inner='<span class="ln-photo"><img src="'+m.img+'" alt="送った写真"></span>';
-  else if(m.stamp) inner='<span class="ln-stamp">'+m.stamp+'</span>';
-  else if(m.loc) inner='<span class="ln-card"><span class="mapthumb">📍</span><span><b>'+esc(m.loc)+'</b><span>現在地を共有しました</span></span></span>';
-  else if(m.file) inner='<span class="ln-card"><span class="ci">📄</span><span><b>'+esc(m.file)+'</b><span>ファイル</span></span></span>';
+  else if(m.stamp) inner='<span class="ln-stamp">'+lnStampHTML(m.stamp)+'</span>';
+  else if(m.loc) inner='<span class="ln-card"><span class="mapthumb" style="color:#FF3B30">'+icoF('pin',26)+'</span><span><b>'+esc(m.loc)+'</b><span>現在地を共有しました</span></span></span>';
+  else if(m.file) inner='<span class="ln-card"><span class="ci">'+ico('file',26)+'</span><span><b>'+esc(m.file)+'</b><span>ファイル</span></span></span>';
   else inner='<span class="ln-bub">'+esc(m.text)+'</span>';
   if(m.from==="me") return '<div class="ln-msg me"><span class="ln-meta">'+(m.read? "既読<br>":"")+esc(m.time||"")+'</span>'+inner+'</div>';
   return '<div class="ln-msg him"><img class="ava" loading="lazy" src="'+p.photos[0].src+'" alt=""><span><div class="who">'+esc(p.name)+'</div>'+inner+'</span><span class="ln-meta">'+esc(m.time||"")+'</span></div>';
@@ -4865,7 +4978,7 @@ var LINE_MEDIA = {
   loc:["共有、ありがとうございます","その場所の言葉、探してみます。…静かで、良さそうです"],
   file:["ファイル、受け取りました","釜山のメモ…。エビの店の行、二重丸でしたね。楽しみが増えました"]}
 };
-var LN_STAMPS=["🐶","🐱","❤️","😆","😴","👍","🥺","✨","🍞","☕","🎤","🌙"];
+var LN_STAMPS=["dog","cat","heart","laugh","sleep","thumb","plead","sparkle","bread","coffee","mic","moon"];
 function lnPanels(which){
   ["#lnPlus","#lnAlbum","#lnStamps"].forEach(function(sel){ var el=$(sel); if(el) el.classList.toggle("on", sel===which); });
   var sc=$("#lnScroll"); if(sc && which) setTimeout(function(){ sc.scrollTop=sc.scrollHeight; }, 60);
@@ -4875,7 +4988,7 @@ function lnBuildAlbum(){
   g.innerHTML= sceneSrcs().map(function(sc){ return '<button data-lnphoto="'+sc.src+'"><img loading="lazy" src="'+sc.src+'" alt="アルバムの写真"></button>'; }).join("");
   g.querySelectorAll("[data-lnphoto]").forEach(function(b){ b.addEventListener("click", function(){ lnSendMedia("photo", this.getAttribute("data-lnphoto")); }); });
   var sg=$("#lnStampGrid");
-  sg.innerHTML= LN_STAMPS.map(function(e){ return '<button data-lnstamp="'+e+'">'+e+'</button>'; }).join("");
+  sg.innerHTML= LN_STAMPS.map(function(e){ return '<button data-lnstamp="'+e+'" aria-label="スタンプ">'+stampSVG(e,42)+'</button>'; }).join("");
   sg.querySelectorAll("[data-lnstamp]").forEach(function(b){ b.addEventListener("click", function(){ lnSendMedia("stamp", this.getAttribute("data-lnstamp")); }); });
 }
 function lnPlusAction(kind){
@@ -4890,10 +5003,10 @@ function lnSendMedia(kind, val){
   var p=byId(id); var c=state.chats[id]; var L=lineOf(c); var M=LINE_MEDIA[p.style]; if(!M) return;
   lnPanels(null); $("#lnChoices").classList.remove("on");
   var msg={from:"me", time:nowTime(), read:false}, lastTxt="";
-  if(kind==="photo"){ msg.img=val; lastTxt="📷 写真"; }
-  else if(kind==="stamp"){ msg.stamp=val; lastTxt=val+" スタンプ"; }
-  else if(kind==="loc"){ msg.loc=val; lastTxt="📍 位置情報"; }
-  else { msg.file=val; lastTxt="📎 ファイル"; }
+  if(kind==="photo"){ msg.img=val; lastTxt="写真"; }
+  else if(kind==="stamp"){ msg.stamp=val; lastTxt="スタンプ"; }
+  else if(kind==="loc"){ msg.loc=val; lastTxt="位置情報"; }
+  else { msg.file=val; lastTxt="ファイル"; }
   L.msgs.push(msg); L.last=lastTxt; L.lastTime="今";
   renderLineRoom();
   var pool=M[kind]||[]; if(!pool.length){ lnShowChoices(); return; }
