@@ -1993,6 +1993,21 @@ var CALLBACKS = {
           {atTopic:3, pickTopic:1, pickIdx:0, line:"クロワッサンの話、しましたね。…今朝も、焼きたてを食べました", gain:3},
           {atTopic:5, pickTopic:0, pickIdx:0, line:"最初のメッセージで、言葉の感じが好きと言ってくれました。…だから今も、一つずつ選んでいます", gain:3} ]
 };
+/* BRANCHES: a flag branch — an earlier pick changes the reply you get
+   later, not just adds a follow-up line (that is CALLBACKS' job). When
+   the player answers `topic` with `choice` and their recorded pick at
+   `needTopic` was `needIdx`, the stock FLOW reply is replaced by `r`:
+   a promise remembered, a preference acted on, a push-back that
+   changed how he talks to her. One per person, checked in chooseReply. */
+var BRANCHES = {
+ hiroto:[ {topic:4, choice:0, needTopic:1, needIdx:2, r:"ほな、まず自販機寄ってこ。コーラ派って聞いたの、覚えてるで。…なおの分も買うわ。案内は、そっからや", h:9} ],
+ sion:[ {topic:5, choice:1, needTopic:2, needIdx:2, r:"淹れます。…練習していたのは、なおさんに淹れるためだったんです。ハートはまだ少し歪みますけど、最初の一杯は譲りません", h:9} ],
+ yushi:[ {topic:4, choice:0, needTopic:1, needIdx:0, r:"大丈夫、かも。…猫の話から入ってくれた時、緊張が半分くらい消えたから。なおさんとは、ちゃんと話せてる気がします", h:9} ],
+ jaehee:[ {topic:4, choice:0, needTopic:2, needIdx:2, r:"任せてください！エビ好きって言ってたの、覚えてますよ。エビフライの名店、もう目星つけてあります", h:9} ],
+ riku:[ {topic:4, choice:1, needTopic:3, needIdx:2, r:"わざとやった、けど。…この前『軽く見てない？』って言われてから、距離の詰め方、考えるようになったわ。…悪かったな", h:9} ],
+ ryo:[ {topic:5, choice:2, needTopic:2, needIdx:2, r:"見せます。…約束した絵も、仕上げてあります。ステージと絵、どっちも、なおさんが最初の観客です", h:9} ],
+ sakuya:[ {topic:5, choice:0, needTopic:1, needIdx:0, r:"行きましょう。最初に聞いてくれたパン、覚えています。あのお店から始まるコース、考えてあるんです", h:9} ]
+};
 /* EP_ECHO: a short follow-up message that arrives after an episode ends,
    so the shared time is not forgotten the moment the reader closes. */
 var EP_ECHO = {
@@ -3039,7 +3054,7 @@ function finishAfter(st, p, c, ch){
       if(typeof maybeLineEvents==="function") maybeLineEvents(p.id);
       updatePhoneUI();
       phonePush("news","速報：目撃写真が拡散中", p.name+"さんとの写真が出回っているみたい…", p.id);
-      if(state.currentChat===p.id){ renderChatBody(); } else { cc.unread++; updateNavBadge(); }
+      if(state.currentChat===p.id){ renderChatBody(); sfx("recv"); } else { cc.unread++; updateNavBadge(); }
       renderMatches();
     }, 6000);
   } else if(st.key==="after2"){
@@ -3053,7 +3068,7 @@ function finishAfter(st, p, c, ch){
       setTimeout(function(){
         var cc=state.chats[p.id]; if(!cc) return;
         cc.msgs.push({from:"them", text:echoLine, time:nowTime()}); cc.lastTime="今";
-        if(state.currentChat===p.id){ renderChatBody(); } else { cc.unread++; updateNavBadge(); }
+        if(state.currentChat===p.id){ renderChatBody(); sfx("recv"); } else { cc.unread++; updateNavBadge(); }
         renderMatches(); renderStats();
       }, 3500);
     }
@@ -3142,6 +3157,7 @@ function chooseEpisode(i){
   var ch=ep.choices[i]; if(!ch) return;
   c.msgs.push({from:"sys", text: st.after? "その後「"+ep.title.replace("その後：","")+"」を読み終えたよ" : "エピソード「"+ep.title.replace("エピソード：","")+"」を読み終えたよ"});
   c.msgs.push({from:"me", text:ch.me, time:nowTime(), read:true});
+  sfx("send");
   c.msgs.push({from:"them", text:ch.reply, time:nowTime()});
   c.heart=Math.min(100, c.heart+(ch.heart||4));
   c.lastTime="今";
@@ -3152,7 +3168,7 @@ function chooseEpisode(i){
     setTimeout(function(){
       var cc=state.chats[p.id]; if(!cc) return;
       cc.msgs.push({from:"them", text:echoLine, time:nowTime()}); cc.lastTime="今";
-      if(state.currentChat===p.id){ renderChatBody(); } else { cc.unread++; updateNavBadge(); }
+      if(state.currentChat===p.id){ renderChatBody(); sfx("recv"); } else { cc.unread++; updateNavBadge(); }
       renderMatches();
     }, 3000);
   }
@@ -3163,7 +3179,7 @@ function chooseEpisode(i){
 }
 
 /* ============ STATE ============ */
-var state = { deck:[], filteredOut:[], history:[], matches:{}, chats:{}, currentChat:null, totalLikes:0, totalPass:0, likedOnce:{}, passedOnce:{}, superLeft:3, rewindLeft:3, boostLeft:1, boostUntil:0, matchTab:"all", matchQuery:"", detailId:null, detailPhoto:0, viewerId:null, viewerIdx:0, photoIdx:{}, ep:null, storySeen:{}, favs:{}, ig:{ liked:{}, saved:{}, added:{}, clikes:{} } };
+var state = { deck:[], filteredOut:[], history:[], matches:{}, chats:{}, currentChat:null, totalLikes:0, totalPass:0, likedOnce:{}, passedOnce:{}, superLeft:3, rewindLeft:3, boostLeft:1, boostUntil:0, matchTab:"all", matchQuery:"", detailId:null, detailPhoto:0, viewerId:null, viewerIdx:0, photoIdx:{}, ep:null, storySeen:{}, favs:{}, sound:true, ig:{ liked:{}, saved:{}, added:{}, clikes:{} } };
 PEOPLE.forEach(function(p){ state.deck.push(p.id); state.photoIdx[p.id]=0; });
 for(var i=state.deck.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=state.deck[i]; state.deck[i]=state.deck[j]; state.deck[j]=t; }
 function byId(id){ for(var k=0;k<PEOPLE.length;k++) if(PEOPLE[k].id===id) return PEOPLE[k]; return null; }
@@ -3174,6 +3190,42 @@ function timeAt(offsetMin){ var d=new Date(Date.now()+offsetMin*60000); var h=d.
 var toastTimer=null;
 function toast(msg){ var el=$("#toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){ el.classList.remove("show"); },2300); }
 function commonTags(p){ return p.tags.filter(function(t){ return MY_TAGS.indexOf(t)>=0; }); }
+
+/* ============ SFX — tiny WebAudio synth, no external files ============
+   The context is only ever created/resumed inside call stacks that a
+   user gesture started (tap handlers and the timers they scheduled),
+   which keeps real Safari's autoplay policy happy. A global burst
+   guard plus a per-type cooldown keep rapid swipes and multi-line
+   deliveries from machine-gunning the speaker. Volume is kept low;
+   the Settings app's サウンド toggle (state.sound, saved) mutes all. */
+var sfxCtx=null, sfxLast={ any:0 };
+function sfxTone(freq, t0, dur, type, vol, slideTo){
+  var o=sfxCtx.createOscillator(), g=sfxCtx.createGain();
+  o.type=type||"sine"; o.frequency.setValueAtTime(freq, t0);
+  if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0+dur);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol, t0+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+  o.connect(g); g.connect(sfxCtx.destination);
+  o.start(t0); o.stop(t0+dur+0.05);
+}
+function sfx(kind){
+  if(state.sound===false) return;
+  var now=performance.now();
+  var cd={ send:120, recv:350, like:150, match:600 }[kind]||200;
+  if(now-(sfxLast.any||0)<90) return;
+  if(now-(sfxLast[kind]||0)<cd) return;
+  try{
+    if(!sfxCtx) sfxCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(sfxCtx.state==="suspended") sfxCtx.resume();
+  }catch(e){ return; }
+  sfxLast.any=now; sfxLast[kind]=now;
+  var t=sfxCtx.currentTime+0.01, V=0.12;
+  if(kind==="send"){ sfxTone(660, t, 0.09, "sine", V*0.7, 880); }
+  else if(kind==="recv"){ sfxTone(880, t, 0.10, "sine", V*0.8); sfxTone(1174, t+0.09, 0.14, "sine", V*0.6); }
+  else if(kind==="like"){ sfxTone(523, t, 0.08, "triangle", V*0.8); sfxTone(784, t+0.06, 0.12, "triangle", V*0.7); }
+  else if(kind==="match"){ [523,659,784,1046].forEach(function(f,i){ sfxTone(f, t+i*0.07, 0.16, "triangle", V*0.75); }); }
+}
 
 /* ============ CARD ============ */
 var VERIFIED_SVG = '<svg class="verified" viewBox="0 0 24 24" fill="#0095F6"><path d="M12 1.8 14.5 4l3.3-.3 1 3.1 3 1.4-1.2 3.1 1.2 3.1-3 1.4-1 3.1-3.3-.3L12 22.2 9.5 19.9l-3.3.3-1-3.1-3-1.4L3.4 12 2.2 8.9l3-1.4 1-3.1 3.3.3z"/><path d="m9 12.2 2.2 2.2L15.4 10" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -3381,6 +3433,7 @@ function swipe(dir, isSuper){
   var entry={id:id, dir:dir, matchedNew:false, counted:false};
   state.history.push(entry);
   if(dir==="like"){
+    sfx("like");
     if(isSuper) state.superLeft--;
     if(!state.likedOnce[id]){ state.likedOnce[id]=1; state.totalLikes++; entry.counted=true; }
     state.deck.shift();
@@ -3407,6 +3460,7 @@ function doMatch(p, isSuper){
   $("#mmAva").src=p.photos[0].src; $("#mmAva").alt=p.name;
   $("#mmText").innerHTML = "<b>"+esc(p.name)+"（"+p.age+"）</b> さんとマッチしました！<br>"+(isSuper?"スーパーいいねが届いたよ。相手にも目立って表示されます。":"お互いに「いいね」しました。")+"<br>24時間以内にメッセージを送ると続きやすいよ。";
   $("#matchModal").classList.add("open");
+  sfx("match");
   spawnConfetti(); updateNavBadge();
   setTimeout(function(){
     var c=state.chats[p.id]; if(!c) return;
@@ -3414,7 +3468,7 @@ function doMatch(p, isSuper){
     var ago=5+Math.floor(Math.random()*35);
     c.msgs.push({from:"them", text:op, time:timeAt(-ago)}); if(state.currentChat!==p.id) c.unread++; c.lastTime=ago+"分前";
     updateNavBadge(); renderMatches();
-    if(state.currentChat===p.id) renderChatBody();
+    if(state.currentChat===p.id){ renderChatBody(); sfx("recv"); }
   }, 1600);
   return isNew;
 }
@@ -3618,9 +3672,15 @@ function chooseReply(i){
   var p=byId(id); var c=state.chats[id]; if(!c || c.waiting) return;
   var ch=currentChoices(p, c)[i]; if(!ch) return;
   var answeredTopic=(c.topic||0);
+  /* flag branch: an earlier pick can replace this reply (see BRANCHES) */
+  var brs=BRANCHES[p.style]||[];
+  for(var bi=0; bi<brs.length; bi++){ var br=brs[bi];
+    if(br.topic===answeredTopic && br.choice===i && c.picks && c.picks[br.needTopic]===br.needIdx){ ch={ t:ch.t, r:br.r, h:(br.h!=null? br.h : ch.h) }; break; }
+  }
   if(answeredTopic<(PTOPICS[p.style]||[]).length){ c.picks=c.picks||{}; c.picks[answeredTopic]=i; }
   c.waiting=true;
   c.msgs.push({from:"me", text:ch.t, time:nowTime(), read:false}); c.lastTime="今";
+  sfx("send");
   c.heart=Math.min(100, c.heart + ch.h);
   [30,60,90].forEach(function(t){ if(c.heart>=t && !c["ms"+t]){ c["ms"+t]=true; c.msgs.push({from:"sys", text:"仲良し度が"+t+"%になったよ — "+p.name+"さんとの距離が縮まってきたみたい"}); } });
   if((c.topic||0)<(PTOPICS[p.style]||[]).length) c.topic=(c.topic||0)+1; else c.loopAt=(c.loopAt||0)+1;
@@ -3638,6 +3698,7 @@ function chooseReply(i){
   setTimeout(function(){
     c.msgs.forEach(function(m){ if(m.from==="me") m.read=true; });
     c.msgs.push({from:"them", text:ch.r, time:nowTime()}); c.lastTime="今";
+    if(state.currentChat===id) sfx("recv");
     c.waiting=false;
     if(state.currentChat===id){ updateHeartUI(); renderChatBody(); renderChoices(); setCrStatus(false); }
     else { c.unread++; updateNavBadge(); }
@@ -3647,7 +3708,7 @@ function chooseReply(i){
       c.dateSent=true; c.heart=Math.min(100,c.heart+6);
       setTimeout(function(){
         c.msgs.push({from:"them", text:REPLIES[p.style].date, time:nowTime()}); c.lastTime="今";
-        if(state.currentChat===id){ updateHeartUI(); renderChatBody(); toast(p.name+"さんからお誘いが届いたよ"); }
+        if(state.currentChat===id){ updateHeartUI(); renderChatBody(); sfx("recv"); toast(p.name+"さんからお誘いが届いたよ"); }
         else { c.unread++; updateNavBadge(); }
         renderMatches();
       }, 2200);
@@ -3664,7 +3725,7 @@ function chooseReply(i){
           setTimeout(function(){
             var cc=state.chats[id]; if(!cc) return;
             cc.msgs.push({from:"them", text:ftext, time:nowTime()}); cc.lastTime="今";
-            if(state.currentChat===id){ renderChatBody(); } else { cc.unread++; updateNavBadge(); }
+            if(state.currentChat===id){ renderChatBody(); sfx("recv"); } else { cc.unread++; updateNavBadge(); }
             renderMatches();
           }, 3200+Math.random()*2000);
         }
@@ -3682,7 +3743,7 @@ function chooseReply(i){
           var cc=state.chats[id]; if(!cc) return;
           cc.msgs.push({from:"them", text:line, time:nowTime()}); cc.lastTime="今";
           cc.heart=Math.min(100, cc.heart+gain);
-          if(state.currentChat===id){ updateHeartUI(); renderChatBody(); } else { cc.unread++; updateNavBadge(); }
+          if(state.currentChat===id){ updateHeartUI(); renderChatBody(); sfx("recv"); } else { cc.unread++; updateNavBadge(); }
           renderMatches();
         }, 5400+Math.random()*1600);
       })(cb.line, cb.gain||3);
@@ -3799,7 +3860,7 @@ function resetFilters(){
 
 /* ============ SAVE CODE ============ */
 function buildSaveCode(){
-  var d={ v:1, deck:state.deck, filteredOut:state.filteredOut, history:state.history, matches:state.matches, chats:state.chats, totalLikes:state.totalLikes, totalPass:state.totalPass, likedOnce:state.likedOnce, passedOnce:state.passedOnce, superLeft:state.superLeft, rewindLeft:state.rewindLeft, boostLeft:state.boostLeft, photoIdx:state.photoIdx, storySeen:state.storySeen, favs:state.favs, ig:state.ig };
+  var d={ v:1, deck:state.deck, filteredOut:state.filteredOut, history:state.history, matches:state.matches, chats:state.chats, totalLikes:state.totalLikes, totalPass:state.totalPass, likedOnce:state.likedOnce, passedOnce:state.passedOnce, superLeft:state.superLeft, rewindLeft:state.rewindLeft, boostLeft:state.boostLeft, photoIdx:state.photoIdx, storySeen:state.storySeen, favs:state.favs, sound:state.sound, ig:state.ig };
   return btoa(unescape(encodeURIComponent(JSON.stringify(d))));
 }
 function applySaveCode(code){
@@ -3814,6 +3875,7 @@ function applySaveCode(code){
   if(d.photoIdx) state.photoIdx=d.photoIdx;
   state.storySeen=d.storySeen||{};
   state.favs=d.favs||{};
+  state.sound = d.sound!==false;
   state.ig=d.ig||{ liked:{}, saved:{}, added:{}, clikes:{} };
   if(!state.ig.liked) state.ig.liked={}; if(!state.ig.saved) state.ig.saved={}; if(!state.ig.added) state.ig.added={}; if(!state.ig.clikes) state.ig.clikes={};
   updateCounts(); updateNavBadge(); renderStack(); renderMatches(); renderStats();
@@ -4278,12 +4340,14 @@ function renderMini(key){
       +'<button class="m-row"><span class="mr-ic" style="background:#007aff"><b>'+ico('wifi',17)+'</b></span><span style="flex:1"><b>Wi-Fi</b><span>osaka-home-5g</span></span><span class="chev">›</span></button>'
       +'<button class="m-row"><span class="mr-ic" style="background:#007aff"><b>ᛒ</b></span><span style="flex:1"><b>Bluetooth</b><span>オン</span></span><span class="chev">›</span></button>'
       +'<button class="m-row"><span class="mr-ic" style="background:#34c759"><b>'+icoF('signal',15)+'</b></span><span style="flex:1"><b>モバイル通信</b><span>楽天モバイル</span></span><span class="chev">›</span></button></div>'
-      +'<div class="m-group">'+[["通知","マッチ・メッセージ・速報を受け取る",true],["サウンド","着信音とタップ音",false],["バイブレーション","通知のときに震える",true]].map(function(r,i){ return '<div class="m-row"><span style="flex:1"><b>'+r[0]+'</b><span>'+r[1]+'</span></span><button class="m-toggle'+(r[2]?" on":"")+'" data-tgl="'+i+'" aria-label="'+r[0]+'の切り替え"><i></i></button></div>'; }).join("")+'</div>'
+      +'<div class="m-group">'+[["通知","マッチ・メッセージ・速報を受け取る",true],["サウンド","メッセージやマッチの効果音",state.sound!==false],["バイブレーション","通知のときに震える",true]].map(function(r,i){ return '<div class="m-row"><span style="flex:1"><b>'+r[0]+'</b><span>'+r[1]+'</span></span><button class="m-toggle'+(r[2]?" on":"")+'" data-tgl="'+i+'" aria-label="'+r[0]+'の切り替え"><i></i></button></div>'; }).join("")+'</div>'
       +'<div class="m-group"><button class="m-row"><span style="flex:1"><b>壁紙</b><span>夕景 ・ ポートレート</span></span><span class="chev">›</span></button>'
       +'<button class="m-row"><span style="flex:1"><b>バッテリー</b><span>72% ・ 省電力モード オフ</span></span><span class="chev">›</span></button>'
       +'<button class="m-row"><span style="flex:1"><b>この電話について</b><span>体感フォン ・ バージョン 17.0</span></span><span class="chev">›</span></button></div>';
     body.innerHTML=html;
-    body.querySelectorAll("[data-tgl]").forEach(function(b){ b.addEventListener("click", function(){ this.classList.toggle("on"); }); });
+    body.querySelectorAll("[data-tgl]").forEach(function(b){ b.addEventListener("click", function(){ this.classList.toggle("on");
+      if(this.getAttribute("data-tgl")==="1"){ state.sound=this.classList.contains("on"); if(state.sound) sfx("recv"); }
+    }); });
   }
   else if(key==="maps"){
     html='<div class="m-searchpill"><span>'+ico('search',15)+'</span><span style="flex:1">場所や住所を検索</span><span>'+ico('mic',15)+'</span></div>'
@@ -4940,7 +5004,7 @@ function lnDeliver(lines, done){
     setTimeout(function(){
       $("#lnTyping").classList.remove("on");
       L.msgs.push({from:"them", text:t, time:nowTime()}); L.last=t; L.lastTime="今";
-      if(lnCurrent===id) renderLineRoom();
+      if(lnCurrent===id){ renderLineRoom(); sfx("recv"); }
       setTimeout(next, 260);
     }, 650+Math.min(900, t.length*22));
   }
@@ -4977,6 +5041,7 @@ function chooseLineChoice(i){
   if(!ch) return;
   $("#lnChoices").classList.remove("on");
   L.msgs.push({from:"me", text:ch.me, time:nowTime(), read:false}); L.last=ch.me; L.lastTime="今";
+  sfx("send");
   renderLineRoom();
   if(inSteps) L.step++; else L.loopAt++;
   lnDeliver(ch.reply, function(){
@@ -5063,6 +5128,7 @@ function lnSendMedia(kind, val){
   else if(kind==="loc"){ msg.loc=val; lastTxt="位置情報"; }
   else { msg.file=val; lastTxt="ファイル"; }
   L.msgs.push(msg); L.last=lastTxt; L.lastTime="今";
+  sfx("send");
   renderLineRoom();
   var pool=M[kind]||[]; if(!pool.length){ lnShowChoices(); return; }
   var key={photo:"pmAt",stamp:"smAt",loc:"lcAt",file:"flAt"}[kind];
