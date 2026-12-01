@@ -317,14 +317,103 @@ img{ -webkit-user-drag:none; }
 .xtrend b{ display:block; font-size:16px; margin-top:2px; }
 .xtrend span{ font-size:12px; opacity:.8; }
 .bz-note{ font-size:11.5px; color:#8A7680; font-weight:700; text-align:center; padding:2px 0; }
-.igpost{ background:#fff; border:1px solid #E7DFE5; border-radius:14px; overflow:hidden; }
-.igpost .ig-head{ display:flex; align-items:center; gap:9px; padding:10px 12px; font-size:13px; }
-.igpost .ig-head .xava{ width:32px; height:32px; border-radius:50%; display:grid; place-items:center; font-weight:900; color:#fff; font-size:13px; }
-.igpost img.ig-photo{ width:100%; height:230px; object-fit:cover; display:block; }
-.igpost .ig-acts{ padding:9px 12px 0; font-size:13px; font-weight:800; }
-.igpost .ig-cap{ padding:4px 12px 2px; font-size:13px; line-height:1.65; }
-.igpost .ig-comments{ padding:6px 12px 12px; display:flex; flex-direction:column; gap:6px; }
-.igc{ font-size:12.5px; line-height:1.6; } .igc b{ margin-right:6px; }
+/* ---- IG v24: real-Instagram rebuild (shared by the IG mini app and
+   the BUZZ Instagram tab). Full-bleed posts on white, hairline
+   separators, SVG action row, measured against the real app and the
+   Tinder version's IG metrics (.ig-post/.ph/.acts/.cap in TD v1085).
+   The old card-style .igpost block was removed with its renderers. ---- */
+.igx{ background:#fff; color:#111; }
+.igx-top{ display:flex; align-items:center; gap:8px; padding:10px 14px 4px; }
+.igx-logo{ font-family:"Segoe Script","Brush Script MT","Snell Roundhand",cursive; font-size:26px; font-weight:600; letter-spacing:.01em; line-height:1; padding-top:2px; }
+.igx-top .sp{ flex:1; }
+.igx-icobtn{ position:relative; width:40px; height:40px; display:grid; place-items:center; color:#111; transition:transform .15s ease-out; }
+.igx-icobtn:active{ transform:scale(.96); }
+.igx-icobtn .dot{ position:absolute; top:7px; right:7px; width:9px; height:9px; border-radius:50%; background:#ff3040; border:2px solid #fff; }
+.igx-icobtn .cnt{ position:absolute; top:2px; right:1px; min-width:17px; height:17px; border-radius:9px; background:#ff3040; color:#fff; font-size:10px; font-weight:800; display:grid; place-items:center; padding:0 4px; border:2px solid #fff; }
+.igx-stories{ display:flex; gap:13px; overflow-x:auto; padding:10px 12px 12px; scrollbar-width:none; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
+.igx-stories::-webkit-scrollbar{ display:none; }
+.igx-story{ flex:none; width:66px; text-align:center; background:none; font-family:inherit; cursor:pointer; }
+.igx-ring{ width:62px; height:62px; border-radius:50%; padding:2.5px; margin:0 auto; background:conic-gradient(from 210deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5,#FEDA75); position:relative; }
+.igx-ring.seen{ background:#d9d9d9; }
+.igx-ring img{ width:100%; height:100%; border-radius:50%; object-fit:cover; object-position:50% 18%; border:2.5px solid #fff; display:block; box-sizing:border-box; }
+.igx-ring.plain{ background:none; padding:0; }
+.igx-ring .plus{ position:absolute; right:-1px; bottom:-1px; width:21px; height:21px; border-radius:50%; background:#0095f6; color:#fff; font-size:15px; font-weight:600; display:grid; place-items:center; border:2.5px solid #fff; line-height:1; }
+.igx-story p{ font-size:11px; margin:4px 0 0; color:#111; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.igx-post{ background:#fff; border-bottom:1px solid #dbdbdb; padding-bottom:12px; animation:fadeUp .3s ease-out both; }
+.igx-phead{ display:flex; align-items:center; gap:10px; padding:8px 12px; }
+.igx-ava{ width:32px; height:32px; border-radius:50%; display:grid; place-items:center; color:#fff; font-weight:800; font-size:13px; flex:none; overflow:hidden; }
+.igx-ava img{ width:100%; height:100%; object-fit:cover; }
+.igx-ring-s{ padding:2px; border-radius:50%; background:conic-gradient(from 210deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5,#FEDA75); flex:none; display:grid; }
+.igx-ring-s .igx-ava{ border:2px solid #fff; box-sizing:border-box; }
+.igx-pname{ flex:1; min-width:0; line-height:1.3; }
+.igx-pname b{ font-size:13.5px; font-weight:700; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.igx-pname span{ font-size:11.5px; color:#111; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.igx-more{ color:#111; padding:8px 2px; }
+.igx-ph{ position:relative; }
+.igx-ph img{ width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
+.igx-burst{ position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; opacity:0; }
+.igx-burst.go{ animation:igxburst .5s ease-out; }
+@keyframes igxburst{ 0%{ opacity:0; transform:scale(.4); } 25%{ opacity:1; } 55%{ opacity:1; transform:scale(1.08); } 100%{ opacity:0; transform:scale(1.15) translateY(-8px); } }
+.igx-acts{ display:flex; align-items:center; gap:4px; padding:6px 8px 0; }
+.igx-act{ width:40px; height:40px; display:grid; place-items:center; color:#111; transition:transform .15s ease-out; }
+.igx-act:active{ transform:scale(.9); }
+.igx-act .fill-heart{ color:#ff3040; }
+.igx-act.bm{ margin-left:auto; }
+.igx-likes{ padding:2px 12px 0; font-size:13.5px; font-weight:700; }
+.igx-cap{ padding:3px 12px 0; font-size:13.5px; line-height:1.5; }
+.igx-cap b{ font-weight:700; margin-right:5px; }
+.igx-viewall{ padding:4px 12px 0; font-size:13.5px; color:#737373; display:block; text-align:left; width:100%; }
+.igx-addrow{ display:flex; align-items:center; gap:8px; padding:5px 12px 0; width:100%; text-align:left; }
+.igx-addrow .igx-ava{ width:24px; height:24px; font-size:10px; }
+.igx-addrow span{ font-size:13.5px; color:#737373; }
+.igx-ptime{ padding:5px 12px 0; font-size:11px; color:#737373; letter-spacing:.02em; }
+.igx-tabbar{ position:sticky; bottom:0; display:flex; background:rgba(255,255,255,.97); backdrop-filter:blur(14px); border-top:1px solid #dbdbdb; padding:6px 4px calc(8px + env(safe-area-inset-bottom)); z-index:4; }
+.igx-tabbar button{ flex:1; height:44px; display:grid; place-items:center; color:#111; transition:transform .15s ease-out; }
+.igx-tabbar button:active{ transform:scale(.92); }
+.igx-tabbar .igx-tava{ width:26px; height:26px; border-radius:50%; display:grid; place-items:center; color:#fff; font-size:11px; font-weight:800; }
+.igx-searchbar{ margin:10px 14px 12px; background:#efefef; border-radius:10px; padding:8px 12px; font-size:13.5px; color:#737373; display:flex; gap:7px; align-items:center; }
+.igx-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+.igx-grid button{ padding:0; aspect-ratio:1; overflow:hidden; position:relative; }
+.igx-grid img{ width:100%; height:100%; object-fit:cover; display:block; }
+.igx-profhead{ display:flex; align-items:center; gap:10px; padding:10px 14px 2px; }
+.igx-profhead b{ font-size:19px; font-weight:800; flex:1; }
+.igx-stats{ display:flex; align-items:center; gap:0; padding:10px 14px 4px; }
+.igx-stats .igx-ring{ width:82px; height:82px; margin:0; }
+.igx-nums{ flex:1; display:flex; justify-content:space-around; text-align:center; margin-left:14px; }
+.igx-nums div b{ display:block; font-size:16.5px; font-weight:800; }
+.igx-nums div span{ font-size:12.5px; color:#111; }
+.igx-bio{ padding:4px 14px 0; font-size:13px; line-height:1.55; white-space:pre-line; }
+.igx-profbtns{ display:flex; gap:6px; padding:12px 14px 2px; }
+.igx-profbtns span{ flex:1; text-align:center; background:#efefef; border-radius:9px; padding:8px 0; font-size:13px; font-weight:700; }
+.igx-gridtabs{ display:flex; border-bottom:1px solid #dbdbdb; margin-top:12px; }
+.igx-gridtabs span{ flex:1; text-align:center; padding:8px 0 6px; color:#737373; }
+.igx-gridtabs span.on{ color:#111; border-bottom:1.5px solid #111; margin-bottom:-1px; }
+.igx-back{ display:flex; align-items:center; gap:6px; padding:10px 12px; font-size:15px; font-weight:700; color:#111; width:100%; text-align:left; }
+.igx-reel{ position:relative; margin-bottom:2px; background:#000; }
+.igx-reel img{ width:100%; aspect-ratio:3/3.6; object-fit:cover; display:block; opacity:.96; }
+.igx-reel .rail{ position:absolute; right:6px; bottom:64px; display:flex; flex-direction:column; gap:16px; align-items:center; color:#fff; }
+.igx-reel .rail button{ color:#fff; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:10.5px; font-weight:700; text-shadow:0 1px 3px rgba(0,0,0,.4); }
+.igx-reel .rmeta{ position:absolute; left:12px; right:64px; bottom:14px; color:#fff; text-shadow:0 1px 4px rgba(0,0,0,.45); }
+.igx-reel .rmeta b{ font-size:13.5px; display:flex; align-items:center; gap:8px; }
+.igx-reel .rmeta p{ font-size:12.5px; margin:5px 0 0; line-height:1.5; }
+#igxComments{ position:fixed; inset:0; max-width:440px; margin:0 auto; background:#fff; z-index:101; display:none; flex-direction:column; color:#111; }
+#igxComments.open{ display:flex; animation:ovView .3s cubic-bezier(.22,.9,.28,1); }
+.igxc-head{ display:flex; align-items:center; gap:6px; padding:10px 12px; border-bottom:1px solid #efefef; flex:none; }
+.igxc-head b{ flex:1; text-align:center; font-size:15.5px; margin-right:34px; }
+.igxc-list{ flex:1; overflow-y:auto; padding:6px 0 10px; -webkit-overflow-scrolling:touch; }
+.igxc{ display:flex; gap:11px; padding:9px 14px; animation:fadeUp .3s ease-out both; }
+.igxc .tx{ flex:1; font-size:13.5px; line-height:1.5; min-width:0; }
+.igxc .tx b{ font-weight:700; margin-right:5px; }
+.igxc .meta{ font-size:11.5px; color:#737373; margin-top:3px; display:flex; gap:14px; font-weight:600; }
+.igxc .lk{ flex:none; text-align:center; color:#737373; font-size:10px; padding-top:3px; width:34px; }
+.igxc .lk button{ color:#737373; display:block; margin:0 auto 1px; }
+.igxc .lk.on{ color:#ff3040; } .igxc .lk.on button{ color:#ff3040; }
+.igxc-foot{ flex:none; border-top:1px solid #efefef; padding:9px 12px calc(10px + env(safe-area-inset-bottom)); background:#fff; }
+.igxc-foot .lab{ font-size:11px; color:#737373; font-weight:700; margin:0 2px 7px; }
+.igxc-chips{ display:flex; flex-direction:column; gap:7px; }
+.igxc-chips button{ border:1.5px solid #dbdbdb; border-radius:999px; padding:10px 14px; font-size:13.5px; font-weight:600; text-align:left; color:#111; background:#fff; transition:transform .15s ease-out, background-color .15s ease-out; font-family:inherit; }
+.igxc-chips button:active{ transform:scale(.97); background:#f5f5f5; }
+.igxc-done{ font-size:12.5px; color:#737373; text-align:center; padding:6px 0 2px; }
 .newsart{ background:#fff; border:1px solid #E7DFE5; border-radius:14px; padding:16px; }
 .newsart .n-cat{ font-size:11px; font-weight:900; color:#C2432F; letter-spacing:.06em; }
 .newsart h3{ font-size:18px; line-height:1.5; margin:6px 0 4px; }
@@ -348,13 +437,18 @@ img{ -webkit-user-drag:none; }
 .x-search .xs-pill{ flex:1; background:#EFF3F4; border:1px solid #CFD9DE; border-radius:999px; padding:8px 14px; font-size:13.5px; color:#536471; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .x-search .xs-btn{ background:#1D9BF0; color:#fff; border-radius:999px; padding:8px 15px; font-weight:800; font-size:13px; flex:none; }
 .xpost .xname .verified{ width:15px; height:15px; margin:0 0 -2px 3px; }
-.ig-ring{ padding:2px; border-radius:50%; background:conic-gradient(from 210deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5,#FEDA75); flex:none; }
-.ig-ring .xava{ border:2px solid #fff; box-sizing:border-box; }
-.ig-acts-row{ display:flex; gap:15px; padding:9px 12px 0; font-size:20px; align-items:center; line-height:1; }
-.ig-acts-row .bm{ margin-left:auto; font-size:18px; }
-.ig-viewall{ padding:3px 12px 0; font-size:12.5px; color:#8A7680; }
-.igc .c-like{ float:right; color:#C9B8C0; font-size:11px; padding-left:8px; }
-.ig-time{ padding:6px 12px 0; font-size:10.5px; color:#8A7680; letter-spacing:.04em; font-weight:700; }
+/* v24: the BUZZ shell gets real-app chrome — underline tabs instead of
+   pill buttons, and the X / Instagram tabs sit flush on white like the
+   apps they imitate (the news tab keeps its tinted reading surface). */
+.buzz .bz-tabs{ display:flex; gap:0; padding:0 6px; background:#fff; border-bottom:1px solid #E7DFE5; }
+.buzz .bz-tabs button{ flex:1; padding:11px 0 9px; border:none; border-radius:0; background:none; font-weight:700; font-size:13.5px; color:#8A7680; min-height:42px; position:relative; }
+.buzz .bz-tabs button.on{ background:none; color:#241A20; border-color:transparent; }
+.buzz .bz-tabs button.on::after{ content:""; position:absolute; left:50%; transform:translateX(-50%); bottom:0; width:52px; height:3.5px; border-radius:99px; background:#241A20; }
+.bz-body.bz-flush{ padding:0; background:#fff; gap:0; }
+.bz-flush .xpost{ border:none; border-bottom:1px solid #eff3f4; border-radius:0; padding:12px 16px; }
+.bz-flush .x-search{ padding:12px 14px 2px; }
+.bz-flush .xtrend{ border-radius:0; margin:10px 0 0; }
+.bz-flush .bz-note{ padding:10px 0 2px; }
 .news-hero{ border-radius:14px; overflow:hidden; background:#111; color:#fff; }
 .news-hero img{ width:100%; height:170px; object-fit:cover; opacity:.85; display:block; }
 .news-hero .in{ padding:11px 13px 13px; }
@@ -637,14 +731,9 @@ input[type=range]{ cursor:pointer; }
 .m-prog{ height:5px; background:#e5e5ea; border-radius:99px; overflow:hidden; margin-top:11px; }
 .m-prog i{ display:block; height:100%; width:0%; background:#fa2d48; border-radius:99px; transition:width .25s linear; }
 .m-xpost{ display:flex; gap:10px; background:#fff; border-radius:16px; padding:12px 13px; margin-bottom:9px; box-shadow:0 1px 3px rgba(0,0,0,.05); }
-.m-ig-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:2.5px; margin-bottom:11px; }
-.m-ig-grid img{ width:100%; aspect-ratio:1; object-fit:cover; }
-.m-story-row{ display:flex; gap:13px; overflow-x:auto; padding:2px 2px 12px; scrollbar-width:none; }
-.m-story-row::-webkit-scrollbar{ display:none }
-.m-story{ flex:none; text-align:center; width:62px; }
-.m-story .ring{ width:58px; height:58px; border-radius:50%; padding:2.5px; background:linear-gradient(45deg,#feda75,#d62976,#962fbf); margin:0 auto; }
-.m-story .ring img{ width:100%; height:100%; border-radius:50%; object-fit:cover; border:2.5px solid #f2f2f7; object-position:50% 18%; }
-.m-story p{ font-size:10.5px; margin:4px 0 0; color:#3a3a3c; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+/* v24: the old mini-IG story row (.m-story*) was removed together with
+   the old IG renderer; stories now use .igx-story in both IG surfaces
+   and the fullscreen viewer is unchanged. */
 /* ---- v20: per-app realism — each mini app gets the structure of the
    real app (and of the Tinder-version in-app UIs): full-bleed feeds with
    hairline separators instead of floating cards on grey, a black Clock /
@@ -679,13 +768,9 @@ input[type=range]{ cursor:pointer; }
 .m-xtabs b{ flex:1; text-align:center; padding:11px 0 9px; font-size:14.5px; color:#536471; position:relative; }
 .m-xtabs b.on{ color:#0f1419; }
 .m-xtabs b.on::after{ content:""; position:absolute; left:50%; transform:translateX(-50%); bottom:0; width:56px; height:4px; border-radius:99px; background:#1d9bf0; }
-.flush .igpost{ border:none !important; border-radius:0 !important; margin-bottom:0 !important; }
-.flush .igpost img.ig-photo{ height:auto; aspect-ratio:4/3; }
-.flush .m-story-row{ padding:10px 14px 12px; }
-.flush .m-story .ring img{ border-color:#fff; }
+.flush .igx-stories{ padding-left:14px; padding-right:14px; }
 /* ---- v22: stories + X profiles ---- */
-button.m-story{ background:none; font-family:inherit; cursor:pointer; }
-.m-story .ring.seen{ background:#d1d1d6; }
+button.igx-story{ background:none; font-family:inherit; cursor:pointer; }
 #storyView{ position:fixed; inset:0; max-width:440px; margin:0 auto; background:#000; z-index:99; display:none; flex-direction:column; overflow:hidden; }
 #storyView.open{ display:flex; }
 .sv-segs{ display:flex; gap:4px; padding:calc(10px + env(safe-area-inset-top)) 12px 0; flex:none; }
@@ -704,7 +789,7 @@ button.m-story{ background:none; font-family:inherit; cursor:pointer; }
 .sv-cap{ position:absolute; left:0; right:0; bottom:0; padding:36px 18px calc(20px + env(safe-area-inset-bottom)); background:linear-gradient(180deg,transparent,rgba(0,0,0,.72)); color:#fff; font-size:15px; font-weight:600; line-height:1.6; }
 .sv-zone{ position:absolute; top:0; bottom:0; width:38%; background:none; }
 .sv-zone.left{ left:0 } .sv-zone.right{ right:0 }
-.bz-storyrow{ padding:10px 14px 4px; background:#fff; border-bottom:1px solid #e5e5ea; display:flex; }
+.bz-storyrow{ background:#fff; border-bottom:1px solid #efefef; }
 .xprof{ }
 .xp-banner{ height:96px; }
 .xp-head{ display:flex; align-items:flex-end; justify-content:space-between; padding:0 16px; margin-top:-27px; }
@@ -864,8 +949,8 @@ button.m-story{ background:none; font-family:inherit; cursor:pointer; }
 
 /* ===== polish pass: better-ui / better-motion values ===== */
 button{ -webkit-tap-highlight-color:transparent; }
-.cr-body,.sheet-body,.bz-body,.ep-body,.mini-body,.ln-body,.ln-scroll,.ln-choices,.ln-album,.filter-row,.match-scroll,.seg,.m-hours,.m-story-row{ overscroll-behavior:contain; }
-.ln-photo img,.m-photo-grid img,.m-ig-grid img,.ig-photo,.news-hero img,.ln-album img{ outline:1px solid oklch(0 0 0 / .1); outline-offset:-1px; }
+.cr-body,.sheet-body,.bz-body,.ep-body,.mini-body,.ln-body,.ln-scroll,.ln-choices,.ln-album,.filter-row,.match-scroll,.seg,.m-hours,.igx-stories{ overscroll-behavior:contain; }
+.ln-photo img,.m-photo-grid img,.igx-ph img,.igx-grid img,.igx-reel img,.news-hero img,.ln-album img{ outline:1px solid oklch(0 0 0 / .1); outline-offset:-1px; }
 .newsrow img,.ln-row img.ava,.ln-msg img.ava{ outline:1px solid oklch(0 0 0 / .1); outline-offset:-1px; }
 .ep-img,.sv-stage img.main{ outline:1px solid oklch(1 0 0 / .12); outline-offset:-1px; }
 .viewer .v-stage img,.sv-head img{ outline:1px solid oklch(1 0 0 / .12); outline-offset:-1px; }
@@ -885,8 +970,8 @@ button{ -webkit-tap-highlight-color:transparent; }
 .ln-plus button:active{ transform:scale(.96); }
 .thumbs button{ transition:transform .15s ease-out, border-color .15s ease-out; }
 .thumbs button:active{ transform:scale(.96); }
-button.m-story,.match-circle{ transition:transform .15s ease-out; }
-button.m-story:active,.match-circle:active{ transform:scale(.96); }
+button.igx-story,.match-circle{ transition:transform .15s ease-out; }
+button.igx-story:active,.match-circle:active{ transform:scale(.96); }
 .locbar .chev{ transition:transform .15s ease-out; }
 .locbar .chev:active{ transform:scale(.96); }
 .m-row{ transition:background-color .15s ease-out; }
@@ -1154,6 +1239,13 @@ button.m-story:active,.match-circle:active{ transform:scale(.96); }
   <div class="sv-segs" id="svSegs"></div>
   <div class="sv-head"><img id="svAva" alt=""><b id="svName"></b><span class="tm" id="svTime"></span><button id="svClose" aria-label="ストーリーを閉じる">✕</button></div>
   <div class="sv-stage"><img class="main" id="svImg" alt="ストーリー"><div class="sv-cap" id="svCap"></div><button class="sv-zone left" id="svPrev" aria-label="前のストーリー"></button><button class="sv-zone right" id="svNext" aria-label="次のストーリー"></button></div>
+</div>
+
+<!-- ===== v24: IG comments screen (shared by the IG mini app + BUZZ IG) ===== -->
+<div id="igxComments">
+  <div class="igxc-head"><button id="igxcBack" aria-label="コメントを閉じる" style="color:#111;padding:6px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button><b>コメント</b></div>
+  <div class="igxc-list" id="igxcList"></div>
+  <div class="igxc-foot" id="igxcFoot"></div>
 </div>
 
 <!-- ===== v17: iPhone shell (lock / home / mini apps / push / home bar) ===== -->
@@ -1559,13 +1651,13 @@ var FLOW = {
   [["行きましょう。…夢じゃなく、本当にしたいです",8],["僕もです。静かで、でも楽しい時間です",7],["もちろんです。…特別なページになりそうです",8]]]
 };
 var LOOP = {
- hiroto:[["今、何食いたい気分？","俺はもう腹減ってるわ。なおの答え次第で店決まるで",6],["マロン自慢、聞く？","聞いてくれるんや。…自慢の前に、なおの話も聞かせて",6],["明日レッスンやねんけど、応援して","その一言で頑張れるわ。ほんまに",7],["大阪で行きたいとこ、ある？","メモしとくわ。案内する時のために",7],["最近、声出して笑ったことある？","なおの笑い声、聞いてみたいわ",6],["寝る前のルーティンある？","俺はコーラ…は我慢して水やな。たまに破るけど",6],["コーラの次に好きな飲み物は？","コーヒーやな。…なおはカフェオレ派やったっけ",6],["マロンの散歩コース、どこ行くの？","近所の公園やで。なおも今度、一緒に来る？",7],["ひろの休み、空いてる日ある？","あるで。…なおのためなら、作るけどな",7]],
- sion:[["朝ごはん、ちゃんと食べましたか","偉いですね。僕はコーヒーだけでした",6],["今日の自分を、一言で言うと？","なるほど。なおさんらしい表現ですね",6],["疲れた時の回復法、教えてください","今度試してみます。なおさんの真似ですね",6],["次の休み、どんな計画を立てたいですか","立てるの手伝いますよ。段取りは任せてください",7],["雨の日は、家派ですか外派ですか","僕は家派です。静かな雨の音、好きですよ",6],["最近、誰かに感謝したことは？","そういう話を聞くと、なおさんの人柄が分かります",6],["朝のルーティン、教えてください","コーヒーを淹れて、窓を開けることです。静かな時間ですね",6],["計画立てるの、苦手な人にも優しい？","もちろんです。無理のない計画にしますよ",7]],
- yushi:[["…猫の動画、見すぎた日ある？","…あります。気づいたら1時間経ってました",6],["…今日の帰り道、曲聴いた？","…僕もです。同じ曲、聴いてたりして",6],["…静かな場所、新しく見つけた？","…教えてください。今度行ってみます",7],["…ゲームする時、一人派？誰かと派？","…僕は一人派です。…なおさんとなら、誰かと派もいいかも",7],["…緊張する場面、明日ある？","…大丈夫です。僕が応援してます",7],["…好きな飲み物、変わった？","…僕は最近、カフェオレです",6],["…好きな季節は？","…秋です。静かで、少し涼しくて",6],["…セルカ、上達した？","…まだです。でも、なおさんに送る用は頑張ってます",7]],
- jaehee:[["今日のハイライト、発表して！","いいですね！僕は美味しいエビフライに出会いました",6],["テンション上げたい時、何する？","僕は歌います！なおさんの方法、今度試します",6],["カラオケで絶対歌う曲、決めてる？","決めましょう！デュエットも考えておきます",7],["疲れた日、自分を甘やかす方法は？","大事です！僕は美味しいものを食べます",6],["最近覚えた歌い方、聞く？","聞いてください！…あ、僕が歌う側でした笑",7],["明日の自分に一言、言うなら？","いい言葉ですね。僕も言っておきます！",6],["元気がない日、どうやって分かる？","分かりますよ、声のトーンで。…僕には隠せません",7],["新しい曲、練習進んでる？","進んでます！なおさんに聞かせる日が楽しみです",7]],
- riku:[["服、今日はどんな感じ？","ええやん。なおのセンス、信用してる",6],["古着で一番の掘り出し物、何？","マジか。それは自慢していいやつやな",7],["ラップの言葉遊び、一個聞く？","…どう？ なおの感想、辛口で頼むわ",7],["会いたい気持ち、何％？","俺はもう100やで。…直球すぎ？",8],["休みの日、誘ったら来る？","即答、嬉しいわ。店、決めとく",7],["最近買ってよかったものは？","なおの買い物、センス出るな",6],["服を選ぶ基準って何？","着た時の気分やな。なおもそうやろ？",6],["音源、感想まだ聞いてへんけど","…焦らすなって。待ってる時間も悪くないわ",6],["今夜、電話する？","…する。なおの声、聞きたいねん。…長くなるかもやけどな",7],["私のこと、本気？冗談？","…半分本気って言ったら、引く？",7],["終電、逃したらどうする？","…その時は俺が何とかするわ。…なんて、冗談やで。半分",6]],
- ryo:[["今日の映画メモ、見せて","見せます！感想も書いてあるんです",7],["描きたいもの、リクエストしていい？","いいですよ！…なおさんのリクエストなら頑張れます",8],["年上に甘えるの、得意？僕は下手で","そうなんですか。…僕も、練習中です",6],["韓国の言葉、教えてほしいな","教えます！まず、美味しい、からいきましょう",7],["頑張った日は、何食べたい？","じゃあ今度、それ食べに行きましょう",7],["明日の目標、一個だけ言うなら？","いい目標ですね。僕も一緒に頑張ります",6],["描いた絵、誰かに見せたことある？","なおさんが初めてです。…内緒にしてくださいね",7],["緊張した日、どう切り替える？","深呼吸と、なおさんのメッセージを見返すことです",7]],
- sakuya:[["今日のパン、報告していいですか","…どうぞ。聞く準備、できています",7],["言葉って、残るものだと思う？","思います。だから、丁寧に選びたいです",7],["朝の匂いで一番好きなのは？","焼きたての匂いです。…なおさんは？",6],["静かな場所、内緒のとこ教えて","教えます。…なおさんにだけですよ",8],["カフェオレ、今日は甘い気分？","僕も甘い気分です。気が合いますね",7],["日記に書きたいこと、今日あった？","ありました。…なおさんと話したことです",8],["パンの次に好きな匂いは？","雨上がりの匂いです。…静かで、少し甘い",6],["ノート、どれくらい埋まった？","半分くらいです。なおさんのページが、一番多いです",8]]
+ hiroto:[["今、何食いたい気分？","俺はもう腹減ってるわ。なおの答え次第で店決まるで",6],["マロン自慢、聞く？","聞いてくれるんや。…自慢の前に、なおの話も聞かせて",6],["明日レッスンやねんけど、応援して","その一言で頑張れるわ。ほんまに",7],["大阪で行きたいとこ、ある？","メモしとくわ。案内する時のために",7],["最近、声出して笑ったことある？","なおの笑い声、聞いてみたいわ",6],["寝る前のルーティンある？","俺はコーラ…は我慢して水やな。たまに破るけど",6],["コーラの次に好きな飲み物は？","コーヒーやな。…なおはカフェオレ派やったっけ",6],["マロンの散歩コース、どこ行くの？","近所の公園やで。なおも今度、一緒に来る？",7],["ひろの休み、空いてる日ある？","あるで。…なおのためなら、作るけどな",7],["休みの日、なおは何してること多い？","サウナか。…なおの趣味、覚えたで。俺はマロンと昼寝やな",6],["コーラの話ばっかしてへん？俺","してるな笑 でも1日1本は守ってるで。…なおと飲む日は別枠やけど",6],["マロン、最近太った気がするねん","散歩、長めにしよかな。…なおも今度、付き合ってな",6],["レッスン着、なおが選ぶなら何色？","その色、着てみるわ。…客席から見つけやすいやつで頼む",7],["なおの手料理、食べてみたいわ","ほんま？ …何が出てくるか、楽しみにしてるわ",7]],
+ sion:[["朝ごはん、ちゃんと食べましたか","偉いですね。僕はコーヒーだけでした",6],["今日の自分を、一言で言うと？","なるほど。なおさんらしい表現ですね",6],["疲れた時の回復法、教えてください","今度試してみます。なおさんの真似ですね",6],["次の休み、どんな計画を立てたいですか","立てるの手伝いますよ。段取りは任せてください",7],["雨の日は、家派ですか外派ですか","僕は家派です。静かな雨の音、好きですよ",6],["最近、誰かに感謝したことは？","そういう話を聞くと、なおさんの人柄が分かります",6],["朝のルーティン、教えてください","コーヒーを淹れて、窓を開けることです。静かな時間ですね",6],["計画立てるの、苦手な人にも優しい？","もちろんです。無理のない計画にしますよ",7],["ラテアート、進歩した？","ハート、だいぶ綺麗になりました。…なおさん専用の練習、増えています",7],["ドライブ、助手席の約束、覚えてる？","もちろんです。行き先も、もう決めてあります",7],["朝、弱い日ってどうしてる？","コーヒーを淹れて、窓を開けます。それでも駄目な日は…なおさんのメッセージを見返します",7],["本、最近何読んだ？","短編集です。…なおさんに貸したい一冊、見つけました",6],["まとめ役、今日はお休みできた？","はい。なおさんと話す時間は、役を下りられる時間です",7]],
+ yushi:[["…猫の動画、見すぎた日ある？","…あります。気づいたら1時間経ってました",6],["…今日の帰り道、曲聴いた？","…僕もです。同じ曲、聴いてたりして",6],["…静かな場所、新しく見つけた？","…教えてください。今度行ってみます",7],["…ゲームする時、一人派？誰かと派？","…僕は一人派です。…なおさんとなら、誰かと派もいいかも",7],["…緊張する場面、明日ある？","…大丈夫です。僕が応援してます",7],["…好きな飲み物、変わった？","…僕は最近、カフェオレです",6],["…好きな季節は？","…秋です。静かで、少し涼しくて",6],["…セルカ、上達した？","…まだです。でも、なおさんに送る用は頑張ってます",7],["…猫カフェ、入る勇気、出た？","…まだです。…なおさんと一緒なら、たぶん入れます",7],["…この前送った曲、感想まだ聞いてない","…そわそわしてます。…辛口でも、大丈夫です",6],["…図書館の席、まだ内緒？","…内緒です。…行く日が決まったら、教えます",7],["…今日、セルカ撮ってみた","…送る勇気は、まだ出ません。…もう少し待ってください",6],["…雨の日、何して過ごす？","…窓の近くで曲を聴きます。…なおさんは？",6]],
+ jaehee:[["今日のハイライト、発表して！","いいですね！僕は美味しいエビフライに出会いました",6],["テンション上げたい時、何する？","僕は歌います！なおさんの方法、今度試します",6],["カラオケで絶対歌う曲、決めてる？","決めましょう！デュエットも考えておきます",7],["疲れた日、自分を甘やかす方法は？","大事です！僕は美味しいものを食べます",6],["最近覚えた歌い方、聞く？","聞いてください！…あ、僕が歌う側でした笑",7],["明日の自分に一言、言うなら？","いい言葉ですね。僕も言っておきます！",6],["元気がない日、どうやって分かる？","分かりますよ、声のトーンで。…僕には隠せません",7],["新しい曲、練習進んでる？","進んでます！なおさんに聞かせる日が楽しみです",7],["十八番、まだ内緒？","内緒です！…なおさんにだけ、次に会う日に。約束です",7],["店リスト、更新した？","しました！なおさん専用バージョン、完成です",7],["エビフライ以外で、最近の勝ち飯は？","勝ち飯…！カレーうどんです。でもエビフライは不動の一位です",6],["悔しい日、今日はなかった？","今日は大丈夫です！なおさんと話せてるので",7],["デュエットの相手、決まった？","決まってます。…なおさん以外、考えてません",8]],
+ riku:[["服、今日はどんな感じ？","ええやん。なおのセンス、信用してる",6],["古着で一番の掘り出し物、何？","マジか。それは自慢していいやつやな",7],["ラップの言葉遊び、一個聞く？","…どう？ なおの感想、辛口で頼むわ",7],["会いたい気持ち、何％？","俺はもう100やで。…直球すぎ？",8],["休みの日、誘ったら来る？","即答、嬉しいわ。店、決めとく",7],["最近買ってよかったものは？","なおの買い物、センス出るな",6],["服を選ぶ基準って何？","着た時の気分やな。なおもそうやろ？",6],["音源、感想まだ聞いてへんけど","…焦らすなって。待ってる時間も悪くないわ",6],["今夜、電話する？","…する。なおの声、聞きたいねん。…長くなるかもやけどな",7],["私のこと、本気？冗談？","…半分本気って言ったら、引く？",7],["終電、逃したらどうする？","…その時は俺が何とかするわ。…なんて、冗談やで。半分",6],["新しい古着、また買ったん？","買った。シャツ一枚。…なおに見せる用に取ってある",6],["会話のネタの曲、進んだ？","進んだ。一節、完成したで。…聞かせる日、楽しみにしとけ",7],["終電の話、前したやん","したな。…冗談半分やったけど、帰したくないのは本気やで",7],["今日の服、誰かに褒められた？","褒められた。…でも、なおの感想が一番気になるねん",6],["電話、長くなるって言ったやん","言ったな。…今日も長くなるかもやで。覚悟しいや",7]],
+ ryo:[["今日の映画メモ、見せて","見せます！感想も書いてあるんです",7],["描きたいもの、リクエストしていい？","いいですよ！…なおさんのリクエストなら頑張れます",8],["年上に甘えるの、得意？僕は下手で","そうなんですか。…僕も、練習中です",6],["韓国の言葉、教えてほしいな","教えます！まず、美味しい、からいきましょう",7],["頑張った日は、何食べたい？","じゃあ今度、それ食べに行きましょう",7],["明日の目標、一個だけ言うなら？","いい目標ですね。僕も一緒に頑張ります",6],["描いた絵、誰かに見せたことある？","なおさんが初めてです。…内緒にしてくださいね",7],["緊張した日、どう切り替える？","深呼吸と、なおさんのメッセージを見返すことです",7],["感想戦の候補、考えた？","考えてきました！3本あります。選んでください",7],["絵、新しいの描いた？","描きました。…なおさんに見せるのが、一番緊張します",7],["釜山、調べた？","調べました！カンジャンセウのお店、目星つけました",7],["韓国語、まず何覚えたらいい？","『美味しい』です。…あと、『また会いたい』も",7],["先輩に褒められた日、報告したくなるって本当？","本当です。…今日も、その日です",7]],
+ sakuya:[["今日のパン、報告していいですか","…どうぞ。聞く準備、できています",7],["言葉って、残るものだと思う？","思います。だから、丁寧に選びたいです",7],["朝の匂いで一番好きなのは？","焼きたての匂いです。…なおさんは？",6],["静かな場所、内緒のとこ教えて","教えます。…なおさんにだけですよ",8],["カフェオレ、今日は甘い気分？","僕も甘い気分です。気が合いますね",7],["日記に書きたいこと、今日あった？","ありました。…なおさんと話したことです",8],["パンの次に好きな匂いは？","雨上がりの匂いです。…静かで、少し甘い",6],["ノート、どれくらい埋まった？","半分くらいです。なおさんのページが、一番多いです",8],["パン屋巡りのコース、まだ考えてる？","考えています。…3軒目まで決まりました",7],["ノート、なおのページ増えた？","増えました。…一番厚いページです",8],["今朝のパンは何でしたか","あんぱんでした。…焼きたての、少し甘い朝です",6],["言葉、今日はどんなのを書いた？","『帰したくない』の続きです。…まだ、内緒です",8],["カフェオレ、甘い派は変わらない？","変わりません。…なおさんと一緒の日は、少しだけ甘めです",7]]
 };
 /* people who already liked you / who viewed your profile (fiction, same for everyone) */
 var LIKED_YOU = ["jaehee","sakuya","hiroto"];
@@ -1820,26 +1912,33 @@ Object.keys(EP30).forEach(function(k){ if(EPISODES[k]) EPISODES[k][30]=EP30[k]; 
 var CALLBACKS = {
  hiroto:[ {atTopic:3, pickTopic:2, pickIdx:2, line:"そういやマロンの写真、選んどいたで。あとで送るわ", gain:3},
           {atTopic:5, pickTopic:4, pickIdx:0, line:"大阪案内の約束、覚えてるで。コース、半分できたわ", gain:3},
-          {atTopic:4, pickTopic:1, pickIdx:1, line:"食う量の話したやん。なおの限界、今度見せてな", gain:3} ],
+          {atTopic:4, pickTopic:1, pickIdx:1, line:"食う量の話したやん。なおの限界、今度見せてな", gain:3},
+          {atTopic:5, pickTopic:0, pickIdx:1, line:"そういや最初、緊張してるって言い合ったやん。…今も、ちょっとだけしてるわ", gain:3} ],
  sion:[ {atTopic:5, pickTopic:4, pickIdx:1, line:"この前、弱音の話をしましたね。…あれから少し、肩の力が抜けました。なおさんのおかげです", gain:3},
           {atTopic:5, pickTopic:2, pickIdx:2, line:"ラテアート、今日はハートが少し綺麗にできました。…約束、守れそうです", gain:3},
-          {atTopic:5, pickTopic:3, pickIdx:2, line:"ドライブの助手席、まだ空けてありますよ。…約束みたいなものです", gain:3} ],
+          {atTopic:5, pickTopic:3, pickIdx:2, line:"ドライブの助手席、まだ空けてありますよ。…約束みたいなものです", gain:3},
+          {atTopic:4, pickTopic:0, pickIdx:2, line:"最初に『落ち着いた雰囲気に惹かれて』と言ってくれましたね。…あの言葉、今も大事にしています", gain:3} ],
  yushi:[ {atTopic:5, pickTopic:3, pickIdx:0, line:"…この前送った曲、聴いてくれましたか。…なおさんの感想、ずっと気になってて", gain:3},
           {atTopic:5, pickTopic:1, pickIdx:0, line:"…この前話した猫カフェ、今度は入ってみようと思います。…一緒なら、勇気出ます", gain:3},
-          {atTopic:4, pickTopic:2, pickIdx:1, line:"…図書館のおすすめの席、今度本当に教えます。…なおさん専用です", gain:3} ],
+          {atTopic:4, pickTopic:2, pickIdx:1, line:"…図書館のおすすめの席、今度本当に教えます。…なおさん専用です", gain:3},
+          {atTopic:5, pickTopic:0, pickIdx:0, line:"…最初の『ゆっくりで大丈夫』って言葉。…あれで、僕は安心できたんです", gain:3} ],
  jaehee:[ {atTopic:5, pickTopic:3, pickIdx:2, line:"悔しい日の話、しましたね。…聞いてもらえたから、今日は前を向けています", gain:3},
           {atTopic:4, pickTopic:2, pickIdx:1, line:"店リスト、更新しておきました！なおさん専用バージョンです", gain:3},
-          {atTopic:5, pickTopic:1, pickIdx:0, line:"十八番、内緒って言いましたけど…なおさんには、次の機会に聞かせますね", gain:3} ],
+          {atTopic:5, pickTopic:1, pickIdx:0, line:"十八番、内緒って言いましたけど…なおさんには、次の機会に聞かせますね", gain:3},
+          {atTopic:4, pickTopic:0, pickIdx:1, line:"最初に、歌ってる写真が印象に残ったって言ってくれましたよね。…あれ、ずっと嬉しいんです", gain:3} ],
  riku:[ {atTopic:4, pickTopic:2, pickIdx:0, line:"会話をネタにするって言ったやん。…なおとの話、一節できたわ。今度聞かせる", gain:3},
           {atTopic:5, pickTopic:3, pickIdx:0, line:"早めに会うって言ってくれたの、覚えてるで。…日程、本気で決めよか", gain:3},
           {atTopic:5, pickTopic:3, pickIdx:2, line:"この前、軽く見てないかって聞かれたやん。…あれから少し考えててん。なおには、ちゃんとしたいわ", gain:3},
-          {atTopic:4, pickTopic:1, pickIdx:2, line:"掘り出し物の見つけ方、話したやん。今度、なおの勘を試させて", gain:3} ],
+          {atTopic:4, pickTopic:1, pickIdx:2, line:"掘り出し物の見つけ方、話したやん。今度、なおの勘を試させて", gain:3},
+          {atTopic:5, pickTopic:0, pickIdx:2, line:"最初に、駆け引き苦手ってとこ見てくれたやん。…だから俺も、まっすぐでいるわ", gain:3} ],
  ryo:[ {atTopic:5, pickTopic:4, pickIdx:1, line:"釜山の話、しましたね。…カンジャンセウ、調べちゃいました。いつか一緒に食べたいです", gain:3},
           {atTopic:5, pickTopic:1, pickIdx:2, line:"映画の感想戦、相手は僕って決まってますからね。候補、考えてきました", gain:3},
-          {atTopic:4, pickTopic:2, pickIdx:2, line:"絵、見せてって言ってくれたの覚えてます。…新しいの描いたら、まず見せます", gain:3} ],
+          {atTopic:4, pickTopic:2, pickIdx:2, line:"絵、見せてって言ってくれたの覚えてます。…新しいの描いたら、まず見せます", gain:3},
+          {atTopic:5, pickTopic:0, pickIdx:2, line:"プロフィール、何度も考えた感じがするって言ってくれましたよね。…あの言葉、頑張る理由になってます", gain:3} ],
  sakuya:[ {atTopic:4, pickTopic:2, pickIdx:2, line:"印象に残った言葉の話、しましたね。…なおさんの言葉、あれからも増えています", gain:3},
           {atTopic:5, pickTopic:1, pickIdx:2, line:"パン屋巡りのコース、考えておきました。…約束、覚えています", gain:3},
-          {atTopic:3, pickTopic:1, pickIdx:0, line:"クロワッサンの話、しましたね。…今朝も、焼きたてを食べました", gain:3} ]
+          {atTopic:3, pickTopic:1, pickIdx:0, line:"クロワッサンの話、しましたね。…今朝も、焼きたてを食べました", gain:3},
+          {atTopic:5, pickTopic:0, pickIdx:0, line:"最初のメッセージで、言葉の感じが好きと言ってくれました。…だから今も、一つずつ選んでいます", gain:3} ]
 };
 /* EP_ECHO: a short follow-up message that arrives after an episode ends,
    so the shared time is not forgotten the moment the reader closes. */
@@ -2239,7 +2338,10 @@ var LINETALK = {
    {me:"今なにしてる？", reply:["マロンとゴロゴロ。平和や","なおは？ ちゃんと休めてる？"]},
    {me:"眠くない？", reply:["正直眠い。でももうちょい話したいねん","…声聞いたら眠気飛ぶタイプやねん、俺"]},
    {me:"明日も仕事？", reply:["レッスンやな。終わったら連絡するわ","なおも無理すんなよ"]},
-   {me:"コーラ飲んだ？", reply:["もちろん。今日の分は確保済みや","なおはカフェオレの時間ちゃう？"]}],
+   {me:"コーラ飲んだ？", reply:["もちろん。今日の分は確保済みや","なおはカフェオレの時間ちゃう？"]},
+   {me:"マロンの写真、また送って", reply:["ほい、今日のやつ","ソファの真ん中、今日も占領されとる"]},
+   {me:"今日の賄い、何やった？", reply:["今日は焼き魚やった。渋い日","…なおの好きなエビの日は、連絡するわ"]},
+   {me:"明日、何時起き？", reply:["7時。レッスン早いねん","なおも、ちゃんと寝えや"]}],
   worry:["なお、見たか？ 写真、出回ってるやつ","俺は平気や。心配なんは、なおの方や","一人で抱え込むなよ。こっちでも話聞くからな"],
   after:["少し落ち着いてきたな","…なあ、なお。あの時逃げんかったの、嬉しかったで"]},
  sion:{
@@ -2257,7 +2359,10 @@ var LINETALK = {
    {me:"今なにしてますか？", reply:["明日の段取りを確認していました","なおさんは、もう休めそうですか"]},
    {me:"眠くないですか？", reply:["少し。でも、この時間は静かで好きです","無理のない範囲で、付き合います"]},
    {me:"明日は早いんですか？", reply:["収録で、少し早いです","なおさんも、温かくして寝てくださいね"]},
-   {me:"コーヒー飲みました？", reply:["朝の一杯だけです。夜は控えています","…なおさんの分は、明日の朝に"]}],
+   {me:"コーヒー飲みました？", reply:["朝の一杯だけです。夜は控えています","…なおさんの分は、明日の朝に"]},
+   {me:"今日の豆、どっちにした？", reply:["浅煎りにしました。朝の光に合う味です","なおさんの分は、温め直さないで淹れますね"]},
+   {me:"ドライブ、行き先決めた？", reply:["決めました。海沿いの、静かな方です","助手席の準備も、できています"]},
+   {me:"おやすみなさい", reply:["おやすみなさい。いい夢を","明日の朝の一杯、約束は忘れていません"]}],
   worry:["なおさん、大丈夫ですか。写真の件、見ました","僕のことは気にしないでください。心配なのは、なおさんです","返信は急がなくて大丈夫です。ここにいます"],
   after:["少しずつ、落ち着いてきました","…あの時、隣にいてくれてありがとうございました"]},
  yushi:{
@@ -2275,7 +2380,10 @@ var LINETALK = {
    {me:"今、ゲーム中？", reply:["…ゲーム、少しだけ","なおさんは？ 無理してない？"]},
    {me:"まだ起きてられる？", reply:["…まだ大丈夫","なおさんが眠くなったら、言ってね"]},
    {me:"明日もレッスン？", reply:["うん。…帰りに、連絡する","待ってて、くれる？"]},
-   {me:"猫の写真、また見せて", reply:["…いいよ","今度は、ぶれてないやつを"]}],
+   {me:"猫の写真、また見せて", reply:["…いいよ","今度は、ぶれてないやつを"]},
+   {me:"猫の動画、今日の分は？", reply:["…送る。今日のは、特にすごい","…見たら、眠れなくなるかも"]},
+   {me:"帰り道、曲、何聴いた？", reply:["…昨日と同じ曲","…なおさんも、聴いてみる？"]},
+   {me:"おやすみ", reply:["…おやすみ","…明日も、連絡していい？"]}],
   worry:["…見た。写真のやつ","…大丈夫？ 返事は、急がなくていいから","…僕は、ここにいるよ"],
   after:["…少し、落ち着きました","…あの時、逃げなかったこと。…ずっと、覚えてます"]},
  jaehee:{
@@ -2293,7 +2401,10 @@ var LINETALK = {
    {me:"何聴いてたの？", reply:["曲、聴いてました。なおさんに合いそうなやつ","今度、共有しますね"]},
    {me:"夜、元気なタイプだね", reply:["まだ元気です！","なおさんが眠くなったら、子守唄枠になります"]},
    {me:"明日も歌う日？", reply:["はい！歌います","終わったら、真っ先に連絡します"]},
-   {me:"ごはん食べた？", reply:["食べました！しっかり","なおさんも、ちゃんと食べてくださいね"]}],
+   {me:"ごはん食べた？", reply:["食べました！しっかり","なおさんも、ちゃんと食べてくださいね"]},
+   {me:"今日の勝ち飯は？", reply:["今日は親子丼です。勝ちです","なおさんの勝ち飯も、教えてください"]},
+   {me:"ボイトレ、おつかれさま", reply:["ありがとうございます！声、絶好調です","十八番の練習、順調ですよ"]},
+   {me:"明日の天気、知ってる？", reply:["晴れ予報です！おでかけ日和ですよ","計画、立て直しておきます"]}],
   worry:["なおさん、大丈夫ですか！？ 写真、出回ってます","僕は平気です。なおさんが心配で","一人で見ないでください。こっちで話しましょう"],
   after:["少し落ち着きました！","…あの時、一緒にいてくれてありがとうございました。歌、届いてますか"]},
  riku:{
@@ -2311,7 +2422,10 @@ var LINETALK = {
    {me:"音源、いじってる？", reply:["音源いじってる。フレーズ、浮かんだ","なおの声、思い出しながらやけどな"]},
    {me:"眠気、どこいったの", reply:["眠くはない。なおは？","無理すんなよ。倒れたら迎えに行くわ"]},
    {me:"明日はスタジオ？", reply:["うん。終わったら連絡する","返信、遅れたらごめんな"]},
-   {me:"古着屋、また行った？", reply:["行った。なおに似合いそうなやつ、あったで","今度、一緒に選ぼな"]}],
+   {me:"古着屋、また行った？", reply:["行った。なおに似合いそうなやつ、あったで","今度、一緒に選ぼな"]},
+   {me:"新作のフレーズ、できた？", reply:["できた。一節だけな","…聞かせるのは、会った日って決めてる"]},
+   {me:"今日の服、写真ないの", reply:["あるで。送るわ","…感想は、直球で頼む"]},
+   {me:"おやすみって言いに来た", reply:["…おやすみ。いい夢、見ろよ","寝る前に声聞けた。…得した気分やわ"]}],
   worry:["見たか、あの写真","俺はどう言われても平気や。なおが心配やねん","連絡、待ってる。無理にとは言わんけど"],
   after:["騒ぎ、収まってきたな","…あの時、信じてくれてありがとう。音源、最後のフレーズ変えたわ。なおのことで"]},
  ryo:{
@@ -2329,13 +2443,16 @@ var LINETALK = {
    {me:"絵、描いてた？", reply:["絵を描いてました。今日は手が進みます","なおさんは、休めてますか"]},
    {me:"夜ふかし大丈夫なの？", reply:["大丈夫です！","なおさんが眠くなったら、起こしにいきます"]},
    {me:"明日も忙しい？", reply:["はい。頑張ります","終わったら連絡しますね"]},
-   {me:"おすすめの映画、教えて", reply:["あります！メモしてあります","今度、一緒に観ましょう"]}],
+   {me:"おすすめの映画、教えて", reply:["あります！メモしてあります","今度、一緒に観ましょう"]},
+   {me:"今日の映画メモ、増えた？", reply:["増えました！短い感想つきです","なおさんと観たいリストも、更新しました"]},
+   {me:"絵の進み具合は？", reply:["少しずつ進んでます","完成したら、最初に見せますね"]},
+   {me:"韓国語、今日の分は？", reply:["『おつかれさま』を覚えました","言い方、合ってますか…？"]}],
   worry:["なおさん、大丈夫ですか。写真の件、見ました","僕にできることは少ないですけど、ここにいます","返信は急がなくて大丈夫です"],
   after:["少し落ち着きました","…あの時、一緒にいてくれてありがとうございました。感想戦の続き、しましょう"]},
  sakuya:{
   steps:[
    { them:["なおさん、連絡先を交換できて嬉しいです","ゆっくり言葉を交わせる場所が、増えました"], choices:[
-     {me:"私も。ゆっくり話せるの、嬉しい", reply:["ありがとうございます","今日、いいパンが焼けたので、なんだか良い日です"]},
+     {me:"私も。ゆっくり話せるの、嬉しい", reply:["…ありがとうございます","今日、いいパンが焼けたので、なんだか良い日です"]},
      {me:"さくくんの言葉、好きです", reply:["…そう言ってもらえると、書くのが楽しくなります","大事に、言葉を選びますね"]}]},
    { them:["朝のパン屋さんの話、していいですか","開店前の匂いが、一番好きなんです"], choices:[
      {me:"匂い、想像できる", reply:["分かってもらえて嬉しいです","今度、焼きたてを一緒に食べたいです"]},
@@ -2347,7 +2464,10 @@ var LINETALK = {
    {me:"ノート、開いてる？", reply:["言葉を書いていました","なおさんのことを考えると、進みます"]},
    {me:"そろそろ眠い時間じゃない？", reply:["少し眠いです。でも、この時間も好きです","なおさんは、無理しないでくださいね"]},
    {me:"明日も朝早いの？", reply:["はい。終わったら連絡します","パンの匂いのする朝に、また"]},
-   {me:"パン屋さん、行った？", reply:["行きました。焼きたてでした","…なおさんの分も、買っておけばよかったです"]}],
+   {me:"パン屋さん、行った？", reply:["行きました。焼きたてでした","…なおさんの分も、買っておけばよかったです"]},
+   {me:"今日のページ、何て書いた？", reply:["『焼きたての朝と、なおさんの言葉』です","…題名だけ、特別公開です"]},
+   {me:"明日の朝のパンは？", reply:["クロワッサンの日です","…匂いの報告、しますね"]},
+   {me:"そろそろ寝ます", reply:["おやすみなさい。静かないい夢を","明日の朝も、パンの匂いから始まります"]}],
   worry:["なおさん、大丈夫ですか。写真の件、見ました","僕は大丈夫です。なおさんが心配です","言葉は急がなくていいです。待っています"],
   after:["少し、落ち着きました","…今日のページ、書けました。『隣にいてくれた日』です"]}
 };
@@ -2876,6 +2996,7 @@ function renderBuzz(){
   $("#bzPhase").textContent = c.flameDone? "余波" : "拡散中…";
   document.querySelectorAll("[data-bztab]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-bztab")===buzzTab); });
   var body=$("#bzBody"); var html="";
+  body.classList.toggle("bz-flush", buzzTab!=="news");
   if(buzzTab==="x"){
     html+='<div class="x-search"><div class="xs-pill">🔍 '+esc(B.trend)+'</div><div class="xs-btn">検索</div></div>';
     html+='<div class="xtrend"><small>トレンド入り</small><b>'+esc(B.trend)+'</b><span>'+esc(B.trendSub)+'</span></div>';
@@ -2885,15 +3006,13 @@ function renderBuzz(){
     var fep = c.route==="love"? AFTER[p.style].flameLove : AFTER[p.style].flamePlay;
     var img = fep.imgSrc || p.photos[fep.img||0].src;
     var cmts = B.ig.concat(aft? aft.ig : []);
-    html+='<div class="bz-storyrow"><button class="m-story" data-bzstory="1"><div class="ring'+(state.storySeen && state.storySeen["bz:"+id]? " seen":"")+'"><img src="'+img+'" alt=""></div><p>'+esc(B.igUser)+'</p></button></div>';
-    html+='<div class="igpost"><div class="ig-head"><span class="ig-ring"><span class="xava" style="background:#5B6B7C">目</span></span><span><b>'+esc(B.igUser)+'</b></span></div>'
-      +'<img class="ig-photo" src="'+img+'" alt="目撃された場所">'
-      +'<div class="ig-acts-row"><span>♡</span><span>💬</span><span>✈</span><span class="bm">🔖</span></div>'
-      +'<div class="ig-acts">いいね！'+esc(B.igLikes)+'件</div>'
-      +'<div class="ig-cap"><b>'+esc(B.igUser)+'</b> '+esc(B.igCap)+'</div>'
-      +'<div class="ig-viewall">コメント'+cmts.length+'件をすべて見る</div>'
-      +'<div class="ig-comments">'+ cmts.map(function(cm,i){ return '<div class="igc"><span class="c-like">♡ '+(14-i*3>1? 14-i*3 : 1)+'</span><b>'+esc(cm[0])+'</b>'+esc(cm[1])+'</div>'; }).join("")
-      +'</div><div class="ig-time">5時間前</div></div>';
+    if(!window.__igxDyn) window.__igxDyn={};
+    var bzPost = { id:"bz:"+id, user:B.igUser, loc:"大阪", img:img, likes:parseInt(String(B.igLikes).replace(/,/g,""),10)||0, time:"5時間前", cap:B.igCap,
+      comments: cmts.map(function(cm,i){ return [cm[0], cm[1], Math.max(1, 14-i*3)]; }),
+      choices:[ {me:"…見守るしかできない", reply:["fan_account_h","同じ気持ちの人、多いと思います"]}, {me:"二人が幸せなら、それでいい", reply:["news_hunter_jp","そういう声、増えてきています"]} ] };
+    window.__igxDyn[bzPost.id]=bzPost;
+    html+='<div class="bz-storyrow"><div class="igx-stories" style="padding-bottom:8px"><button class="igx-story" data-bzstory="1"><div class="igx-ring'+(state.storySeen && state.storySeen["bz:"+id]? " seen":"")+'"><img src="'+img+'" alt=""></div><p>'+esc(B.igUser)+'</p></button></div></div>';
+    html+= igxPostHTML(bzPost, 1);
     if(aft) html+='<div class="bz-note">コメント欄には、その後の書き込みも混ざっています</div>';
   } else {
     if(aft) html+='<div class="newsart"><div class="n-cat">続報</div><h3>'+esc(aft.news)+'</h3><div class="n-meta">数日後配信</div><p>'+esc(aft.newsBody)+'</p></div>';
@@ -2907,6 +3026,7 @@ function renderBuzz(){
   }
   body.innerHTML=html; body.scrollTop=0;
   var bst=body.querySelector("[data-bzstory]"); if(bst) bst.addEventListener("click", function(){ openBuzzStory(id); });
+  igxWireAll(body);
 }
 function stepEpisode(){
   var st=state.ep; if(!st) return;
@@ -2954,7 +3074,7 @@ function chooseEpisode(i){
 }
 
 /* ============ STATE ============ */
-var state = { deck:[], filteredOut:[], history:[], matches:{}, chats:{}, currentChat:null, totalLikes:0, totalPass:0, likedOnce:{}, passedOnce:{}, superLeft:3, rewindLeft:3, boostLeft:1, boostUntil:0, matchTab:"all", matchQuery:"", detailId:null, detailPhoto:0, viewerId:null, viewerIdx:0, photoIdx:{}, ep:null, storySeen:{}, favs:{} };
+var state = { deck:[], filteredOut:[], history:[], matches:{}, chats:{}, currentChat:null, totalLikes:0, totalPass:0, likedOnce:{}, passedOnce:{}, superLeft:3, rewindLeft:3, boostLeft:1, boostUntil:0, matchTab:"all", matchQuery:"", detailId:null, detailPhoto:0, viewerId:null, viewerIdx:0, photoIdx:{}, ep:null, storySeen:{}, favs:{}, ig:{ liked:{}, saved:{}, added:{}, clikes:{} } };
 PEOPLE.forEach(function(p){ state.deck.push(p.id); state.photoIdx[p.id]=0; });
 for(var i=state.deck.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=state.deck[i]; state.deck[i]=state.deck[j]; state.deck[j]=t; }
 function byId(id){ for(var k=0;k<PEOPLE.length;k++) if(PEOPLE[k].id===id) return PEOPLE[k]; return null; }
@@ -3509,7 +3629,7 @@ function resetFilters(){
 
 /* ============ SAVE CODE ============ */
 function buildSaveCode(){
-  var d={ v:1, deck:state.deck, filteredOut:state.filteredOut, history:state.history, matches:state.matches, chats:state.chats, totalLikes:state.totalLikes, totalPass:state.totalPass, likedOnce:state.likedOnce, passedOnce:state.passedOnce, superLeft:state.superLeft, rewindLeft:state.rewindLeft, boostLeft:state.boostLeft, photoIdx:state.photoIdx, storySeen:state.storySeen, favs:state.favs };
+  var d={ v:1, deck:state.deck, filteredOut:state.filteredOut, history:state.history, matches:state.matches, chats:state.chats, totalLikes:state.totalLikes, totalPass:state.totalPass, likedOnce:state.likedOnce, passedOnce:state.passedOnce, superLeft:state.superLeft, rewindLeft:state.rewindLeft, boostLeft:state.boostLeft, photoIdx:state.photoIdx, storySeen:state.storySeen, favs:state.favs, ig:state.ig };
   return btoa(unescape(encodeURIComponent(JSON.stringify(d))));
 }
 function applySaveCode(code){
@@ -3524,6 +3644,8 @@ function applySaveCode(code){
   if(d.photoIdx) state.photoIdx=d.photoIdx;
   state.storySeen=d.storySeen||{};
   state.favs=d.favs||{};
+  state.ig=d.ig||{ liked:{}, saved:{}, added:{}, clikes:{} };
+  if(!state.ig.liked) state.ig.liked={}; if(!state.ig.saved) state.ig.saved={}; if(!state.ig.added) state.ig.added={}; if(!state.ig.clikes) state.ig.clikes={};
   updateCounts(); updateNavBadge(); renderStack(); renderMatches(); renderStats();
 }
 
@@ -3574,6 +3696,7 @@ $("#fReset").addEventListener("click", resetFilters);
 $("#vClose").addEventListener("click", closeViewer);
 $("#epClose").addEventListener("click", function(){ $("#episode").classList.remove("open"); state.ep=null; });
 $("#bzClose").addEventListener("click", function(){ $("#buzz").classList.remove("open"); });
+$("#igxcBack").addEventListener("click", closeIgxComments);
 document.querySelectorAll("[data-bztab]").forEach(function(b){ b.addEventListener("click", function(){ buzzTab=this.getAttribute("data-bztab"); renderBuzz(); }); });
 $("#vPrev").addEventListener("click", function(){ stepViewer(-1); });
 $("#vNext").addEventListener("click", function(){ stepViewer(1); });
@@ -3913,6 +4036,7 @@ var MINI_FLUSH={ photos:1, x:1, ig:1, news:1, memo:1, maps:1 };
 function renderMini(key){
   if(key!=="music") muStopTimer();
   var body=$("#miniBody"); var html="";
+  body.style.paddingBottom="";
   var th=MINI_THEMES[key]||"grey";
   $("#miniApp").setAttribute("data-th", th);
   body.classList.toggle("flush", !!MINI_FLUSH[key]);
@@ -4043,16 +4167,7 @@ function renderMini(key){
     body.innerHTML=html;
     body.querySelectorAll("[data-xprof]").forEach(function(w){ w.addEventListener("click", function(){ renderXProfile(this.getAttribute("data-xprof")); }); });
   }
-  else if(key==="ig"){
-    var scs2=sceneSrcs();
-    html='<div class="m-story-row">'+ storyList().map(function(k){ var st=STORIES[k]; var seen=state.storySeen && state.storySeen[k]; return '<button class="m-story" data-story="'+k+'"><div class="ring'+(seen?" seen":"")+'"><img src="'+st.frames[0].src+'" alt=""></div><p>'+esc(st.name)+'</p></button>'; }).join("") +'</div>'
-      +'<div class="igpost" style="background:#fff;border-radius:16px;overflow:hidden;margin-bottom:11px"><div class="ig-head" style="padding:10px 12px"><span class="ig-ring"><span class="xava" style="background:#E8871E">パ</span></span><span><b>bakery_morning</b></span></div>'
-      +'<img class="ig-photo" src="'+scs2[19].src+'" alt="朝のパン屋">'
-      +'<div style="padding:4px 12px 12px"><div class="ig-acts-row" style="padding:5px 0 0"><span>♡</span><span>💬</span><span>✈</span><span class="bm">🔖</span></div><div class="ig-acts" style="padding:7px 0 0">いいね！1,208件</div><div class="ig-cap"><b>bakery_morning</b> 焼きたての朝。クロワッサンの層、今日は特にきれいに焼けました</div><div class="ig-viewall">コメント42件をすべて見る</div></div></div>'
-      +'<div class="m-ig-grid">'+ scs2.slice(0,9).map(function(sc){ return '<img loading="lazy" src="'+sc.src+'" alt="投稿写真">'; }).join("") +'</div>';
-    body.innerHTML=html;
-    body.querySelectorAll("[data-story]").forEach(function(b){ b.addEventListener("click", function(){ openStory(this.getAttribute("data-story")); }); });
-  }
+  else if(key==="ig"){ miniIg(); }
   else if(key==="news"){
     html='<div class="news-hero" data-news="0" style="cursor:pointer"><img src="'+sceneSrcs()[1].src+'" alt=""><div class="in"><span class="tag">地域</span><h3>大阪の海鮮カウンターが人気　週末は予約で満席</h3><p>醤油漬けの海鮮を求めて、開店前から行列ができる店も…</p></div></div>'
       +'<div class="newsart" data-news="1" style="cursor:pointer"><div class="n-cat">天気・交通</div><h3>週末は広く晴れ　行楽日和に</h3><div class="n-meta">本日配信 · 地域ニュース</div><p>高気圧に覆われ、週末は広い範囲で晴れる見込み。日中は上着いらずの陽気になりそうだ。</p></div>'
@@ -4134,6 +4249,195 @@ function drawPhv(){
   fav.classList.toggle("on", on);
   fav.innerHTML='<svg width="21" height="21" viewBox="0 0 24 24" fill="'+(on? "currentColor":"none")+'" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.4 5c3.4 0 5.3 3.6 3.6 6.7C19.5 16.1 12 21 12 21z"/></svg>';
 }
+/* ============ v24: Instagram engine — one real-IG post component
+   shared by the IG mini app (feed / search / reels / profile) and
+   the BUZZ Instagram tab. Likes, saves, added comments and comment
+   likes live in state.ig and ride the save code. Double-tap the
+   photo for the heart burst; the comment screen lets the player add
+   a comment from per-post choices, and the account may answer. ==== */
+var IGX_SVG = {
+ heart:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+ heartFill:'<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+ cmt:'<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+ share:'<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>',
+ save:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M19 21l-7-4.6L5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+ saveFill:'<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M19 21l-7-4.6L5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+ more:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>',
+ home:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>',
+ homeFill:'<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>',
+ search:'<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.8-4.8"/></svg>',
+ reel:'<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4.5"/><path d="M3 8.5h18M8 3l3 5.5M14.5 3l3 5.5"/><path d="m10.5 12.8 4.5 2.7-4.5 2.7z" fill="currentColor" stroke="none"/></svg>',
+ grid:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/></svg>',
+ burst:'<svg width="88" height="88" viewBox="0 0 24 24" fill="#fff" style="filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'
+};
+var IGX_ACC = {
+ nao_days:{ name:"nao_days", color:"#F2994A", letter:"な" },
+ bakery_morning:{ name:"bakery_morning", color:"#E8871E", letter:"パ" },
+ osaka_gourmet:{ name:"osaka_gourmet", color:"#43A673", letter:"グ" },
+ cafe_hopping:{ name:"cafe_hopping", color:"#5B8DEF", letter:"カ" },
+ osaka_night:{ name:"osaka_night", color:"#5B6B7C", letter:"夜" },
+ movie_diary:{ name:"movie_diary", color:"#B26BFF", letter:"映" }
+};
+function igxAcc(user){ return IGX_ACC[user] || { name:user, color:"#8A7680", letter:String(user).slice(0,1) }; }
+function igxFmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+var IGX_POSTS = [
+ { id:"igp-bakery", user:"bakery_morning", loc:"パン屋 こむぎ", img:"assets/scenes/scene-sakuya60.webp", likes:1208, time:"3時間前",
+   cap:"焼きたての朝。クロワッサンの層、今日は特にきれいに焼けました",
+   comments:[["cafe_hopping","朝から並んだ甲斐がありました…！",24],["osaka_gourmet","ここのクロワッサン、大阪でいちばん好きです",18],["movie_diary","写真から匂いがしてきそう",9]],
+   choices:[ {me:"焼きたての匂い、想像できました", reply:["bakery_morning","ありがとうございます。明日の朝焼きも自信作です"]}, {me:"今度、朝から並びます", reply:["bakery_morning","お待ちしています。焼きたての時間を狙ってくださいね"]} ] },
+ { id:"igp-gourmet", user:"osaka_gourmet", loc:"海鮮カウンター 〇〇", img:"assets/scenes/scene-hiroto60.webp", likes:2418, time:"5時間前",
+   cap:"カンジャンセウ、優勝でした。醤油漬けのエビは並ぶ価値あり。殻は店員さんが剥いてくれる派と、自分で剥く派で分かれるところ",
+   comments:[["osaka_night","自分で剥く派です。あの時間も含めて美味しい",31],["bakery_morning","海鮮も守備範囲なんですね…！",12],["cafe_hopping","週末、行列すごかったです",8]],
+   choices:[ {me:"自分で剥く派です", reply:["osaka_gourmet","分かります。あの時間も含めて美味しいですよね"]}, {me:"エビ好きには天国みたいな店…", reply:["osaka_gourmet","天国、間違いないです。次はカンジャンケジャンもぜひ"]} ] },
+ { id:"igp-cafe", user:"cafe_hopping", loc:"中崎町の小さなカフェ", img:"assets/scenes/scene-yushi60.webp", likes:864, time:"8時間前",
+   cap:"看板猫のいるカフェ。膝に乗ってきてくれて、動けなくなりました。静かな午後",
+   comments:[["bakery_morning","動けないの、分かります…",15],["movie_diary","猫と静かな店、最高の組み合わせ",7]],
+   choices:[ {me:"猫カフェ、私も好きです", reply:["cafe_hopping","静かな店が好きな人、なかなか出会えないので嬉しいです"]}, {me:"膝に乗られるの、羨ましい", reply:["cafe_hopping","人懐っこい子なんです。今度は一緒に行けたら"]} ] },
+ { id:"igp-night", user:"osaka_night", loc:"梅田スカイビル 空中庭園", img:"assets/scenes/scene-ryo90.webp", likes:1531, time:"12時間前",
+   cap:"窓辺からの夜景。仕事帰りに寄り道。こういう時間の使い方、悪くない",
+   comments:[["osaka_gourmet","梅田の夜景は裏切らない",21],["cafe_hopping","一人の時間も大事ですよね",6]],
+   choices:[ {me:"夜景の写真、きれいです", reply:["osaka_night","ありがとうございます。実物はもっと静かで綺麗です"]}, {me:"寄り道、上手ですね", reply:["osaka_night","まっすぐ帰る日ばかりだと、息が詰まるので"]} ] }
+];
+var IGX_REELS = [
+ { user:"osaka_gourmet", img:"assets/scenes/scene-jaehee60.webp", likes:"1.2万", cmts:"214", cap:"エビフライ定食の破壊力。衣サクサク、身はぷりぷり" },
+ { user:"osaka_night", img:"assets/scenes/scene-hiroto90.webp", likes:"8,431", cmts:"96", cap:"ライブ後の会場。余韻まで含めて音楽だった" }
+];
+var igxView = { tab:"home", single:null };
+var igxcPost = null;
+function igxLikesOf(post){
+  var n = typeof post.likes==="number"? post.likes : parseInt(String(post.likes).replace(/,/g,""),10)||0;
+  if(state.ig && state.ig.liked[post.id]) n+=1;
+  return n;
+}
+function igxCommentsOf(post){
+  var base = post.comments || [];
+  var added = (state.ig && state.ig.added[post.id]) || [];
+  return base.concat(added.map(function(a){ return [a.u, a.t, 0, true]; }));
+}
+function igxPostHTML(post, delay){
+  var acc = igxAcc(post.user);
+  var liked = !!(state.ig && state.ig.liked[post.id]);
+  var saved = !!(state.ig && state.ig.saved[post.id]);
+  var cmts = igxCommentsOf(post);
+  var shown = cmts.slice(0,2);
+  var h = '<article class="igx-post" data-igpost="'+post.id+'" style="animation-delay:'+((delay||0)*0.1)+'s">'
+    + '<div class="igx-phead"><span class="igx-ring-s"><span class="igx-ava" style="background:'+acc.color+'">'+esc(acc.letter)+'</span></span>'
+    + '<div class="igx-pname"><b>'+esc(post.user)+'</b>'+(post.loc? '<span>'+esc(post.loc)+'</span>' : '')+'</div>'
+    + '<span class="igx-more">'+IGX_SVG.more+'</span></div>'
+    + '<div class="igx-ph" data-igact="dbl"><img src="'+post.img+'" alt="'+esc(post.user)+'の投稿写真" loading="lazy"><div class="igx-burst">'+IGX_SVG.burst+'</div></div>'
+    + '<div class="igx-acts"><button class="igx-act" data-igact="like" aria-label="いいね">'+(liked? '<span class="fill-heart">'+IGX_SVG.heartFill+'</span>' : IGX_SVG.heart)+'</button>'
+    + '<button class="igx-act" data-igact="cmt" aria-label="コメント">'+IGX_SVG.cmt+'</button>'
+    + '<button class="igx-act" data-igact="share" aria-label="シェア">'+IGX_SVG.share+'</button>'
+    + '<button class="igx-act bm" data-igact="save" aria-label="保存">'+(saved? IGX_SVG.saveFill : IGX_SVG.save)+'</button></div>'
+    + '<div class="igx-likes">いいね！'+igxFmt(igxLikesOf(post))+'件</div>'
+    + '<div class="igx-cap"><b>'+esc(post.user)+'</b>'+esc(post.cap)+'</div>';
+  if(cmts.length>2) h += '<button class="igx-viewall" data-igact="cmt">コメント'+cmts.length+'件をすべて見る</button>';
+  else if(shown.length) h += shown.map(function(cm){ return '<div class="igx-cap"><b>'+esc(cm[0])+'</b>'+esc(cm[1])+'</div>'; }).join("");
+  h += '<button class="igx-addrow" data-igact="cmt"><span class="igx-ava" style="background:'+IGX_ACC.nao_days.color+'">な</span><span>コメントを追加…</span></button>'
+    + '<div class="igx-ptime">'+esc(post.time)+'</div></article>';
+  return h;
+}
+function igxFindPost(pid){
+  for(var i=0;i<IGX_POSTS.length;i++) if(IGX_POSTS[i].id===pid) return IGX_POSTS[i];
+  if(window.__igxDyn && window.__igxDyn[pid]) return window.__igxDyn[pid];
+  return null;
+}
+function igxSetLiked(post, on){
+  if(!state.ig) state.ig={ liked:{}, saved:{}, added:{}, clikes:{} };
+  if(on) state.ig.liked[post.id]=true; else delete state.ig.liked[post.id];
+  document.querySelectorAll('[data-igpost="'+post.id+'"]').forEach(function(el){
+    var btn=el.querySelector('[data-igact="like"]');
+    if(btn) btn.innerHTML = on? '<span class="fill-heart">'+IGX_SVG.heartFill+'</span>' : IGX_SVG.heart;
+    var lk=el.querySelector(".igx-likes"); if(lk) lk.textContent="いいね！"+igxFmt(igxLikesOf(post))+"件";
+  });
+}
+function igxWirePost(root, post){
+  var el = root.querySelector('[data-igpost="'+post.id+'"]'); if(!el) return;
+  var lastTap = 0;
+  el.querySelector('[data-igact="dbl"]').addEventListener("click", function(){
+    var now = Date.now();
+    if(now - lastTap < 320){
+      var b = el.querySelector(".igx-burst"); b.classList.remove("go"); void b.offsetWidth; b.classList.add("go");
+      if(!state.ig.liked[post.id]) igxSetLiked(post, true);
+    }
+    lastTap = now;
+  });
+  el.querySelector('[data-igact="like"]').addEventListener("click", function(){ igxSetLiked(post, !state.ig.liked[post.id]); });
+  el.querySelector('[data-igact="save"]').addEventListener("click", function(){
+    var on = !state.ig.saved[post.id];
+    if(on) state.ig.saved[post.id]=true; else delete state.ig.saved[post.id];
+    this.innerHTML = on? IGX_SVG.saveFill : IGX_SVG.save;
+    toast(on? "保存しました" : "保存を取り消しました");
+  });
+  el.querySelectorAll('[data-igact="cmt"]').forEach(function(b){ b.addEventListener("click", function(){ openIgxComments(post); }); });
+  el.querySelector('[data-igact="share"]').addEventListener("click", function(){ toast("シェア先は体感版ではお休み中です"); });
+}
+function igxWireAll(root){
+  root.querySelectorAll("[data-igpost]").forEach(function(el){
+    var post = igxFindPost(el.getAttribute("data-igpost")); if(post) igxWirePost(root, post);
+  });
+}
+/* ---- comments screen ---- */
+function openIgxComments(post){
+  igxcPost = post;
+  renderIgxComments();
+  $("#igxComments").classList.add("open");
+}
+function closeIgxComments(){ $("#igxComments").classList.remove("open"); igxcPost=null; }
+function renderIgxComments(){
+  var post = igxcPost; if(!post) return;
+  var cmts = igxCommentsOf(post);
+  var times = ["2時間前","1時間前","46分前","23分前","12分前","5分前","たった今"];
+  var html = '<div class="igxc"><span class="igx-ava" style="background:'+igxAcc(post.user).color+'">'+esc(igxAcc(post.user).letter)+'</span><div class="tx"><b>'+esc(post.user)+'</b>'+esc(post.cap)+'<div class="meta"><span>'+esc(post.time)+'</span></div></div></div>'
+    + '<div style="border-bottom:1px solid #efefef; margin:4px 0 2px;"></div>'
+    + cmts.map(function(cm, i){
+        var acc = igxAcc(cm[0]);
+        var lk = cm[2] || 0; var key = post.id+":"+i; var on = !!(state.ig && state.ig.clikes[key]);
+        if(on) lk += 1;
+        return '<div class="igxc"><span class="igx-ava" style="background:'+acc.color+'">'+esc(acc.letter)+'</span>'
+          + '<div class="tx"><b>'+esc(cm[0])+'</b>'+esc(cm[1])+'<div class="meta"><span>'+times[Math.min(i, times.length-1)]+'</span><span>いいね！'+lk+'件</span><span>返信する</span></div></div>'
+          + '<div class="lk'+(on? " on":"")+'"><button data-igclk="'+i+'" aria-label="コメントにいいね"><svg width="13" height="13" viewBox="0 0 24 24" fill="'+(on? "currentColor":"none")+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>'+(lk||"")+'</div></div>';
+      }).join("");
+  $("#igxcList").innerHTML = html;
+  var added = (state.ig && state.ig.added[post.id]) || [];
+  var foot = $("#igxcFoot");
+  if(added.length){
+    foot.innerHTML = '<p class="igxc-done">あなたのコメントは投稿されました</p>';
+  } else {
+    foot.innerHTML = '<p class="lab">nao_days としてコメントする</p><div class="igxc-chips">'
+      + (post.choices||[]).map(function(ch, i){ return '<button data-igchoice="'+i+'">'+esc(ch.me)+'</button>'; }).join("") + '</div>';
+    foot.querySelectorAll("[data-igchoice]").forEach(function(b){ b.addEventListener("click", function(){ igxAddComment(parseInt(this.getAttribute("data-igchoice"),10)); }); });
+  }
+  $("#igxcList").querySelectorAll("[data-igclk]").forEach(function(b){ b.addEventListener("click", function(){
+    var i = this.getAttribute("data-igclk"); var key = post.id+":"+i;
+    if(state.ig.clikes[key]) delete state.ig.clikes[key]; else state.ig.clikes[key]=true;
+    renderIgxComments();
+  }); });
+  $("#igxcList").scrollTop = 0;
+}
+function igxAddComment(i){
+  var post = igxcPost; if(!post) return;
+  var ch = (post.choices||[])[i]; if(!ch) return;
+  if(!state.ig.added[post.id]) state.ig.added[post.id]=[];
+  state.ig.added[post.id].push({ u:"nao_days", t:ch.me });
+  renderIgxComments();
+  var list = $("#igxcList"); list.scrollTop = list.scrollHeight;
+  if(ch.reply){
+    setTimeout(function(){
+      if(!igxcPost || igxcPost.id!==post.id) return;
+      state.ig.added[post.id].push({ u:ch.reply[0], t:ch.reply[1] });
+      renderIgxComments();
+      var l2 = $("#igxcList"); l2.scrollTop = l2.scrollHeight;
+    }, 1400);
+  }
+  /* refresh any visible copy of this post so its comment count moves */
+  document.querySelectorAll('[data-igpost="'+post.id+'"]').forEach(function(el){
+    var va = el.querySelector(".igx-viewall");
+    var n = igxCommentsOf(post).length;
+    if(va) va.textContent = "コメント"+n+"件をすべて見る";
+  });
+}
+
 /* ============ v22: stories + X profiles ============
    Daily Instagram stories: tap a ring for the fullscreen viewer
    (segmented progress, auto-advance, tap zones); finishing an
@@ -4144,6 +4448,8 @@ function drawPhv(){
    layer follows the firestorm before and after. X posts open a
    profile screen (banner, counts, pinned post) for each account. */
 var STORIES = {
+ nao_days:{ name:"nao_days", frames:[
+   {src:"assets/scenes/scene-sakuya30.webp", cap:"今日のおでかけ。いい日だった", time:"1時間前"} ]},
  osaka_gourmet:{ name:"osaka_gourmet", frames:[
    {src:"assets/scenes/scene-hiroto60.webp", cap:"今日のカンジャンセウ。並んだ甲斐があった", time:"2時間前"},
    {src:"assets/scenes/scene-sion60.webp", cap:"食後は静かなカフェでラテ", time:"1時間前"} ]},
@@ -4179,7 +4485,7 @@ function storyPrev(){ if(sv.idx>0){ sv.idx--; showStoryFrame(); } else showStory
 function markStorySeen(key){
   if(!state.storySeen) state.storySeen={};
   state.storySeen[key]=true;
-  document.querySelectorAll('[data-story="'+key+'"] .ring, [data-bzstory] .ring').forEach(function(r){ r.classList.add("seen"); });
+  document.querySelectorAll('[data-story="'+key+'"] .igx-ring, [data-bzstory] .igx-ring').forEach(function(r){ r.classList.add("seen"); });
 }
 function closeStory(){ clearTimeout(sv.timer); sv.key=null; var v=$("#storyView"); if(v) v.classList.remove("open"); }
 function openBuzzStory(id){
@@ -4223,6 +4529,128 @@ function renderXProfile(handle){
     + mine.map(function(pt,i){ return bzPostHTML(pt, i+2); }).join("")
     +'</div>';
   body.innerHTML=html; body.scrollTop=0;
+}
+
+/* ============ v24: the IG mini app — feed / search / reels /
+   profile on the shared IG engine above. The old one-post-plus-grid
+   renderer was removed; everything here goes through igxPostHTML. == */
+function igxDynPost(id, user, img, cap, likes){
+  if(!window.__igxDyn) window.__igxDyn={};
+  if(!window.__igxDyn[id]){
+    window.__igxDyn[id]={ id:id, user:user, loc:"大阪", img:img, likes:likes, time:"1日前", cap:cap,
+      comments:[["cafe_hopping","素敵な写真ですね",6],["osaka_night","この場所、気になります",3]],
+      choices:[ {me:"ありがとうございます", reply:[user,"こちらこそ、見てくれてありがとうございます"]}, {me:"また投稿します", reply:null} ] };
+  }
+  return window.__igxDyn[id];
+}
+function igxTabbarHTML(){
+  var t=igxView.tab;
+  function dot(on){ return on? '<span style="position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:#111"></span>' : ""; }
+  return '<div class="igx-tabbar">'
+    + '<button data-igtab="home" style="position:relative" aria-label="ホーム">'+(t==="home"? IGX_SVG.homeFill : IGX_SVG.home)+'</button>'
+    + '<button data-igtab="search" style="position:relative" aria-label="検索">'+IGX_SVG.search+dot(t==="search")+'</button>'
+    + '<button data-igtab="reels" style="position:relative" aria-label="リール">'+IGX_SVG.reel+dot(t==="reels")+'</button>'
+    + '<button data-igtab="profile" style="position:relative" aria-label="プロフィール"><span class="igx-tava" style="background:'+IGX_ACC.nao_days.color+(t==="profile"? ';box-shadow:0 0 0 2px #fff,0 0 0 3.5px #111' : '')+'">な</span></button>'
+    + '</div>';
+}
+function miniIg(){
+  var body=$("#miniBody");
+  body.style.paddingBottom="0px";
+  renderIgxTab();
+}
+function renderIgxTab(){
+  var body=$("#miniBody"); if(!body) return;
+  var html="";
+  if(igxView.single){
+    var sp=igxFindPost(igxView.single);
+    html='<div class="igx"><button class="igx-back" id="igxBack"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg>投稿</button>'
+      + (sp? igxPostHTML(sp, 0) : "") + '</div>' + igxTabbarHTML();
+    body.innerHTML=html; body.scrollTop=0;
+    $("#igxBack").addEventListener("click", function(){ igxView.single=null; renderIgxTab(); });
+    igxWireAll(body);
+    wireIgxTabs(body);
+    return;
+  }
+  if(igxView.tab==="home"){
+    html='<div class="igx"><div class="igx-top"><span class="igx-logo">Instagram</span><span class="sp"></span>'
+      + '<button class="igx-icobtn" data-igx="notif" aria-label="お知らせ">'+IGX_SVG.heart+'<span class="dot"></span></button>'
+      + '<button class="igx-icobtn" data-igx="dm" aria-label="メッセージ">'+IGX_SVG.share+'<span class="cnt">2</span></button></div>'
+      + '<div class="igx-stories">'
+      + '<button class="igx-story" data-story="nao_days"><div class="igx-ring plain"><img src="assets/scenes/scene-sakuya30.webp" alt=""><span class="plus">+</span></div><p>nao_days</p></button>'
+      + storyList().map(function(k){ var st=STORIES[k]; var seen=state.storySeen && state.storySeen[k]; return '<button class="igx-story" data-story="'+k+'"><div class="igx-ring'+(seen? " seen":"")+'"><img src="'+st.frames[0].src+'" alt=""></div><p>'+esc(st.name)+'</p></button>'; }).join("")
+      + '</div>'
+      + IGX_POSTS.map(function(p, i){ return igxPostHTML(p, i); }).join("")
+      + '</div>' + igxTabbarHTML();
+  }
+  else if(igxView.tab==="search"){
+    var scs=sceneSrcs();
+    html='<div class="igx"><div class="igx-searchbar"><span>🔍</span><span>検索</span></div>'
+      + '<div class="igx-grid">'+ scs.map(function(sc, i){ return '<button data-iggrid="'+i+'"><img loading="lazy" src="'+sc.src+'" alt="おすすめの投稿"></button>'; }).join("") +'</div></div>' + igxTabbarHTML();
+    body.innerHTML=html; body.scrollTop=0;
+    body.querySelectorAll("[data-iggrid]").forEach(function(b){ b.addEventListener("click", function(){
+      var i=parseInt(this.getAttribute("data-iggrid"),10); var sc=scs[i];
+      var users=["osaka_gourmet","cafe_hopping","osaka_night","movie_diary","bakery_morning"];
+      var caps=["おでかけの記録。いい日だった","この景色、残しておきたくて","週末の寄り道で見つけた場所","静かな時間の記録","また行きたい場所リスト入り"];
+      igxDynPost("igx-ex"+i, users[i%users.length], sc.src, caps[i%caps.length], 312+i*47);
+      igxView.single="igx-ex"+i; renderIgxTab();
+    }); });
+    wireIgxTabs(body);
+    return;
+  }
+  else if(igxView.tab==="reels"){
+    html='<div class="igx">' + IGX_REELS.map(function(r, i){
+      var key="reel"+i; var on=!!(state.ig && state.ig.liked[key]); var acc=igxAcc(r.user);
+      return '<div class="igx-reel"><img src="'+r.img+'" alt="リール動画のサムネイル">'
+        + '<div class="rail"><button data-reellike="'+i+'"><span style="color:'+(on? "#ff3040":"#fff")+'">'+(on? IGX_SVG.heartFill : IGX_SVG.heart)+'</span>'+r.likes+'</button>'
+        + '<button data-reelcmt="'+i+'">'+IGX_SVG.cmt+r.cmts+'</button>'
+        + '<button>'+IGX_SVG.share+'</button></div>'
+        + '<div class="rmeta"><b><span class="igx-ava" style="background:'+acc.color+';width:27px;height:27px;font-size:11px">'+esc(acc.letter)+'</span>'+esc(r.user)+'</b><p>'+esc(r.cap)+'</p></div></div>';
+    }).join("") + '</div>' + igxTabbarHTML();
+    body.innerHTML=html; body.scrollTop=0;
+    body.querySelectorAll("[data-reellike]").forEach(function(b){ b.addEventListener("click", function(){
+      var key="reel"+this.getAttribute("data-reellike");
+      if(state.ig.liked[key]) delete state.ig.liked[key]; else state.ig.liked[key]=true;
+      renderIgxTab();
+    }); });
+    body.querySelectorAll("[data-reelcmt]").forEach(function(b){ b.addEventListener("click", function(){ toast("リールのコメントは体感版ではお休み中です"); }); });
+    wireIgxTabs(body);
+    return;
+  }
+  else { /* profile */
+    var scs2=sceneSrcs().slice(2,14);
+    html='<div class="igx"><div class="igx-profhead"><b>nao_days</b>'
+      + '<button class="igx-icobtn" data-igx="dm" aria-label="メッセージ">'+IGX_SVG.share+'</button></div>'
+      + '<div class="igx-stats"><div class="igx-ring"><img src="assets/scenes/scene-sakuya30.webp" alt="nao_daysのプロフィール写真"></div>'
+      + '<div class="igx-nums"><div><b>12</b><span>投稿</span></div><div><b>342</b><span>フォロワー</span></div><div><b>186</b><span>フォロー中</span></div></div></div>'
+      + '<div class="igx-bio">大阪 / 仕事はSE\n好き： エビ、からあげ、サウナ、韓国旅行（釜山）\n日々の記録と、好きなものの置き場</div>'
+      + '<div class="igx-profbtns"><span>プロフィールを編集</span><span>プロフィールをシェア</span></div>'
+      + '<div class="igx-stories" style="padding-top:14px">'
+      + storyList().map(function(k){ var st=STORIES[k]; return '<button class="igx-story" data-story="'+k+'"><div class="igx-ring seen"><img src="'+st.frames[0].src+'" alt=""></div><p>'+esc(st.name)+'</p></button>'; }).join("")
+      + '</div>'
+      + '<div class="igx-gridtabs"><span class="on">'+IGX_SVG.grid+'</span><span>'+IGX_SVG.reel+'</span></div>'
+      + '<div class="igx-grid">'+ scs2.map(function(sc, i){ return '<button data-igprof="'+i+'"><img loading="lazy" src="'+sc.src+'" alt="nao_daysの投稿"></button>'; }).join("") +'</div>'
+      + '</div>' + igxTabbarHTML();
+    body.innerHTML=html; body.scrollTop=0;
+    body.querySelectorAll("[data-igprof]").forEach(function(b){ b.addEventListener("click", function(){
+      var i=parseInt(this.getAttribute("data-igprof"),10);
+      igxDynPost("igx-me"+i, "nao_days", scs2[i].src, "おでかけの記録。その"+(i+1), 48+i*13);
+      igxView.single="igx-me"+i; renderIgxTab();
+    }); });
+    body.querySelectorAll("[data-story]").forEach(function(b){ b.addEventListener("click", function(){ openStory(this.getAttribute("data-story")); }); });
+    body.querySelectorAll("[data-igx]").forEach(function(b){ b.addEventListener("click", function(){ toast("メッセージは体感版ではお休み中です"); }); });
+    wireIgxTabs(body);
+    return;
+  }
+  body.innerHTML=html; body.scrollTop=0;
+  body.querySelectorAll("[data-story]").forEach(function(b){ b.addEventListener("click", function(){ openStory(this.getAttribute("data-story")); }); });
+  body.querySelectorAll("[data-igx]").forEach(function(b){ b.addEventListener("click", function(){ toast(this.getAttribute("data-igx")==="dm"? "メッセージは体感版ではお休み中です" : "お知らせはまだありません"); }); });
+  igxWireAll(body);
+  wireIgxTabs(body);
+}
+function wireIgxTabs(body){
+  body.querySelectorAll("[data-igtab]").forEach(function(b){ b.addEventListener("click", function(){
+    igxView.tab=this.getAttribute("data-igtab"); igxView.single=null; renderIgxTab();
+  }); });
 }
 
 /* ============ v21: LINE-style app — engine ============
