@@ -1356,13 +1356,13 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
   <!-- PROFILE -->
   <section class="view" id="viewProfile">
     <h2 class="list-head">マイページ</h2>
-    <div class="my-head">
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='132'%3E%3Crect width='132' height='132' fill='%23FFB08A'/%3E%3Ctext x='66' y='86' font-size='56' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E%E3%81%AA%3C/text%3E%3C/svg%3E" alt="なおのプロフィール写真（デフォルト）">
+    <div class="my-head" id="myHead" style="cursor:pointer;">
+      <img src="assets/nao-1.webp" alt="なおのプロフィール写真">
       <div style="flex:1; min-width:0;">
         <b style="font-size:18px;">なお、24</b>
         <div style="color:var(--ink2); font-size:12.5px; margin-top:2px;">大阪市 ・ K-POPアイドル ・ 芸能人認証済み</div>
-        <div class="progress"><i></i></div>
-        <div style="font-size:11px; color:var(--ink2); font-weight:700; margin-top:4px;">プロフィール充実度 86% — 写真を増やすとマッチ率UP</div>
+        <div class="progress"><i style="width:100%"></i></div>
+        <div style="font-size:11px; color:var(--ink2); font-weight:700; margin-top:4px;">プロフィール充実度 100% — 写真4枚を登録中（タップで詳細）</div>
       </div>
     </div>
     <div class="stat3" id="statGrid"></div>
@@ -1378,10 +1378,11 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
       <div>通知設定<span>マッチ・メッセージ ON</span></div>
       <div id="menuAbout">このアプリについて<span>業界内限定・非公開</span></div>
     </div>
-    <div style="background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:16px; margin-top:12px;">
+    <div id="myPreviewCard" style="background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:16px; margin-top:12px; cursor:pointer;">
       <div class="sec-title" style="margin-top:0;">相手にはこう見えています</div>
       <p style="font-size:13.5px; line-height:1.8; margin:0;">はじめまして！グループでラップを担当している、K-POPアイドルです。拠点は韓国で、大阪出身、日本の仕事の時に帰ってきます。業界の人だけが知っている場所なら、素の自分でいられると思って登録しました。メンバーには、まだ内緒です。休みの日はサウナか飲みか、たまに釜山。エビとからあげが好き。コーラとカフェオレ常備。まずは気軽に話したいです〜</p>
       <div class="tags" style="margin-top:10px;"><span class="tag">サウナ</span><span class="tag">韓国旅行</span><span class="tag">エビ好き</span><span class="tag">カフェオレ</span><span class="tag">K-POPアイドル</span><span class="tag">ラップ担当</span><span class="tag">飲み歩き</span><span class="tag">パン</span></div>
+      <div style="margin-top:12px; font-size:12.5px; color:var(--accent); font-weight:700;">写真つきのプロフィール詳細を見る ›</div>
     </div>
     <button class="btn-ghost" id="btnReset" style="margin-top:14px;">カードを最初からシャッフルし直す</button>
     <button class="btn-ghost" id="btnSave" style="margin-top:9px;">セーブコードを出す（続きから遊べる）</button>
@@ -1767,6 +1768,21 @@ var PEOPLE = [
   openers:["マッチありがとうございます。さくです。よろしくお願いします","はじめまして。プロフィールの言葉の感じが、なんか好きでした","こんにちは。今日、いいパンが焼けたので、なんだか良い日になりそうです","仕事の合間に開いてます。ゆっくり話せたら嬉しいです"],
   style:"sakuya" }
 ];
+
+/* the player herself — same profile shape as PEOPLE, shown from マイページ.
+   Not part of the deck/matching; byId("nao") resolves here so the shared
+   photo viewer works for her photos too. */
+var ME = { id:"nao", name:"なお", realName:"ナオ", group:"グループ所属（事務所認証済み）", age:24, color:"#FF6B81",
+  job:"K-POPアイドル（グループ・ラップ担当）", distLabel:"—", height:"161cm", body:"細め", from:"大阪府", live:"韓国・ソウル", mbti:"ENTP", drink:"飲む", smoke:"吸わない",
+  holiday:"不定休（レッスン・収録次第）", marry:"良い人がいれば", meet:"メッセージを重ねてから", online:true, lastLogin:"オンライン中",
+  photos:[
+    {src:"assets/nao-1.webp", pos:"50% 0%", cap:"ステージの上。ラップしてる時が一番自分らしい気がします"},
+    {src:"assets/nao-2.webp", pos:"50% 0%", cap:"楽屋で出番前に撮ったやつ。緊張してるの、バレてます？"},
+    {src:"assets/nao-3.webp", pos:"50% 5%", cap:"練習室でフロー詰めてるところ。マイク持ってる時が一番落ち着く"},
+    {src:"assets/nao-4.webp", pos:"50% 5%", cap:"オフの日、ソウルのカフェでカフェオレ。たまには普通に歩きたい"}],
+  one:"業界の人だけが知ってる場所なら、素の自分でいられると思ってます",
+  bio:"はじめまして！グループでラップを担当している、K-POPアイドルです。拠点は韓国で、大阪出身、日本の仕事の時に帰ってきます。業界の人だけが知っている場所なら、素の自分でいられると思って登録しました。メンバーには、まだ内緒です。休みの日はサウナか飲みか、たまに釜山。エビとからあげが好き。コーラとカフェオレ常備。まずは気軽に話したいです〜",
+  tags:["サウナ","韓国旅行","エビ好き","カフェオレ","K-POPアイドル","ラップ担当","飲み歩き","パン"] };
 
 /* personality reply engines — kept from v1, all equal depth */
 var REPLIES = {
@@ -3709,7 +3725,7 @@ function chooseEpisode(i){
 var state = { deck:[], filteredOut:[], history:[], matches:{}, chats:{}, currentChat:null, totalLikes:0, totalPass:0, likedOnce:{}, passedOnce:{}, superLeft:3, rewindLeft:3, boostLeft:1, boostUntil:0, matchTab:"all", matchQuery:"", detailId:null, detailPhoto:0, viewerId:null, viewerIdx:0, photoIdx:{}, ep:null, storySeen:{}, favs:{}, sound:true, day:0, day0:null, seq:0, introSeen:false, xOwn:[], xAct:{}, newsLike:{}, newsSaved:[], ig:{ liked:{}, saved:{}, added:{}, clikes:{}, fback:{}, dm:{} } };
 PEOPLE.forEach(function(p){ state.deck.push(p.id); state.photoIdx[p.id]=0; });
 for(var i=state.deck.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=state.deck[i]; state.deck[i]=state.deck[j]; state.deck[j]=t; }
-function byId(id){ for(var k=0;k<PEOPLE.length;k++) if(PEOPLE[k].id===id) return PEOPLE[k]; return null; }
+function byId(id){ if(id==="nao") return ME; for(var k=0;k<PEOPLE.length;k++) if(PEOPLE[k].id===id) return PEOPLE[k]; return null; }
 /* ============ STORY TIME (v29) — in-world days advance with progress.
    state.day0 is the real calendar date the story began; state.day is
    how many in-world days have passed since. The lock-screen date, the
@@ -4372,6 +4388,38 @@ function renderDetail(){
     closeSheets(); restoreToDeck(p.id); setTimeout(function(){ swipe("pass",false); }, 90);
   });
 }
+var myDetailPhoto=0;
+function openMyDetail(){ state.detailId="nao"; myDetailPhoto=state.photoIdx["nao"]||0; renderMyDetail(); openSheet($("#detailSheet")); }
+function renderMyDetail(){
+  var p=ME; var idx=myDetailPhoto; var ph=p.photos[idx];
+  var tags=p.tags.map(function(t){ return '<span class="tag">'+esc(t)+'</span>'; }).join("");
+  var thumbs=p.photos.map(function(x,k){ return '<button data-mthumb="'+k+'" class="'+(k===idx?"on":"")+'" aria-label="写真'+(k+1)+'"><img style="object-position:'+(x.pos||"50% 20%")+'" src="'+x.src+'" alt=""></button>'; }).join("");
+  $("#detailBody").innerHTML =
+    '<img class="sheet-photo" id="dPhoto" style="object-position:'+(ph.pos||"50% 20%")+'" src="'+ph.src+'" alt="'+esc(p.name)+'の写真">'
+   + '<p id="dCap" style="font-size:12.5px; color:var(--ink2); margin:8px 0 0; line-height:1.6;">'+esc(ph.cap)+'</p>'
+   + '<div class="thumbs" style="margin-top:10px;">'+thumbs+'</div>'
+   + '<h3 style="font-size:25px; margin:14px 0 2px;">'+esc(p.name)+' <span style="font-size:19px; font-weight:700;">'+p.age+'</span></h3>'
+   + '<div style="font-size:12.5px; color:var(--ink2); font-weight:600;">'+esc(p.job)+' ・ '+esc(p.live)+'</div>'
+   + '<div class="tweet" style="margin-top:12px;"><span class="q">つぶやき</span><span>「'+esc(p.one)+'」</span></div>'
+   + '<div class="sec-title">自己紹介</div><p class="bio">'+esc(p.bio)+'</p>'
+   + '<div class="sec-title">趣味・好きなこと</div><div class="tags">'+tags+'</div>'
+   + '<div class="sec-title">基本情報</div><div class="kv">'+kvRows(p)+'</div>'
+   + '<p style="font-size:11px; color:var(--ink3); margin:12px 0 0; line-height:1.6;">プロフィール写真は本人を参考に作った写真風の生成画像です（実在の写真そのものではありません）</p>';
+  $("#detailBody").scrollTop=0;
+  document.querySelectorAll("[data-mthumb]").forEach(function(b){
+    b.addEventListener("click", function(){
+      myDetailPhoto=parseInt(this.getAttribute("data-mthumb"),10);
+      var np=p.photos[myDetailPhoto];
+      var im=$("#dPhoto"); if(im){ im.src=np.src; im.style.objectPosition=np.pos||"50% 20%"; im.classList.remove("fade-img"); void im.offsetWidth; im.classList.add("fade-img"); }
+      $("#dCap").textContent=np.cap;
+      document.querySelectorAll("[data-mthumb]").forEach(function(x){ x.classList.toggle("on", x===b); });
+    });
+  });
+  var dph=$("#dPhoto");
+  if(dph){ dph.style.cursor="zoom-in"; dph.addEventListener("click", function(){ state.photoIdx["nao"]=myDetailPhoto; openViewer("nao"); }); }
+  $("#detailActions").innerHTML = '<button class="btn-primary" id="dCloseMine">閉じる</button>';
+  var dc=$("#dCloseMine"); if(dc) dc.addEventListener("click", function(){ closeSheets(); });
+}
 function openViewer(id){ state.viewerId=id; state.viewerIdx=state.photoIdx[id]||0; renderViewer(); $("#viewer").classList.add("open"); }
 function renderViewer(){
   var p=byId(state.viewerId); if(!p) return;
@@ -4387,7 +4435,7 @@ function stepViewer(d){
 }
 function closeViewer(){
   $("#viewer").classList.remove("open");
-  if(state.viewerId){ state.photoIdx[state.viewerId]=state.viewerIdx; if(state.deck[0]===state.viewerId) renderStack(); if(state.detailId===state.viewerId && $("#detailSheet").classList.contains("open")){ state.detailPhoto=state.viewerIdx; renderDetail(); } }
+  if(state.viewerId){ state.photoIdx[state.viewerId]=state.viewerIdx; if(state.deck[0]===state.viewerId) renderStack(); if(state.detailId===state.viewerId && $("#detailSheet").classList.contains("open")){ if(state.viewerId==="nao"){ myDetailPhoto=state.viewerIdx; renderMyDetail(); } else { state.detailPhoto=state.viewerIdx; renderDetail(); } } }
   state.viewerId=null;
 }
 
@@ -4509,6 +4557,8 @@ $("#vPrev").addEventListener("click", function(){ stepViewer(-1); });
 $("#vNext").addEventListener("click", function(){ stepViewer(1); });
 $("#introOk").addEventListener("click", function(){ state.introSeen=true; closeSheets(); });
 var _ma=$("#menuAbout"); if(_ma) _ma.addEventListener("click", function(){ openSheet($("#introSheet")); });
+var _mh=$("#myHead"); if(_mh) _mh.addEventListener("click", function(){ openMyDetail(); });
+var _mp=$("#myPreviewCard"); if(_mp) _mp.addEventListener("click", function(){ openMyDetail(); });
 $("#btnSave").addEventListener("click", function(){ var code=buildSaveCode(); $("#saveCodeArea").value=code; var sl=$("#saveLen"); if(sl) sl.textContent="コードの長さ："+code.length+"文字 — 途中で切れると復元できないので、全文をそのままコピーしてね。タップで全選択できるよ。"; openSheet($("#saveSheet")); });
 $("#saveCodeArea").addEventListener("click", function(){ this.select(); });
 $("#saveCopy").addEventListener("click", function(){
