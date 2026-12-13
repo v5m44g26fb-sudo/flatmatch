@@ -1057,6 +1057,103 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
 /* v27: match modal secondary action sits on a dimmed photo card; give it a
    darker glass fill so the label never washes out */
 .btn-keep{ background:rgba(10,4,8,.38); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+/* ============ v32: ports from the Tinder version's mini apps — LINE
+   profile page + free-call screen, X search / trends / thread /
+   compose, IG activity + DM, News comments + bookmarks. Dimensions,
+   paddings, colours and behaviour follow the source implementation;
+   only the data is flatmatch's own. ============ */
+/* -- LINE: talk search becomes a real input (TD line search values) -- */
+.ln-search input{ flex:1; border:none; background:none; font:inherit; font-size:13.5px; color:#111; outline:none; padding:0; min-width:0; }
+.ln-search input::placeholder{ color:#8e8e93; }
+.ln-empty-search{ padding:26px 16px; text-align:center; color:#8e8e93; font-size:13px; }
+/* -- LINE: contact profile page (TD #hiroto-prof values) -- */
+.lnp{ position:absolute; inset:0; background:#fff; z-index:40; display:none; flex-direction:column; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+.lnp.open{ display:flex; animation:ovView .34s cubic-bezier(.22,.9,.28,1); }
+.lnp .hp-bg{ height:210px; object-fit:cover; width:100%; flex:none; }
+.lnp-close{ position:absolute; top:52px; left:12px; background:rgba(0,0,0,.45); color:#fff; border:none; width:34px; height:34px; border-radius:50%; font-size:15px; cursor:pointer; display:grid; place-items:center; }
+.lnp-body{ padding:0 20px 30px; }
+.lnp-ava{ width:84px; height:84px; border-radius:50%; border:3px solid #fff; object-fit:cover; margin-top:-42px; background:#eee; }
+.lnp-name{ font-size:21px; font-weight:900; margin-top:8px; }
+.lnp-status{ font-size:13px; color:#536471; margin-top:2px; line-height:1.6; }
+.lnp-bgm{ font-size:12.5px; color:#8e8e93; margin-top:10px; display:flex; align-items:center; gap:5px; }
+.lnp-photos{ display:flex; gap:6px; margin-top:14px; }
+.lnp-photos img{ width:32%; aspect-ratio:1; object-fit:cover; border-radius:10px; cursor:pointer; flex:1; }
+.lnp-btns{ display:flex; gap:10px; margin-top:18px; }
+.lnp-call{ flex:1; background:#06c755; color:#fff; border:none; border-radius:12px; padding:12px; font-weight:800; font-size:14px; cursor:pointer; font-family:inherit; display:flex; align-items:center; justify-content:center; gap:6px; }
+.lnp-chat{ flex:1; background:#f2f2f7; color:#111; border:none; border-radius:12px; padding:12px; font-weight:800; font-size:14px; cursor:pointer; font-family:inherit; display:flex; align-items:center; justify-content:center; gap:6px; }
+.lnp-note{ font-size:12px; color:#8e8e93; margin-top:16px; line-height:1.9; }
+/* -- LINE: free-call screen (TD .call-wrap values; button gap uses the
+   source's corrected 26px so the row never clips) -- */
+.lncall{ position:absolute; inset:0; z-index:50; display:none; background:linear-gradient(180deg,#2b3040,#171a21); color:#fff; }
+.lncall.open{ display:flex; animation:ovView .34s cubic-bezier(.22,.9,.28,1); }
+.cl-wrap{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; padding:70px 24px 30px; text-align:center; width:100%; }
+.cl-wrap img{ width:118px; height:118px; border-radius:50%; object-fit:cover; border:3px solid rgba(255,255,255,.35); }
+.cl-name{ font-size:23px; font-weight:800; }
+.cl-state{ font-size:13px; color:#aeb6c6; }
+.cl-sub{ min-height:66px; font-size:15px; line-height:1.7; color:#e8ebf2; max-width:300px; }
+.cl-btns{ display:flex; gap:26px; margin-top:14px; justify-content:center; }
+.cl-btns .cb{ width:62px; height:62px; border-radius:50%; border:none; cursor:pointer; color:#fff; display:flex; align-items:center; justify-content:center; background:#3a3f4d; }
+.cl-btns .cb.end{ background:#ff3b30; transform:rotate(135deg); }
+.cl-btns .cb.off{ opacity:.45; }
+.cl-btns .cb:active{ transform:scale(.96); }
+.cl-btns .cb.end:active{ transform:rotate(135deg) scale(.96); }
+@keyframes clPulse{ 0%{ box-shadow:0 0 0 0 rgba(255,255,255,.35);} 100%{ box-shadow:0 0 0 22px rgba(255,255,255,0);} }
+.lncall.ringing .cl-wrap img{ animation:clPulse 1.4s ease-out infinite; }
+/* -- X: search bar / suggestion chips / trends / thread / compose
+   (TD .x-searchbar, .sug, .trend, .thread-head, #x-compose-btn) -- */
+.xsb{ display:flex; gap:8px; padding:10px 12px 2px; }
+.xsb input{ flex:1; border:1px solid #cfd9de; background:#eff3f4; border-radius:999px; padding:8px 14px; font-size:13.5px; font-family:inherit; color:#0f1419; min-width:0; }
+.xsb button{ background:#1d9bf0; color:#fff; border:none; border-radius:999px; padding:8px 15px; font-weight:800; font-size:13px; cursor:pointer; font-family:inherit; flex:none; }
+.xsug{ display:flex; flex-wrap:wrap; gap:7px; padding:10px 14px; }
+.xsug button{ border:1px solid #cfd9de; background:#fff; border-radius:999px; padding:6px 12px; font-size:12.5px; cursor:pointer; font-family:inherit; color:#0f1419; }
+.xsug .hh{ width:100%; font-size:12px; color:#536471; font-weight:700; padding:2px 2px 0; }
+.xtr{ padding:12px 16px; border-bottom:1px solid #eff3f4; cursor:pointer; text-align:left; width:100%; background:#fff; border-top:none; border-left:none; border-right:none; font-family:inherit; display:block; }
+.xtr .cat{ font-size:12px; color:#536471; }
+.xtr .kw{ font-size:15.5px; font-weight:800; margin:1px 0; color:#0f1419; }
+.xtr .cnt{ font-size:12px; color:#536471; }
+.xth-head{ position:sticky; top:0; background:#fff; padding:8px 4px; font-weight:800; font-size:15px; border-bottom:1px solid #eff3f4; z-index:2; display:flex; align-items:center; gap:6px; color:#0f1419; }
+.xth-head button{ background:none; border:none; font-size:17px; cursor:pointer; font-family:inherit; padding:2px 6px; }
+.xth-rlabel{ padding:9px 14px; font-weight:800; font-size:13.5px; border-bottom:1px solid #eff3f4; color:#0f1419; }
+.xcompose{ position:absolute; right:16px; bottom:26px; width:54px; height:54px; border-radius:50%; background:#1d9bf0; color:#fff; border:none; box-shadow:0 6px 18px rgba(29,155,240,.45); cursor:pointer; z-index:60; display:flex; align-items:center; justify-content:center; }
+.xcompose:active{ transform:scale(.96); }
+.xcomp-ov{ position:absolute; inset:0; background:rgba(0,0,0,.4); z-index:70; display:none; align-items:flex-end; }
+.xcomp-ov.open{ display:flex; }
+.xcomp-box{ background:#fff; width:100%; border-radius:18px 18px 0 0; padding:16px 16px 30px; animation:ovView .3s cubic-bezier(.22,.9,.28,1); }
+.xcomp-box textarea{ width:100%; border:1.5px solid #e5e5ea; border-radius:12px; padding:11px; font-family:inherit; font-size:14.5px; line-height:1.6; box-sizing:border-box; resize:none; }
+.xcomp-row{ display:flex; gap:8px; margin-top:12px; }
+.xcomp-post{ flex:1; background:#1d9bf0; color:#fff; border:none; border-radius:999px; padding:11px; font-weight:800; cursor:pointer; font-family:inherit; }
+.xcomp-cancel{ flex:1; background:#f2f2f7; color:#111; border:none; border-radius:999px; padding:11px; font-weight:800; cursor:pointer; font-family:inherit; }
+/* -- IG: activity + DM (TD .act-row / .dm-bub values) -- */
+.iga-row{ display:flex; gap:10px; align-items:center; padding:8px 14px; font-size:13px; line-height:1.5; }
+.iga-row .iga-ava{ width:40px; height:40px; border-radius:50%; color:#fff; font-size:14px; font-weight:700; display:flex; align-items:center; justify-content:center; flex:none; overflow:hidden; }
+.iga-row .iga-ava img{ width:100%; height:100%; object-fit:cover; }
+.iga-row .iga-thumb{ width:40px; height:40px; object-fit:cover; border-radius:7px; flex:none; margin-left:auto; }
+.iga-row .iga-fb{ margin-left:auto; flex:none; background:#0095f6; color:#fff; border:none; border-radius:9px; padding:6px 11px; font-size:12px; font-weight:700; font-family:inherit; cursor:pointer; }
+.iga-row .iga-fb.done{ background:#efefef; color:#111; }
+.iga-row .iga-tm{ color:#8e8e93; font-size:11px; }
+.igd-row{ display:flex; gap:11px; align-items:center; width:100%; padding:10px 14px; background:#fff; border:none; cursor:pointer; font-family:inherit; text-align:left; }
+.igd-row .iga-ava{ width:48px; height:48px; border-radius:50%; color:#fff; font-size:16px; font-weight:700; display:flex; align-items:center; justify-content:center; flex:none; }
+.igd-row .nm{ font-size:14.5px; font-weight:600; color:#111; display:flex; align-items:center; gap:6px; }
+.igd-row .pv{ font-size:13px; color:#8e8e93; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:230px; }
+.igd-row .unread-dot{ width:8px; height:8px; border-radius:50%; background:#0095f6; flex:none; margin-left:auto; }
+.igd-scroll{ display:flex; flex-direction:column; gap:8px; padding:14px 14px 10px; }
+.igd-bub{ max-width:75%; padding:9px 13px; border-radius:18px; font-size:14px; line-height:1.5; }
+.igd-bub.them{ background:#efefef; align-self:flex-start; color:#111; }
+.igd-bub.me{ background:#0095f6; color:#fff; align-self:flex-end; }
+.igd-choices{ padding:6px 12px 16px; display:flex; flex-direction:column; gap:7px; }
+.igd-choices button{ background:#fff; border:1.5px solid #dbdbdb; border-radius:999px; padding:9px 13px; font-size:13.5px; font-family:inherit; cursor:pointer; color:#111; }
+.igd-choices button:active{ transform:scale(.96); }
+/* -- News: article comments + bookmark (TD .ycmt values) -- */
+.ncm{ border-top:1px solid #e5e5ea; padding:11px 0; }
+.ncm .yh{ display:flex; gap:8px; align-items:center; font-size:12.5px; color:#3a3a3c; }
+.ncm .yh .ncm-ava{ width:26px; height:26px; border-radius:50%; color:#fff; font-size:11px; display:flex; align-items:center; justify-content:center; flex:none; }
+.ncm .yt{ font-size:14px; line-height:1.7; margin-top:4px; }
+.ncm .yb{ font-size:12px; color:#536471; margin-top:5px; display:flex; gap:16px; }
+.ncm .yb .like-btn{ color:#0f6fd6; background:none; border:none; font:inherit; cursor:pointer; padding:0; }
+.ncm-head{ font-size:15.5px; font-weight:800; margin:20px 0 2px; }
+.ncm-head span{ color:#8e8e93; font-size:12.5px; font-weight:600; }
+.news-bm{ margin-left:auto; background:#f2f2f7; border:none; border-radius:999px; padding:7px 13px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; color:#111; display:inline-flex; align-items:center; gap:5px; }
+.news-bm.on{ background:#111; color:#fff; }
 </style>
 </head>
 <body>
@@ -1346,7 +1443,7 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
   <div class="p-status dark"><span data-clock>--:--</span><span class="p-sicons"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".4"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4a10 10 0 0 1 13 0"/><path d="M4 6.8a6.4 6.4 0 0 1 8 0"/><circle cx="8" cy="9.9" r="1.2" fill="currentColor" stroke="none"/></svg><span class="p-batt">72<span class="box"><span class="fill"></span></span></span></span></div>
   <div id="lnListWrap" style="flex:1;display:flex;flex-direction:column;min-height:0;background:#fff">
     <div class="ln-head"><button class="ln-back" id="lnBackList" aria-label="ホームへ戻る">‹</button><span class="ln-title" id="lnHeadTitle">トーク</span><span class="ln-head-ic"><span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.6"/><path d="M4.6 19.4c.7-2.9 2.8-4.4 5.4-4.4 1.1 0 2.2.25 3.1.8"/><path d="M18.6 8.2v5.6M15.8 11h5.6"/></svg></span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></span></div>
-    <div class="ln-search"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span>検索</span></div>
+    <div class="ln-search"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><input id="lnSearchInput" placeholder="検索" autocomplete="off" aria-label="トークを検索"></div>
     <div class="ln-body" id="lnBody"></div>
     <div class="ln-tabs">
       <button data-lntab="friends"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-7 8 7"/><path d="M6.2 9.3V20h11.6V9.3"/><path d="M10 20v-5h4v5"/></svg></span>ホーム</button>
@@ -1357,7 +1454,7 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
     </div>
   </div>
   <div class="ln-room" id="lnRoom">
-    <div class="ln-rhead"><button class="ln-back" id="lnRoomBack" aria-label="トーク一覧へ戻る">‹</button><span class="ln-rtitle" id="lnRoomName">—</span><span class="ln-head-ic"><span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></span></div>
+    <div class="ln-rhead"><button class="ln-back" id="lnRoomBack" aria-label="トーク一覧へ戻る">‹</button><button id="lnProfBtn" style="display:flex;gap:8px;align-items:center;background:none;border:none;cursor:pointer;text-align:left;padding:0;font-family:inherit;min-width:0"><img class="ava" id="lnRoomAva" width="32" height="32" alt="" style="width:32px;height:32px"><span style="min-width:0"><span class="ln-rtitle" id="lnRoomName" style="display:block">—</span><span id="lnRoomSub" style="font-size:10.5px;color:#5b7a9e;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px"></span></span></button><span class="ln-head-ic"><span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><button id="lnCallBtn" aria-label="無料通話" style="background:none;border:none;cursor:pointer;padding:0;color:inherit;display:flex"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></button><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></span></div>
     <div class="ln-scroll" id="lnScroll"></div>
     <div class="ln-typing" id="lnTyping"><i></i><i></i><i></i></div>
     <div class="ln-choices" id="lnChoices"></div>
@@ -1370,6 +1467,25 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
     <div class="ln-panel" id="lnAlbum"><p class="lp-head">あなたのアルバム — 送る写真を選んでね</p><div class="ln-album" id="lnAlbumGrid"></div></div>
     <div class="ln-panel" id="lnStamps"><p class="lp-head">スタンプ</p><div class="ln-stamps" id="lnStampGrid"></div></div>
     <div class="ln-input"><button class="plus" id="lnPlusBtn" aria-label="その他">＋</button><span class="field" id="lnField">メッセージを入力</span><span class="send"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21.85 12.6a.9.9 0 0 0 0-1.66L3.4 3.6a.9.9 0 0 0-1.4.9L2 9.1c0 .5.37.93.87 1L17 12 2.87 13.9c-.5.07-.87.5-.87 1l.01 4.6c0 .72.73 1.2 1.39.9z"/></svg></span></div>
+  </div>
+  <!-- v32: contact profile page, ported from the Tinder version's LINE
+       profile (cover 210px, avatar 84px overlapping -42px, photo strip,
+       call / talk buttons) with flatmatch's own per-person data -->
+  <div class="lnp" id="lnProf" role="dialog" aria-label="プロフィール"></div>
+  <!-- v32: free-call screen, ported from the Tinder version's call view
+       (.call-wrap values; icons are SVG per this app's no-emoji rule) -->
+  <div class="lncall" id="lnCall" role="dialog" aria-label="無料通話">
+    <div class="cl-wrap">
+      <img id="clImg" alt="">
+      <div class="cl-name" id="clName">—</div>
+      <div class="cl-state" id="clState">発信中…</div>
+      <div class="cl-sub" id="clSub"></div>
+      <div class="cl-btns">
+        <button class="cb" id="clMute" aria-label="ミュート"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg></button>
+        <button class="cb end" id="clEnd" aria-label="通話を終了"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button>
+        <button class="cb" id="clSpk" aria-label="スピーカー"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9 9 0 0 1 0 13.2"/></svg></button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -3254,7 +3370,7 @@ function chooseEpisode(i){
 }
 
 /* ============ STATE ============ */
-var state = { deck:[], filteredOut:[], history:[], matches:{}, chats:{}, currentChat:null, totalLikes:0, totalPass:0, likedOnce:{}, passedOnce:{}, superLeft:3, rewindLeft:3, boostLeft:1, boostUntil:0, matchTab:"all", matchQuery:"", detailId:null, detailPhoto:0, viewerId:null, viewerIdx:0, photoIdx:{}, ep:null, storySeen:{}, favs:{}, sound:true, day:0, day0:null, seq:0, ig:{ liked:{}, saved:{}, added:{}, clikes:{} } };
+var state = { deck:[], filteredOut:[], history:[], matches:{}, chats:{}, currentChat:null, totalLikes:0, totalPass:0, likedOnce:{}, passedOnce:{}, superLeft:3, rewindLeft:3, boostLeft:1, boostUntil:0, matchTab:"all", matchQuery:"", detailId:null, detailPhoto:0, viewerId:null, viewerIdx:0, photoIdx:{}, ep:null, storySeen:{}, favs:{}, sound:true, day:0, day0:null, seq:0, xOwn:[], newsLike:{}, newsSaved:[], ig:{ liked:{}, saved:{}, added:{}, clikes:{}, fback:{}, dm:{} } };
 PEOPLE.forEach(function(p){ state.deck.push(p.id); state.photoIdx[p.id]=0; });
 for(var i=state.deck.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=state.deck[i]; state.deck[i]=state.deck[j]; state.deck[j]=t; }
 function byId(id){ for(var k=0;k<PEOPLE.length;k++) if(PEOPLE[k].id===id) return PEOPLE[k]; return null; }
@@ -3333,6 +3449,8 @@ var VERIFIED_SVG = '<svg class="verified" viewBox="0 0 24 24" fill="#0095F6"><pa
 /* ===== v26: SVG icon library (emoji-free UI) ===== */
 var ICO={
 search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+bookmark:'<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
 userplus:'<circle cx="10" cy="8" r="3.6"/><path d="M4.6 19.4c.7-2.9 2.8-4.4 5.4-4.4 1.1 0 2.2.25 3.1.8"/><path d="M18.6 8.2v5.6M15.8 11h5.6"/>',
 menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
 phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/>',
@@ -3965,7 +4083,7 @@ function resetFilters(){
 
 /* ============ SAVE CODE ============ */
 function buildSaveCode(){
-  var d={ v:1, deck:state.deck, filteredOut:state.filteredOut, history:state.history, matches:state.matches, chats:state.chats, totalLikes:state.totalLikes, totalPass:state.totalPass, likedOnce:state.likedOnce, passedOnce:state.passedOnce, superLeft:state.superLeft, rewindLeft:state.rewindLeft, boostLeft:state.boostLeft, photoIdx:state.photoIdx, storySeen:state.storySeen, favs:state.favs, sound:state.sound, day:state.day, day0:state.day0, seq:state.seq, ig:state.ig };
+  var d={ v:1, deck:state.deck, filteredOut:state.filteredOut, history:state.history, matches:state.matches, chats:state.chats, totalLikes:state.totalLikes, totalPass:state.totalPass, likedOnce:state.likedOnce, passedOnce:state.passedOnce, superLeft:state.superLeft, rewindLeft:state.rewindLeft, boostLeft:state.boostLeft, photoIdx:state.photoIdx, storySeen:state.storySeen, favs:state.favs, sound:state.sound, day:state.day, day0:state.day0, seq:state.seq, xOwn:state.xOwn, newsLike:state.newsLike, newsSaved:state.newsSaved, ig:state.ig };
   return btoa(unescape(encodeURIComponent(JSON.stringify(d))));
 }
 function applySaveCode(code){
@@ -3982,8 +4100,9 @@ function applySaveCode(code){
   state.favs=d.favs||{};
   state.sound = d.sound!==false;
   state.day = d.day||0; state.day0 = d.day0||isoOf(new Date()); state.seq = d.seq||0;
-  state.ig=d.ig||{ liked:{}, saved:{}, added:{}, clikes:{} };
-  if(!state.ig.liked) state.ig.liked={}; if(!state.ig.saved) state.ig.saved={}; if(!state.ig.added) state.ig.added={}; if(!state.ig.clikes) state.ig.clikes={};
+  state.xOwn=d.xOwn||[]; state.newsLike=d.newsLike||{}; state.newsSaved=d.newsSaved||[];
+  state.ig=d.ig||{ liked:{}, saved:{}, added:{}, clikes:{}, fback:{}, dm:{} };
+  if(!state.ig.liked) state.ig.liked={}; if(!state.ig.saved) state.ig.saved={}; if(!state.ig.added) state.ig.added={}; if(!state.ig.clikes) state.ig.clikes={}; if(!state.ig.fback) state.ig.fback={}; if(!state.ig.dm) state.ig.dm={};
   updateCounts(); updateNavBadge(); renderStack(); renderMatches(); renderStats();
 }
 
@@ -4321,13 +4440,39 @@ var NEWS_ARTS=[
  { tag:"グルメ", title:"大阪の海鮮カウンター特集、行列のできる店", meta:"地域ニュース · 5時間前", img:1, body:"カウンター越しに職人の手さばきが見える海鮮の店を特集。醤油漬けの盛り合わせは数量限定で、早い時間の来店がおすすめだという。" },
  { tag:"イベント", title:"映画館の週末イベント、レイトショー特集", meta:"地域ニュース · 8時間前", img:16, body:"週末のレイトショーは特集上映が目白押し。静かな客席でじっくり観たい人向けに、遅い時間の回が増えている。仕事帰りに寄れる時間帯なのも人気の理由だ。" }
 ];
+/* v32: article comments with そう思う counts + saved articles, ported
+   from the Tinder version's news (.ycmt rows, renderSaved). Comments
+   are flatmatch's own; like/bookmark state rides the save code. */
+var NEWS_CMTS=[
+ [["大阪グルメメモ","#43A673","週末に行きました。開店前に並ぶ価値ありです",12],["カウンター好き","#5B8DEF","職人さんの手さばきが見える席がおすすめ",5]],
+ [["洗濯日和の主婦","#E8871E","洗濯物がよく乾く週末になりそう",3]],
+ [["パン屋の店主","#E8871E","紹介ありがとうございます。朝焼きは8時です",21],["朝活の記録","#B26BFF","クロワッサンの新作、並んででも食べたい",8]],
+ [["海鮮好きの常連","#43A673","カウンター越しのライブ感がいいんですよね",7]],
+ [["レイトショー派","#5B6B7C","特集上映の組み方、今年は攻めてます",4],["映画好きのつぶやき","#B26BFF","席が空いてたら誰か誘いたい",2]] ];
 function miniNewsView(i){
   var a=NEWS_ARTS[i]; if(!a) return; var body=$("#miniBody");
-  body.innerHTML='<button class="back" id="newsBack" style="color:#007aff;font-size:14.5px;font-weight:600;padding:4px 0 10px">‹ ニュース一覧</button>'
+  if(!state.newsLike) state.newsLike={}; if(!state.newsSaved) state.newsSaved=[];
+  var saved=state.newsSaved.indexOf(i)>=0;
+  var cmts=NEWS_CMTS[i]||[];
+  body.innerHTML='<div style="display:flex;align-items:center"><button class="back" id="newsBack" style="color:#007aff;font-size:14.5px;font-weight:600;padding:4px 0 10px">‹ ニュース一覧</button>'
+    +'<button class="news-bm'+(saved? " on":"")+'" id="newsBm">'+ico('bookmark',13)+' '+(saved? "保存済み":"保存")+'</button></div>'
     +(a.img!=null? '<img src="'+sceneSrcs()[a.img].src+'" style="width:100%;border-radius:14px;margin-bottom:11px" alt="">':"")
-    +'<div class="newsart" style="border:1px solid #E7DFE5;border-radius:14px"><div class="n-cat">'+esc(a.tag)+'</div><h3>'+esc(a.title)+'</h3><div class="n-meta">'+esc(a.meta)+'</div><p>'+esc(a.body)+'</p></div>';
+    +'<div class="newsart" style="border:1px solid #E7DFE5;border-radius:14px"><div class="n-cat">'+esc(a.tag)+'</div><h3>'+esc(a.title)+'</h3><div class="n-meta">'+esc(a.meta)+'</div><p>'+esc(a.body)+'</p></div>'
+    +'<h3 class="ncm-head">コメント <span>'+cmts.length+'件</span></h3>'
+    + cmts.map(function(cm, ci){ var key=i+":"+ci; var on=!!state.newsLike[key]; var n=cm[3]+(on? 1:0);
+      return '<div class="ncm"><div class="yh"><span class="ncm-ava" style="background:'+cm[1]+'">'+esc(cm[0].slice(0,1))+'</span> '+esc(cm[0])+'さん</div><div class="yt">'+esc(cm[2])+'</div><div class="yb"><button class="like-btn" data-nlike="'+ci+'">'+icoF('thumb',12)+' そう思う '+n+'</button><span>返信</span></div></div>'; }).join("");
   body.scrollTop=0;
   $("#newsBack").addEventListener("click", function(){ renderMini("news"); });
+  $("#newsBm").addEventListener("click", function(){
+    var ix=state.newsSaved.indexOf(i);
+    if(ix>=0) state.newsSaved.splice(ix,1); else state.newsSaved.push(i);
+    miniNewsView(i);
+  });
+  body.querySelectorAll("[data-nlike]").forEach(function(b){ b.addEventListener("click", function(){
+    var key=i+":"+this.getAttribute("data-nlike");
+    if(state.newsLike[key]) delete state.newsLike[key]; else state.newsLike[key]=true;
+    miniNewsView(i);
+  }); });
 }
 /* ---- v23 music: real playback state — the progress bar is driven by
    a timer (the old CSS-animation progress is removed), tracks switch
@@ -4394,6 +4539,7 @@ var MINI_THEMES={ photos:"flush", x:"flush", ig:"flush", news:"flush", memo:"flu
 var MINI_FLUSH={ photos:1, x:1, ig:1, news:1, memo:1, maps:1 };
 function renderMini(key){
   if(key!=="music") muStopTimer();
+  if(key!=="x"){ var _xcb=$("#xCompose"); if(_xcb) _xcb.style.display="none"; var _xov=$("#xCompOv"); if(_xov) _xov.classList.remove("open"); }
   var body=$("#miniBody"); var html="";
   body.style.paddingBottom="";
   var th=MINI_THEMES[key]||"grey";
@@ -4486,19 +4632,11 @@ function renderMini(key){
     }); });
   }
   else if(key==="music"){ miniMusic(); }
-  else if(key==="x"){
-    var feed=X_FEED.slice();
-    if(!flameTargetId() && matchedIds().some(function(id){ var c=state.chats[id]; return c && c.route; }))
-      feed.unshift(["ネットまとめ","@net_matome","最近、若い男性の目撃情報が増えているらしい。詳細はまだ出ていない","3","9","41"]);
-    html='<div class="x-selfrow"><button data-xself="1" aria-label="自分のプロフィール"><img src="'+NAO_ICON+'" alt=""></button><b>ホーム</b><span style="width:32px;flex:none"></span></div><div class="m-xtabs"><b class="on">おすすめ</b><b>フォロー中</b></div><div class="xtrend" style="margin-bottom:10px"><small>トレンド</small><b>#大阪グルメ</b><span>2.4万件のポスト</span></div>'
-      + feed.map(function(pt,i){ return '<div data-xprof="'+pt[1]+'" style="cursor:pointer">'+bzPostHTML([pt[0],pt[1],pt[2],pt[3],pt[4],pt[5]], i)+'</div>'; }).join("");
-    body.innerHTML=html;
-    var xs=body.querySelector("[data-xself]"); if(xs) xs.addEventListener("click", function(){ renderXProfile("@nao_days"); });
-    body.querySelectorAll("[data-xprof]").forEach(function(w){ w.addEventListener("click", function(){ renderXProfile(this.getAttribute("data-xprof")); }); });
-  }
+  else if(key==="x"){ renderXMini(); }
   else if(key==="ig"){ miniIg(); }
   else if(key==="news"){
-    html='<div class="news-hero" data-news="0" style="cursor:pointer"><img src="'+sceneSrcs()[1].src+'" alt=""><div class="in"><span class="tag">地域</span><h3>大阪の海鮮カウンターが人気　週末は予約で満席</h3><p>醤油漬けの海鮮を求めて、開店前から行列ができる店も…</p></div></div>'
+    html=((state.newsSaved||[]).length? '<div class="bz-note" style="margin-top:2px">— 保存した記事 —</div>'+ state.newsSaved.map(function(si){ var sa=NEWS_ARTS[si]; return sa? '<div class="newsrow" data-news="'+si+'" style="cursor:pointer"><img src="'+sceneSrcs()[sa.img||1].src+'" alt=""><div><div class="h">'+esc(sa.title)+'</div><div class="m">'+esc(sa.meta)+'</div></div></div>' : ""; }).join("") : "")
+      +'<div class="news-hero" data-news="0" style="cursor:pointer"><img src="'+sceneSrcs()[1].src+'" alt=""><div class="in"><span class="tag">地域</span><h3>大阪の海鮮カウンターが人気　週末は予約で満席</h3><p>醤油漬けの海鮮を求めて、開店前から行列ができる店も…</p></div></div>'
       +'<div class="newsart" data-news="1" style="cursor:pointer"><div class="n-cat">天気・交通</div><h3>週末は広く晴れ　行楽日和に</h3><div class="n-meta">本日配信 · 地域ニュース</div><p>高気圧に覆われ、週末は広い範囲で晴れる見込み。日中は上着いらずの陽気になりそうだ。</p></div>'
       +'<div class="bz-note">— 関連記事 —</div>'
       +[["人気パン屋の新作まとめ、大阪のベーカリー特集","2時間前",19,2],["大阪の海鮮カウンター特集、行列のできる店","5時間前",1,3],["映画館の週末イベント、レイトショー特集","8時間前",16,4]].map(function(r){ return '<div class="newsrow" data-news="'+r[3]+'" style="cursor:pointer"><img src="'+sceneSrcs()[r[2]].src+'" alt=""><div><div class="h">'+r[0]+'</div><div class="m">地域ニュース · '+r[1]+'</div></div></div>'; }).join("");
@@ -4689,7 +4827,8 @@ function igxFindPost(pid){
   return null;
 }
 function igxSetLiked(post, on){
-  if(!state.ig) state.ig={ liked:{}, saved:{}, added:{}, clikes:{} };
+  if(!state.ig) state.ig={ liked:{}, saved:{}, added:{}, clikes:{}, fback:{}, dm:{} };
+  if(!state.ig.fback) state.ig.fback={}; if(!state.ig.dm) state.ig.dm={};
   if(on) state.ig.liked[post.id]=true; else delete state.ig.liked[post.id];
   document.querySelectorAll('[data-igpost="'+post.id+'"]').forEach(function(el){
     var btn=el.querySelector('[data-igact="like"]');
@@ -4893,6 +5032,130 @@ function renderXProfile(handle){
   body.innerHTML=html; body.scrollTop=0;
 }
 
+/* ============ v32: the X mini app — ported from the Tinder version's
+   X (search bar + history, timeline / trends / mentions / self tabs,
+   thread view, compose). Layout values are the source's (.x-searchbar,
+   .sug, .trend, .thread-head, compose button 54px); the posts, trends
+   and replies are flatmatch's own everyday data. Own posts ride the
+   save code in state.xOwn. ============ */
+var xTab="tl", xHist=[], xThreadPost=null;
+var X_TRENDS=[
+ ["大阪・グルメ","#大阪グルメ","2.4万 件のポスト"],
+ ["大阪・グルメ","カンジャンセウ","1.8万 件のポスト"],
+ ["大阪・天気","週末は広く晴れ","8,214 件のポスト"],
+ ["映画","レイトショー特集","1.2万 件のポスト"],
+ ["パン","クロワッサン","5,632 件のポスト"],
+ ["旅行","#釜山","9,870 件のポスト"]];
+var X_SUGS=["大阪グルメ","カンジャンセウ","クロワッサン","釜山","映画"];
+var X_REPLIES={
+ "@osaka_gourmet":[["海鮮好きの常連","@kaizen_love","殻を剥く時間も含めて美味しい派です","4","12","86"],["大阪グルメ速報","@osaka_gourmet","たくさんの反応ありがとうございます。週末は予約が確実です","1","3","42"]],
+ "@bakery_morning":[["カフェ巡り記録","@cafe_hopping","朝の匂いだけで起きられるやつ…","2","5","64"],["パン好きの近所の人","@pan_shufu","明日の分、取り置きできますか？","0","1","18"]],
+ "@osaka_dekake":[["夜景カメラ部","@yakei_cam","手持ちでもこの明るさ、すごい","1","4","52"],["大阪おでかけ情報","@osaka_dekake","点灯は17時半から。早めの時間がおすすめです","0","2","31"]],
+ "@movie_diary":[["映画好きのつぶやき","@movie_diary","空席の理由、勝手に想像してしまうんですよね","3","1","47"],["レイトショー派","@late_show","次は誰かと、が一番の感想でした","0","0","12"]] };
+var X_REPLIES_FALLBACK=[["大阪の日常","@osaka_daily","わかります、その感じ","0","1","9"]];
+function xFeedAll(){
+  var feed=(state.xOwn||[]).concat(X_FEED.slice());
+  if(!flameTargetId() && matchedIds().some(function(id){ var c=state.chats[id]; return c && c.route; }))
+    feed.unshift(["ネットまとめ","@net_matome","最近、若い男性の目撃情報が増えているらしい。詳細はまだ出ていない","3","9","41"]);
+  return feed;
+}
+function renderXMini(){
+  var body=$("#miniBody"); if(!body) return;
+  var html='<div class="x-selfrow"><button data-xself="1" aria-label="自分のプロフィール"><img src="'+NAO_ICON+'" alt=""></button><b>ホーム</b><span style="width:32px;flex:none"></span></div>'
+    +'<div class="xsb"><input id="xQ" placeholder="キーワード検索" autocomplete="off" aria-label="キーワード検索"><button id="xGo">検索</button></div>'
+    +'<div class="m-xtabs">'
+    +'<b data-xtab="tl" class="'+(xTab==="tl"? "on":"")+'">タイムライン</b>'
+    +'<b data-xtab="trend" class="'+(xTab==="trend"? "on":"")+'">トレンド</b>'
+    +'<b data-xtab="mention" class="'+(xTab==="mention"? "on":"")+'">メンション</b>'
+    +'<b data-xtab="me">自分</b></div>';
+  if(xThreadPost){
+    var rp=X_REPLIES[xThreadPost[1]]||X_REPLIES_FALLBACK;
+    html+='<div class="xth-head"><button id="xThBack" aria-label="戻る">‹</button> ポスト</div>'
+      + bzPostHTML(xThreadPost, 0)
+      + '<div class="xth-rlabel">返信</div>'
+      + rp.map(function(r,i){ return bzPostHTML(r, i+1); }).join("");
+    body.innerHTML=html; body.scrollTop=0;
+    $("#xThBack").addEventListener("click", function(){ xThreadPost=null; renderXMini(); });
+    xWireHead(body);
+    xComposeBtn(false);
+    return;
+  }
+  if(xTab==="trend"){
+    html+= X_TRENDS.map(function(t,i){ return '<button class="xtr" data-xtrend="'+i+'"><div class="cat">'+(i+1)+' ・ '+esc(t[0])+'</div><div class="kw">'+esc(t[1])+'</div><div class="cnt">'+esc(t[2])+'</div></button>'; }).join("");
+    body.innerHTML=html; body.scrollTop=0;
+    body.querySelectorAll("[data-xtrend]").forEach(function(b){ b.addEventListener("click", function(){ var t=X_TRENDS[parseInt(this.getAttribute("data-xtrend"),10)]; xDoSearch(t[1].replace("#","")); }); });
+  } else if(xTab==="mention"){
+    html+='<div style="padding:26px 18px;color:#536471;font-size:13.5px">まだメンションはない。…今のところは。</div>';
+    body.innerHTML=html; body.scrollTop=0;
+  } else if(xTab==="search"){
+    html+='<div style="padding:10px 14px 0;font-weight:800;font-size:13.5px;color:#536471">おすすめワード</div>'
+      +'<div class="xsug">'+X_SUGS.map(function(s){ return '<button data-xsug="'+esc(s)+'">'+esc(s)+'</button>'; }).join("")+'</div>'
+      +(xHist.length? '<div class="xsug"><span class="hh">最近の検索</span>'+xHist.map(function(s){ return '<button data-xsug="'+esc(s)+'">'+esc(s)+'</button>'; }).join("")+'</div>' : "")
+      +'<div id="xResults"></div>';
+    body.innerHTML=html; body.scrollTop=0;
+    body.querySelectorAll("[data-xsug]").forEach(function(b){ b.addEventListener("click", function(){ xDoSearch(this.getAttribute("data-xsug")); }); });
+    xRenderResults();
+  } else {
+    var feed=xFeedAll();
+    html+= feed.map(function(pt,i){ return '<div data-xpost="'+i+'" style="cursor:pointer">'+bzPostHTML(pt, i)+'</div>'; }).join("");
+    body.innerHTML=html; body.scrollTop=0;
+    body.querySelectorAll("[data-xpost]").forEach(function(w){ w.addEventListener("click", function(e){
+      var pt=xFeedAll()[parseInt(this.getAttribute("data-xpost"),10)]; if(!pt) return;
+      if(e.target.closest && e.target.closest(".xava")){ renderXProfile(pt[1]); return; }
+      xThreadPost=pt; renderXMini();
+    }); });
+  }
+  xWireHead(body);
+  xComposeBtn(xTab==="tl");
+}
+function xWireHead(body){
+  var xs=body.querySelector("[data-xself]"); if(xs) xs.addEventListener("click", function(){ renderXProfile("@nao_days"); });
+  body.querySelectorAll("[data-xtab]").forEach(function(b){ b.addEventListener("click", function(){
+    var t=this.getAttribute("data-xtab");
+    if(t==="me"){ renderXProfile("@nao_days"); return; }
+    xTab=t; xThreadPost=null; renderXMini();
+  }); });
+  var go=body.querySelector("#xGo"), q=body.querySelector("#xQ");
+  if(go && q){ go.addEventListener("click", function(){ xDoSearch(q.value); }); q.addEventListener("keydown", function(e){ if(e.key==="Enter") xDoSearch(q.value); }); }
+}
+function xDoSearch(q){
+  q=(q||"").trim(); if(!q) return;
+  xHist=[q].concat(xHist.filter(function(h){ return h!==q; })).slice(0,5);
+  xTab="search"; xThreadPost=null; xLastQuery=q; renderXMini();
+}
+var xLastQuery="";
+function xRenderResults(){
+  var box=$("#xResults"); if(!box) return;
+  var q=xLastQuery;
+  var hits=xFeedAll().filter(function(pt){ return (pt[0]+" "+pt[1]+" "+pt[2]).indexOf(q)>=0; });
+  box.innerHTML= hits.length? hits.map(function(pt,i){ return '<div data-xhit="'+i+'" style="cursor:pointer">'+bzPostHTML(pt, i)+'</div>'; }).join("")
+    : '<div style="padding:26px 18px;color:#536471;font-size:13.5px">「'+esc(q)+'」のポストは見つからなかった。</div>';
+  box.querySelectorAll("[data-xhit]").forEach(function(w){ w.addEventListener("click", function(){ var pt=hits[parseInt(this.getAttribute("data-xhit"),10)]; if(pt){ xThreadPost=pt; renderXMini(); } }); });
+}
+function xComposeBtn(show){
+  var app=$("#miniApp"); if(!app) return;
+  var btn=$("#xCompose"), ov=$("#xCompOv");
+  if(!btn){
+    btn=document.createElement("button"); btn.id="xCompose"; btn.className="xcompose"; btn.setAttribute("aria-label","ポストする");
+    btn.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+    app.appendChild(btn);
+    ov=document.createElement("div"); ov.id="xCompOv"; ov.className="xcomp-ov";
+    ov.innerHTML='<div class="xcomp-box"><textarea id="xCompText" rows="4" placeholder="いまどうしてる？" aria-label="ポスト内容"></textarea><div class="xcomp-row"><button class="xcomp-cancel" id="xCompCancel">やめる</button><button class="xcomp-post" id="xCompPost">ポストする</button></div></div>';
+    app.appendChild(ov);
+    btn.addEventListener("click", function(){ ov.classList.add("open"); var t=$("#xCompText"); if(t){ t.value=""; t.focus(); } });
+    ov.querySelector("#xCompCancel").addEventListener("click", function(){ ov.classList.remove("open"); });
+    ov.querySelector("#xCompPost").addEventListener("click", function(){
+      var t=$("#xCompText"); var txt=t? t.value.trim() : "";
+      if(!txt) return;
+      if(!state.xOwn) state.xOwn=[];
+      state.xOwn.unshift(["なお","@nao_days",txt,"0","0","0"]);
+      ov.classList.remove("open"); xTab="tl"; xThreadPost=null; renderXMini();
+    });
+  }
+  btn.style.display= show? "flex":"none";
+  if(!show && ov) ov.classList.remove("open");
+}
+
 /* ============ v24: the IG mini app — feed / search / reels /
    profile on the shared IG engine above. The old one-post-plus-grid
    renderer was removed; everything here goes through igxPostHTML. == */
@@ -4915,6 +5178,106 @@ function igxTabbarHTML(){
     + '<button data-igtab="profile" style="position:relative" aria-label="プロフィール"><span class="igx-tava"'+(t==="profile"? ' style="box-shadow:0 0 0 2px #fff,0 0 0 3.5px #111"' : '')+'><img src="'+NAO_ICON+'" alt=""></span></button>'
     + '</div>';
 }
+/* ============ v32: IG activity + DM — ported from the Tinder
+   version's IG (the お知らせ panel with follow-back buttons, the DM
+   list and thread view; .act-row / .dm-bub values are the source's).
+   Accounts and words are flatmatch's own IGX accounts. DM state rides
+   the save code in state.ig.dm; follow-backs in state.ig.fback. ==== */
+var IGX_ACT=[
+ { u:"bakery_morning", txt:"さんがあなたの投稿にいいねしました", time:"2時間前", thumb:2 },
+ { u:"cafe_hopping", txt:"さんがあなたをフォローし始めました", time:"昨日", follow:true },
+ { u:"osaka_gourmet", txt:"さんがあなたの投稿にいいねしました", time:"昨日", thumb:5 },
+ { u:"movie_diary", txt:"さんがあなたをフォローし始めました", time:"2日前", follow:true } ];
+var IGX_DM={
+ bakery_morning:{ steps:[
+   { them:["おはようございます。昨日のクロワッサン、どうでしたか"], choices:[
+     { me:"朝から幸せでした", reply:["ありがとうございます。明日の朝焼きも自信作です"] },
+     { me:"層がきれいで驚きました", reply:["見てくれて嬉しいです。焼く時間で全然違うんです"] } ] },
+   { them:["よかったら、明日の分を取り置きしておきますね"], choices:[
+     { me:"お願いします！", reply:["かしこまりました。なおさんのお名前でお取り置きしておきます"] },
+     { me:"明日は様子を見てからにします", reply:["もちろんです。焼きたては8時ですよ"] } ] } ],
+  loop:[ { me:"新作はありますか", reply:["季節のデニッシュが出ます。楽しみにしていてください"] },
+         { me:"今日もお疲れさまです", reply:["ありがとうございます。なおさんも良い一日を"] } ] },
+ cafe_hopping:{ steps:[
+   { them:["この前の猫カフェの投稿、見ました。膝に乗ってくる子、羨ましいです"], choices:[
+     { me:"人懐っこい子なんです", reply:["静かな店が好きな人、なかなか出会えないので嬉しいです"] },
+     { me:"動けなくなりました…", reply:["分かります。あの時間、贅沢ですよね"] } ] },
+   { them:["今度、静かなカフェを一緒に回りませんか"], choices:[
+     { me:"ぜひ行きたいです", reply:["候補を3つ送りますね。看板猫のいる店を中心に"] },
+     { me:"予定を見てから返事します", reply:["もちろんです。無理のない時で大丈夫ですよ"] } ] } ],
+  loop:[ { me:"おすすめのカフェありますか", reply:["中崎町に新しい店ができました。静かで良さそうです"] },
+         { me:"今日もお疲れさまです", reply:["ありがとうございます。温かい飲み物で休んでくださいね"] } ] },
+ movie_diary:{ steps:[
+   { them:["昨日の映画、席が2つ空いてたのが気になって仕方ないんです"], choices:[
+     { me:"その感想、すごく分かります", reply:["空席の理由、勝手に想像してしまいますよね"] },
+     { me:"次は誰かと行けたらいいですね", reply:["それが一番の感想でした。レイトショー、誘ってください"] } ] } ],
+  loop:[ { me:"最近のおすすめは？", reply:["古い映画の特集上映が始まります。静かなやつです"] },
+         { me:"感想戦、しましょう", reply:["望むところです。まず最初の10分から"] } ] } };
+function igDmOf(u){
+  if(!state.ig) state.ig={ liked:{}, saved:{}, added:{}, clikes:{}, fback:{}, dm:{} };
+  if(!state.ig.dm) state.ig.dm={};
+  if(!state.ig.dm[u]) state.ig.dm[u]={ msgs:[], step:0, loopAt:0, unread:(u==="movie_diary"? 0:1), started:false };
+  return state.ig.dm[u];
+}
+function igDmUnread(){ var t=0; Object.keys(IGX_DM).forEach(function(u){ var d=state.ig && state.ig.dm && state.ig.dm[u]; t+= d? (d.unread||0) : (u==="movie_diary"? 0:1); }); return t; }
+function renderIgxAct(body){
+  var scs=sceneSrcs();
+  var html='<div class="igx"><button class="igx-back" id="igxActBack"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg>お知らせ</button>'
+    + IGX_ACT.map(function(r){
+      var acc=igxAcc(r.u);
+      var right= r.follow? '<button class="iga-fb'+(state.ig.fback && state.ig.fback[r.u]? " done":"")+'" data-igfb="'+r.u+'">'+(state.ig.fback && state.ig.fback[r.u]? "フォロー中":"フォローバック")+'</button>'
+        : '<img class="iga-thumb" src="'+scs[r.thumb%scs.length].src+'" alt="">';
+      return '<div class="iga-row"><span class="iga-ava" style="background:'+acc.color+'">'+esc(acc.letter)+'</span><span style="flex:1;min-width:0"><b>'+esc(r.u)+'</b>'+esc(r.txt)+' <span class="iga-tm">'+esc(r.time)+'</span></span>'+right+'</div>';
+    }).join("") + '</div>';
+  body.innerHTML=html; body.scrollTop=0;
+  $("#igxActBack").addEventListener("click", function(){ igxView.tab="home"; renderIgxTab(); });
+  body.querySelectorAll("[data-igfb]").forEach(function(b){ b.addEventListener("click", function(){
+    var u=this.getAttribute("data-igfb");
+    if(!state.ig.fback) state.ig.fback={};
+    if(state.ig.fback[u]) delete state.ig.fback[u]; else state.ig.fback[u]=true;
+    renderIgxTab();
+  }); });
+}
+function renderIgxDmList(body){
+  var html='<div class="igx"><button class="igx-back" id="igxDmBack"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg>nao_days</button>'
+    + Object.keys(IGX_DM).map(function(u){
+      var acc=igxAcc(u); var d=igDmOf(u); var T=IGX_DM[u];
+      var pv= d.msgs.length? d.msgs[d.msgs.length-1].t : T.steps[0].them[0];
+      return '<button class="igd-row" data-igdm="'+u+'"><span class="iga-ava" style="background:'+acc.color+'">'+esc(acc.letter)+'</span><span style="flex:1;min-width:0"><span class="nm">'+esc(u)+'</span><div class="pv">'+esc(pv)+'</div></span>'+(d.unread? '<span class="unread-dot"></span>':"")+'</button>';
+    }).join("") + '</div>';
+  body.innerHTML=html; body.scrollTop=0;
+  $("#igxDmBack").addEventListener("click", function(){ igxView.tab="home"; renderIgxTab(); });
+  body.querySelectorAll("[data-igdm]").forEach(function(b){ b.addEventListener("click", function(){ igxView.dmUser=this.getAttribute("data-igdm"); igxView.tab="dmth"; renderIgxTab(); }); });
+}
+function renderIgxDmThread(body){
+  var u=igxView.dmUser; var T=IGX_DM[u]; if(!T){ igxView.tab="dm"; renderIgxTab(); return; }
+  var d=igDmOf(u); var acc=igxAcc(u);
+  if(!d.started){ d.started=true; d.unread=0; T.steps[0].them.forEach(function(t){ d.msgs.push({from:"them", t:t}); }); }
+  var html='<div class="igx"><button class="igx-back" id="igxThBack"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg>'+esc(u)+'</button>'
+    + '<div class="igd-scroll">' + d.msgs.map(function(m){ return '<div class="igd-bub '+(m.from==="me"? "me":"them")+'">'+esc(m.t)+'</div>'; }).join("") + '</div>'
+    + '<div class="igd-choices" id="igdChoices"></div></div>';
+  body.innerHTML=html; body.scrollTop=body.scrollHeight;
+  $("#igxThBack").addEventListener("click", function(){ igxView.tab="dm"; renderIgxTab(); });
+  igDmShowChoices(u);
+}
+function igDmShowChoices(u){
+  var box=$("#igdChoices"); if(!box || igxView.tab!=="dmth" || igxView.dmUser!==u) return;
+  var T=IGX_DM[u]; var d=igDmOf(u); var chs;
+  if(d.step < T.steps.length) chs=T.steps[d.step].choices;
+  else { var off=d.loopAt%T.loop.length; chs=[T.loop[off]]; }
+  box.innerHTML=chs.map(function(ch,i){ return '<button data-igdch="'+i+'">'+esc(ch.me)+'</button>'; }).join("");
+  box.querySelectorAll("[data-igdch]").forEach(function(b){ b.addEventListener("click", function(){
+    var ch=chs[parseInt(this.getAttribute("data-igdch"),10)]; if(!ch) return;
+    d.msgs.push({from:"me", t:ch.me});
+    if(d.step < T.steps.length) d.step++; else d.loopAt++;
+    box.innerHTML="";
+    if(igxView.tab==="dmth" && igxView.dmUser===u) renderIgxTab();
+    if(ch.reply) setTimeout(function(){
+      ch.reply.forEach(function(t){ d.msgs.push({from:"them", t:t}); });
+      if(igxView.tab==="dmth" && igxView.dmUser===u) renderIgxTab(); else igDmShowChoices(u);
+    }, 900);
+  }); });
+}
 function miniIg(){
   var body=$("#miniBody");
   body.style.paddingBottom="0px";
@@ -4936,7 +5299,7 @@ function renderIgxTab(){
   if(igxView.tab==="home"){
     html='<div class="igx"><div class="igx-top"><span class="igx-logo">Instagram</span><span class="sp"></span>'
       + '<button class="igx-icobtn" data-igx="notif" aria-label="お知らせ">'+IGX_SVG.heart+'<span class="dot"></span></button>'
-      + '<button class="igx-icobtn" data-igx="dm" aria-label="メッセージ">'+IGX_SVG.share+'<span class="cnt">2</span></button></div>'
+      + '<button class="igx-icobtn" data-igx="dm" aria-label="メッセージ">'+IGX_SVG.share+(igDmUnread()? '<span class="cnt">'+igDmUnread()+'</span>' : "")+'</button></div>'
       + '<div class="igx-stories">'
       + '<button class="igx-story" data-story="nao_days"><div class="igx-ring plain"><img src="'+NAO_ICON+'" alt="" style="object-position:50% 22%"><span class="plus">+</span></div><p>nao_days</p></button>'
       + storyList().map(function(k){ var st=STORIES[k]; var seen=state.storySeen && state.storySeen[k]; return '<button class="igx-story" data-story="'+k+'"><div class="igx-ring'+(seen? " seen":"")+'"><img src="'+st.frames[0].src+'" alt=""></div><p>'+esc(st.name)+'</p></button>'; }).join("")
@@ -4978,6 +5341,9 @@ function renderIgxTab(){
     wireIgxTabs(body);
     return;
   }
+  else if(igxView.tab==="act"){ renderIgxAct(body); return; }
+  else if(igxView.tab==="dm"){ renderIgxDmList(body); return; }
+  else if(igxView.tab==="dmth"){ renderIgxDmThread(body); return; }
   else { /* profile */
     var scs2=sceneSrcs().slice(2,14);
     html='<div class="igx"><div class="igx-profhead"><b>nao_days</b>'
@@ -4999,13 +5365,13 @@ function renderIgxTab(){
       igxView.single="igx-me"+i; renderIgxTab();
     }); });
     body.querySelectorAll("[data-story]").forEach(function(b){ b.addEventListener("click", function(){ openStory(this.getAttribute("data-story")); }); });
-    body.querySelectorAll("[data-igx]").forEach(function(b){ b.addEventListener("click", function(){ toast("メッセージは体感版ではお休み中です"); }); });
+    body.querySelectorAll("[data-igx]").forEach(function(b){ b.addEventListener("click", function(){ igxView.tab="dm"; igxView.single=null; renderIgxTab(); }); });
     wireIgxTabs(body);
     return;
   }
   body.innerHTML=html; body.scrollTop=0;
   body.querySelectorAll("[data-story]").forEach(function(b){ b.addEventListener("click", function(){ openStory(this.getAttribute("data-story")); }); });
-  body.querySelectorAll("[data-igx]").forEach(function(b){ b.addEventListener("click", function(){ toast(this.getAttribute("data-igx")==="dm"? "メッセージは体感版ではお休み中です" : "お知らせはまだありません"); }); });
+  body.querySelectorAll("[data-igx]").forEach(function(b){ b.addEventListener("click", function(){ igxView.tab= this.getAttribute("data-igx")==="dm"? "dm" : "act"; igxView.single=null; renderIgxTab(); }); });
   igxWireAll(body);
   wireIgxTabs(body);
 }
@@ -5032,7 +5398,7 @@ function openLineApp(){
   $("#lineApp").classList.add("open");
   updatePhoneUI();
 }
-function closeLineApp(){ $("#lineApp").classList.remove("open"); lnCurrent=null; lnBusy=false; $("#lnTyping").classList.remove("on"); $("#lnChoices").classList.remove("on"); lnPanels(null); $("#lnRoom").classList.remove("open"); $("#lnListWrap").style.display="flex"; if(phone.layer==="line") phone.layer="home"; updatePhoneUI(); }
+function closeLineApp(){ if(typeof lnCallEnd==="function") lnCallEnd(); var lp=$("#lnProf"); if(lp) lp.classList.remove("open"); $("#lineApp").classList.remove("open"); lnCurrent=null; lnBusy=false; $("#lnTyping").classList.remove("on"); $("#lnChoices").classList.remove("on"); lnPanels(null); $("#lnRoom").classList.remove("open"); $("#lnListWrap").style.display="flex"; if(phone.layer==="line") phone.layer="home"; updatePhoneUI(); }
 function maybeLineEvents(id){
   var c=state.chats[id]; if(!c || !lineUnlocked(c)) return;
   var L=lineOf(c); var p=byId(id); var T=LINETALK[p.style]; if(!T) return;
@@ -5052,10 +5418,11 @@ function renderLineList(){
   if(tb){ tb.textContent=un; tb.classList.toggle("on", un>0); }
   $("#lnHeadTitle").textContent = lnTab==="talks"? "トーク" : "ホーム";
   var body=$("#lnBody"); var ids=matchedIds();
+  if(lnQuery){ ids=ids.filter(function(id){ var p=byId(id); var c=state.chats[id]; var L=c&&c.line; return (p.name+" "+p.full+" "+(L? (L.last||""):"")).indexOf(lnQuery)>=0; }); }
   if(lnTab==="friends"){
     var html='<div class="ln-me"><img class="ava-img" src="'+NAO_ICON+'" alt="なおのアイコン"><span style="flex:1;min-width:0"><b style="font-size:15.5px">なお</b><div style="font-size:12px;color:#8e8e93;margin-top:2px">大阪住み。サウナとエビと、推し活</div></span><span style="color:#c7c7cc;font-size:17px">›</span></div>';
     html+='<div class="ln-sec">友だち '+ids.length+'</div>';
-    if(!ids.length) html+='<div class="ln-empty">まだ友だちがいないよ。<br>flatmatchでマッチすると、ここに増えていくよ。</div>';
+    if(!ids.length) html+= lnQuery? '<div class="ln-empty-search">検索結果がありません</div>' : '<div class="ln-empty">まだ友だちがいないよ。<br>flatmatchでマッチすると、ここに増えていくよ。</div>';
     html+= ids.map(function(id){ var p=byId(id); var c=state.chats[id]; var un2=lineUnlocked(c);
       return '<button class="ln-row" data-lnfriend="'+id+'"><img class="ava" loading="lazy" src="'+p.photos[0].src+'" alt="'+esc(p.name)+'"><span class="mid"><span class="nm">'+esc(p.name)+'</span><div class="pv">'+esc(un2? p.one : "まだ連絡先を交換していない")+'</div></span></button>';
     }).join("");
@@ -5068,7 +5435,7 @@ function renderLineList(){
   open.sort(function(a,b){ var La=lineOf(state.chats[a]), Lb=lineOf(state.chats[b]);
     var ua=(La.unread>0)?1:0, ub=(Lb.unread>0)?1:0; if(ua!==ub) return ub-ua;
     return (Lb.seq||0)-(La.seq||0); });
-  if(!open.length){ body.innerHTML='<div class="ln-empty">まだ、連絡先を交換した人がいないよ。<br>マッチした人と会う約束をすると（仲良し度60%のお誘いのあと）、<br>ここにトークが増えていくよ。</div>'; return; }
+  if(!open.length){ body.innerHTML= lnQuery? '<div class="ln-empty-search">検索結果がありません</div>' : '<div class="ln-empty">まだ、連絡先を交換した人がいないよ。<br>マッチした人と会う約束をすると（仲良し度60%のお誘いのあと）、<br>ここにトークが増えていくよ。</div>'; return; }
   body.innerHTML= open.map(function(id){ var p=byId(id); var L=lineOf(state.chats[id]);
     var pv = L.last || "連絡先を交換しました。話しかけてみよう";
     var pvIc="", lm=L.msgs && L.msgs[L.msgs.length-1];
@@ -5094,6 +5461,8 @@ function renderLineRoom(){
   var id=lnCurrent; if(!id) return;
   var p=byId(id); var c=state.chats[id]; var L=lineOf(c);
   $("#lnRoomName").textContent=p.name;
+  var ra=$("#lnRoomAva"); if(ra) ra.src=p.photos[0].src;
+  var rs=$("#lnRoomSub"); if(rs) rs.textContent=p.online? "オンライン中" : (p.lastLogin||"");
   var seen=lnSeen[id]||0;
   var html='<div class="ln-day">'+storyDateLabel()+'</div>' + L.msgs.map(function(m, mi){ return lnMsgHTML(m, p, mi>=seen); }).join("");
   lnSeen[id]=L.msgs.length;
@@ -5172,6 +5541,85 @@ function chooseLineChoice(i){
   });
 }
 
+
+/* ---- v32: LINE search + contact profile + free call — ported from
+   the Tinder version's LINE (talk search with an empty state, the
+   full-screen contact profile, the call view). Layout values are the
+   source's; the words and data are flatmatch's own. ---- */
+var lnQuery="";
+var lnSearchEl=$("#lnSearchInput");
+if(lnSearchEl) lnSearchEl.addEventListener("input", function(){ lnQuery=this.value.trim(); renderLineList(); });
+function lnProfOpen(id){
+  var p=byId(id); if(!p) return;
+  var prof=$("#lnProf"); if(!prof) return;
+  var cover=(p.photos[3]||p.photos[0]).src;
+  prof.innerHTML='<img class="hp-bg" src="'+cover+'" alt="">'
+    +'<button class="lnp-close" id="lnpClose" aria-label="閉じる"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>'
+    +'<div class="lnp-body"><img class="lnp-ava" src="'+p.photos[0].src+'" alt="'+esc(p.name)+'">'
+    +'<div class="lnp-name">'+esc(p.name)+'</div>'
+    +'<div class="lnp-status">'+esc(p.one)+'</div>'
+    +'<div class="lnp-bgm">'+ico('music',13)+' 好き： '+p.tags.slice(0,3).map(esc).join("、")+'</div>'
+    +'<div class="lnp-photos">'+[1,2,3].map(function(i){ var ph=p.photos[i]; return ph? '<img data-lnpphoto="'+i+'" src="'+ph.src+'" alt="" loading="lazy">' : ""; }).join("")+'</div>'
+    +'<div class="lnp-btns"><button class="lnp-call" id="lnpCall">'+ico('phone',16)+' 無料通話</button><button class="lnp-chat" id="lnpChat">'+ico('chat',16)+' トーク</button></div>'
+    +'<div class="lnp-note">'+esc(p.job)+' ・ '+esc(p.live)+' ・ '+esc(p.distLabel)+'</div></div>';
+  prof.classList.add("open"); prof.scrollTop=0;
+  $("#lnpClose").addEventListener("click", function(){ prof.classList.remove("open"); });
+  $("#lnpChat").addEventListener("click", function(){ prof.classList.remove("open"); });
+  $("#lnpCall").addEventListener("click", function(){ prof.classList.remove("open"); lnCallStart(id); });
+  prof.querySelectorAll("[data-lnpphoto]").forEach(function(im){ im.addEventListener("click", function(){ var i=parseInt(this.getAttribute("data-lnpphoto"),10); prof.classList.remove("open"); state.photoIdx[id]=i; openViewer(id); }); });
+}
+var lnCall={ id:null, sec:0, timer:null, phase:"idle", t1:null };
+var LN_CALL_LINES={
+ hiroto:["…なおの声、聞きたかってん。","マロンも聞いてるで。…なあ、次いつ会える？"],
+ sion:["…声が聞けて、安心しました。","無理のない時間に、また話しましょう"],
+ yushi:["…声、聞けて嬉しい。","…今日の話、もう少しだけ続けたいな"],
+ jaehee:["声聞けた！ 今日はいい日ですね","次の休み、ほんまに決めましょうね"],
+ riku:["声、聞きたかったんや。","…今度は、隣で聞かせて"],
+ ryo:["声、聞けました！ 嬉しいです","映画の続き、今度は隣で話したいです"],
+ sakuya:["…声が聞けて、嬉しいです","今日の言葉、ノートに書いておきます"] };
+function lnCallFmt(s){ return (s<10? "0":"")+Math.floor(s/60)+":"+(s%60<10? "0":"")+(s%60); }
+function lnCallStart(id){
+  var p=byId(id); if(!p || lnCall.phase!=="idle") return;
+  var ov=$("#lnCall"); if(!ov) return;
+  lnCall.id=id; lnCall.sec=0; lnCall.phase="ringing";
+  $("#clImg").src=p.photos[0].src; $("#clName").textContent=p.name;
+  $("#clState").textContent="発信中…"; $("#clSub").textContent="";
+  $("#clMute").classList.remove("off"); $("#clSpk").classList.remove("off");
+  ov.classList.add("open"); ov.classList.add("ringing");
+  var lines=LN_CALL_LINES[p.style]||LN_CALL_LINES.hiroto;
+  lnCall.t1=setTimeout(function(){
+    if(lnCall.phase!=="ringing") return;
+    lnCall.phase="live"; ov.classList.remove("ringing");
+    $("#clState").textContent="通話中 00:00"; $("#clSub").textContent=lines[0]; sfx("recv");
+    lnCall.timer=setInterval(function(){
+      lnCall.sec++;
+      $("#clState").textContent="通話中 "+lnCallFmt(lnCall.sec);
+      if(lnCall.sec===25) $("#clSub").textContent=lines[1]||lines[0];
+    },1000);
+  }, 1600);
+}
+function lnCallEnd(){
+  if(lnCall.phase==="idle") return;
+  var id=lnCall.id, dur=lnCall.sec, wasLive=lnCall.phase==="live";
+  if(lnCall.t1){ clearTimeout(lnCall.t1); lnCall.t1=null; }
+  if(lnCall.timer){ clearInterval(lnCall.timer); lnCall.timer=null; }
+  lnCall.phase="idle"; lnCall.id=null; lnCall.sec=0;
+  var ov=$("#lnCall"); if(ov){ ov.classList.remove("open"); ov.classList.remove("ringing"); }
+  if(wasLive && dur>=1 && id && state.chats[id]){
+    var c=state.chats[id]; var L=lineOf(c);
+    L.msgs.push({from:"sys", text:"通話 "+lnCallFmt(dur), time:nowTime()});
+    L.last="通話 "+lnCallFmt(dur); L.lastTime="今"; touchL(L);
+    if(lnCurrent===id) renderLineRoom();
+    renderLineList(); updatePhoneUI();
+  }
+}
+(function(){
+  var pb=$("#lnProfBtn"); if(pb) pb.addEventListener("click", function(){ if(lnCurrent) lnProfOpen(lnCurrent); });
+  var cb=$("#lnCallBtn"); if(cb) cb.addEventListener("click", function(){ if(lnCurrent) lnCallStart(lnCurrent); });
+  var eb=$("#clEnd"); if(eb) eb.addEventListener("click", lnCallEnd);
+  var mb=$("#clMute"); if(mb) mb.addEventListener("click", function(){ this.classList.toggle("off"); });
+  var sb=$("#clSpk"); if(sb) sb.addEventListener("click", function(){ this.classList.toggle("off"); });
+})();
 
 /* ---- v22: LINE media engine — the + panel actually sends.
    Photo: pick from the album (the episode scene photos, as the
