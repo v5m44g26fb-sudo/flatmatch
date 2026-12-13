@@ -240,7 +240,7 @@ img{ -webkit-user-drag:none; }
 .match-modal p{ opacity:.92; font-size:13.5px; line-height:1.7; margin:6px 0 16px;}
 .pair{ display:flex; justify-content:center; align-items:center; margin:8px 0 2px;}
 .pair img{ width:102px;height:102px;border-radius:50%; object-fit:cover; border:4px solid #fff; box-shadow:0 14px 30px rgba(0,0,0,.35); object-position:50% 15%; }
-.pair img.me{ margin-right:-14px; z-index:1; background:#FFB08A;}
+.pair img.me{ margin-right:-14px; z-index:1;}
 .pair .heart-c{ width:42px;height:42px;border-radius:50%; background:var(--accent); display:grid; place-items:center; z-index:2; border:3px solid #fff; margin:0 -5px; flex:none;}
 .modal-btns{ display:flex; flex-direction:column; gap:9px; }
 .btn-keep{ background:rgba(255,255,255,.14); color:#fff; border:1.5px solid rgba(255,255,255,.5); font-weight:800; padding:13px; border-radius:999px; min-height:48px; width:100%;}
@@ -885,7 +885,6 @@ button.igx-story{ background:none; font-family:inherit; cursor:pointer; }
 .ln-badge{ min-width:19px; height:19px; border-radius:10px; background:#06c755; color:#fff; font-size:11px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; padding:0 5px; flex:none; }
 .ln-sec{ font-size:12px; color:#8e8e93; font-weight:700; padding:14px 16px 4px; }
 .ln-me{ display:flex; gap:11px; padding:12px 14px; align-items:center; }
-.ln-me .ava-txt{ width:50px; height:50px; border-radius:50%; background:#FFB08A; color:#fff; display:grid; place-items:center; font-size:21px; font-weight:800; flex:none; }
 .ln-empty{ padding:34px 26px; text-align:center; color:#8e8e93; font-size:13px; line-height:1.9; }
 .ln-tabs{ flex:none; display:flex; background:#fff; border-top:1px solid #e5e5ea; padding:6px 4px calc(8px + env(safe-area-inset-bottom)); }
 .ln-tabs button{ flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:10px; font-weight:700; color:#8e8e93; position:relative; padding:3px 0; }
@@ -1519,7 +1518,7 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
 <div class="modal-bg" id="matchModal">
   <div class="match-modal" id="matchModalInner">
     <div class="pair">
-      <img class="me" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='204' height='204'%3E%3Crect width='204' height='204' fill='%23FFB08A'/%3E%3Ctext x='102' y='128' font-size='84' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E%E3%81%AA%3C/text%3E%3C/svg%3E" alt="なお">
+      <img class="me" src="assets/nao-icon.webp" alt="なお">
       <div class="heart-c"><svg width="21" height="21" viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.4 5c3.4 0 5.3 3.6 3.6 6.7C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1,1)"/></svg></div>
       <img id="mmAva" alt="マッチした相手">
     </div>
@@ -6326,7 +6325,7 @@ function renderMini(key){
   }
   else if(key==="memo"){ miniMemoList(); }
   else if(key==="settings"){
-    html='<div class="m-group"><button class="m-row"><img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'76\' height=\'76\'%3E%3Crect width=\'76\' height=\'76\' fill=\'%23FFB08A\'/%3E%3Ctext x=\'38\' y=\'50\' font-size=\'32\' text-anchor=\'middle\' fill=\'white\' font-family=\'sans-serif\' font-weight=\'bold\'%3E%E3%81%AA%3C/text%3E%3C/svg%3E" style="width:52px;height:52px;border-radius:50%" alt="なお"><span style="flex:1"><b style="font-size:16.5px">なお</b><span>Appleアカウント ・ この電話の持ち主</span></span><span class="chev">›</span></button></div>'
+    html='<div class="m-group"><button class="m-row"><img src="'+NAO_ICON+'" style="width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 22%" alt="なお"><span style="flex:1"><b style="font-size:16.5px">なお</b><span>Appleアカウント ・ この電話の持ち主</span></span><span class="chev">›</span></button></div>'
       +'<div class="m-group"><div class="m-row"><span class="mr-ic" style="background:#ff9500"><b>'+icoF('plane',16)+'</b></span><span style="flex:1"><b>機内モード</b></span><button class="m-toggle" data-tgl="air" aria-label="機内モードの切り替え"><i></i></button></div>'
       +'<button class="m-row"><span class="mr-ic" style="background:#007aff"><b>'+ico('wifi',17)+'</b></span><span style="flex:1"><b>Wi-Fi</b><span data-wifisub>osaka-home-5g</span></span><span class="chev">›</span></button>'
       +'<button class="m-row"><span class="mr-ic" style="background:#007aff"><b>ᛒ</b></span><span style="flex:1"><b>Bluetooth</b><span>オン</span></span><span class="chev">›</span></button>'
