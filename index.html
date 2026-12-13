@@ -715,6 +715,12 @@ input[type=range]{ cursor:pointer; }
 .p-widget .w-row b{ color:#fff; font-size:13px; }
 .p-widget .w-meter{ height:6px; background:rgba(255,255,255,.22); border-radius:3px; margin-top:8px; overflow:hidden; }
 .p-widget .w-meter i{ display:block; height:100%; width:0%; background:linear-gradient(90deg,#ffd60a,#ff9500,#ff3b30); border-radius:3px; transition:width 1.2s ease-out; }
+.p-widgetrow{ display:flex; gap:12px; margin-bottom:16px; }
+.p-widget.sm{ flex:1; margin-bottom:0; text-align:left; color:#fff; font-family:inherit; cursor:pointer; min-height:88px; }
+.p-widget.sm .w-big{ font-size:23px; font-weight:800; line-height:1.2; margin-top:2px; }
+.p-widget.sm .w-ev{ font-size:11px; color:#e6e9f0; line-height:1.5; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+@media (max-height:740px){ .p-widgetrow{ margin-bottom:10px; } .p-widget.sm{ min-height:76px; } .p-widget.sm .w-big{ font-size:20px; } }
+@media (max-height:640px){ .p-widget.sm{ min-height:66px; padding:8px 10px; } }
 .p-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:17px 12px; }
 .p-icon{ display:flex; flex-direction:column; align-items:center; gap:4px; position:relative; padding:0; transition:transform .15s ease-out; }
 .p-icon:active{ transform:scale(.96); }
@@ -1450,7 +1456,7 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
       <img src="assets/nao-1.webp" alt="なおのプロフィール写真">
       <div style="flex:1; min-width:0;">
         <b style="font-size:18px;">なお、24</b>
-        <div style="color:var(--ink2); font-size:12.5px; margin-top:2px;">大阪市 ・ K-POPアイドル ・ 芸能人認証済み</div>
+        <div style="color:var(--ink2); font-size:12.5px; margin-top:2px;">大阪市 ・ DALMÉ（K-POPアイドル） ・ 芸能人認証済み</div>
         <div class="progress"><i style="width:100%"></i></div>
         <div style="font-size:11px; color:var(--ink2); font-weight:700; margin-top:4px;">プロフィール充実度 100% — 写真4枚を登録中（タップで詳細）</div>
       </div>
@@ -1461,16 +1467,16 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
       <div id="progressList"></div>
     </div>
     <div class="menu-list">
-      <div>もらった「いいね」<span id="gotLikes">—</span></div>
-      <div>足あと<span>今日 6件</span></div>
-      <div>お気に入り<span>—</span></div>
+      <div id="menuLikes" style="cursor:pointer">もらった「いいね」<span id="gotLikes">—</span></div>
+      <div id="menuFoot" style="cursor:pointer">足あと<span id="footToday">—</span></div>
+      <div id="menuFav" style="cursor:pointer">お気に入り<span id="favCount">—</span></div>
       <div>芸能人認証・本人確認<span>完了 <svg width="13" height="13" viewBox="0 0 24 24" style="vertical-align:-2px"><circle cx="12" cy="12" r="9.4" fill="#0AA5FF"/><path d="m8.2 12.4 2.6 2.6 5-5.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div>通知設定<span>マッチ・メッセージ ON</span></div>
+      <div id="menuNotif" style="cursor:pointer">通知設定<span id="notifState">マッチ・メッセージ ON</span></div>
       <div id="menuAbout">このアプリについて<span>業界内限定・非公開</span></div>
     </div>
     <div id="myPreviewCard" style="background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:16px; margin-top:12px; cursor:pointer;">
       <div class="sec-title" style="margin-top:0;">相手にはこう見えています</div>
-      <p style="font-size:13.5px; line-height:1.8; margin:0;">はじめまして！グループでラップを担当している、K-POPアイドルです。拠点は韓国で、大阪出身、日本の仕事の時に帰ってきます。業界の人だけが知っている場所なら、素の自分でいられると思って登録しました。メンバーには、まだ内緒です。休みの日はサウナか飲みか、たまに釜山。エビとからあげが好き。コーラとカフェオレ常備。まずは気軽に話したいです〜</p>
+      <p style="font-size:13.5px; line-height:1.8; margin:0;">はじめまして！ガールズグループDALMÉでラップを担当している、K-POPアイドルです。拠点は韓国で、大阪出身、日本の仕事の時に帰ってきます。業界の人だけが知っている場所なら、素の自分でいられると思って登録しました。メンバーには、まだ内緒です。休みの日はサウナか飲みか、たまに釜山。エビとからあげが好き。コーラとカフェオレ常備。まずは気軽に話したいです〜</p>
       <div class="tags" style="margin-top:10px;"><span class="tag">サウナ</span><span class="tag">韓国旅行</span><span class="tag">エビ好き</span><span class="tag">カフェオレ</span><span class="tag">K-POPアイドル</span><span class="tag">ラップ担当</span><span class="tag">飲み歩き</span><span class="tag">パン</span></div>
       <div style="margin-top:12px; font-size:12.5px; color:var(--accent); font-weight:700;">写真つきのプロフィール詳細を見る ›</div>
     </div>
@@ -1560,7 +1566,7 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
   <div class="sheet-body">
     <h3 style="margin:6px 0 4px; font-size:17px;">flatmatch へようこそ</h3>
     <p style="font-size:13.5px; line-height:1.9; margin:0 0 10px;">flatmatchは、一般のストアにはない<b>招待制</b>のマッチングアプリです。入れるのは、事務所ドメインの認証を通ったアイドルと芸能人だけ。このアプリの存在自体、世間には秘密で、知っているのは業界の中の人だけです。</p>
-    <p style="font-size:13.5px; line-height:1.9; margin:0 0 10px;">あなた（なお）も、グループのラップ担当のK-POPアイドルとして認証済みで登録しています（デビューはNCT WISHより少し前）。業界では顔と名前を知っていても、話したことのない相手——ここでは、そういう距離から始まります。</p>
+    <p style="font-size:13.5px; line-height:1.9; margin:0 0 10px;">あなた（なお）も、ガールズグループDALMÉのラップ担当のK-POPアイドルとして認証済みで登録しています（デビューはNCT WISHより少し前）。業界では顔と名前を知っていても、話したことのない相手——ここでは、そういう距離から始まります。</p>
     <p style="font-size:13.5px; line-height:1.9; margin:0 0 14px;">規約はシンプルです。スクショ禁止、外への持ち出しは自己責任、通報されれば即BAN。お互いに「相手が誰か」は分かった上でマッチします。だからこそ、会っていることや交際のことだけは、まだ二人だけの秘密に——。</p>
     <button class="btn-primary" id="introOk" style="width:100%; min-height:48px;">分かった、はじめる</button>
   </div>
@@ -1643,6 +1649,18 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
       <div class="w-row"><span>マッチ <b id="hwMatch">0人</b></span><span>未読 <b id="hwUnread">0件</b></span><span>届いたいいね <b id="hwLikes">3件</b></span></div>
       <div style="font-size:11px;color:#d7dbe4;margin-top:8px" id="hwFlameLabel">世間のざわつき： まだ静か</div>
       <div class="w-meter"><i id="hwMeter"></i></div>
+    </div>
+    <div class="p-widgetrow">
+      <button class="p-widget sm" data-hwapp="calendar" aria-label="カレンダーウィジェット">
+        <div class="w-title" style="color:#ff9f0a">カレンダー</div>
+        <div class="w-big"><span id="hwCalDow">—</span> <span id="hwCalNum">—</span></div>
+        <div class="w-ev" id="hwCalEv">今日の予定はなし</div>
+      </button>
+      <button class="p-widget sm" data-hwapp="music" aria-label="ミュージックウィジェット">
+        <div class="w-title" style="color:#fc3c44">ミュージック</div>
+        <div class="w-main" id="hwMuTitle" style="font-size:13.5px;margin-top:5px">最近聴いた曲はまだない</div>
+        <div class="w-ev" id="hwMuSub">タップで開く</div>
+      </button>
     </div>
     <div class="p-grid" id="homeGrid">
       <button class="p-icon" data-app="flatmatch"><span class="ic ic-fm"><svg width="31" height="31" viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.4 5c3.4 0 5.3 3.6 3.6 6.7C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1,1)"/></svg></span><span class="lb">flatmatch</span><span class="p-badge" id="bdFm"></span></button>
@@ -1860,8 +1878,8 @@ var PEOPLE = [
 /* the player herself — same profile shape as PEOPLE, shown from マイページ.
    Not part of the deck/matching; byId("nao") resolves here so the shared
    photo viewer works for her photos too. */
-var ME = { id:"nao", name:"なお", realName:"ナオ", group:"グループ所属（事務所認証済み）", age:24, color:"#FF6B81",
-  job:"K-POPアイドル（グループ・ラップ担当）", distLabel:"—", height:"161cm", body:"細め", from:"大阪府", live:"韓国・ソウル", mbti:"ENTP", drink:"飲む", smoke:"吸わない",
+var ME = { id:"nao", name:"なお", realName:"ナオ", group:"DALMÉ", age:24, color:"#FF6B81",
+  job:"K-POPアイドル（DALMÉ・ラップ担当）", distLabel:"—", height:"161cm", body:"細め", from:"大阪府", live:"韓国・ソウル", mbti:"ENTP", drink:"飲む", smoke:"吸わない",
   holiday:"不定休（レッスン・収録次第）", marry:"良い人がいれば", meet:"メッセージを重ねてから", online:true, lastLogin:"オンライン中",
   photos:[
     {src:"assets/nao-1.webp", pos:"50% 0%", cap:"ステージの上。ラップしてる時が一番自分らしい気がします"},
@@ -1869,7 +1887,7 @@ var ME = { id:"nao", name:"なお", realName:"ナオ", group:"グループ所属
     {src:"assets/nao-3.webp", pos:"50% 5%", cap:"練習室でフロー詰めてるところ。マイク持ってる時が一番落ち着く"},
     {src:"assets/nao-4.webp", pos:"50% 5%", cap:"オフの日、ソウルのカフェでカフェオレ。たまには普通に歩きたい"}],
   one:"業界の人だけが知ってる場所なら、素の自分でいられると思ってます",
-  bio:"はじめまして！グループでラップを担当している、K-POPアイドルです。拠点は韓国で、大阪出身、日本の仕事の時に帰ってきます。業界の人だけが知っている場所なら、素の自分でいられると思って登録しました。メンバーには、まだ内緒です。休みの日はサウナか飲みか、たまに釜山。エビとからあげが好き。コーラとカフェオレ常備。まずは気軽に話したいです〜",
+  bio:"はじめまして！ガールズグループDALMÉでラップを担当している、K-POPアイドルです。拠点は韓国で、大阪出身、日本の仕事の時に帰ってきます。業界の人だけが知っている場所なら、素の自分でいられると思って登録しました。メンバーには、まだ内緒です。休みの日はサウナか飲みか、たまに釜山。エビとからあげが好き。コーラとカフェオレ常備。まずは気軽に話したいです〜",
   tags:["サウナ","韓国旅行","エビ好き","カフェオレ","K-POPアイドル","ラップ担当","飲み歩き","パン"] };
 
 /* personality reply engines — kept from v1, all equal depth */
@@ -3043,7 +3061,10 @@ var AFTER2 = {
   },
   choices:[
    {label:"「これからもよろしく」と伝える", me:"これからも、よろしくね", reply:"…おう。こっちこそ。軽くないで、今度も", heart:3},
-   {label:"いつもの席に座る", me:"席、空けててくれてありがとう", reply:"当たり前やん。なおの場所や、そこは", heart:3}]},
+   {label:"いつもの席に座る", me:"席、空けててくれてありがとう", reply:"当たり前やん。なおの場所や、そこは", heart:3}],
+  choicesPlay:[
+   {label:"「私の答えも決まってる」と伝える", me:"私の答えも、もう決まってるよ", reply:"…ほんまか。…待ってて、よかったわ", heart:3},
+   {label:"行きつけの席に並んで座る", me:"ほら、いつもの席。隣、座るね", reply:"…おう。…その距離が、答えやと思っとくわ", heart:3}]},
  sion:{ title:"その後の日常：川沿いの約束", imgSrc:"assets/scenes/scene-sion60.webp",
   love:[
     ["n","炎上が落ち着いて、しばらく。ㅇㅅㅇが連れてきたのは、付き合って最初の休日に来た、川沿いのカフェだった。"],
@@ -3066,7 +3087,10 @@ var AFTER2 = {
   },
   choices:[
    {label:"重なった手を握り返す", me:"手、離さないで", reply:"…はい。離しません。約束します", heart:3},
-   {label:"「次の約束、楽しみにしてる」と伝える", me:"次の約束、楽しみにしてます", reply:"…ありがとうございます。期待には、応えます", heart:3}]},
+   {label:"「次の約束、楽しみにしてる」と伝える", me:"次の約束、楽しみにしてます", reply:"…ありがとうございます。期待には、応えます", heart:3}],
+  choicesPlay:[
+   {label:"「一番特別な人」と伝える", me:"ㅇㅅㅇは、私にとって一番特別な人です", reply:"…ありがとうございます。その言葉で、待てます", heart:3},
+   {label:"カップに手を添えて微笑む", me:"冷めちゃう前に、飲も", reply:"…はい。…逃げないで聞いてくれて、ありがとうございます", heart:3}]},
  yushi:{ title:"その後の日常：塀の上の猫", imgSrc:"assets/scenes/scene-yushi60.webp",
   love:[
     ["n","炎上が落ち着いて、しばらく。休日、ゆうが連れてきたのは、帰り道に猫がいた塀のある通りだった。"],
@@ -3089,7 +3113,10 @@ var AFTER2 = {
   },
   choices:[
    {label:"猫と一緒に写真を撮る", me:"猫と一緒に、写真撮ろ", reply:"…うん。…今日のこと、覚えておきたいです", heart:3},
-   {label:"「大事な日だよ」と伝える", me:"私にとっても、大事な日だよ", reply:"…！ …ありがとうございます、じゃなくて。…ありがとう", heart:3}]},
+   {label:"「大事な日だよ」と伝える", me:"私にとっても、大事な日だよ", reply:"…！ …ありがとうございます、じゃなくて。…ありがとう", heart:3}],
+  choicesPlay:[
+   {label:"「わがままじゃない」と伝える", me:"わがままじゃないよ。…私も、特別でいたい", reply:"…！ …じゃあ、僕だけ、見ててください", heart:3},
+   {label:"猫を見ながら隣に立つ", me:"猫、今日もいたね。…隣、いい？", reply:"…うん。…この距離が、僕の特別です", heart:3}]},
  jaehee:{ title:"その後の日常：最初の一曲", imgSrc:"assets/scenes/scene-jaehee60.webp",
   love:[
     ["n","炎上が落ち着いて、しばらく。ㅈㅎが予約していたのは、二人だけのカラオケだった。"],
@@ -3112,7 +3139,10 @@ var AFTER2 = {
   },
   choices:[
    {label:"デュエットの曲を選ぶ", me:"デュエット、この曲にしよ", reply:"やった！…なおさんと歌える日が来るなんて", heart:3},
-   {label:"「最初の一曲、ありがとう」と伝える", me:"最初の一曲、私にくれてありがとう", reply:"…決まってるじゃないですか。最初は、なおさんです", heart:3}]},
+   {label:"「最初の一曲、ありがとう」と伝える", me:"最初の一曲、私にくれてありがとう", reply:"…決まってるじゃないですか。最初は、なおさんです", heart:3}],
+  choicesPlay:[
+   {label:"十八番をリクエストする", me:"十八番、聴かせて。…私のために練習したやつ", reply:"…はい！ 聴いてください。気持ち、全部入ってます", heart:3},
+   {label:"「気持ちは受け取ってる」と伝える", me:"ㅈㅎの気持ち、ちゃんと受け取ってるよ", reply:"…それだけで、今日は歌えます。ありがとうございます", heart:3}]},
  riku:{ title:"その後の日常：選んだ服", imgSrc:"assets/scenes/scene-riku60.webp",
   love:[
     ["n","炎上が落ち着いて、しばらく。ㄹㅋが着てきたのは、あの日一緒に選んだデニムジャケットだった。"],
@@ -3135,7 +3165,10 @@ var AFTER2 = {
   },
   choices:[
    {label:"ジャケットの襟を直してあげる", me:"襟、曲がってるよ", reply:"…ん。ありがとうな。そういうの、弱いねん", heart:3},
-   {label:"「大事に着てくれて嬉しい」と伝える", me:"大事に着てくれて、嬉しい", reply:"当たり前やろ。選んだん、なおやねんから", heart:3}]},
+   {label:"「大事に着てくれて嬉しい」と伝える", me:"大事に着てくれて、嬉しい", reply:"当たり前やろ。選んだん、なおやねんから", heart:3}],
+  choicesPlay:[
+   {label:"「特別にしたい」と伝える", me:"ㄹㅋのことは、特別にしたいと思ってる", reply:"…ほんまに？ …その言葉、待ってたんや", heart:3},
+   {label:"終電の時間を一緒に確認する", me:"終電、今日は一緒に確認しよ", reply:"…分かった。…ちゃんと向き合ってくれるんやな", heart:3}]},
  ryo:{ title:"その後の日常：感想戦の続き", imgSrc:"assets/scenes/scene-ryo60.webp",
   love:[
     ["n","炎上が落ち着いて、しばらく。りょが持ってきたのは、小さく折った一枚の紙だった。"],
@@ -3158,7 +3191,10 @@ var AFTER2 = {
   },
   choices:[
    {label:"絵を受け取る", me:"絵、もらっていい？", reply:"もちろんです。…なおさんのために描きました", heart:3},
-   {label:"「次の映画、楽しみ」と伝える", me:"次の映画、楽しみにしてる", reply:"はい！…今度は、帰りに手を繋いでもいいですか", heart:3}]},
+   {label:"「次の映画、楽しみ」と伝える", me:"次の映画、楽しみにしてる", reply:"はい！…今度は、帰りに手を繋いでもいいですか", heart:3}],
+  choicesPlay:[
+   {label:"「一番近くにいる」と伝える", me:"りょは、もう一番近くにいるよ", reply:"…！ …じゃあ、その場所、誰にも渡しません", heart:3},
+   {label:"次の映画の感想戦を約束する", me:"次の映画、感想戦しよ。…特別な相手とだけするやつ", reply:"…はい。…僕の感想戦は、なおさんだけです", heart:3}]},
  sakuya:{ title:"その後の日常：渡す日の言葉", imgSrc:"assets/scenes/scene-sakuya60.webp",
   love:[
     ["n","炎上が落ち着いて、しばらく。朝のパン屋さん巡りの約束の日。"],
@@ -3181,7 +3217,10 @@ var AFTER2 = {
   },
   choices:[
    {label:"ノートを受け取る", me:"ノート、読んでいい？", reply:"…はい。なおさんにだけ、読んでほしいんです", heart:3},
-   {label:"焼きたてを半分こする", me:"焼きたて、半分こしよ", reply:"…はい。半分こは、二人の味がします", heart:3}]}
+   {label:"焼きたてを半分こする", me:"焼きたて、半分こしよ", reply:"…はい。半分こは、二人の味がします", heart:3}],
+  choicesPlay:[
+   {label:"「渡せる日を待ってる」と伝える", me:"渡せる日、待ってるから", reply:"…はい。その日まで、書き続けます", heart:3},
+   {label:"ノートの表紙をそっと撫でる", me:"このノート、大事にしてるんだね", reply:"…はい。…なおさんとの日だけ、書いてあります", heart:3}]}
 };
 
 
@@ -3204,9 +3243,9 @@ x:[["目撃まとめ速報","@matome_soku","大阪の海鮮の店、あの彼が
 igUser:"osaka_gourmet_walk", igLikes:"4,208",
 igCap:"駅前の海鮮の名店で目撃。あの彼、彼女らしき人の皿にカンジャンセウ剥いて置いてて、店員さんも「彼女さん連れてきたの初めて」って。帰りは腰に手添えて人混みから守ってたって…これは本気のやつでは。",
 ig:[["fan_account_h","嘘…あの笑顔、私たちにだけ向けてると思ってた"],["osaka_local","行きつけに連れて行くのは大阪の男の本気サインやで"],["news_hunter_jp","真剣交際なら応援したい。仕事に支障ない範囲で幸せに"],["urayamashii_honten","エビ剥いてもらえる人生どこに売ってますか"]],
-newsHead:"ヒロトに「真剣交際」報道 — 行きつけの店でK-POPアイドルと食事、店員も「初めて見た」",
+newsHead:"ヒロトに「真剣交際」報道 — 行きつけの店でDALMÉ・なおと食事、店員も「初めて見た」",
 newsMeta:"配信：目撃投稿から約6時間後",
-newsBody:["大阪市内の海鮮の名店で、ダンスと歌で人気の若手タレント・ヒロトが、K-POPアイドルと食事する姿が目撃され、SNSで拡散している。居合わせた客によると、彼は女性の皿に自ら殻を剥いて料理を置くなど、終始「彼女を大事にしている様子」だったという。",
+newsBody:["大阪市内の海鮮の名店で、ダンスと歌で人気の若手タレント・ヒロトが、ガールズグループDALMÉのラップ担当・なおと食事する姿が目撃され、SNSで拡散している。居合わせた客によると、彼は女性の皿に自ら殻を剥いて料理を置くなど、終始「彼女を大事にしている様子」だったという。",
 "帰り際には人混みの中で女性の腰に手を添えて歩く姿も目撃されており、ファンの間では「これは真剣交際では」との見方が強まっている。一方で、プライベートの詮索を戒める声も多い。",
 "関係者は取材に対し「プライベートは本人に任せている」とコメント。否定も肯定もしない姿勢が、かえって憶測を呼んでいる。"],
 newsRel:["目撃された海鮮の名店はどこ？ 聖地巡礼が早くも話題に","「エビを剥く男は本気」持論がトレンド入りした理由","過去の配信発言から読み解く、彼の恋愛観"]},
@@ -3220,11 +3259,11 @@ x:[["夜更かし目撃班","@yofukashi_m","夜の繁華街、あの彼が女性
 igUser:"night_walk_osaka", igLikes:"3,512",
 igCap:"夜の繁華街で目撃。あの彼、女性と肩が触れる距離で歩いてて、終電のアナウンスが流れた後も帰す素振りなし。そのまま静かな店の方へ。…これ、どういう関係だと思う？",
 ig:[["fan_account_h","終電逃させてる時点で言い訳できないやつ"],["karakuchi_observer","相手の子の気持ち考えたら複雑すぎる"],["osaka_local","楽しそうやったなら、それが答えちゃうの"],["urayamashii_honten","距離ゼロの横顔、写真でも破壊力あるの反則"]],
-newsHead:"ヒロト、夜の繁華街でK-POPアイドルと密着目撃 — 「形のない関係」か、火遊びの代償は",
+newsHead:"ヒロト、夜の繁華街でDALMÉ・なおと密着目撃 — 「形のない関係」か、火遊びの代償は",
 newsMeta:"配信：目撃投稿から約5時間後",
-newsBody:["夜の繁華街で、人気タレントのヒロトが、K-POPアイドルと寄り添って歩く姿が撮影され、SNSで拡散している。終電間際の時間帯だったこともあり、「真剣交際というより、形のない関係では」との憶測が飛び交っている。",
+newsBody:["夜の繁華街で、人気タレントのヒロトが、ガールズグループDALMÉのラップ担当・なおと寄り添って歩く姿が撮影され、SNSで拡散している。終電間際の時間帯だったこともあり、「真剣交際というより、形のない関係では」との憶測が飛び交っている。",
 "過去にも目撃情報が何度かあったことから「またか」という声が上がる一方、「写真の彼は遊びの顔をしていない」という擁護も少なくない。",
-"関係者は「プライベートは本人に任せている」とし、肯定も否定もしていない。お相手のK-POPアイドルへの誹謗中傷には、ファン有志から自制を呼びかける動きも出ている。"],
+"関係者は「プライベートは本人に任せている」とし、肯定も否定もしていない。お相手のなお（DALMÉ）への誹謗中傷には、ファン有志から自制を呼びかける動きも出ている。"],
 newsRel:["「終電後も帰さない」は本気のサイン？ 恋愛心理で読み解く","目撃が相次ぐ人気者、火遊びと本気の境界線","お相手への中傷に歯止めはかかるか"]}},
 sion:{
 love:{ trend:"#真剣交際か", trendSub:"路地裏カフェの目撃から拡散",
@@ -3237,9 +3276,9 @@ x:[["カフェ目撃情報","@cafe_mokugeki","路地裏の小さなカフェ、�
 igUser:"cafe_meguri_tokyo", igLikes:"3,940",
 igCap:"路地裏カフェで目撃。あの彼、女性のために練習したラテアートを出してて、少し歪んだハートを見て二人で笑ってた。店を出たら自然に車道側へ回る紳士ぶり。…これは真剣なやつだと思う。",
 ig:[["fan_account_s","ラテ練習したの彼女のため…？ 破壊力が高すぎる"],["cafe_lover22","車道側に回る男は本物って相場が決まってる"],["news_hunter_jp","穏やかな目撃談しか出てこないのが彼の人柄を物語ってる"],["urayamashii_honten","歪んだハートのラテ、私も飲ませてください"]],
-newsHead:"NCT WISH・シオンに「真剣交際」報道 — カフェでK-POPアイドルと穏やかな時間、練習したラテアートが証拠？",
+newsHead:"NCT WISH・シオンに「真剣交際」報道 — カフェでDALMÉ・なおと穏やかな時間、練習したラテアートが証拠？",
 newsMeta:"配信：目撃投稿から約7時間後",
-newsBody:["路地裏の小さなカフェで、NCT WISHのリーダー、シオンが、K-POPアイドルと穏やかな時間を過ごす姿が目撃された。彼は女性のためにラテアートを練習していたとみられ、居合わせた客は「見ているこちらが照れるくらい、丁寧な空気だった」と話す。",
+newsBody:["路地裏の小さなカフェで、NCT WISHのリーダー、シオンが、ガールズグループDALMÉのラップ担当・なおと穏やかな時間を過ごす姿が目撃された。彼は女性のためにラテアートを練習していたとみられ、居合わせた客は「見ているこちらが照れるくらい、丁寧な空気だった」と話す。",
 "店を出た後は自然に車道側へ回って歩くなど、その振る舞いが「真剣交際の証拠」としてSNSで拡散。批判は少なく、応援や祝福の声が目立つのが今回の特徴だ。",
 "関係者は「プライベートは本人に任せている」とコメントしている。"],
 newsRel:["「車道側に回る男」は本気？ 目撃談から見る彼の誠実さ","ラテアート練習の噂は本当か、過去の発言を検証","祝福ムードの熱愛報道はなぜ増えた"]},
@@ -3255,7 +3294,7 @@ igCap:"夜の街で目撃。あの彼と女性。…ただ、彼の笑顔がい�
 ig:[["fan_account_s","彼のあの顔は本気の顔だよ…相手の人は気づいてるのかな"],["karakuchi_observer","温度差のある関係、見ていて一番しんどい"],["cafe_lover22","誠実な人ほど形にこだわる。苦しいだろうな"],["news_hunter_jp","続報待ち。彼の口から語られる日は来るのか"]],
 newsHead:"NCT WISH・シオンに「形のない関係」疑惑 — 目撃写真の『温度差』が波紋",
 newsMeta:"配信：目撃投稿から約6時間後",
-newsBody:["NCT WISHのシオンが、K-POPアイドルと二人で歩く姿が目撃された。ただし写真に写る彼の表情はどこか寂しげで、SNSでは「二人の温度差」を指摘する声が相次いでいる。",
+newsBody:["NCT WISHのシオンが、ガールズグループDALMÉのラップ担当・なおと二人で歩く姿が目撃された。ただし写真に写る彼の表情はどこか寂しげで、SNSでは「二人の温度差」を指摘する声が相次いでいる。",
 "「彼は嘘のつけないタイプ。形のない関係は彼を苦しめるだけでは」というファンの懸念が拡散する一方、お相手への行き過ぎた批判には自制を求める声も上がっている。",
 "関係者は取材に「プライベートは本人に任せている」と回答した。"],
 newsRel:["『温度差カップル』の行方は？ 写真が語る二人の距離","誠実な人ほどハマる、形のない関係の落とし穴","ファンの心配が本人に届く日は来るか"]}},
@@ -3272,7 +3311,7 @@ igCap:"図書館の帰りに目撃。あの静かな彼、改札前で女性の�
 ig:[["fan_account_y","袖掴むとか…彼の精一杯じゃん、泣ける"],["book_lover_88","静かなデートばかりなのが本当に彼らしい"],["news_hunter_jp","大きな声では言えないけど、応援したい二人"],["urayamashii_honten","掴まれた袖になりたい人生でした"]],
 newsHead:"NCT WISH・ユウシに「真剣交際」報道 — 改札前で袖を掴む姿が目撃される",
 newsMeta:"配信：目撃投稿から約8時間後",
-newsBody:["図書館や猫カフェなど静かな場所で、NCT WISHのユウシとK-POPアイドルが一緒にいる姿が複数目撃されている。駅の改札前では、彼が女性の袖口をそっと掴んで引き止めるような仕草を見せたという証言もあり、「静かな彼の精一杯の勇気」とSNSで話題になっている。",
+newsBody:["図書館や猫カフェなど静かな場所で、NCT WISHのユウシとガールズグループDALMÉのラップ担当・なおが一緒にいる姿が複数目撃されている。駅の改札前では、彼が女性の袖口をそっと掴んで引き止めるような仕草を見せたという証言もあり、「静かな彼の精一杯の勇気」とSNSで話題になっている。",
 "大きなスキャンダルとは対照的に、今回の拡散は応援や見守りの声が中心。ファンの間では「彼の選ぶ場所が全部穏やかなのが彼らしい」との声が上がっている。",
 "関係者は「プライベートは本人に任せている」とコメントした。"],
 newsRel:["『袖を掴む』は本気のサイン？ 静かな人の恋愛心理学","目撃場所が全部静かな件について","騒がないファンが増えた理由、今回の報道の空気感"]},
@@ -3288,7 +3327,7 @@ igCap:"夜の街で目撃。あの静かな彼と女性。…彼は猫を見て�
 ig:[["fan_account_y","俯いてる写真が刺さる…彼は本気だよ絶対"],["book_lover_88","『特別』って言われて嬉しくない人いない。ずるいよ、その関係"],["karakuchi_observer","静かな人の我慢を試すような関係は長く続かないと思う"],["news_hunter_jp","続報を待ちたい。彼の表情がすべてだ"]],
 newsHead:"NCT WISH・ユウシに「形のない関係」疑惑 — 俯く写真に心配の声が殺到",
 newsMeta:"配信：目撃投稿から約6時間後",
-newsBody:["夜の街で、NCT WISHのユウシがK-POPアイドルと並んで歩く姿が目撃された。写真の中で彼は俯きがちで、その様子に「形のない関係に、彼だけが深くのめり込んでいるのでは」と心配する声が広がっている。",
+newsBody:["夜の街で、NCT WISHのユウシがガールズグループDALMÉのラップ担当・なおと並んで歩く姿が目撃された。写真の中で彼は俯きがちで、その様子に「形のない関係に、彼だけが深くのめり込んでいるのでは」と心配する声が広がっている。",
 "「静かで一途なタイプほど、形のない関係は苦しい」という指摘とともに、お相手への批判ではなく、彼を案じる声が中心になっているのが今回の特徴だ。",
 "関係者は「プライベートは本人に任せている」としている。"],
 newsRel:["静かな人の『俯き』が語るもの、専門家の見解","形のない関係で傷つくのはどちらか","心配型の炎上という新しい形"]}},
@@ -3305,7 +3344,7 @@ igCap:"カラオケ帰りに目撃。あの元気な彼、女性と手を繋い�
 ig:[["fan_account_j","手繋ぎ写真、破壊力の塊だった…"],["uta_lover_31","彼女に歌う曲、私もいつか聞きたい（複雑）"],["news_hunter_jp","隠す気ゼロなのが彼の好感度を上げてる"],["urayamashii_honten","『隣は彼女の場所』顔、写真からでも伝わった"]],
 newsHead:"NCT WISH・ジェヒに「真剣交際」報道 — カラオケ帰りに手繋ぎ目撃",
 newsMeta:"配信：目撃投稿から約5時間後",
-newsBody:["カラオケ店を出た、NCT WISHのジェヒが、K-POPアイドルと手を繋いで歩く姿が目撃された。彼はその日、女性のために用意した曲を歌ったとみられ、帰り道も終始笑顔だったという。",
+newsBody:["カラオケ店を出た、NCT WISHのジェヒが、ガールズグループDALMÉのラップ担当・なおと手を繋いで歩く姿が目撃された。彼はその日、女性のために用意した曲を歌ったとみられ、帰り道も終始笑顔だったという。",
 "隠す様子のない堂々とした振る舞いに、SNSでは応援の声が殺到。「彼の笑顔が答え」という投稿が拡散している。",
 "関係者は「プライベートは本人に任せている」とコメント。否定しない姿勢が、交際説をさらに強めている。"],
 newsRel:["『彼女に歌う曲』は実在する？ 過去の発言を追う","隠さない熱愛が好感度を上げる時代になった","手繋ぎ写真の破壊力、ファン心理を分析"]},
@@ -3321,7 +3360,7 @@ igCap:"夜の街で目撃。あの元気な彼と女性。…でも彼の笑顔�
 ig:[["fan_account_j","彼の笑顔が曇るの、見たくなかった…"],["uta_lover_31","好物を分ける目撃談と合わせると全部本気の証拠"],["karakuchi_observer","『遊び』の一言で片付けるのは乱暴すぎる"],["news_hunter_jp","彼の歌声に変化が出る日が来るかもしれない"]],
 newsHead:"NCT WISH・ジェヒに「遊びの噂」— 曇った笑顔の写真が波紋を広げる",
 newsMeta:"配信：目撃投稿から約6時間後",
-newsBody:["夜の街で、NCT WISHのジェヒがK-POPアイドルと歩く姿が目撃された。しかし写真に写る彼の笑顔はどこか曇っており、「遊びというより、形のない関係に疲れているように見える」という声が広がっている。",
+newsBody:["夜の街で、NCT WISHのジェヒがガールズグループDALMÉのラップ担当・なおと歩く姿が目撃された。しかし写真に写る彼の笑顔はどこか曇っており、「遊びというより、形のない関係に疲れているように見える」という声が広がっている。",
 "別の日には、行きつけの店で、自分の好物を彼女の皿に分けていたという目撃談も浮上。「気持ちが顔に出る彼の、本気の証拠では」との見方が強まっている。",
 "関係者は「プライベートは本人に任せている」としている。"],
 newsRel:["明るい人の『曇った笑顔』が刺さる理由","遊びの噂と本気の温度差、写真はどちらを語るか","ファンの心配が先行する炎上の形"]}},
@@ -3338,7 +3377,7 @@ igCap:"古着屋で目撃。あの彼、女性の服を真剣に選んでて、�
 ig:[["fan_account_r","襟元直すの反則すぎる…距離感バグってる"],["furugi_lover9","人の分の服選ぶのが一番楽しいって言いそうな顔してた"],["karakuchi_observer","過去のイメージを覆せるかはここから。見てるよ"],["news_hunter_jp","本気の目撃談しか出てこないのが答えでは"]],
 newsHead:"NCT WISH・リクに真剣交際報道 — 古着屋での真剣な姿が話題に",
 newsMeta:"配信：目撃投稿から約6時間後",
-newsBody:["古着屋で、NCT WISHのリクが、K-POPアイドルの服を真剣に選ぶ姿が目撃された。彼は過去に遊んでいたイメージを持たれることもある人物だが、今回の目撃談は「彼女を大事にしている様子」ばかりが並ぶ。",
+newsBody:["古着屋で、NCT WISHのリクが、ガールズグループDALMÉのラップ担当・なおの服を真剣に選ぶ姿が目撃された。彼は過去に遊んでいたイメージを持たれることもある人物だが、今回の目撃談は「彼女を大事にしている様子」ばかりが並ぶ。",
 "SNSでは「過去は消えない。だからこそ今の行動で判断したい」という声と、「本気なら応援する」という声が交錯。彼の今後の言動に注目が集まっている。",
 "関係者は「プライベートは本人に任せている」とコメントした。"],
 newsRel:["『襟元を直す距離感』が本気の証拠と言われる理由","過去の遊びイメージを覆すのは行動だけ、という声","彼のラップに恋愛の影？ 歌詞考察が過熱"]},
@@ -3352,9 +3391,9 @@ x:[["夜更かし目撃班","@yofukashi_m","夜の街、あの彼がまた女性
 igUser:"night_walk_tokyo3", igLikes:"5,430",
 igCap:"夜の街で目撃。あの彼と女性、終電のアナウンスの後も一緒にいて、そのまま静かな店へ。距離はゼロ。ただ、彼の表情がどこか真剣で、遊び慣れた人の顔じゃなかったのが引っかかる。",
 ig:[["fan_account_r","終電後も帰さないのは、遊びでも本気でもアウトなやつ"],["karakuchi_observer","相手の子の気持ちを考えると擁護はできない"],["furugi_lover9","でもあの真剣な顔…本気になりかけてる側だと思う"],["news_hunter_jp","今回の拡散スピードは過去最大級。続報必至"]],
-newsHead:"NCT WISH・リク、夜の街でK-POPアイドルと密着、今度は「遊び歩きの代償」— 拡散は過去最大級に",
+newsHead:"NCT WISH・リク、夜の街でDALMÉ・なおと密着、今度は「遊び歩きの代償」— 拡散は過去最大級に",
 newsMeta:"配信：目撃投稿から約4時間後",
-newsBody:["夜の繁華街で、NCT WISHのリクがK-POPアイドルと寄り添う姿が撮影され、瞬く間に拡散した。終電後も一緒にいたとみられることから、「遊び歩き」という批判が殺到し、拡散規模は彼の過去の目撃情報でも最大級となっている。",
+newsBody:["夜の繁華街で、NCT WISHのリクがガールズグループDALMÉのラップ担当・なおと寄り添う姿が撮影され、瞬く間に拡散した。終電後も一緒にいたとみられることから、「遊び歩き」という批判が殺到し、拡散規模は彼の過去の目撃情報でも最大級となっている。",
 "一方で「写真の彼は遊びの顔をしていない」「本気になりかけた人の燃え方だ」という見方もあり、評価は真っ二つに割れている。",
 "関係者は「プライベートは本人に任せている」とするのみ。お相手への誹謗中傷については、強く自制を求める声が上がっている。"],
 newsRel:["なぜ彼の目撃は毎回ここまで燃えるのか、過去事例と比較","『遊びの顔をしていない』写真分析が話題に","火遊び報道で一番傷つくのは誰か、専門家の警鐘"]}},
@@ -3371,7 +3410,7 @@ igCap:"映画館で目撃。あの年下の彼、年上の女性と映画の感�
 ig:[["fan_account_ry","感想戦の相手に選ばれるの、彼の最大級の好意表示だよ"],["eiga_lover_7","パンフ抱えて目キラキラ、年下の本気はこういう顔する"],["news_hunter_jp","年齢差への賛否はあるけど、目撃談は穏やかなものばかり"],["urayamashii_honten","『次に観る映画決めよ』って言われたい人生だった"]],
 newsHead:"NCT WISH・リョウに「真剣交際」報道 — 映画館での感想戦が目撃される",
 newsMeta:"配信：目撃投稿から約7時間後",
-newsBody:["映画館で、NCT WISHのリョウが、年上のK-POPアイドルと映画の感想を言い合う姿が目撃された。彼はパンフレットを大事そうに抱え、楽しそうに話していたという。",
+newsBody:["映画館で、NCT WISHのリョウが、年上の、ガールズグループDALMÉのラップ担当・なおと映画の感想を言い合う姿が目撃された。彼はパンフレットを大事そうに抱え、楽しそうに話していたという。",
 "年齢差について賛否の声はあるものの、目撃談はいずれも穏やかで、「年下でも守りたい顔をしていた」という証言が拡散の中心になっている。",
 "関係者は「プライベートは本人に任せている」とコメントした。"],
 newsRel:["『感想戦ができる相手』が彼の理想だった件","年齢差カップルへの賛否、今回の空気が穏やかな理由","年下の本気はなぜ刺さるのか、心理分析"]},
@@ -3387,7 +3426,7 @@ igCap:"映画館で目撃。あの年下の彼と年上の女性。…上映中�
 ig:[["fan_account_ry","あの顔は本気の顔。遊ばれてるなんて言わないで"],["eiga_lover_7","感想戦すら上の空なんて、よっぽどだよ"],["karakuchi_observer","年下の真っ直ぐさを試すような関係は続かないと思う"],["news_hunter_jp","心配の声が批判を上回る、珍しい拡散の仕方"]],
 newsHead:"NCT WISH・リョウに「形のない関係」疑惑 — 寂しげな表情に心配の声",
 newsMeta:"配信：目撃投稿から約6時間後",
-newsBody:["映画館などで、NCT WISHのリョウが年上のK-POPアイドルと一緒にいる姿が目撃された。しかし彼の表情はどこか寂しげで、「形のない関係に、年下の彼だけが本気でいるのでは」と心配する声が広がっている。",
+newsBody:["映画館などで、NCT WISHのリョウが年上の、ガールズグループDALMÉのラップ担当・なおと一緒にいる姿が目撃された。しかし彼の表情はどこか寂しげで、「形のない関係に、年下の彼だけが本気でいるのでは」と心配する声が広がっている。",
 "『年下が遊ばれている』という物語が独り歩きすること自体への懸念も強く、拡散の中心は批判ではなく心配と擁護になっている。",
 "関係者は「プライベートは本人に任せている」としている。"],
 newsRel:["年下の真っ直ぐさはなぜ心配されるのか","『遊ばれている』という物語の危険性、専門家の指摘","心配型の炎上、今回も拡大中"]}},
@@ -3404,7 +3443,7 @@ igCap:"朝のパン屋で目撃。あの彼、焼きたての匂いの中で女�
 ig:[["fan_account_sa","歩幅合わせる彼、想像しただけで照れる"],["pan_lover_3","朝のパン屋は彼の聖地。そこに連れて行く意味は大きい"],["news_hunter_jp","祝福ムード中心の珍しい熱愛報道"],["urayamashii_honten","クロワッサン選んでもらえる人生、羨ましい"]],
 newsHead:"NCT WISH・サクヤに「真剣交際」報道 — 朝のパン屋デートが目撃される",
 newsMeta:"配信：目撃投稿から約8時間後",
-newsBody:["朝のパン屋で、NCT WISHのサクヤが、K-POPアイドルと焼きたてのパンを選ぶ姿が目撃された。帰り道では彼が女性に歩幅を合わせて歩く様子も目撃されており、「彼の世界に招待するようなデート」と話題になっている。",
+newsBody:["朝のパン屋で、NCT WISHのサクヤが、ガールズグループDALMÉのラップ担当・なおと焼きたてのパンを選ぶ姿が目撃された。帰り道では彼が女性に歩幅を合わせて歩く様子も目撃されており、「彼の世界に招待するようなデート」と話題になっている。",
 "拡散は祝福や見守りの声が中心で、大きな騒動とは対照的な穏やかな空気が流れている。彼は言葉を大事にするタイプとして知られ、「言葉で確かめ合う交際なのでは」との見方も出ている。",
 "関係者は「プライベートは本人に任せている」とコメントした。"],
 newsRel:["朝のパン屋デートが『本気の証拠』と言われる理由","彼の言葉のノートの噂は本当か","穏やかな熱愛報道が増えた背景"]},
@@ -3420,7 +3459,7 @@ igCap:"静かなカフェで目撃。あの彼、ノートを開いたままペ�
 ig:[["fan_account_sa","ペンが止まる理由、彼のファンなら分かる…"],["pan_lover_3","『遊び』の一言で片付けないでほしい、本当に"],["karakuchi_observer","言葉を大事にする人にとって、形がないのは一番苦しい"],["news_hunter_jp","静かな炎上ほど、長く尾を引くことがある"]],
 newsHead:"NCT WISH・サクヤに「形のない関係」疑惑 — ペンが止まる写真が波紋",
 newsMeta:"配信：目撃投稿から約7時間後",
-newsBody:["静かなカフェで、NCT WISHのサクヤが、K-POPアイドルと過ごす姿が目撃された。彼はノートを開いたままペンを止めていたといい、その様子が「形のない関係への苦しさの表れでは」と波紋を広げている。",
+newsBody:["静かなカフェで、NCT WISHのサクヤが、ガールズグループDALMÉのラップ担当・なおと過ごす姿が目撃された。彼はノートを開いたままペンを止めていたといい、その様子が「形のない関係への苦しさの表れでは」と波紋を広げている。",
 "『ただの遊び』と片付ける報道姿勢への反発も強く、「彼の言葉の重さを知る人ほど、この関係を軽く扱えない」という声が拡散の中心になっている。",
 "関係者は「プライベートは本人に任せている」としている。"],
 newsRel:["『ペンが止まる』写真が語るもの","言葉で生きる人の、形のない関係の苦しさ","静かな炎上はなぜ長引くのか"]}}
@@ -3550,7 +3589,7 @@ function openAfter(kind){
     var A2=AFTER2[p.style]; if(!A2) return;
     var base = c.route==="love"? A2.love : A2.play;
     var tail = (A2.end && A2.end[c.ending]) || [];
-    ep={ title:A2.title, imgSrc:A2.imgSrc, scenes:base.concat(tail), choices:A2.choices };
+    ep={ title:A2.title, imgSrc:A2.imgSrc, scenes:base.concat(tail), choices:(c.route==="play" && A2.choicesPlay)? A2.choicesPlay : A2.choices };
   } else {
     ep = kind==="flame" ? (c.route==="love"? A.flameLove : A.flamePlay) : A[kind];
   }
@@ -3605,6 +3644,10 @@ function finishAfter(st, p, c, ch){
 }
 /* ============ BUZZ — the firestorm as seen on fake SNS / news ======== */
 var buzzTab="x";
+function buzzToNews(id){
+  $("#buzz").classList.remove("open"); phone.layer="app";
+  openMini("news"); miniNewsFlame(id);
+}
 function openBuzz(tab, id){
   if(id) state.buzzId=id; else if(state.currentChat) state.buzzId=state.currentChat;
   if(!state.buzzId && !state.currentChat) return;
@@ -3775,7 +3818,7 @@ function renderBuzz(){
   body.classList.toggle("bz-flush", buzzTab!=="news");
   if(buzzTab==="x"){
     html+='<div class="x-search"><div class="xs-pill">'+ico('search',13)+' '+esc(B.trend)+'</div><div class="xs-btn">検索</div></div>';
-    html+='<div class="xtrend"><small>トレンド入り</small><b>'+esc(B.trend)+'</b><span>'+esc(B.trendSub)+'</span></div>';
+    html+='<div class="xtrend" data-bz2news="1" style="cursor:pointer"><small>トレンド入り</small><b>'+esc(B.trend)+'</b><span>'+esc(B.trendSub)+'</span><div style="margin-top:5px;font-size:11.5px;color:#1d9bf0;font-weight:700">関連ニュースを読む ›</div></div>';
     if(aft){ html+='<div class="bz-note">— その後の投稿 —</div>' + aft.x.map(function(p,i){ return bzPostHTML(p,i,"buzz"); }).join(""); }
     html+= B.x.map(function(p,i){ return bzPostHTML(p,i,"buzz"); }).join("");
   } else if(buzzTab==="ig"){
@@ -3794,14 +3837,15 @@ function renderBuzz(){
     if(aft) html+='<div class="newsart"><div class="n-cat">続報</div><h3>'+esc(aft.news)+'</h3><div class="n-meta">数日後配信</div><p>'+esc(aft.newsBody)+'</p></div>';
     var fep2 = c.route==="love"? AFTER[p.style].flameLove : AFTER[p.style].flamePlay;
     var himg = fep2.imgSrc || p.photos[fep2.img||0].src;
-    html+='<div class="news-hero"><img src="'+himg+'" alt=""><div class="in"><span class="tag">'+(c.route==="love"?"熱愛":"目撃")+'</span><h3>'+esc(B.newsHead)+'</h3><p>'+esc(B.newsBody[0].slice(0,64))+'…</p></div></div>';
-    html+='<div class="newsart"><div class="n-cat">芸能・ゴシップ</div><div class="n-meta">'+esc(B.newsMeta)+' · ゴシップ速報</div>'
+    html+='<div class="news-hero" data-bz2news="1" style="cursor:pointer"><img src="'+himg+'" alt=""><div class="in"><span class="tag">'+(c.route==="love"?"熱愛":"目撃")+'</span><h3>'+esc(B.newsHead)+'</h3><p>'+esc(B.newsBody[0].slice(0,64))+'…</p></div></div>';
+    html+='<div class="newsart" data-bz2news="1" style="cursor:pointer"><div class="n-cat">芸能・ゴシップ</div><div class="n-meta">'+esc(B.newsMeta)+' · ゴシップ速報</div>'
       + B.newsBody.map(function(t){ return '<p>'+esc(t)+'</p>'; }).join("") +'</div>';
     var thumbs=["assets/scenes/scene-"+p.style+"30.webp","assets/scenes/scene-"+p.style+"90.webp","assets/scenes/scene-"+p.style+"60.webp"];
     html+='<div class="bz-note">— 関連記事 —</div>' + B.newsRel.map(function(t,i){ return '<div class="newsrow"><img src="'+thumbs[i%3]+'" alt=""><div><div class="h">'+esc(t)+'</div><div class="m">ゴシップ速報 · '+(2+i*3)+'時間前</div></div></div>'; }).join("");
   }
   body.innerHTML=html; body.scrollTop=0;
   var bst=body.querySelector("[data-bzstory]"); if(bst) bst.addEventListener("click", function(){ openBuzzStory(id); });
+  body.querySelectorAll("[data-bz2news]").forEach(function(el){ el.addEventListener("click", function(){ buzzToNews(id); }); });
   igxWireAll(body);
 }
 function stepEpisode(){
@@ -3852,7 +3896,7 @@ function chooseEpisode(i){
 }
 
 /* ============ STATE ============ */
-var state = { deck:[], filteredOut:[], history:[], matches:{}, chats:{}, currentChat:null, totalLikes:0, totalPass:0, likedOnce:{}, passedOnce:{}, superLeft:3, rewindLeft:3, boostLeft:1, boostUntil:0, matchTab:"all", matchQuery:"", detailId:null, detailPhoto:0, viewerId:null, viewerIdx:0, photoIdx:{}, ep:null, storySeen:{}, favs:{}, sound:true, day:0, day0:null, seq:0, introSeen:false, xOwn:[], xAct:{}, newsLike:{}, newsSaved:[], ig:{ liked:{}, saved:{}, added:{}, clikes:{}, fback:{}, dm:{} } };
+var state = { deck:[], filteredOut:[], history:[], matches:{}, chats:{}, currentChat:null, totalLikes:0, totalPass:0, likedOnce:{}, passedOnce:{}, superLeft:3, rewindLeft:3, boostLeft:1, boostUntil:0, matchTab:"all", matchQuery:"", detailId:null, detailPhoto:0, viewerId:null, viewerIdx:0, photoIdx:{}, ep:null, storySeen:{}, favs:{}, sound:true, setAir:false, setNotif:true, setVib:true, day:0, day0:null, seq:0, introSeen:false, xOwn:[], xAct:{}, newsLike:{}, newsSaved:[], ig:{ liked:{}, saved:{}, added:{}, clikes:{}, fback:{}, dm:{} } };
 PEOPLE.forEach(function(p){ state.deck.push(p.id); state.photoIdx[p.id]=0; });
 for(var i=state.deck.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=state.deck[i]; state.deck[i]=state.deck[j]; state.deck[j]=t; }
 function byId(id){ if(id==="nao") return ME; for(var k=0;k<PEOPLE.length;k++) if(PEOPLE[k].id===id) return PEOPLE[k]; return null; }
@@ -4141,7 +4185,7 @@ function swipe(dir, isSuper){
   }
   updateCounts();
 }
-function doMatch(p, isSuper){
+function doMatch(p, isSuper){ buzzVib([20,40,20]);
   var isNew=false;
   if(!state.matches[p.id]){
     isNew=true;
@@ -4268,6 +4312,9 @@ function restoreToDeck(id){
   state.deck.unshift(id); renderStack(); return true;
 }
 function renderStats(){
+  var _ft=$("#footToday"); if(_ft){ var _td=FOOTPRINTS.filter(function(f){ return f.when!=="昨日"; }).length; _ft.textContent="今日 "+_td+"件"; }
+  var _fc=$("#favCount"); if(_fc){ var _n=0; for(var _k in (state.favs||{})) if(state.favs[_k]) _n++; _fc.textContent=_n? _n+"件":"—"; }
+  var _ns=$("#notifState"); if(_ns) _ns.textContent= state.setNotif===false? "オフ（設定で変更）":"マッチ・メッセージ ON";
   var m=matchedIds().length;
   $("#statGrid").innerHTML =
     '<div><b>'+state.totalLikes+'</b><span>送ったいいね</span></div>'
@@ -4403,8 +4450,21 @@ function chooseReply(i){
   var delay = p.online? (1500+Math.random()*1200) : (2800+Math.random()*1500);
   setTimeout(function(){
     c.msgs.forEach(function(m){ if(m.from==="me") m.read=true; });
-    c.msgs.push({from:"them", text:ch.r, time:nowTime(), d:(state.day||0)}); c.lastTime="今"; touchC(c);
+    /* v44: a long reply lands as two bubbles, like a real chat — the
+       second half follows a beat later instead of one wall of text */
+    var rParts=[ch.r];
+    if(ch.r.length>=46){ var cut=ch.r.indexOf("。"); if(cut>=18 && cut<ch.r.length-8) rParts=[ch.r.slice(0,cut+1), ch.r.slice(cut+1)]; }
+    c.msgs.push({from:"them", text:rParts[0], time:nowTime(), d:(state.day||0)}); c.lastTime="今"; touchC(c);
     if(state.currentChat===id) sfx("recv");
+    if(rParts.length>1){
+      if(state.currentChat===id) renderChatBody();
+      setTimeout(function(){
+        c.msgs.push({from:"them", text:rParts[1], time:nowTime(), d:(state.day||0)}); c.lastTime="今"; touchC(c);
+        if(state.currentChat===id){ sfx("recv"); renderChatBody(); }
+        finishReply();
+      }, 900);
+    } else finishReply();
+    function finishReply(){
     c.waiting=false;
     if(state.currentChat===id){ updateHeartUI(); renderChatBody(); renderChoices(); setCrStatus(false); }
     else { c.unread++; updateNavBadge(); }
@@ -4464,6 +4524,7 @@ function chooseReply(i){
           renderMatches();
         }, 5400+Math.random()*1600);
       })(cb.line, cb.gain||3);
+    }
     }
   }, delay);
 }
@@ -4608,7 +4669,7 @@ function resetFilters(){
 
 /* ============ SAVE CODE ============ */
 function buildSaveCode(){
-  var d={ v:1, deck:state.deck, filteredOut:state.filteredOut, history:state.history, matches:state.matches, chats:state.chats, totalLikes:state.totalLikes, totalPass:state.totalPass, likedOnce:state.likedOnce, passedOnce:state.passedOnce, superLeft:state.superLeft, rewindLeft:state.rewindLeft, boostLeft:state.boostLeft, photoIdx:state.photoIdx, storySeen:state.storySeen, favs:state.favs, sound:state.sound, day:state.day, day0:state.day0, seq:state.seq, introSeen:!!state.introSeen, xOwn:state.xOwn, xAct:state.xAct||{}, newsLike:state.newsLike, newsSaved:state.newsSaved, ig:state.ig, muFav:state.muFav||{} };
+  var d={ v:1, deck:state.deck, filteredOut:state.filteredOut, history:state.history, matches:state.matches, chats:state.chats, totalLikes:state.totalLikes, totalPass:state.totalPass, likedOnce:state.likedOnce, passedOnce:state.passedOnce, superLeft:state.superLeft, rewindLeft:state.rewindLeft, boostLeft:state.boostLeft, photoIdx:state.photoIdx, storySeen:state.storySeen, favs:state.favs, sound:state.sound, setAir:!!state.setAir, setNotif:state.setNotif!==false, setVib:state.setVib!==false, day:state.day, day0:state.day0, seq:state.seq, introSeen:!!state.introSeen, xOwn:state.xOwn, xAct:state.xAct||{}, newsLike:state.newsLike, newsSaved:state.newsSaved, ig:state.ig, muFav:state.muFav||{} };
   return btoa(unescape(encodeURIComponent(JSON.stringify(d))));
 }
 function applySaveCode(code){
@@ -4624,6 +4685,7 @@ function applySaveCode(code){
   state.storySeen=d.storySeen||{};
   state.favs=d.favs||{};
   state.sound = d.sound!==false;
+  state.setAir = !!d.setAir; state.setNotif = d.setNotif!==false; state.setVib = d.setVib!==false;
   state.day = d.day||0; state.day0 = d.day0||isoOf(new Date()); state.seq = d.seq||0; state.introSeen = !!d.introSeen;
   state.xOwn=d.xOwn||[]; state.xAct=d.xAct||{}; state.newsLike=d.newsLike||{}; state.newsSaved=d.newsSaved||[];
   state.ig=d.ig||{ liked:{}, saved:{}, added:{}, clikes:{}, fback:{}, dm:{}, replies:{}, own:[], bio:null };
@@ -4689,6 +4751,11 @@ $("#introOk").addEventListener("click", function(){ state.introSeen=true; closeS
 var _ma=$("#menuAbout"); if(_ma) _ma.addEventListener("click", function(){ openSheet($("#introSheet")); });
 var _mh=$("#myHead"); if(_mh) _mh.addEventListener("click", function(){ openMyDetail(); });
 var _mp=$("#myPreviewCard"); if(_mp) _mp.addEventListener("click", function(){ openMyDetail(); });
+/* v44: My Page menu rows lead somewhere real */
+var _ml=$("#menuLikes"); if(_ml) _ml.addEventListener("click", function(){ switchView("matches"); });
+var _mf=$("#menuFoot"); if(_mf) _mf.addEventListener("click", function(){ switchView("matches"); var el=document.querySelector(".list-head"); if(el) el.scrollIntoView({block:"start"}); });
+var _mv=$("#menuFav"); if(_mv) _mv.addEventListener("click", function(){ showHome(); openMini("photos"); setTimeout(function(){ miniPhotos("fav"); }, 60); });
+var _mn=$("#menuNotif"); if(_mn) _mn.addEventListener("click", function(){ showHome(); openMini("settings"); });
 $("#btnSave").addEventListener("click", function(){ var code=buildSaveCode(); $("#saveCodeArea").value=code; var sl=$("#saveLen"); if(sl) sl.textContent="コードの長さ："+code.length+"文字 — 途中で切れると復元できないので、全文をそのままコピーしてね。タップで全選択できるよ。"; openSheet($("#saveSheet")); });
 $("#saveCodeArea").addEventListener("click", function(){ this.select(); });
 $("#saveCopy").addEventListener("click", function(){
@@ -4903,6 +4970,8 @@ function updatePhoneUI(){
   if((hw=$("#hwMatch"))) hw.textContent=matchedIds().length+"人";
   if((hw=$("#hwUnread"))) hw.textContent=un+"件";
   if((hw=$("#hwLikes"))) hw.textContent=pend+"件";
+  if((hw=$("#hwCalDow"))){ var _sd=storyToday(); hw.textContent="日月火水木金土".charAt(_sd.getDay())+"曜日"; var _cn=$("#hwCalNum"); if(_cn) _cn.textContent=_sd.getDate()+"日"; var _ce=$("#hwCalEv"); if(_ce){ var _evs=calEventsFor(_sd); _ce.textContent= _evs.length? _evs.slice(0,2).map(function(e){ return e.t; }).join(" ・ ") : "今日の予定はなし"; } }
+  if((hw=$("#hwMuTitle"))){ var _mq=phone.music.queue[phone.music.qi]; var _ms=_mq? muSong(_mq):null; hw.textContent= _ms? _ms.t : "最近聴いた曲はまだない"; var _mu2=$("#hwMuSub"); if(_mu2) _mu2.textContent= _ms? (_ms.a+" ・ "+(phone.music.playing? "再生中":"タップで開く")) : "タップで開く"; }
   var meter=$("#hwMeter"), label=$("#hwFlameLabel"), main=$("#hwMain");
   if(meter && label && main){
     if(fl.length){ var p=byId(fl[0]); var done=state.chats[fl[0]].flameDone;
@@ -4915,6 +4984,7 @@ function updatePhoneUI(){
       main.textContent= matchedIds().length? "マッチした人とのトークが進んでいるよ" : "まずは flatmatch を開いてみて";
     }
   }
+  applyConnState();
   renderLockNotifs();
   if(phone.layer==="home"){
     if(phone.prevUnread>=0 && un>phone.prevUnread){ var nid=latestUnreadId(); if(nid){ var pp=byId(nid); phonePush("flatmatch", pp.name+"、"+pp.age, lastThemText(state.chats[nid]) || "新しいメッセージが届いています", null); } }
@@ -4963,6 +5033,7 @@ function lockNotifCard(it){
 }
 function renderLockNotifs(){
   var box=$("#lockNotifs"); if(!box) return;
+  if(state.setAir || state.setNotif===false){ box.innerHTML=""; return; } /* v44: toggles respected */
   if(!phone.lockExpanded) phone.lockExpanded={};
   var items=lockNotifItems();
   var order=[], byApp={};
@@ -4995,6 +5066,8 @@ function routeLockAction(act){
 /* ---- push banner ---- */
 function phonePush(appKey, title, body, buzzId){
   if(phone.layer==="lock") return;
+  if(state.setAir || state.setNotif===false) return; /* v44: airplane / notifications off */
+  buzzVib(25);
   var b=$("#pushBanner"); if(!b) return;
   $("#pushApp").textContent= appKey==="news"? "ニュース" : appKey==="x"? "X" : appKey==="line"? "LINE" : "flatmatch";
   $("#pushTitle").textContent=title; $("#pushBody").textContent=body;
@@ -5005,6 +5078,19 @@ function phonePush(appKey, title, body, buzzId){
   phone.pushTimer=setTimeout(hidePush, 4600);
 }
 function hidePush(){ var b=$("#pushBanner"); if(b) b.classList.remove("in"); clearTimeout(phone.pushTimer); }
+/* v44: the Settings toggles are real. Airplane mode swaps the status-bar
+   signal/wifi glyphs for a plane and cuts pushes; notifications off hides
+   lock-screen notifications and banners; vibration gates navigator.vibrate. */
+function buzzVib(ms){ if(state.setVib!==false){ try{ if(navigator.vibrate) navigator.vibrate(ms||15); }catch(e){} } }
+function applyConnState(){
+  var air=!!state.setAir;
+  document.querySelectorAll(".p-sicons").forEach(function(el){
+    var pl=el.querySelector(".p-plane");
+    if(!pl){ pl=document.createElement("span"); pl.className="p-plane"; pl.style.cssText="display:none;align-items:center"; pl.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 15.5v-2l-8.5-5V3.2a1.2 1.2 0 0 0-2.4 0v5.3l-8.5 5v2l8.5-2.6v5.4l-2.3 1.7v1.5l3.5-1 3.5 1v-1.5L13 18.3v-5.4l8.5 2.6z"/></svg>'; el.insertBefore(pl, el.firstChild); }
+    pl.style.display= air? "inline-flex":"none";
+    el.querySelectorAll(":scope > svg").forEach(function(g){ g.style.display= air? "none":""; });
+  });
+}
 /* ---- layer moves ---- */
 function showHome(){ var h=$("#homeScreen"); h.classList.remove("gone","launching","enter"); void h.offsetWidth; h.classList.add("enter"); phone.layer="home"; updatePhoneUI(); }
 function launchApp(){ var h=$("#homeScreen"); h.classList.add("launching"); phone.layer="app"; if(!state.introSeen){ setTimeout(function(){ if(phone.layer==="app") openSheet($("#introSheet")); }, 650); } var ap=document.querySelector(".app"); if(ap){ ap.classList.remove("app-enter"); void ap.offsetWidth; ap.classList.add("app-enter"); } setTimeout(function(){ h.classList.add("gone"); h.classList.remove("launching"); },300); }
@@ -5076,9 +5162,9 @@ var MU_SONGS=[
  {id:"step", t:"ステップ・バイ・ミー", a:"ヒロト", al:"大阪ナイト", dur:176, g:"linear-gradient(140deg,#d9480f,#ffa94d)", lyr:["鏡の前で数えるカウント","1、2、つまずいて笑う","完璧じゃなくていいから","隣でステップ踏んでほしい","失敗の数だけ近づける","このリズムは二人だけのもの"]},
  {id:"inu", t:"実家の犬", a:"ヒロト", al:"大阪ナイト", dur:213, g:"linear-gradient(140deg,#f08c00,#ffd43b)", lyr:["玄関を開けたら全力ダッシュ","しっぽの振り幅が答えだ","散歩の道は決まってる","でも毎日が初めまして","小さな相棒に教わる","ただいまの言い方を"]},
  {id:"yofukashi", t:"夜更かしダンス", a:"ヒロト", al:"大阪ナイト", dur:195, g:"linear-gradient(140deg,#862e9c,#cc5de8)", lyr:["深夜0時のリビングで","音量小さめステップ大きめ","眠気なんて置いてきた","フローリングがステージになる","夜更かしの理由は単純で","踊り足りないだけなんだ"]},
- {id:"mic", t:"マイクチェック、大阪", a:"なお", al:"ラップノート", dur:169, g:"linear-gradient(140deg,#c2255c,#f06595)", lyr:["ワン、ツー、聞こえてる？","大阪の空からマイクチェック","言葉は速く心は熱く","一言ごとに場が沸く","私の声で始まる合図","今日もステージは満員だ"]},
- {id:"free", t:"帰り道フリースタイル", a:"なお", al:"ラップノート", dur:201, g:"linear-gradient(140deg,#a61e4d,#e64980)", lyr:["イヤホン外して歩く帰り道","街の音がビートになる","思いついた言葉を繋いで","誰にも聞かれないフリースタイル","信号のリズムに乗せて","明日への予行演習"]},
- {id:"note", t:"秘密のノート", a:"なお", al:"ラップノート", dur:194, g:"linear-gradient(140deg,#881337,#fb7185)", lyr:["ノートの隅に書いた本音","誰にも見せない行がある","ラップにしたら言えるのに","普段は笑ってごまかす","秘密のページをめくるのは","もう少し勇気がいる"]},
+ {id:"mic", t:"マイクチェック、大阪", a:"DALMÉ", al:"ラップノート", dur:169, g:"linear-gradient(140deg,#c2255c,#f06595)", lyr:["ワン、ツー、聞こえてる？","大阪の空からマイクチェック","言葉は速く心は熱く","一言ごとに場が沸く","私の声で始まる合図","今日もステージは満員だ"]},
+ {id:"free", t:"帰り道フリースタイル", a:"DALMÉ", al:"ラップノート", dur:201, g:"linear-gradient(140deg,#a61e4d,#e64980)", lyr:["イヤホン外して歩く帰り道","街の音がビートになる","思いついた言葉を繋いで","誰にも聞かれないフリースタイル","信号のリズムに乗せて","明日への予行演習"]},
+ {id:"note", t:"秘密のノート", a:"DALMÉ", al:"ラップノート", dur:194, g:"linear-gradient(140deg,#881337,#fb7185)", lyr:["ノートの隅に書いた本音","誰にも見せない行がある","ラップにしたら言えるのに","普段は笑ってごまかす","秘密のページをめくるのは","もう少し勇気がいる"]},
  {id:"syrup", t:"甘いシロップ", a:"ミッドナイトカフェ", al:"深夜カフェ", dur:207, g:"linear-gradient(140deg,#5b6b7c,#2f3b4c)", lyr:["コーヒーには甘いシロップ","二つ分けて注ぐ朝","苦いだけじゃ終われない","君の分まで甘くする","カフェの窓に映る二人","休日の予定は未定のまま"]},
  {id:"madobe", t:"窓辺のコーヒー", a:"ミッドナイトカフェ", al:"深夜カフェ", dur:224, g:"linear-gradient(140deg,#868e96,#495057)", lyr:["窓辺の席が空いていた","湯気の向こうに街が見える","読みかけの本は進まない","コーヒーが冷めるまでの時間","何もしない贅沢を","今日は許してほしい"]},
  {id:"ameagari", t:"雨上がりアスファルト", a:"aoi", al:"深夜カフェ", dur:199, g:"linear-gradient(140deg,#1971c2,#a5d8ff)", lyr:["雨上がりのアスファルト","水たまりに映る信号","傘を閉じるタイミングで","空が急に明るくなった","濡れた靴のまま歩く","虹の根元を探しにいく"]},
@@ -5097,7 +5183,7 @@ var MU_ALBUMS=[
  {id:"al1", t:"STAR SIGNAL", a:"NCT WISH", yr:"2025", g:"linear-gradient(140deg,#3b5bdb,#9775fa)", songs:["sig","aoko","pop","hoshi","dash"]},
  {id:"al2", t:"なつの輪郭", a:"NCT WISH", yr:"2025", g:"linear-gradient(140deg,#22b8cf,#66d9e8)", songs:["natsu","kakigori","umibe","yudachi"]},
  {id:"al3", t:"大阪ナイト", a:"ヒロト", yr:"2024", g:"linear-gradient(140deg,#e8590c,#fd7e35)", songs:["cola","step","inu","yofukashi"]},
- {id:"al4", t:"ラップノート", a:"なお", yr:"2025", g:"linear-gradient(140deg,#c2255c,#f06595)", songs:["mic","free","note"]},
+ {id:"al4", t:"ラップノート", a:"DALMÉ", yr:"2025", g:"linear-gradient(140deg,#c2255c,#f06595)", songs:["mic","free","note"]},
  {id:"al5", t:"深夜カフェ", a:"Various Artists", yr:"2024", g:"linear-gradient(140deg,#5b6b7c,#2f3b4c)", songs:["syrup","madobe","ameagari","rusu","neon"]}
 ];
 var MU_PLAYLISTS=[
@@ -5121,11 +5207,11 @@ function muAl(id){ for(var i=0;i<MU_ALBUMS.length;i++) if(MU_ALBUMS[i].id===id) 
 function muArtists(){ var seen={}, out=[]; MU_SONGS.forEach(function(s){ if(!seen[s.a]){ seen[s.a]=1; out.push(s.a); } }); return out; }
 
 var NEWS_ARTS=[
- { tag:"地域", title:"大阪の海鮮カウンターが人気　週末は予約で満席", meta:"本日配信 · 地域ニュース", img:1, body:"醤油漬けの海鮮を求めて、開店前から行列ができる店も。店主いわく「週末は予約でほぼ満席」。特にエビの醤油漬けが人気で、遠方から訪れる客も増えているという。カウンター越しに職人の手さばきが見えるのも魅力だ。" },
- { tag:"天気・交通", title:"週末は広く晴れ　行楽日和に", meta:"本日配信 · 地域ニュース", img:null, body:"高気圧に覆われ、週末は広い範囲で晴れる見込み。日中は上着いらずの陽気になりそうだ。鉄道各社は行楽地方面の混雑を予想し、早めの移動を呼びかけている。" },
- { tag:"グルメ", title:"人気パン屋の新作まとめ、大阪のベーカリー特集", meta:"地域ニュース · 2時間前", img:19, body:"焼きたての香りが漂う朝のベーカリー特集。新作クロワッサンは層の美しさが評判で、開店直後に売り切れる日もあるという。店主は「焼きたての匂いで起きてほしい」と話す。" },
- { tag:"グルメ", title:"大阪の海鮮カウンター特集、行列のできる店", meta:"地域ニュース · 5時間前", img:1, body:"カウンター越しに職人の手さばきが見える海鮮の店を特集。醤油漬けの盛り合わせは数量限定で、早い時間の来店がおすすめだという。" },
- { tag:"イベント", title:"映画館の週末イベント、レイトショー特集", meta:"地域ニュース · 8時間前", img:16, body:"週末のレイトショーは特集上映が目白押し。静かな客席でじっくり観たい人向けに、遅い時間の回が増えている。仕事帰りに寄れる時間帯なのも人気の理由だ。" }
+ { tag:"地域", title:"大阪の海鮮カウンターが人気　週末は予約で満席", meta:"本日配信 · 地域ニュース", img:1, body:"醤油漬けの海鮮を求めて、開店前から行列ができる店も。店主いわく「週末は予約でほぼ満席」。特にエビの醤油漬けが人気で、遠方から訪れる客も増えているという。カウンター越しに職人の手さばきが見えるのも魅力だ。\n\n常連の間では、エビの醤油漬けと一緒に頼む「カウンター席の盛り合わせ」も定番だという。店主は「素材が主役。余計なことはしない」と話す。週末は開店前の行列が恒例になっており、店側は予約枠の拡大も検討している。" },
+ { tag:"天気・交通", title:"週末は広く晴れ　行楽日和に", meta:"本日配信 · 地域ニュース", img:null, body:"高気圧に覆われ、週末は広い範囲で晴れる見込み。日中は上着いらずの陽気になりそうだ。鉄道各社は行楽地方面の混雑を予想し、早めの移動を呼びかけている。\n\n洗濯物がよく乾く週末になりそうだ。行楽地では駐車場の混雑も予想され、公共交通機関の利用が呼びかけられている。来週前半は再び雲が広がり、気温も平年並みに落ち着く見込み。" },
+ { tag:"グルメ", title:"人気パン屋の新作まとめ、大阪のベーカリー特集", meta:"地域ニュース · 2時間前", img:19, body:"焼きたての香りが漂う朝のベーカリー特集。新作クロワッサンは層の美しさが評判で、開店直後に売り切れる日もあるという。店主は「焼きたての匂いで起きてほしい」と話す。\n\n特集では、朝の焼きたてを狙うための「時間別おすすめ」も紹介。クロワッサンは8時台、食パンは9時台が焼きたての狙い目だという。地元の常連からは「朝の匂いで目が覚める」との声も。" },
+ { tag:"グルメ", title:"大阪の海鮮カウンター特集、行列のできる店", meta:"地域ニュース · 5時間前", img:1, body:"カウンター越しに職人の手さばきが見える海鮮の店を特集。醤油漬けの盛り合わせは数量限定で、早い時間の来店がおすすめだという。\n\n取材した店では、醤油漬けのタレに漬け込む時間を食材ごとに変えるなど、細かな工夫が光る。店主は「カウンターは舞台。手元まで見てもらうのが、この店のやり方」と話す。" },
+ { tag:"イベント", title:"映画館の週末イベント、レイトショー特集", meta:"地域ニュース · 8時間前", img:16, body:"週末のレイトショーは特集上映が目白押し。静かな客席でじっくり観たい人向けに、遅い時間の回が増えている。仕事帰りに寄れる時間帯なのも人気の理由だ。\n\n特集上映では、過去の名作を大きなスクリーンで観直す企画が人気だという。館内カフェでは上映作品にちなんだ限定ドリンクも用意され、半券提示で割引になるサービスもある。" }
 ];
 /* v32: article comments with そう思う counts + saved articles, ported
    from the Tinder version's news (.ycmt rows, renderSaved). Comments
@@ -5144,7 +5230,7 @@ function miniNewsView(i){
   body.innerHTML='<div style="display:flex;align-items:center"><button class="back" id="newsBack" style="color:#007aff;font-size:14.5px;font-weight:600;padding:4px 0 10px">‹ ニュース一覧</button>'
     +'<button class="news-bm'+(saved? " on":"")+'" id="newsBm">'+ico('bookmark',13)+' '+(saved? "保存済み":"保存")+'</button></div>'
     +(a.img!=null? '<img src="'+sceneSrcs()[a.img].src+'" style="width:100%;border-radius:14px;margin-bottom:11px" alt="">':"")
-    +'<div class="newsart" style="border:1px solid #E7DFE5;border-radius:14px"><div class="n-cat">'+esc(a.tag)+'</div><h3>'+esc(a.title)+'</h3><div class="n-meta">'+esc(a.meta)+'</div><p>'+esc(a.body)+'</p></div>'
+    +'<div class="newsart" style="border:1px solid #E7DFE5;border-radius:14px"><div class="n-cat">'+esc(a.tag)+'</div><h3>'+esc(a.title)+'</h3><div class="n-meta">'+esc(a.meta)+'</div>'+ a.body.split("\n\n").map(function(pp){ return '<p>'+esc(pp)+'</p>'; }).join("") +'</div>'
     +'<h3 class="ncm-head">コメント <span>'+cmts.length+'件</span></h3>'
     + cmts.map(function(cm, ci){ var key=i+":"+ci; var on=!!state.newsLike[key]; var n=cm[3]+(on? 1:0);
       return '<div class="ncm"><div class="yh"><span class="ncm-ava" style="background:'+cm[1]+'">'+esc(cm[0].slice(0,1))+'</span> '+esc(cm[0])+'さん</div><div class="yt">'+esc(cm[2])+'</div><div class="yb"><button class="like-btn" data-nlike="'+ci+'">'+icoF('thumb',12)+' そう思う '+n+'</button><span>返信</span></div></div>'; }).join("");
@@ -5185,11 +5271,13 @@ function miniNewsFlame(id){
     +'<div class="newsart" style="border:1px solid #E7DFE5;border-radius:14px"><div class="n-cat" style="color:#FF3B30">芸能</div><h3>'+esc(title)+'</h3><div class="n-meta">'+esc(meta)+'</div>'
     + paras.map(function(t){ return '<p>'+esc(t)+'</p>'; }).join("") +'</div>'
     +(rel? '<div class="bz-note">— 関連記事 —</div>'+ rel.map(function(r){ return '<div class="newsrow"><div><div class="h" style="font-size:14px">'+esc(r)+'</div><div class="m">芸能ニュース</div></div></div>'; }).join("") : "")
+    +'<button id="newsToBuzz" style="display:block;width:100%;margin-top:12px;padding:12px;border:1px solid #E7DFE5;border-radius:12px;background:#fff;font-size:13.5px;font-weight:700;color:#1d9bf0">SNSの反応を見る（Xで開く）</button>'
     +'<h3 class="ncm-head">コメント <span>'+cmts.length+'件</span></h3>'
     + cmts.map(function(cm, ci){ var key="fz:"+id+":"+ci; var on=!!state.newsLike[key]; var n=cm[3]+(on? 1:0);
       return '<div class="ncm"><div class="yh"><span class="ncm-ava" style="background:'+cm[1]+'">'+esc(cm[0].slice(0,1))+'</span> '+esc(cm[0])+'さん</div><div class="yt">'+esc(cm[2])+'</div><div class="yb"><button class="like-btn" data-fnlike="'+ci+'">'+icoF('thumb',12)+' そう思う '+n+'</button><span>返信</span></div></div>'; }).join("");
   body.scrollTop=0;
   $("#newsBack").addEventListener("click", function(){ renderMini("news"); });
+  var _ntb=$("#newsToBuzz"); if(_ntb) _ntb.addEventListener("click", function(){ openBuzz("x", id); });
   body.querySelectorAll("[data-fnlike]").forEach(function(b){ b.addEventListener("click", function(){
     var key="fz:"+id+":"+this.getAttribute("data-fnlike");
     if(state.newsLike[key]) delete state.newsLike[key]; else state.newsLike[key]=true;
@@ -5225,7 +5313,7 @@ var MU_SVG={
  mic:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.8 11.5a6.2 6.2 0 0 0 12.4 0"/><path d="M12 17.7V21"/></svg>',
  disc:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/></svg>'
 };
-var MU_ARTIST_IMG={ "NCT WISH":"assets/sns/sns-wish-group-stage.webp", "ヒロト":"assets/hiroto-1.webp", "なお":"assets/nao-icon.webp" };
+var MU_ARTIST_IMG={ "NCT WISH":"assets/sns/sns-wish-group-stage.webp", "ヒロト":"assets/hiroto-1.webp", "DALMÉ":"assets/nao-icon.webp" };
 phone.music={ queue:MU_PLAYLISTS[0].songs.slice(), qi:0, pos:0, playing:false, timer:null, shuffle:false, repeat:0, vol:.75, mode:"art", recent:["sig","cola","syrup"], _lyr:-1 };
 phone.mu={ tab:"home", scr:{k:"root"}, hist:[] };
 function muFmt(s){ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+":"+(s%60<10?"0":"")+(s%60); }
@@ -5606,6 +5694,23 @@ function miniMusic(){
   if(phone.music.playing) muStartTimer();
 }
 
+/* v44: one calendar brain for the Calendar app and the home widget */
+function calEventsFor(dt){
+  var y=dt.getFullYear(), mo=dt.getMonth(), dd=dt.getDate();
+  var ev=[]; var dow=dt.getDay(); var idx=storyDayIdxOf(new Date(y,mo,dd));
+  if(dow===6) ev.push({t:"サウナ", s:"週末のいつものやつ"});
+  if(dd===25) ev.push({t:"給料日", s:"毎月の楽しみ"});
+  var IDOL_EV={1:[["ダンスレッスン","13:00〜 スタジオ・振り入れ"]],2:[["ラップレッスン","15:00〜 録音ブース"]],3:[["音楽番組の収録","午前入り・事前収録"]],4:[["DALMÉ リハーサル","13:00〜 フォーメーション確認"]],5:[["音楽番組の収録","夕方から・生放送の日"]]};
+  if(IDOL_EV[dow]) IDOL_EV[dow].forEach(function(e){ ev.push({t:e[0], s:e[1]}); });
+  matchedIds().forEach(function(id){ var c=state.chats[id]; if(!c) return; var nm=byId(id).name;
+    if(c.matchDay===idx) ev.push({t:nm+"さんとマッチした日", s:"flatmatch"});
+    if(c.dateDay!=null){ var pd=c.dateDay+((7-storyDateOf(c.dateDay).getDay())%7||7); if(pd===idx) ev.push({t:nm+"さんと会う約束", s:"flatmatchで決めた予定"}); }
+    if(c.flameDay===idx) ev.push({t:"写真が出回った日", s:nm+"さんとの件"});
+    if(c.epd2Day!=null && c.epd2Day===idx) ev.push({t:nm+"さんと2回目の約束", s:"flatmatch"});
+    if(c.after2Day===idx) ev.push({t:"その後の日常", s:nm+"さんと"});
+  });
+  return ev;
+}
 var MINI_THEMES={ photos:"flush", x:"flush", ig:"flush", news:"flush", memo:"flush", music:"white" };
 var MINI_FLUSH={ photos:1, x:1, ig:1, news:1, memo:1 };
 function renderMini(key){
@@ -5622,21 +5727,7 @@ function renderMini(key){
     var sd=storyToday(), y=sd.getFullYear(), mo=sd.getMonth(), today=sd.getDate();
     var first=new Date(y,mo,1).getDay(), days=new Date(y,mo+1,0).getDate(), prev=new Date(y,mo,0).getDate();
     var dows=["日","月","火","水","木","金","土"];
-    function evFor(dd){
-      var ev=[]; var dow=new Date(y,mo,dd).getDay(); var idx=storyDayIdxOf(new Date(y,mo,dd));
-      if(dow===6) ev.push({t:"サウナ", s:"週末のいつものやつ"});
-      if(dd===25) ev.push({t:"給料日", s:"毎月の楽しみ"});
-      var IDOL_EV={1:[["ダンスレッスン","13:00〜 スタジオ・振り入れ"]],2:[["ラップレッスン","15:00〜 録音ブース"]],3:[["音楽番組の収録","午前入り・事前収録"]],4:[["ダンスレッスン","13:00〜 フォーメーション確認"]],5:[["音楽番組の収録","夕方から・生放送の日"]]};
-      if(IDOL_EV[dow]) IDOL_EV[dow].forEach(function(e){ ev.push({t:e[0], s:e[1]}); });
-      matchedIds().forEach(function(id){ var c=state.chats[id]; if(!c) return; var nm=byId(id).name;
-        if(c.matchDay===idx) ev.push({t:nm+"さんとマッチした日", s:"flatmatch"});
-        if(c.dateDay!=null){ var pd=c.dateDay+((7-storyDateOf(c.dateDay).getDay())%7||7); if(pd===idx) ev.push({t:nm+"さんと会う約束", s:"flatmatchで決めた予定"}); }
-        if(c.flameDay===idx) ev.push({t:"写真が出回った日", s:nm+"さんとの件"});
-        if(c.epd2Day!=null && c.epd2Day===idx) ev.push({t:nm+"さんと2回目の約束", s:"flatmatch"});
-        if(c.after2Day===idx) ev.push({t:"その後の日常", s:nm+"さんと"});
-      });
-      return ev;
-    }
+    function evFor(dd){ return calEventsFor(new Date(y,mo,dd)); }
     var cellsArr=[];
     for(var i=0;i<first;i++) cellsArr.push('<td class="dim">'+(prev-first+1+i)+'</td>');
     for(var dd=1; dd<=days; dd++) cellsArr.push('<td data-calday="'+dd+'" class="'+(dd===today?"today sel":"")+'">'+dd+(evFor(dd).length? '<span class="cal-dot"></span>':"")+'</td>');
@@ -5661,16 +5752,23 @@ function renderMini(key){
   else if(key==="settings"){
     html='<div class="m-group"><button class="m-row"><img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'76\' height=\'76\'%3E%3Crect width=\'76\' height=\'76\' fill=\'%23FFB08A\'/%3E%3Ctext x=\'38\' y=\'50\' font-size=\'32\' text-anchor=\'middle\' fill=\'white\' font-family=\'sans-serif\' font-weight=\'bold\'%3E%E3%81%AA%3C/text%3E%3C/svg%3E" style="width:52px;height:52px;border-radius:50%" alt="なお"><span style="flex:1"><b style="font-size:16.5px">なお</b><span>Appleアカウント ・ この電話の持ち主</span></span><span class="chev">›</span></button></div>'
       +'<div class="m-group"><div class="m-row"><span class="mr-ic" style="background:#ff9500"><b>'+icoF('plane',16)+'</b></span><span style="flex:1"><b>機内モード</b></span><button class="m-toggle" data-tgl="air" aria-label="機内モードの切り替え"><i></i></button></div>'
-      +'<button class="m-row"><span class="mr-ic" style="background:#007aff"><b>'+ico('wifi',17)+'</b></span><span style="flex:1"><b>Wi-Fi</b><span>osaka-home-5g</span></span><span class="chev">›</span></button>'
+      +'<button class="m-row"><span class="mr-ic" style="background:#007aff"><b>'+ico('wifi',17)+'</b></span><span style="flex:1"><b>Wi-Fi</b><span data-wifisub>osaka-home-5g</span></span><span class="chev">›</span></button>'
       +'<button class="m-row"><span class="mr-ic" style="background:#007aff"><b>ᛒ</b></span><span style="flex:1"><b>Bluetooth</b><span>オン</span></span><span class="chev">›</span></button>'
-      +'<button class="m-row"><span class="mr-ic" style="background:#34c759"><b>'+icoF('signal',15)+'</b></span><span style="flex:1"><b>モバイル通信</b><span>楽天モバイル</span></span><span class="chev">›</span></button></div>'
-      +'<div class="m-group">'+[["通知","マッチ・メッセージ・速報を受け取る",true],["サウンド","メッセージやマッチの効果音",state.sound!==false],["バイブレーション","通知のときに震える",true]].map(function(r,i){ return '<div class="m-row"><span style="flex:1"><b>'+r[0]+'</b><span>'+r[1]+'</span></span><button class="m-toggle'+(r[2]?" on":"")+'" data-tgl="'+i+'" aria-label="'+r[0]+'の切り替え"><i></i></button></div>'; }).join("")+'</div>'
+      +'<button class="m-row"><span class="mr-ic" style="background:#34c759"><b>'+icoF('signal',15)+'</b></span><span style="flex:1"><b>モバイル通信</b><span data-connsub>楽天モバイル</span></span><span class="chev">›</span></button></div>'
+      +'<div class="m-group">'+[["通知","マッチ・メッセージ・速報を受け取る","notif",state.setNotif!==false],["サウンド","メッセージやマッチの効果音","sound",state.sound!==false],["バイブレーション","通知のときに震える","vib",state.setVib!==false]].map(function(r){ return '<div class="m-row"><span style="flex:1"><b>'+r[0]+'</b><span>'+r[1]+'</span></span><button class="m-toggle'+(r[3]?" on":"")+'" data-tgl="'+r[2]+'" aria-label="'+r[0]+'の切り替え"><i></i></button></div>'; }).join("")+'</div>'
       +'<div class="m-group"><button class="m-row"><span style="flex:1"><b>壁紙</b><span>夕景 ・ ポートレート</span></span><span class="chev">›</span></button>'
       +'<button class="m-row"><span style="flex:1"><b>バッテリー</b><span>72% ・ 省電力モード オフ</span></span><span class="chev">›</span></button>'
       +'<button class="m-row"><span style="flex:1"><b>この電話について</b><span>体感フォン ・ バージョン 17.0</span></span><span class="chev">›</span></button></div>';
     body.innerHTML=html;
-    body.querySelectorAll("[data-tgl]").forEach(function(b){ b.addEventListener("click", function(){ this.classList.toggle("on");
-      if(this.getAttribute("data-tgl")==="1"){ state.sound=this.classList.contains("on"); if(state.sound) sfx("recv"); }
+    var airB=body.querySelector('[data-tgl="air"]'); if(airB) airB.classList.toggle("on", !!state.setAir);
+    var wSub=body.querySelector("[data-wifisub]"); if(wSub) wSub.textContent= state.setAir? "オフ（機内モード）":"osaka-home-5g";
+    var cSub=body.querySelector("[data-connsub]"); if(cSub) cSub.textContent= state.setAir? "オフ（機内モード）":"楽天モバイル";
+    body.querySelectorAll("[data-tgl]").forEach(function(b){ b.addEventListener("click", function(){
+      var k=this.getAttribute("data-tgl"); this.classList.toggle("on"); var on=this.classList.contains("on");
+      if(k==="sound"){ state.sound=on; if(on) sfx("recv"); }
+      else if(k==="air"){ state.setAir=on; applyConnState(); renderLockNotifs(); if(wSub) wSub.textContent= on? "オフ（機内モード）":"osaka-home-5g"; if(cSub) cSub.textContent= on? "オフ（機内モード）":"楽天モバイル"; toast(on? "機内モードをオンにしました":"機内モードをオフにしました"); }
+      else if(k==="notif"){ state.setNotif=on; renderLockNotifs(); toast(on? "通知をオンにしました":"通知をオフにしました"); }
+      else if(k==="vib"){ state.setVib=on; if(on) buzzVib(40); toast(on? "バイブレーションをオンにしました":"バイブレーションをオフにしました"); }
     }); });
   }
   else if(key==="music"){ miniMusic(); }
@@ -5697,7 +5795,7 @@ function renderMini(key){
 }
 var MEMOS=[
   { t:"買い物リスト", w:"今日", d:"コーラ\nカフェオレ\nエビ（カンジャンセウ用）\nパン\nシャンプーの詰め替え" },
-  { t:"やること", w:"昨日", d:"・次の収録の台本を確認する\n・振り入れの動画を見返す\n・衣装のフィッティング日を聞く" },
+  { t:"やること", w:"昨日", d:"・次の収録の台本を確認する\n・DALMÉの振り入れ動画を見返す\n・衣装のフィッティング日を聞く" },
   { t:"韓国旅行メモ", w:"先週", d:"釜山： カンジャンセウ、オリーブヤング、スーパーでお菓子。\n移動は短めに、現地で食べ物と買い物をゆっくり。" },
   { t:"今週のスケジュール", w:"今日", d:"・ボーカルレッスン\n・韓国語の台本確認\n・振り入れの復習\n・帰国便の時間を確認\n・メンバーには内緒の予定を確認" }
 ];
@@ -5717,8 +5815,8 @@ function miniMemoList(){
    The sticky bar's For You tab lists the favourites. ============ */
 function photoList(){
   var out=[];
-  PEOPLE.forEach(function(p){ p.photos.forEach(function(ph,i){ out.push({src:ph.src, cap:p.name+"の写真", key:"ph:"+p.id+":"+i}); }); });
-  if(typeof ME!=="undefined" && ME.photos) ME.photos.forEach(function(ph,i){ out.push({src:ph.src, cap:"なおの写真", key:"ph:nao:"+i}); });
+  PEOPLE.forEach(function(p){ p.photos.forEach(function(ph,i){ out.push({src:ph.src, cap:ph.cap||(p.name+"の写真"), key:"ph:"+p.id+":"+i}); }); });
+  if(typeof ME!=="undefined" && ME.photos) ME.photos.forEach(function(ph,i){ out.push({src:ph.src, cap:ph.cap||"なおの写真", key:"ph:nao:"+i}); });
   sceneSrcs().forEach(function(sc,i){ out.push({src:sc.src, cap:sc.cap, key:"sc:"+i}); });
   return out;
 }
@@ -5850,11 +5948,6 @@ function igxAvaHTML(user){
 }
 var IGX_ACC = {
  nao_days:{ name:"nao_days", color:"#F2994A", letter:"な" },
- bakery_morning:{ name:"bakery_morning", color:"#E8871E", letter:"パ" },
- osaka_gourmet:{ name:"osaka_gourmet", color:"#43A673", letter:"グ" },
- cafe_hopping:{ name:"cafe_hopping", color:"#5B8DEF", letter:"カ" },
- osaka_night:{ name:"osaka_night", color:"#5B6B7C", letter:"夜" },
- movie_diary:{ name:"movie_diary", color:"#B26BFF", letter:"映" },
  /* v37: the men's own accounts — the feed used to carry only general
     Osaka accounts, which read as set dressing next to the premise */
  hiroto_ikumi:{ name:"hiroto_ikumi", color:"#E8552F", letter:"ひ" },
@@ -5868,31 +5961,43 @@ var IGX_ACC = {
  /* v42: fan accounts keep one fixed language — this one always
     comments in Korean, the global one always in English */
  wish_kr_gram:{ name:"wish_kr_gram", color:"#7FB069", letter:"W" },
- wish_global_fan:{ name:"wish_global_fan", color:"#4F5BD5", letter:"G" }
+ wish_global_fan:{ name:"wish_global_fan", color:"#4F5BD5", letter:"G" },
+ /* v44: her own group's members + industry accounts. An idol's
+    follow graph is her group, her agency, fellow idols and the
+    people who make the stage - not anonymous general accounts. */
+ dalme_official:{ name:"DALMÉ 公式", color:"#C2255C", letter:"D" },
+ yuna_dalme:{ name:"ユナ｜DALMÉ リーダー・メインボーカル", color:"#5B8DEF", letter:"ユ" },
+ sea_dalme:{ name:"セア｜DALMÉ メインダンサー", color:"#7048B6", letter:"セ" },
+ mio_dalme:{ name:"ミオ｜DALMÉ サブボーカル", color:"#F2994A", letter:"ミ" },
+ lumen_ent:{ name:"LUMENエンターテインメント公式", color:"#3A4A5C", letter:"L" },
+ kairo_official:{ name:"KAIRO 公式", color:"#2E6B4F", letter:"K" },
+ jun_kairo:{ name:"ジュン｜KAIRO", color:"#43A673", letter:"ジ" },
+ choreo_mika:{ name:"ミカ｜振付師", color:"#E8871E", letter:"ミ" },
+ stylist_rin:{ name:"リン｜スタイリスト", color:"#E56B9F", letter:"リ" },
+ mag_onair:{ name:"音楽誌ON AIR 編集部", color:"#5B6B7C", letter:"誌" },
+ glowlab_beauty:{ name:"glowlab 公式", color:"#B26BFF", letter:"g" }
 };
 /* v37: face avatars for the men's IG accounts */
 var IGX_AVA_PHOTO={ hiroto_ikumi:"assets/hiroto-1.webp", sion_oh:"assets/sion-1.webp", yushi_tokuno:"assets/yushi-1.webp", jaehee_kim:"assets/jaehee-1.webp", riku_maeda:"assets/riku-1.webp", ryo_hirose:"assets/ryo-1.webp", sakuya_fujinaga:"assets/sakuya-1.webp" };
 function igxAcc(user){ return IGX_ACC[user] || { name:user, color:"#8A7680", letter:String(user).slice(0,1) }; }
 function igxFmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
 var IGX_POSTS = [
- { id:"igp-bakery", user:"bakery_morning", loc:"パン屋 こむぎ", img:"assets/scenes/scene-sakuya60.webp", likes:1208, time:"3時間前",
-   cap:"焼きたての朝。クロワッサンの層、今日は特にきれいに焼けました。バターの香りが店の外まで届いていて、開店前に並んでくれた方の顔を見て、今日も焼いてよかったと思いました",
-   comments:[["cafe_hopping","朝から並んだ甲斐がありました…！",24],["osaka_gourmet","ここのクロワッサン、大阪でいちばん好きです",18],["movie_diary","写真から匂いがしてきそう",9]],
-   replies:{ 0:[["bakery_morning","並んでいただいてありがとうございました。焼きたてを渡せてよかったです",12]] },
-   choices:[ {me:"焼きたての匂い、想像できました", reply:["bakery_morning","ありがとうございます。明日の朝焼きも自信作です"]}, {me:"今度、朝から並びます", reply:["bakery_morning","お待ちしています。焼きたての時間を狙ってくださいね"]} ] },
- { id:"igp-gourmet", user:"osaka_gourmet", loc:"海鮮カウンター 〇〇", img:"assets/scenes/scene-hiroto60.webp", likes:2418, time:"5時間前",
-   cap:"カンジャンセウ、優勝でした。醤油漬けのエビは並ぶ価値あり。殻は店員さんが剥いてくれる派と、自分で剥く派で分かれるところ",
-   comments:[["osaka_night","自分で剥く派です。あの時間も含めて美味しい",31],["bakery_morning","海鮮も守備範囲なんですね…！",12],["cafe_hopping","週末、行列すごかったです",8]],
-   replies:{ 0:[["osaka_gourmet","その時間ごと味わうのが正解です",9],["osaka_night","ですよね。静かに剥く時間、好きなんです",4]] },
-   choices:[ {me:"自分で剥く派です", reply:["osaka_gourmet","分かります。あの時間も含めて美味しいですよね"]}, {me:"エビ好きには天国みたいな店…", reply:["osaka_gourmet","天国、間違いないです。次はカンジャンケジャンもぜひ"]} ] },
- { id:"igp-cafe", user:"cafe_hopping", loc:"中崎町の小さなカフェ", img:"assets/scenes/scene-yushi60.webp", likes:864, time:"8時間前",
-   cap:"看板猫のいるカフェ。膝に乗ってきてくれて、動けなくなりました。静かな午後",
-   comments:[["bakery_morning","動けないの、分かります…",15],["movie_diary","猫と静かな店、最高の組み合わせ",7]],
-   choices:[ {me:"猫カフェ、私も好きです", reply:["cafe_hopping","静かな店が好きな人、なかなか出会えないので嬉しいです"]}, {me:"膝に乗られるの、羨ましい", reply:["cafe_hopping","人懐っこい子なんです。今度は一緒に行けたら"]} ] },
- { id:"igp-night", user:"osaka_night", loc:"梅田スカイビル 空中庭園", img:"assets/scenes/scene-ryo90.webp", likes:1531, time:"12時間前",
-   cap:"窓辺からの夜景。仕事帰りに寄り道。こういう時間の使い方、悪くない",
-   comments:[["osaka_gourmet","梅田の夜景は裏切らない",21],["cafe_hopping","一人の時間も大事ですよね",6]],
-   choices:[ {me:"夜景の写真、きれいです", reply:["osaka_night","ありがとうございます。実物はもっと静かで綺麗です"]}, {me:"寄り道、上手ですね", reply:["osaka_night","まっすぐ帰る日ばかりだと、息が詰まるので"]} ] },
+ { id:"igp-bakery", user:"mio_dalme", loc:"朝のパン屋さん", img:"assets/scenes/scene-sakuya60.webp", likes:1208, time:"3時間前",
+   cap:"朝イチのパン屋さん。メンバーの分まで買うのが末っ子のお仕事です。クロワッサンは、私の分がいちばん大きいやつ",
+   comments:[["sea_dalme","私の分、小さかったら泣くよ",24],["yuna_dalme","ありがとう。リハ前に助かる",18]],
+   choices:[ {me:"メンバーの分まで、優しいですね", reply:["mio_dalme","みんなで食べると美味しいので"]}, {me:"クロワッサン、私も朝派です", reply:["mio_dalme","朝の焼きたては別格ですよね"]} ] },
+ { id:"igp-gourmet", user:"yuna_dalme", loc:"海鮮カウンター", img:"assets/scenes/scene-hiroto60.webp", likes:2418, time:"5時間前",
+   cap:"打ち上げはカンジャンセウって決めてます。エビの殻は、剥くのが早い人の勝ち。今日は全員、いい勝負でした",
+   comments:[["mio_dalme","私が一番早かったです！",31],["sea_dalme","殻剥き対決、次は負けない",12]],
+   choices:[ {me:"殻剥き対決、混ざりたいです", reply:["yuna_dalme","次の打ち上げ、招待します。強いですよ、私たち"]}, {me:"カンジャンセウ、私も優勝だと思います", reply:["yuna_dalme","分かります。あれは一度食べたら戻れません"]} ] },
+ { id:"igp-cafe", user:"sea_dalme", loc:"中崎町の小さなカフェ", img:"assets/scenes/scene-yushi60.webp", likes:864, time:"8時間前",
+   cap:"振り入れの合間、看板猫のいるカフェで充電。膝に乗られたら、もう動けません",
+   comments:[["mio_dalme","猫に選ばれる人、羨ましいです",15],["yuna_dalme","充電大事。無理しないでね",7]],
+   choices:[ {me:"猫カフェ、私も好きです", reply:["sea_dalme","静かな店が好きな人、なかなか出会えないので嬉しいです"]}, {me:"膝に乗られるの、羨ましい", reply:["sea_dalme","人懐っこい子なんです。今度は一緒に行けたら"]} ] },
+ { id:"igp-night", user:"jun_kairo", loc:"梅田スカイビル 空中庭園", img:"assets/scenes/scene-ryo90.webp", likes:1531, time:"12時間前",
+   cap:"仕事帰りの寄り道。夜景で頭を空っぽにする時間も、パフォーマンスの一部だと思ってます",
+   comments:[["kairo_official","お疲れさまです。明日もよろしくお願いします",21],["hiroto_ikumi","その時間の使い方、わかるわ",6]],
+   choices:[ {me:"夜景の写真、きれいです", reply:["jun_kairo","ありがとうございます。実物はもっと静かで綺麗です"]}, {me:"寄り道、上手ですね", reply:["jun_kairo","まっすぐ帰る日ばかりだと、息が詰まるので"]} ] },
  /* v37: the men's posts. day = first story day they appear; ago =
     their time label while they are current-day, after that the feed
     stamps them with the relative day. Likes are idol-scale, and the
@@ -5913,7 +6018,7 @@ var IGX_POSTS = [
    choices:[ {me:"ラップ、痺れました", reply:["riku_maeda","ほんま？ その言葉で明日も頑張れるわ"]}, {me:"ステージの写真、迫力あります", reply:["riku_maeda","撮ってくれた人に感謝やね"]} ] },
  { id:"igp-group-fan", user:"wish_daily", loc:"音楽番組 会場", img:"assets/sns/sns-wish-group-stage.webp", likes:31208, time:"4時間前", day:0, ago:"4時間前",
    cap:"今日のWISHのステージ、フォーメーションが美しすぎて息を止めて見ていました。現地レポです",
-   comments:[["osaka_night","現地の熱、伝わります",156],["cafe_hopping","写真の臨場感がすごい",98]],
+   comments:[["wish_kr_gram","오늘 무대 진짜 최고였어요",156,"今日のステージ、本当に最高でした"],["wish_global_fan","the formations were unreal today",98]],
    choices:[ {me:"現地うらやましいです", reply:["wish_daily","次はぜひ会場で！"]}, {me:"フォーメーション、私も見入りました", reply:["wish_daily","ですよね、あの揃い方は芸術です"]} ] },
  { id:"igp-yushi-ramen", user:"yushi_tokuno", loc:"収録の合間", img:"assets/sns/sns-yushi-selfie.webp", likes:27653, time:"4時間前", day:1, ago:"4時間前",
    cap:"激辛ラーメン、完食。汗はかいたけど、負けてない",
@@ -5925,7 +6030,7 @@ var IGX_POSTS = [
    choices:[ {me:"お疲れさまです。ゆっくり休んでください", reply:["yushi_tokuno","ありがとうございます。…その言葉で、今日は終われます"]}, {me:"鏡越しの写真、いいですね", reply:["yushi_tokuno","練習終わりの顔なので、恥ずかしいです"]} ] },
  { id:"igp-sakuya-bakery", user:"sakuya_fujinaga", loc:"朝のパン屋さん", img:"assets/sns/sns-sakuya-selfie.webp", likes:33972, time:"5時間前", day:1, ago:"5時間前",
    cap:"クロワッサンは「層の本」。チーズケーキは「静かなケーキ」。今日の言葉と、朝の収穫です",
-   comments:[["ryo_hirose","層の本、読んでみたいです",356],["bakery_morning","表現が素敵で、焼き手として嬉しいです",187]],
+   comments:[["ryo_hirose","層の本、読んでみたいです",356],["mio_dalme","「層の本」って表現、私も使いたいです",187]],
    choices:[ {me:"「層の本」、好きな表現です", reply:["sakuya_fujinaga","伝わりましたか。…嬉しいです"]}, {me:"チーズケーキも正解でしたか", reply:["sakuya_fujinaga","静かに、でも確実に美味しいケーキでした"]} ] },
  { id:"igp-hiroto-stage", user:"hiroto_ikumi", loc:"音楽番組ステージ", img:"assets/sns/sns-hiroto-stage.webp", likes:29486, time:"6時間前", day:1, ago:"6時間前",
    cap:"本番終わり。足の裏の熱が、今日も正直でした",
@@ -5969,7 +6074,7 @@ var IGX_POSTS = [
    choices:[ {me:"言葉の置き方、素敵です", reply:["sakuya_fujinaga","…届いたなら、それで十分です"]}, {me:"ラップ、低く響いてました", reply:["sakuya_fujinaga","床まで届いたなら、本望です"]} ] },
  { id:"igp-ryo-movie", user:"ryo_hirose", loc:"映画館", img:"assets/sns/sns-ryo-selfie.webp", likes:23164, time:"4時間前", day:5, ago:"4時間前",
    cap:"ポップコーンとマンゴースムージー。予告編の時点で、今日は当たりの日です",
-   comments:[["movie_diary","予告編で当たりがわかる感覚、あります",245],["jaehee_kim","망고, 저도 좋아해요",198,"マンゴー、僕も好きです"]],
+   comments:[["sea_dalme","予告編で当たりがわかる感覚、あります",245],["jaehee_kim","망고, 저도 좋아해요",198,"マンゴー、僕も好きです"]],
    choices:[ {me:"映画館の組み合わせ、完璧ですね", reply:["ryo_hirose","この2つがないと始まらないんです"]}, {me:"当たりの日でよかったですね", reply:["ryo_hirose","本編も当たりでした！ ネタバレはしません"]} ] },
  { id:"igp-collab-dance", user:"hiroto_ikumi", loc:"ダンススタジオ", img:"assets/sns/sns-collab-hiroto-sakuya.webp", likes:44927, time:"2時間前", day:5, ago:"2時間前",
    cap:"サクヤとの合わせ練。鏡の中で息が揃う瞬間が増えてきた",
@@ -5981,9 +6086,9 @@ var IGX_REELS = [
  { user:"hiroto_ikumi", img:"assets/sns/sns-hiroto-stage.webp", likes:"24.6万", cmts:"1,893", cap:"ダンスブレイク。足の裏が熱い日", song:"Heat Step ・ Hiroto Ikumi" },
  { user:"yushi_tokuno", img:"assets/sns/sns-yushi-practice.webp", likes:"9.8万", cmts:"642", cap:"深夜練の鏡撮り。もう少しだけ、の記録", song:"Mirror Practice ・ Yushi Tokuno" },
  { user:"sakuya_fujinaga", img:"assets/sns/sns-sakuya-stage.webp", likes:"12.4万", cmts:"758", cap:"ラップパート。言葉は届くところに", song:"Low Word ・ Sakuya Fujinaga" },
- { user:"osaka_gourmet", img:"assets/scenes/scene-jaehee60.webp", likes:"1.2万", cmts:"214", cap:"カラオケのからあげ盛り、破壊力。衣サクサク、歌う前から勝ち", song:"からあげロック ・ Karaage Band" },
- { user:"osaka_night", img:"assets/scenes/scene-hiroto90.webp", likes:"8,431", cmts:"96", cap:"ライブ後の会場。余韻まで含めて音楽だった", song:"Midnight Drive ・ Neon Waves" },
- { user:"movie_diary", img:"assets/scenes/scene-yushi90.webp", likes:"5,214", cmts:"61", cap:"レイトショーの帰り道。エンドロールの余韻と、この静けさが好き", song:"Cinema Rain ・ slow film" }
+ { user:"mio_dalme", img:"assets/scenes/scene-jaehee60.webp", likes:"1.2万", cmts:"214", cap:"カラオケのからあげ盛り、破壊力。衣サクサク、歌う前から勝ち", song:"からあげロック ・ Karaage Band" },
+ { user:"dalme_official", img:"assets/scenes/scene-hiroto90.webp", likes:"8,431", cmts:"96", cap:"本日のステージ、ありがとうございました。会場の余韻まで届けます", song:"Midnight Drive ・ Neon Waves" },
+ { user:"sea_dalme", img:"assets/scenes/scene-yushi90.webp", likes:"5,214", cmts:"61", cap:"レイトショーの帰り道。エンドロールの余韻と、この静けさが好き", song:"Cinema Rain ・ slow film" }
 ];
 /* v37: the feed is no longer the same four posts in the same order —
    posts with a `day` appear when the story reaches that day (sorted
@@ -6270,17 +6375,13 @@ var STORIES = {
  hiroto_ikumi:{ name:"hiroto_ikumi", frames:[
    {src:"assets/sns/sns-hiroto-stage.webp", cap:"今日のステージ", time:"5時間前"},
    {src:"assets/sns/sns-hiroto-selfie.webp", cap:"移動中。コーラは瓶派", time:"1時間前"} ]},
- osaka_gourmet:{ name:"osaka_gourmet", frames:[
-   {src:"assets/scenes/scene-hiroto60.webp", cap:"今日のカンジャンセウ。並んだ甲斐があった", time:"2時間前"},
-   {src:"assets/scenes/scene-sion60.webp", cap:"食後は静かなカフェでラテ", time:"1時間前"} ]},
- bakery_morning:{ name:"bakery_morning", frames:[
-   {src:"assets/scenes/scene-sakuya60.webp", cap:"焼きたての朝。クロワッサンの層、見て", time:"3時間前"} ]},
- cafe_hopping:{ name:"cafe_hopping", frames:[
-   {src:"assets/scenes/scene-sion60.webp", cap:"ラテアートがきれいな店、見つけた", time:"5時間前"},
-   {src:"assets/scenes/scene-yushi60.webp", cap:"猫のいるカフェ。癒された", time:"4時間前"} ]},
- osaka_night:{ name:"osaka_night", frames:[
-   {src:"assets/scenes/scene-ryo90.webp", cap:"窓辺からの夜景", time:"6時間前"},
-   {src:"assets/scenes/scene-hiroto90.webp", cap:"ライブ後の会場、余韻がすごい", time:"6時間前"} ]},
+ /* v44: her group's stories join the tray */
+ yuna_dalme:{ name:"yuna_dalme", frames:[
+   {src:"assets/sns/sns-nao-stage.webp", cap:"今日のステージ、ありがとうございました", time:"2時間前"} ]},
+ dalme_official:{ name:"dalme_official", frames:[
+   {src:"assets/nao-2.webp", cap:"本日の収録、まもなく本番です", time:"3時間前"} ]},
+ mio_dalme:{ name:"mio_dalme", frames:[
+   {src:"assets/sns/sns-nao-selfie.webp", cap:"楽屋にて。今日もがんばります", time:"1時間前"} ]},
  /* v35: the player's own profile highlights (labelled, grey rings) */
  hl_gohan:{ name:"nao_days", frames:[
    {src:"assets/scenes/scene-hiroto60.webp", cap:"カンジャンセウの日。また行きたい", time:"ハイライト"} ]},
@@ -6297,7 +6398,7 @@ function storyList(){
   var mem=["sion_oh"];
   if(day>=1) mem.push("jaehee_kim");
   if(day>=3) mem.push("hiroto_ikumi");
-  return mem.concat(["osaka_gourmet","bakery_morning","cafe_hopping","osaka_night"]);
+  return mem.concat(["yuna_dalme","dalme_official","mio_dalme"]);
 }
 var sv={ key:null, idx:0, timer:null, t0:0, elapsed:0, hold:false };
 var SV_DUR = 5000;
@@ -6373,7 +6474,7 @@ function openBuzzStory(id){
   STORIES["bz:"+id]={ name:B.igUser, frames:frames };
   openStory("bz:"+id);
 }
-var X_FEED=[["大阪グルメ速報","@osaka_gourmet","大阪の海鮮カウンターで食べたカンジャンセウが忘れられない…。醤油漬けのエビ、優勝です","128","342","2,418"],["パン屋の店主","@bakery_morning","明日の朝焼きクロワッサン、いつもより多めに焼きます。焼きたての匂いで起きてほしい","46","210","1,873"],["大阪おでかけ情報","@osaka_dekake","御堂筋のイルミネーション、今年も点灯しました。週末は早めの時間がおすすめ","89","402","3,105"],["映画好きのつぶやき","@movie_diary","昨日の映画、席が2つ空いてたのが気になって仕方ない。次は誰かと行きたい","12","38","296"]];
+var X_FEED=[["大阪グルメ速報","@osaka_gourmet","大阪の海鮮カウンターで食べたカンジャンセウが忘れられない…。醤油漬けのエビ、優勝です","128","342","2,418"],["パン屋の店主","@bakery_morning","明日の朝焼きクロワッサン、いつもより多めに焼きます。焼きたての匂いで起きてほしい","46","210","1,873"],["DALMÉ 公式","@dalme_official","DALMÉの次回カムバック、準備が進んでいます。続報は近日。応援ありがとうございます","212","1,480","12,305"],["映画好きのつぶやき","@movie_diary","昨日の映画、席が2つ空いてたのが気になって仕方ない。次は誰かと行きたい","12","38","296"]];
 /* v37: photo avatars for the men's X accounts (handle without @) */
 var X_AVA={ hiroto_ikumi:"assets/hiroto-1.webp", sion_oh:"assets/sion-1.webp", yushi_tokuno:"assets/yushi-1.webp", jaehee_kim:"assets/jaehee-1.webp", riku_maeda:"assets/riku-1.webp", ryo_hirose:"assets/ryo-1.webp", sakuya_fujinaga:"assets/sakuya-1.webp" };
 /* v37: the idol layer of the X timeline. The old feed was four fixed
@@ -6406,7 +6507,9 @@ var X_IDOL=[
  {day:0, ago:"8時間", n:"ステージカメラ", h:"@stage_cam_jp", t:"今日の音楽番組まとめ。各グループのダンスブレイクだけ集めたら、一本の映画になった", rp:"167", rt:"2,940", lk:"11,208"},
  {day:6, ago:"2時間", n:"WISHレポ垢", h:"@wish_live_repo", t:"空港でWISHを見かけた方々のレポが流れてくる。マスクでもオーラが隠れてないらしい", rp:"238", rt:"3,410", lk:"8,214"},
  {day:3, ago:"3時間", n:"위시 직캠러", h:"@wish_fancam_kr", t:"오늘 무대 직캠 올렸어요. 랩 파트에서 소름 돋은 사람 저만 아니죠", tJa:"今日のステージの推しカメラ上げました。ラップパートで鳥肌立った人、私だけじゃないですよね", img:"assets/sns/sns-wish-group-stage.webp", rp:"64", rt:"812", lk:"3,940"},
- {day:2, ago:"1時間", gate:"route", n:"ネットまとめ", h:"@net_matome", t:"最近、音楽番組の楽屋まわりがざわついているという話。真偽はまだ不明", rp:"96", rt:"1,120", lk:"2,340"}
+ {day:2, ago:"1時間", gate:"route", n:"ネットまとめ", h:"@net_matome", t:"最近、音楽番組の楽屋まわりがざわついているという話。真偽はまだ不明", rp:"96", rt:"1,120", lk:"2,340"},
+ {day:2, ago:"5時間", n:"DALMÉ 公式", h:"@dalme_official", t:"【お知らせ】DALMÉ、日本での音楽番組出演が決まりました。詳細は公式サイトにて。応援よろしくお願いします", rp:"212", rt:"3,480", lk:"18,940"},
+ {day:4, ago:"2時間", n:"なお", h:"@nao_days", t:"DALMÉのリハ終わり。フォーメーション、今日は全員で揃った気がする。おつかれさまでした", img:"assets/nao-3.webp", rp:"87", rt:"1,098", lk:"11,376"}
 ];
 function xDaySeed(n){ var x=(n*2654435761)>>>0; if(!x) x=97; return function(){ x^=x<<13; x>>>=0; x^=x>>17; x^=x<<5; x>>>=0; return x/4294967296; }; }
 function xIdolVisible(){
@@ -6429,7 +6532,7 @@ function xIdolArray(p){
   return a;
 }
 var XPROFILES={
- nao_days:{ name:"なお", bio:"K-POPアイドル（グループのラップ担当）。拠点は韓国、大阪出身。撮影と収録の合間の記録。エビとからあげとサウナ、韓国旅行（釜山）が好き。写真はインスタに多め", loc:"ソウル", since:"2023年5月", following:186, followers:"342", color:"#F2994A", banner:"linear-gradient(120deg,#ffd9a0,#f2994a)", verified:true, pinned:"週末の記録はインスタに。こちらは日常のつぶやき置き場です", extra:[["なお","@nao_days","釜山の下調べ、だいたい終わった。あとは食べるだけ", "3","11","58"]] },
+ nao_days:{ name:"なお", bio:"K-POPアイドル（DALMÉのラップ担当）。拠点は韓国、大阪出身。撮影と収録の合間の記録。エビとからあげとサウナ、韓国旅行（釜山）が好き。写真はインスタに多め", loc:"ソウル", since:"2023年5月", following:42, followers:"28.4万", color:"#F2994A", banner:"linear-gradient(120deg,#ffd9a0,#f2994a)", verified:true, pinned:"週末の記録はインスタに。こちらは日常のつぶやき置き場です", extra:[["なお","@nao_days","釜山の下調べ、だいたい終わった。あとは食べるだけ", "3","11","58"]] },
  osaka_gourmet:{ name:"大阪グルメ速報", bio:"大阪のうまいものを毎日追いかけるアカウント。海鮮とパンが主戦場です", loc:"大阪", since:"2021年4月", following:312, followers:"4.8万", color:"#E8871E", banner:"linear-gradient(120deg,#f2994a,#eb5757)", verified:true, pinned:"今月の一皿： 海鮮カウンターのカンジャンセウ。醤油漬けのエビは優勝でした", extra:[["大阪グルメ速報","@osaka_gourmet","週末のパン特集、まとめました。焼きたて情報はインスタのストーリーでも流しています","64","188","1,204"]] },
  bakery_morning:{ name:"パン屋の店主", bio:"小さなパン屋の店主。朝4時起き。焼きたての匂いで人を起こすのが仕事だと思っています", loc:"大阪・天満", since:"2022年9月", following:158, followers:"3,214", color:"#B26BFF", banner:"linear-gradient(120deg,#f7c948,#f2994a)", verified:false, pinned:"明日の朝焼きはクロワッサン多め。数に限りがあるのでお早めにどうぞ", extra:[["パン屋の店主","@bakery_morning","今日の層、特にきれいに焼けました。写真はインスタに上げています","23","97","842"]] },
  osaka_dekake:{ name:"大阪おでかけ情報", bio:"大阪のイベント・イルミネーション・週末のおでかけ情報をまとめます", loc:"大阪", since:"2020年11月", following:421, followers:"6.2万", color:"#43A673", banner:"linear-gradient(120deg,#219653,#56ccf2)", verified:true, pinned:"御堂筋イルミネーション完全ガイド。混雑回避ルートつきです", extra:[["大阪おでかけ情報","@osaka_dekake","今週末は広く晴れ予報。おでかけ計画は今のうちに","31","156","968"]] },
@@ -6441,7 +6544,10 @@ var XPROFILES={
  jaehee_kim:{ name:"ジェヒ", bio:"NCT WISHのジェヒです！ キムチチムとからあげとゼロコーラ", loc:"ソウル", since:"2024年2月", following:57, followers:"81.3万", color:"#E8A100", banner:"linear-gradient(120deg,#e8a100,#ffd43b)", verified:true, img:"assets/jaehee-1.webp", pinned:"여러분의 미소가 제 에너지예요", pinnedJa:"みんなの笑顔が僕のエネルギーです", extra:[["ジェヒ","@jaehee_kim","김치찜인 날은 밥이 멈추질 않아요","64","230","4,512"]] },
  riku_maeda:{ name:"リク", bio:"NCT WISHのリクです。福井出身。白いご飯と和菓子", loc:"ソウル", since:"2024年2月", following:44, followers:"77.5万", color:"#7048B6", banner:"linear-gradient(120deg,#7048b6,#b197fc)", verified:true, img:"assets/riku-1.webp", pinned:"ステージの上では誰にも負けません", extra:[["リク","@riku_maeda","今日のどら焼き、皮がふわふわやった","52","176","3,208"]] },
  ryo_hirose:{ name:"リョウ", bio:"NCT WISHのリョウです。映画とマンゴーとマカロン", loc:"ソウル", since:"2024年2月", following:63, followers:"69.8万", color:"#E56B9F", banner:"linear-gradient(120deg,#e56b9f,#ffa8c5)", verified:true, img:"assets/ryo-1.webp", pinned:"気になったことは、とりあえずやってみる派です", extra:[["リョウ","@ryo_hirose","マカロン、新作の味が出てた。即買いでした","39","154","2,967"]] },
- sakuya_fujinaga:{ name:"サクヤ", bio:"NCT WISHのサクヤです。パンとチーズ。言葉を集めています", loc:"ソウル", since:"2024年2月", following:35, followers:"74.2万", color:"#B26BFF", banner:"linear-gradient(120deg,#b26bff,#e599f7)", verified:true, img:"assets/sakuya-1.webp", pinned:"今日の言葉は、投稿の端っこに置いておきます", extra:[["サクヤ","@sakuya_fujinaga","クロワッサンは朝の挨拶。今日もいい挨拶でした","47","189","3,540"]] }
+ sakuya_fujinaga:{ name:"サクヤ", bio:"NCT WISHのサクヤです。パンとチーズ。言葉を集めています", loc:"ソウル", since:"2024年2月", following:35, followers:"74.2万", color:"#B26BFF", banner:"linear-gradient(120deg,#b26bff,#e599f7)", verified:true, img:"assets/sakuya-1.webp", pinned:"今日の言葉は、投稿の端っこに置いておきます", extra:[["サクヤ","@sakuya_fujinaga","クロワッサンは朝の挨拶。今日もいい挨拶でした","47","189","3,540"]] },
+ /* v44: her group on X as well - official notice account + leader */
+ dalme_official:{ name:"DALMÉ 公式", bio:"ガールズグループDALMÉ（ダルメ）の公式アカウント。お知らせと記録", loc:"ソウル", since:"2023年2月", following:12, followers:"31.2万", color:"#C2255C", banner:"linear-gradient(120deg,#c2255c,#f06595)", verified:true, pinned:"DALMÉの活動情報はここでお知らせします", extra:[["DALMÉ 公式","@dalme_official","次のカムバックに向けて準備中です。続報をお待ちください","156","1,204","9,842"]] },
+ yuna_dalme:{ name:"ユナ", bio:"DALMÉのリーダー、ユナです。メインボーカル。よろしくお願いします", loc:"ソウル", since:"2023年5月", following:38, followers:"19.7万", color:"#5B8DEF", banner:"linear-gradient(120deg,#5b8def,#74c0fc)", verified:true, pinned:"声で覚えてもらえるように、一曲ずつ大切に歌います", extra:[["ユナ","@yuna_dalme","リハ終わり。今日のハモリ、自分でも好きな感じでした","64","388","4,208"]] }
 };
 function renderXProfile(handle){
   var pr=XPROFILES[String(handle).replace("@","")]; if(!pr) return;
@@ -6746,7 +6852,7 @@ function igxDynPost(id, user, img, cap, likes){
   if(!window.__igxDyn) window.__igxDyn={};
   if(!window.__igxDyn[id]){
     window.__igxDyn[id]={ id:id, user:user, loc:"大阪", img:img, likes:likes, time:"1日前", cap:cap,
-      comments:[["cafe_hopping","素敵な写真ですね",6],["osaka_night","この場所、気になります",3]],
+      comments:[["yuna_dalme","素敵な写真ですね",6],["sea_dalme","この場所、気になります",3]],
       choices:[ {me:"ありがとうございます", reply:[user,"こちらこそ、見てくれてありがとうございます"]}, {me:"また投稿します", reply:null} ] };
   }
   return window.__igxDyn[id];
@@ -6768,42 +6874,45 @@ function igxTabbarHTML(){
    Accounts and words are flatmatch's own IGX accounts. DM state rides
    the save code in state.ig.dm; follow-backs in state.ig.fback. ==== */
 var IGX_ACT=[
- { u:"bakery_morning", txt:"さんがあなたの投稿にいいねしました", time:"2時間前", thumb:2 },
- { u:"cafe_hopping", txt:"さんがあなたをフォローし始めました", time:"昨日", follow:true },
- { u:"osaka_gourmet", txt:"さんがあなたの投稿にいいねしました", time:"昨日", thumb:5 },
- { u:"movie_diary", txt:"さんがあなたをフォローし始めました", time:"2日前", follow:true } ];
+ { u:"dalme_official", txt:"さんがあなたの投稿にいいねしました", time:"2時間前", thumb:2 },
+ { u:"yuna_dalme", txt:"さんがあなたをフォローし始めました", time:"昨日", follow:true },
+ { u:"sea_dalme", txt:"さんがあなたの投稿にいいねしました", time:"昨日", thumb:5 },
+ { u:"mio_dalme", txt:"さんがあなたをフォローし始めました", time:"2日前", follow:true } ];
 var IGX_DM={
- bakery_morning:{ photoReply:"写真まで…！ 焼きたての顔してますね", steps:[
-   { them:["おはようございます。昨日のクロワッサン、どうでしたか"], choices:[
-     { me:"朝から幸せでした", reply:["ありがとうございます。明日の朝焼きも自信作です"] },
-     { me:"層がきれいで驚きました", reply:["見てくれて嬉しいです。焼く時間で全然違うんです"] } ] },
-   { them:["よかったら、明日の分を取り置きしておきますね"], choices:[
-     { me:"お願いします！", reply:["かしこまりました。なおさんのお名前でお取り置きしておきます"] },
-     { me:"明日は様子を見てからにします", reply:["もちろんです。焼きたては8時ですよ"] } ] } ],
-  loop:[ { me:"新作はありますか", reply:["季節のデニッシュが出ます。楽しみにしていてください"] },
-         { me:"今日もお疲れさまです", reply:["ありがとうございます。なおさんも良い一日を"] } ] },
- cafe_hopping:{ photoReply:"写真ありがとうございます。その場所、静かそうでいいですね", steps:[
-   { them:["この前の猫カフェの投稿、見ました。膝に乗ってくる子、羨ましいです"], choices:[
-     { me:"人懐っこい子なんです", reply:["静かな店が好きな人、なかなか出会えないので嬉しいです"] },
-     { me:"動けなくなりました…", reply:["分かります。あの時間、贅沢ですよね"] } ] },
-   { them:["今度、静かなカフェを一緒に回りませんか"], choices:[
-     { me:"ぜひ行きたいです", reply:["候補を3つ送りますね。看板猫のいる店を中心に"] },
-     { me:"予定を見てから返事します", reply:["もちろんです。無理のない時で大丈夫ですよ"] } ] } ],
-  loop:[ { me:"おすすめのカフェありますか", reply:["中崎町に新しい店ができました。静かで良さそうです"] },
-         { me:"今日もお疲れさまです", reply:["ありがとうございます。温かい飲み物で休んでくださいね"] } ] },
- movie_diary:{ photoReply:"写真の空気、映画みたいですね", steps:[
-   { them:["昨日の映画、席が2つ空いてたのが気になって仕方ないんです"], choices:[
-     { me:"その感想、すごく分かります", reply:["空席の理由、勝手に想像してしまいますよね"] },
-     { me:"次は誰かと行けたらいいですね", reply:["それが一番の感想でした。レイトショー、誘ってください"] } ] } ],
-  loop:[ { me:"最近のおすすめは？", reply:["古い映画の特集上映が始まります。静かなやつです"] },
-         { me:"感想戦、しましょう", reply:["望むところです。まず最初の10分から"] } ] } };
+ yuna_dalme:{ photoReply:"写真ありがとう。…その顔、疲れてる。今日は早く休んで", steps:[
+   { them:["明日のリハ、30分早めに集まれる？ フォーメーションの最後、もう一度だけ合わせたい"], choices:[
+     { me:"大丈夫、合わせよう", reply:["ありがとう。なおがいてくれると、最後の形が決まるんだ"] },
+     { me:"何か気になるところある？", reply:["ううん、確認のため。…本番前に、完璧にしておきたくて"] } ] },
+   { them:["あと、今日の収録の衣装、なおの分だけ丈が変わったって。フィッティング、明日でいい？"], choices:[
+     { me:"うん、明日やる", reply:["助かる。スタイリストさんにも伝えとく"] },
+     { me:"丈、どっちに変わったの", reply:["少し短く。踊りやすくなるはず。着たら見せて"] } ] } ],
+  loop:[ { me:"おつかれさま", reply:["おつかれ。…今日も声、よく出てたよ"] },
+         { me:"明日の入り時間は？", reply:["7時。朝ごはん、ちゃんと食べてきてね"] } ] },
+ mio_dalme:{ photoReply:"写真きた！ …お姉ちゃん、今日もかわいいです", steps:[
+   { them:["お姉ちゃん、聞いてください。今日のボーカルレッスン、初めて褒められました"], choices:[
+     { me:"すごいじゃん！ おめでとう", reply:["えへへ。…なお姉ちゃんに一番に言いたかったんです"] },
+     { me:"どのフレーズ？", reply:["サビの入りです。何回も練習したところで"] } ] },
+   { them:["ご褒美に、夜ごはん一緒に行きませんか。カンジャンセウの店、覚えてます？"], choices:[
+     { me:"行く行く。何時？", reply:["レッスン終わりの8時でどうですか。場所、送ります"] },
+     { me:"今日は疲れてて…", reply:["分かりました。また誘います。…無理しないでくださいね"] } ] } ],
+  loop:[ { me:"今日もお疲れさま", reply:["お姉ちゃんも！ 明日も一緒にがんばりましょう"] },
+         { me:"新曲の振り、どう？", reply:["サビは覚えました。…間奏がまだ怪しいです"] } ] },
+ choreo_mika:{ photoReply:"写真ありがとうございます。その角度、振りの見え方チェックに助かります", steps:[
+   { them:["なおさん、間奏の振り、少し変えました。動画送るので確認お願いします"], choices:[
+     { me:"見ました。カウント、こっちの方が合います", reply:["よかった。じゃあ明日のリハで全体に落とします"] },
+     { me:"前の振りと迷います", reply:["気持ちは分かります。でも新しい方が、ラップの入りが映えます"] } ] },
+   { them:["あと、なおさんのソロパート、センターの移動を少しだけ大きくしました"], choices:[
+     { me:"大きく動くの、好きです", reply:["でしょう。明日のリハで距離感、見せてください"] },
+     { me:"他のメンバーとぶつからない？", reply:["セアと幅を調整済みです。心配ないですよ"] } ] } ],
+  loop:[ { me:"今日のリハありがとうございました", reply:["こちらこそ。なおさんの入り、今日は特に良かったです"] },
+         { me:"間奏の振り、家でも練習します", reply:["無理は禁物ですよ。鏡の前で、カウントだけでも十分です"] } ] } };
 function igDmOf(u){
   if(!state.ig) state.ig={ liked:{}, saved:{}, added:{}, clikes:{}, fback:{}, dm:{}, replies:{}, own:[], bio:null };
   if(!state.ig.dm) state.ig.dm={};
-  if(!state.ig.dm[u]) state.ig.dm[u]={ msgs:[], step:0, loopAt:0, unread:(u==="movie_diary"? 0:1), started:false };
+  if(!state.ig.dm[u]) state.ig.dm[u]={ msgs:[], step:0, loopAt:0, unread:(u==="choreo_mika"? 0:1), started:false };
   return state.ig.dm[u];
 }
-function igDmUnread(){ var t=0; Object.keys(IGX_DM).forEach(function(u){ var d=state.ig && state.ig.dm && state.ig.dm[u]; t+= d? (d.unread||0) : (u==="movie_diary"? 0:1); }); return t; }
+function igDmUnread(){ var t=0; Object.keys(IGX_DM).forEach(function(u){ var d=state.ig && state.ig.dm && state.ig.dm[u]; t+= d? (d.unread||0) : (u==="choreo_mika"? 0:1); }); return t; }
 function renderIgxAct(body){
   var scs=sceneSrcs();
   var html='<div class="igx"><button class="igx-back" id="igxActBack"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg>お知らせ</button>'
@@ -7027,13 +7136,14 @@ function renderIgcFoot(){
 /* v35: followers / following list — the follow buttons share the
    state.ig.fback store with the activity panel, so both surfaces
    always agree. */
-var IGX_FOL_ACCOUNTS=["osaka_gourmet","bakery_morning","cafe_hopping","osaka_night","movie_diary"];
+var IGX_FOL_FOLLOWING=["dalme_official","yuna_dalme","sea_dalme","mio_dalme","lumen_ent","sion_oh","yushi_tokuno","jaehee_kim","riku_maeda","ryo_hirose","sakuya_fujinaga","hiroto_ikumi","jun_kairo","choreo_mika","stylist_rin","glowlab_beauty"];
+var IGX_FOL_FOLLOWERS=["dalme_official","yuna_dalme","sea_dalme","mio_dalme","sion_oh","jaehee_kim","hiroto_ikumi","jun_kairo","choreo_mika","stylist_rin","mag_onair","wish_daily","wish_kr_gram","wish_global_fan"];
 function renderIgxFol(body){
   igEnsure();
   var mode=igxView.folMode||"followers";
   var html='<div class="igx"><button class="igx-back" id="igxFolBack"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg>'+(mode==="followers"? "フォロワー":"フォロー中")+'</button>'
     + '<div class="igx-searchbar"><span>'+ico('search',15)+'</span><span>検索</span></div>'
-    + IGX_FOL_ACCOUNTS.map(function(u){
+    + (mode==="followers"? IGX_FOL_FOLLOWERS : IGX_FOL_FOLLOWING).map(function(u){
       var acc=igxAcc(u); var on=!!state.ig.fback[u];
       var label= on? "フォロー中" : (mode==="followers"? "フォローバック" : "フォローする");
       return '<div class="iga-row">'+igxAvaHTML(u)+'<span style="flex:1;min-width:0"><b>'+esc(u)+'</b><div style="color:#737373;font-size:12px">'+esc(acc.name)+'</div></span>'
@@ -7051,7 +7161,7 @@ function renderIgxFol(body){
    state.ig.bio; name / username rows keep the real app's layout. */
 function renderIgxEdit(body){
   igEnsure();
-  var bio = state.ig.bio || '大阪出身 / K-POPアイドル（ラップ担当）\n好き： エビ、からあげ、サウナ、韓国旅行（釜山）\n拠点は韓国。大阪に帰る日の記録も';
+  var bio = state.ig.bio || '大阪出身 / DALMÉ（ダルメ）のラップ担当\n好き： エビ、からあげ、サウナ、韓国旅行（釜山）\n拠点は韓国。大阪に帰る日の記録も';
   var html='<div class="igx"><button class="igx-back" id="igxEditBack"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg>プロフィールを編集</button>'
     + '<div class="ige-wrap"><div class="ige-ava"><div class="igx-ring"><img src="'+NAO_ICON+'" alt="nao_daysのプロフィール写真" style="object-position:50% 22%"></div><span>写真を変更</span></div>'
     + '<div class="ige-row"><label>名前</label><input id="igeName" value="なお" aria-label="名前"></div>'
@@ -7067,6 +7177,7 @@ function renderIgxEdit(body){
     toast("プロフィールを更新しました");
   });
 }
+var NAO_POST_CAPS=["収録の日のステージ。今日の入り、決まった気がする","楽屋でのオフショット。出番前がいちばん緊張する","練習室。フロー詰めの途中、マイクが一番落ち着く","オフのソウル。カフェオレで充電中","リハ終わり。フォーメーション、今日は揃った","釜山の下調べ中。食べたいものリストが増えていく","帰り道の空。明日も早いけど、悪くない日だった","レッスン着のまま寄り道。コーラは瓶派","衣装合わせの日。鏡の前で最終確認","朝の光で撮れた一枚。今日も行ってきます","振り入れ動画の見返し中。あと少しで体に入る","夜のスタジオ。誰もいない時間の集中力"];
 function renderIgxTab(){
   var body=$("#miniBody"); if(!body) return;
   var ro=$("#igxReels");
@@ -7108,7 +7219,7 @@ function renderIgxTab(){
     body.innerHTML=html; body.scrollTop=0;
     body.querySelectorAll("[data-iggrid]").forEach(function(b){ b.addEventListener("click", function(){
       var i=parseInt(this.getAttribute("data-iggrid"),10); var sc=scs[i];
-      var users=["osaka_gourmet","cafe_hopping","osaka_night","movie_diary","bakery_morning"];
+      var users=["dalme_official","yuna_dalme","sea_dalme","mio_dalme","jun_kairo"];
       var caps=["おでかけの記録。いい日だった","この景色、残しておきたくて","週末の寄り道で見つけた場所","静かな時間の記録","また行きたい場所リスト入り"];
       igxDynPost("igx-ex"+i, users[i%users.length], sc.src, caps[i%caps.length], 312+i*47);
       igxView.single="igx-ex"+i; renderIgxTab();
@@ -7133,15 +7244,15 @@ function renderIgxTab(){
     igEnsure();
     var scs2=sceneSrcs().slice(2,14);
     var ownPosts=state.ig.own||[];
-    var bio = state.ig.bio || '大阪出身 / K-POPアイドル（ラップ担当）\n好き： エビ、からあげ、サウナ、韓国旅行（釜山）\n拠点は韓国。大阪に帰る日の記録も';
+    var bio = state.ig.bio || '大阪出身 / DALMÉ（ダルメ）のラップ担当\n好き： エビ、からあげ、サウナ、韓国旅行（釜山）\n拠点は韓国。大阪に帰る日の記録も';
     var pt = igxView.profTab || "posts";
     html='<div class="igx"><div class="igx-profhead"><b>nao_days</b>'+VERIFIED_SVG
       + '<button class="igx-icobtn" data-igcreate="1" aria-label="新規投稿">'+IGX_SVG.create+'</button>'
       + '<button class="igx-icobtn" data-igx="dm" aria-label="メッセージ">'+IGX_SVG.share+'</button></div>'
       + '<div class="igx-stats"><div class="igx-ring"><img src="'+NAO_ICON+'" alt="nao_daysのプロフィール写真" style="object-position:50% 22%"></div>'
       + '<div class="igx-nums"><div><b>'+(12+ownPosts.length)+'</b><span>投稿</span></div>'
-      + '<button class="num" data-igfol="followers"><b>342</b><span>フォロワー</span></button>'
-      + '<button class="num" data-igfol="following"><b>186</b><span>フォロー中</span></button></div></div>'
+      + '<button class="num" data-igfol="followers"><b>28.4万</b><span>フォロワー</span></button>'
+      + '<button class="num" data-igfol="following"><b>42</b><span>フォロー中</span></button></div></div>'
       + '<div class="igx-bio">'+esc(bio)+'</div>'
       + '<div class="igx-profbtns"><span data-igedit="1" style="cursor:pointer">プロフィールを編集</span><span data-igshare="1" style="cursor:pointer">プロフィールをシェア</span></div>'
       + '<div class="igx-stories" style="padding-top:14px">'
@@ -7169,7 +7280,7 @@ function renderIgxTab(){
     body.innerHTML=html; body.scrollTop=0;
     body.querySelectorAll("[data-igprof]").forEach(function(b){ b.addEventListener("click", function(){
       var i=parseInt(this.getAttribute("data-igprof"),10);
-      igxDynPost("igx-me"+i, "nao_days", scs2[i].src, "おでかけの記録。その"+(i+1), 48+i*13);
+      igxDynPost("igx-me"+i, "nao_days", scs2[i].src, NAO_POST_CAPS[i%NAO_POST_CAPS.length], 48+i*13);
       igxView.single="igx-me"+i; renderIgxTab();
     }); });
     body.querySelectorAll("[data-igown]").forEach(function(b){ b.addEventListener("click", function(){
@@ -7242,7 +7353,7 @@ function renderLineList(){
   var body=$("#lnBody"); var ids=matchedIds();
   if(lnQuery){ ids=ids.filter(function(id){ var p=byId(id); var c=state.chats[id]; var L=c&&c.line; return (p.name+" "+p.full+" "+(L? (L.last||""):"")).indexOf(lnQuery)>=0; }); }
   if(lnTab==="friends"){
-    var html='<div class="ln-me"><img class="ava-img" src="'+NAO_ICON+'" alt="なおのアイコン"><span style="flex:1;min-width:0"><b style="font-size:15.5px">なお</b><div style="font-size:12px;color:#8e8e93;margin-top:2px">韓国住み。グループでラップやってます。サウナとエビが好き</div></span><span style="color:#c7c7cc;font-size:17px">›</span></div>';
+    var html='<div class="ln-me"><img class="ava-img" src="'+NAO_ICON+'" alt="なおのアイコン"><span style="flex:1;min-width:0"><b style="font-size:15.5px">なお</b><div style="font-size:12px;color:#8e8e93;margin-top:2px">韓国住み。DALMÉでラップやってます。サウナとエビが好き</div></span><span style="color:#c7c7cc;font-size:17px">›</span></div>';
     html+='<div class="ln-sec">友だち '+ids.length+'</div>';
     if(!ids.length) html+= lnQuery? '<div class="ln-empty-search">検索結果がありません</div>' : '<div class="ln-empty">まだ友だちがいないよ。<br>flatmatchでマッチすると、ここに増えていくよ。</div>';
     html+= ids.map(function(id){ var p=byId(id); var c=state.chats[id]; var un2=lineUnlocked(c);
@@ -7452,6 +7563,15 @@ function lnCallEnd(){
     if(lnCurrent===id) renderLineRoom();
     renderLineList(); updatePhoneUI();
   }
+  /* v44: hanging up while it is still ringing posts the cancel record,
+     like the real LINE — silence used to swallow the attempt entirely */
+  else if(!wasLive && id && state.chats[id]){
+    var c2=state.chats[id]; var L2=lineOf(c2);
+    L2.msgs.push({from:"sys", text:"通話をキャンセルしました", time:nowTime()});
+    L2.last="通話をキャンセルしました"; L2.lastTime="今"; touchL(L2);
+    if(lnCurrent===id) renderLineRoom();
+    renderLineList(); updatePhoneUI();
+  }
 }
 (function(){
   var pb=$("#lnProfBtn"); if(pb) pb.addEventListener("click", function(){ if(lnCurrent) lnProfOpen(lnCurrent); });
@@ -7556,6 +7676,7 @@ function initPhone(){
   window.__phoneInit=true;
   tickClock();
   document.querySelectorAll("#homeGrid .p-icon, .p-dock .p-icon").forEach(function(b){ b.addEventListener("click", function(){ openPhoneApp(this.getAttribute("data-app")); }); });
+  document.querySelectorAll("[data-hwapp]").forEach(function(b){ b.addEventListener("click", function(){ openPhoneApp(this.getAttribute("data-hwapp")); }); });
   $("#lockScreen").addEventListener("click", function(){ unlockPhone(); });
   document.querySelectorAll(".lock-quick [data-lq]").forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation();
     if(this.getAttribute("data-lq")==="flash"){ var fl=$("#lockFlash"); if(fl){ fl.style.opacity="0.92"; setTimeout(function(){ fl.style.opacity="0"; },130); } }
