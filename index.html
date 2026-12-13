@@ -1334,6 +1334,7 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
 .igxr-song{ display:flex; align-items:center; gap:6px; margin-top:9px; font-size:12px; max-width:200px; }
 .igxr-song .mq{ overflow:hidden; white-space:nowrap; flex:1; -webkit-mask-image:linear-gradient(90deg,#000 82%,transparent); mask-image:linear-gradient(90deg,#000 82%,transparent); }
 .igxr-song .mq span{ display:inline-block; animation:igxmq 9s linear infinite; }
+.igxr-views{ display:flex; align-items:center; gap:5px; margin-top:8px; font-size:12.5px; font-weight:700; }
 @keyframes igxmq{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
 .igxr-nav{ flex:none; display:flex; background:rgba(0,0,0,.92); border-top:1px solid rgba(255,255,255,.14); padding:6px 4px calc(8px + env(safe-area-inset-bottom)); }
 .igxr-nav button{ flex:1; height:44px; display:grid; place-items:center; color:#fff; transition:transform .15s ease-out; }
@@ -2104,6 +2105,16 @@ var LOOP = {
  ryo:[["今日の映画メモ、見せて","見せます！感想も書いてあるんです",7],["描きたいもの、リクエストしていい？","いいですよ！…なおさんのリクエストなら頑張れます",8],["年上に甘えるのって、得意？私はちょっと苦手で","そうなんですか。…僕も、練習中です",6],["韓国の言葉、教えてほしいな","教えます！まず、美味しい、からいきましょう",7],["頑張った日は、何食べたい？","じゃあ今度、それ食べに行きましょう",7],["明日の目標、一個だけ言うなら？","いい目標ですね。僕も一緒に頑張ります",6],["描いた絵、誰かに見せたことある？","なおさんが初めてです。…内緒にしてくださいね",7],["緊張した日、どう切り替える？","深呼吸と、なおさんのメッセージを見返すことです",7],["感想戦の候補、考えた？","考えてきました！3本あります。選んでください",7],["絵、新しいの描いた？","描きました。…なおさんに見せるのが、一番緊張します",7],["釜山、調べた？","調べました！カンジャンセウのお店、目星つけました",7],["韓国語、まず何覚えたらいい？","『美味しい』です。…あと、『また会いたい』も",7],["先輩に褒められた日、報告したくなるって本当？","本当です。…今日も、その日です",7],["好きな果物、何？","マンゴーです。…あと、マカロンと抹茶も。きのこだけは、どうしても苦手で",7]],
  sakuya:[["今日のパン、報告していいですか","…どうぞ。聞く準備、できています",7],["言葉って、残るものだと思う？","思います。だから、丁寧に選びたいです",7],["朝の匂いで一番好きなのは？","焼きたての匂いです。…なおさんは？",6],["静かな場所、内緒のとこ教えて","教えます。…なおさんにだけですよ",8],["今日は甘い気分？","僕もです。チーズケーキを買って帰りました",7],["日記に書きたいこと、今日あった？","ありました。…なおさんと話したことです",8],["パンの次に好きな匂いは？","雨上がりの匂いです。…静かで、少し甘い",6],["ノート、どれくらい埋まった？","半分くらいです。なおさんのページが、一番多いです",8],["パン屋巡り、行くなら何軒回りたい？","3軒は回りたいです。…コース、考えてあります",7],["ノート、最近書いた言葉ある？","『分け合う』です。…いつか半分こしたいもののことを、書きました",8],["今朝のパンは何でしたか","あんぱんでした。…焼きたての、少し甘い朝です",6],["言葉、今日はどんなのを書いた？","内緒の言葉です。…いつか、直接伝えます",8],["一番好きなパン、変わらない？","変わりません。…クロワッサンです。なおさんと一緒の日は、分け合いたいです",7]]
 };
+/* v45: the dance-challenge past is a shared, choice-independent
+   fact (the reels exist in-world for everyone), so one light mention
+   per person in everyday talk stays consistent */
+LOOP.hiroto.push(["あのチャレンジ動画、たまに見返してまうねん","『ステップ・バイ・ミー』、なおと撮ったやつ。…あの頃から息、合ってたよな",7]);
+LOOP.sion.push(["あのチャレンジの映像、覚えていますか","『シグナル・ラブ』のやつです。…角度、完璧に揃っていましたね",7]);
+LOOP.yushi.push(["…あのチャレンジ、覚えてますか","…なおさんのグループの曲、緊張しました。…でも、楽しかったです",7]);
+LOOP.jaehee.push(["あのチャレンジ動画、見返しました？","『ダッシュ!』のやつです！ 笑いすぎて3回撮り直したの、懐かしいです",7]);
+LOOP.riku.push(["ポップコーン・ハートのチャレンジ、覚えてる？","最後のポーズ、俺が勝手に足したやつ。…なお、付き合ってくれたな",7]);
+LOOP.ryo.push(["あのチャレンジ、練習してから行ったの、バレてました？","『マイクチェック』のラップパート、完璧にしたくて。…なおさんに褒められたかったんです",7]);
+LOOP.sakuya.push(["『夏の輪郭』のチャレンジ、覚えていますか","…言葉みたいなダンス、って言われたやつです。…なおさんとだから、ああなりました",7]);
 /* people who already liked you / who viewed your profile (fiction, same for everyone) */
 var LIKED_YOU = ["jaehee","sakuya","hiroto"];
 var FOOTPRINTS = [{id:"sion",when:"12分前"},{id:"riku",when:"1時間前"},{id:"yushi",when:"3時間前"},{id:"ryo",when:"昨日"}];
@@ -3828,11 +3839,13 @@ function renderBuzz(){
     html+='<div class="x-search"><div class="xs-pill">'+ico('search',13)+' '+esc(B.trend)+'</div><div class="xs-btn">検索</div></div>';
     html+='<div class="xtrend" data-bz2news="1" style="cursor:pointer"><small>トレンド入り</small><b>'+esc(B.trend)+'</b><span>'+esc(B.trendSub)+'</span><div style="margin-top:5px;font-size:11.5px;color:#1d9bf0;font-weight:700">関連ニュースを読む ›</div></div>';
     if(aft){ html+='<div class="bz-note">— その後の投稿 —</div>' + aft.x.map(function(p,i){ return bzPostHTML(p,i,"buzz"); }).join(""); }
+    var chBp = (typeof chalBuzzPosts==="function")? chalBuzzPosts(p.style, c) : null;
+    if(chBp){ html+='<div class="bz-note">— 過去のダンスチャレンジ動画が掘り返されています —</div>' + chBp.map(function(p2,i){ return bzPostHTML(p2,i,"buzz"); }).join(""); }
     html+= B.x.map(function(p,i){ return bzPostHTML(p,i,"buzz"); }).join("");
   } else if(buzzTab==="ig"){
     var fep = c.route==="love"? AFTER[p.style].flameLove : AFTER[p.style].flamePlay;
     var img = fep.imgSrc || p.photos[fep.img||0].src;
-    var cmts = B.ig.concat(aft? aft.ig : []);
+    var cmts = B.ig.concat(aft? aft.ig : []).concat((typeof chalIgCmts==="function")? chalIgCmts(p.style, c) : []);
     if(!window.__igxDyn) window.__igxDyn={};
     var bzPost = { id:"bz:"+id, user:B.igUser, loc:"大阪", img:img, likes:parseInt(String(B.igLikes).replace(/,/g,""),10)||0, time:"5時間前", cap:B.igCap,
       comments: cmts.map(function(cm,i){ return [cm[0], cm[1], Math.max(1, 14-i*3)]; }),
@@ -3843,6 +3856,8 @@ function renderBuzz(){
     if(aft) html+='<div class="bz-note">コメント欄には、その後の書き込みも混ざっています</div>';
   } else {
     if(aft) html+='<div class="newsart"><div class="n-cat">続報</div><h3>'+esc(aft.news)+'</h3><div class="n-meta">数日後配信</div><p>'+esc(aft.newsBody)+'</p></div>';
+    var chNw = (typeof chalBuzzNews==="function")? chalBuzzNews(p.style, c) : null;
+    if(chNw) html+='<div class="newsart"><div class="n-cat" style="color:#FF3B30">続報・掘り返し</div><h3>'+esc(chNw.head)+'</h3><div class="n-meta">ダンスチャレンジ動画の再拡散を受けて</div><p>'+esc(chNw.body)+'</p></div>';
     var fep2 = c.route==="love"? AFTER[p.style].flameLove : AFTER[p.style].flamePlay;
     var himg = fep2.imgSrc || p.photos[fep2.img||0].src;
     html+='<div class="news-hero" data-bz2news="1" style="cursor:pointer"><img src="'+himg+'" alt=""><div class="in"><span class="tag">'+(c.route==="love"?"熱愛":"目撃")+'</span><h3>'+esc(B.newsHead)+'</h3><p>'+esc(B.newsBody[0].slice(0,64))+'…</p></div></div>';
@@ -5871,6 +5886,8 @@ function renderMini(key){
       var ffz=(!fba && typeof BUZZ!=="undefined" && BUZZ[fpp.style])? BUZZ[fpp.style][fc.route||"love"] : null;
       if(fba) flameHtml='<div class="bz-note" style="margin-top:2px">— 速報の続報 —</div><div class="newsart" data-flamenews="'+flIds[0]+'" style="cursor:pointer"><div class="n-cat" style="color:#FF3B30">芸能・続報</div><h3>'+esc(fba.news)+'</h3><div class="n-meta">'+esc(fpp.name)+'さんとの件 · 芸能ニュース</div><p>'+esc(fba.newsBody)+'</p></div>';
       else if(ffz) flameHtml='<div class="bz-note" style="margin-top:2px">— 速報 —</div><div class="news-hero" data-flamenews="'+flIds[0]+'" style="cursor:pointer"><img src="'+sceneSrcs()[PEOPLE.indexOf(fpp)*3+2].src+'" alt=""><div class="in"><span class="tag" style="background:#FF3B30">芸能</span><h3>'+esc(ffz.newsHead)+'</h3><p>'+esc(ffz.newsBody[0].slice(0,58))+'…</p></div></div>';
+      var chN3=(typeof chalBuzzNews==="function")? chalBuzzNews(fpp.style, fc) : null;
+      if(chN3) flameHtml+='<div class="newsart"><div class="n-cat" style="color:#FF3B30">続報・掘り返し</div><h3>'+esc(chN3.head)+'</h3><div class="n-meta">ダンスチャレンジ動画の再拡散</div><p>'+esc(chN3.body)+'</p></div>';
     }
     html= flameHtml + ((state.newsSaved||[]).length? '<div class="bz-note" style="margin-top:2px">— 保存した記事 —</div>'+ state.newsSaved.map(function(si){ var sa=NEWS_ARTS[si]; return sa? '<div class="newsrow" data-news="'+si+'" style="cursor:pointer"><img src="'+sceneSrcs()[sa.img||1].src+'" alt=""><div><div class="h">'+esc(sa.title)+'</div><div class="m">'+esc(sa.meta)+'</div></div></div>' : ""; }).join("") : "")
       +'<div class="news-hero" data-news="0" style="cursor:pointer"><img src="'+sceneSrcs()[1].src+'" alt=""><div class="in"><span class="tag">地域</span><h3>大阪の海鮮カウンターが人気　週末は予約で満席</h3><p>醤油漬けの海鮮を求めて、開店前から行列ができる店も…</p></div></div>'
@@ -6212,6 +6229,245 @@ var IGX_REELS = [
  { user:"dalme_official", img:"assets/scenes/scene-hiroto90.webp", likes:"8,431", cmts:"96", cap:"本日のステージ、ありがとうございました。会場の余韻まで届けます", song:"Midnight Drive ・ Neon Waves" },
  { user:"sea_dalme", img:"assets/scenes/scene-yushi90.webp", likes:"5,214", cmts:"61", cap:"レイトショーの帰り道。エンドロールの余韻と、この静けさが好き", song:"Cinema Rain ・ slow film" }
 ];
+/* ============ v45: the dance-challenge past =======================
+   During a music-show promo period, nao filmed a collab dance
+   challenge with each of them — ordinary industry work at the time,
+   posted openly on IG reels. The reels exist from day one (a shared,
+   choice-independent past). While a firestorm is live for that
+   person, the old video gets dug up as second-wave fuel: views and
+   comments spike and turn; after the ending lands, the dug-up layer
+   settles differently per ending. Everything derives from the
+   person's chat state (route / flameReady / flameDone / ending) —
+   no new save fields. ============================================== */
+var CHAL = {
+hiroto:{ user:"hiroto_ikumi", img:"assets/sns/chal-hiroto.webp", song:"ステップ・バイ・ミー ・ ヒロト",
+ cap:"DALMÉ なおと『ステップ・バイ・ミー』チャレンジ。合わせ練の延長みたいな空気で撮れたやつ。撮り直し3回、笑いすぎが原因 #ダンスチャレンジ",
+ views:1840000, likes:96400, cmts:812, cr:"見てくれたんや。…あの動画、俺もたまに見返してるわ",
+ calm:[["wish_daily","息の合い方が練習生時代からの仲って感じで最高です",812],["wish_kr_gram","둘이 호흡 미쳤다… 이 조합 또 보고 싶어요",356,"二人の息、すごい…この組み合わせまた見たいです"],["wish_global_fan","the way they keep laughing between takes is everything",289],["mio_dalme","お姉ちゃんのステップ、キレキレでした！",198]],
+ flameLove:[["fan_account_h","この頃からだったの…？ 歌詞の『隣でステップ踏んでほしい』、今見ると完全にそのまんまじゃん",1204],["wish_daily","当時は仕事のコラボだと思ってた。…思ってたのに、この距離感、今見ると違って見える",864],["news_hunter_jp","掘り返しが始まってる。この動画、再生数が跳ね上がってます",743],["gachi_love_h","だから何？ 当時から堂々と公開されてたコラボだよ。隠れてないのが証拠",689],["wish_kr_gram","그때도 좋았는데 지금은 의미가 달라 보여요…",402,"あの時も良かったけど、今は意味が違って見えます…"]],
+ flamePlay:[["karakuchi_observer","遊びの関係の人が、わざわざチャレンジ動画まで撮る？ 距離感バグってる",932],["fan_account_h","仕事の絡みまで燃やすのは違うと思う…でもこの笑い方、仕事の顔じゃないんだよな",776],["news_hunter_jp","過去動画の掘り返しが止まらない。再生数は当時の10倍ペース",658],["gachi_love_h","コラボは事務所公認の仕事。それとこれとは別。叩く材料にするな",621],["wish_daily","撮り直し3回の理由が『笑いすぎ』なの、今思えば仲良すぎたんだ…",445]],
+ afterSolid:[["fan_account_h","認めた後の今見ると、ただの幸せな記録。掘り返しが祝福に変わったのすごい",1108],["wish_daily","『隣でステップ踏んでほしい』が現実になった世界線",876],["gachi_love_h","この動画が二人の始まりだったなら、最初から堂々としてたってことだね",654],["osaka_local","聖地は練習室やな。静かに見守ろ",389]],
+ afterCool:[["fan_account_h","距離を置いたって聞いてから見ると、この笑顔が痛い…",764],["wish_daily","当時の二人は何も悪くなかったのに",542],["news_hunter_jp","再生数は落ち着いてきた。ただ、コメント欄はまだ静かにならない",431],["gachi_love_h","今はそっとしておいてあげて。動画は悪くない",356]],
+ afterSecret:[["fan_account_h","表向き何もないことになってるのに、この動画だけ再生数伸び続けてるの怖い",823],["okusoku_watch","削除されないってことは、事務所的には『ただのコラボ』で通すつもりなんだろうな",567],["wish_daily","今見ると全部意味深に見えるの、こっちの心の問題なんだけどね",445],["gachi_love_h","掘り返し続けるの、もうやめよう。ただの仕事の記録だよ",298]],
+ buzzLove:[["動画切り抜き班","@kirinuki_ban","例のダンスチャレンジ動画、掘り返されて再生数が跳ね上がってる。『ステップ・バイ・ミー』の歌詞、今の状況で聞くと全部答え合わせみたいになる","1,204","3,402","18,204"],["考察おじさん","@kosatsu_oj","当時から息が合いすぎてたんだよな。練習生時代からの仲、って言葉で片付けてたけど、映像は正直だ","342","1,108","7,540"]],
+ buzzPlay:[["動画切り抜き班","@kirinuki_ban","例のチャレンジ動画が再拡散中。仕事のコラボとして公開されてたものだけど、距離感の近さが改めて話題に。再生数は当時の記録を更新","986","2,764","12,430"],["辛口コメント屋","@karakuchi_c","『遊び』って言うなら、この動画の空気は何なんだよ。仕事でこんな顔しないだろ普通","456","987","6,210"]],
+ buzzAfter:{ solid:[["動画切り抜き班","@kirinuki_ban","例のチャレンジ動画、今や『始まりの記録』として祝福モードで回ってる。再生数は過去最高を更新中。歴史が変わる瞬間を見た","876","2,540","14,320"]], cool:[["動画切り抜き班","@kirinuki_ban","例のチャレンジ動画、静かに再生数が落ち着いてきた。コメント欄も『そっとしておこう』が主流に。…それでも時々、誰かが掘り返す","234","567","3,890"]], secret:[["動画切り抜き班","@kirinuki_ban","表向き鎮火したはずなのに、例のチャレンジ動画だけ再生数が伸び続けてる。削除されないのが逆に意味深、って言われてる","567","1,432","8,760"]] },
+ igFlame:[["fan_account_h","この動画、今見ると全部違って見える…"],["news_hunter_jp","掘り返し先行組、到着が早すぎる"]],
+ igAfter:{ solid:[["osaka_local","今見るとただの幸せな記録やな"]], cool:[["fan_account_h","今はそっとしておこう…"]], secret:[["news_hunter_jp","この動画の再生数、まだ伸びてます"]] },
+ newsFlame:{ love:{ head:"続報：『あのダンスチャレンジ』が再拡散 — 「この頃からだったのか」ファンの間で答え合わせ", body:"ヒロトとなお（DALMÉ）が過去に公開したダンスチャレンジ動画が、今回の報道を受けて掘り返され、再生数が急上昇している。ヒロトのソロ曲『ステップ・バイ・ミー』に合わせて踊る二人の息の合った姿に、「練習生時代からの仲とはいえ、距離が近すぎる」「歌詞がそのまま二人のことでは」との声が相次ぐ。一方で「当時から公のコラボだった。隠す気がない証拠では」という擁護も根強い。" },
+  play:{ head:"続報：過去のダンスチャレンジ動画が再燃 — 「仕事の絡み」か「遊びの証拠」かで論争", body:"ヒロトとなお（DALMÉ）のダンスチャレンジ動画が掘り返され、再生数が跳ね上がっている。撮り直しの理由が「笑いすぎ」と公言されていた当時の空気感が、「形のない関係の証拠だ」「いや、仕事のコラボを燃やすのは違う」と賛否を呼んでいる。動画自体は事務所公認の企画だったとみられ、削除の動きは今のところない。" } },
+ newsAfter:{ solid:{ head:"その後の二人：チャレンジ動画は『始まりの記録』に — 再生数、過去最高を更新", body:"騒動の着地を受け、ヒロトとなおのダンスチャレンジ動画は「二人の始まりの記録」として再評価され、祝福のコメントが大半を占めるようになった。再生数は公開当時の記録を大きく更新している。" },
+  cool:{ head:"その後の二人：距離の先で — チャレンジ動画の再生数は静かに落ち着く", body:"距離を置いたとみられる二人。かつて拡散したダンスチャレンジ動画の再生数の伸びは落ち着き、コメント欄も「そっとしておこう」という声が主流になった。ただ、当時の二人の笑顔に触れて複雑な思いを吐露するファンも少なくない。" },
+  secret:{ head:"鎮火のはずが：チャレンジ動画だけ再生数が伸び続ける理由", body:"表向き騒動は鎮火した。しかしヒロトとなおのダンスチャレンジ動画だけは再生数が伸び続け、「削除されないこと自体が意味深だ」との憶測がくすぶる。真相は今も、二人だけが知っている。" } },
+ xDig:{ love:"ヒロト×DALMÉなお の例のダンスチャレンジ、掘り返されて再生数が跳ね上がってる。『隣でステップ踏んでほしい』の歌詞、今聞くと答え合わせすぎる", play:"ヒロト×DALMÉなお のダンスチャレンジ動画が再拡散中。仕事のコラボのはずなのに、距離感と笑い方が話題に。再生数は当時の記録を更新" },
+ xDigAfter:{ solid:"ヒロト×なおのチャレンジ動画、『始まりの記録』として祝福モードで回ってる。再生数、過去最高を更新中らしい", cool:"ヒロト×なおのチャレンジ動画、再生数の伸びは落ち着いた。コメント欄は『そっとしておこう』が主流に", secret:"表向き鎮火したのに、ヒロト×なおのチャレンジ動画だけ再生数が伸び続けてる。削除されないのが逆に意味深って言われてる" } },
+sion:{ user:"sion_oh", img:"assets/sns/chal-sion.webp", song:"シグナル・ラブ ・ NCT WISH",
+ cap:"나오 씨와 『시그널 러브』 챌린지. 각도까지 맞춘, 리더끼리의 한 컷. DALMÉなおと『シグナル・ラブ』チャレンジ #ダンスチャレンジ",
+ views:2360000, likes:128300, cmts:1046, cr:"…見てくださったんですね。角度、揃っていたでしょう",
+ calm:[["wish_daily","リーダー同士、角度の揃い方が異常。何回見ても鳥肌",923],["wish_kr_gram","리더끼리 각도 복사 붙여넣기 수준 ㅠㅠ 최고예요",487,"リーダー同士、角度コピペレベル ㅠㅠ 最高です"],["wish_global_fan","two leaders, zero missed beats. insane sync",356],["yuna_dalme","うちのリーダーの本気、見せてもらいました",264]],
+ flameLove:[["fan_account_s","リーダー同士の『仕事』だと思ってた。…この目線の合わせ方、今見ると仕事の距離じゃない",1087],["wish_daily","まとめ役同士の信頼が、あの揃い方だったんだと思う",512],["news_hunter_jp","掘り返し開始。この動画、コメント欄の温度が変わってきてます",689],["gachi_love_s","公に撮ったコラボだよ。堂々としてた二人の何が悪い",612],["wish_kr_gram","그때는 그냥 챌린지였는데… 지금 보니까 눈빛이 달라요",398,"あの時はただのチャレンジだったのに…今見ると目線が違います"]],
+ flamePlay:[["karakuchi_observer","あの誠実な彼が、形のない関係の相手とここまで息の合う動画を残してたとは",845],["fan_account_s","仕事の絡みまで燃やすなって言いたい。でも角度が揃いすぎてて、それが逆に…",723],["news_hunter_jp","過去動画の掘り返し。再生数は当時の数倍ペースで伸びてます",634],["gachi_love_s","チャレンジは番組の企画。彼の誠実さまで疑う材料にしないで",587],["wish_daily","まとめ役同士の信頼が、あの揃い方だったんだと思うと切ない",412]],
+ afterSolid:[["fan_account_s","認めた後だと、この揃い方は『信頼』にしか見えない。よかった",987],["wish_daily","リーダー同士の物語、最初からここにあったんだ",765],["gachi_love_s","誠実な二人の誠実な記録。これからも見返す",543],["cafe_lover22","静かに祝福したい",321]],
+ afterCool:[["fan_account_s","距離を置いたって聞いた後だと、揃った角度が逆に痛い…",698],["wish_daily","この動画の二人は、ちゃんと向き合ってたはずなのに",487],["news_hunter_jp","再生数の伸びは鈍化。掘り返しも落ち着きつつある",398],["gachi_love_s","今は静かに。動画に罪はない",287]],
+ afterSecret:[["fan_account_s","何もなかったことになってるのに、この動画だけ空気が変わらないの怖い",756],["okusoku_watch","削除も声明もなし。『ただのコラボ』で押し切るつもりか",512],["wish_daily","目線の話、もう掘り返さない方がいいのかな…",398],["gachi_love_s","詮索は終わりにしよう。仕事の記録だよ",265]],
+ buzzLove:[["動画切り抜き班","@kirinuki_ban","シオン×DALMÉなお の『シグナル・ラブ』チャレンジが掘り返されてる。リーダー同士、角度まで一致するあの映像、今見ると『仕事』の範疇を超えてるって声が続出","1,087","3,120","16,540"],["考察おじさん","@kosatsu_oj","まとめ役同士ってのは、互いの呼吸が分かる同士ってことだよ。あの揃い方は信頼がないと出ない","298","876","6,430"]],
+ buzzPlay:[["動画切り抜き班","@kirinuki_ban","例のチャレンジ動画が再拡散。シオンとなおの角度の揃い方が改めて話題に。『形のない関係』の憶測に、過去映像が燃料を足している","923","2,540","13,210"],["辛口コメント屋","@karakuchi_c","彼は嘘つけないタイプだって皆言うじゃん。その彼の、あの目線だよ。遊びの相手に向ける目じゃない","423","876","5,980"]],
+ buzzAfter:{ solid:[["動画切り抜き班","@kirinuki_ban","シオン×なおのチャレンジ動画、今は『信頼の記録』として祝福されてる。再生数は過去最高。誠実な二人の、誠実な始まりだったって評価に変わった","765","2,109","12,340"]], cool:[["動画切り抜き班","@kirinuki_ban","例のチャレンジ動画、再生数は落ち着いてきた。ただ『揃った角度』の話になると、今も少しざわつく","198","432","3,210"]], secret:[["動画切り抜き班","@kirinuki_ban","鎮火したはずの件、例のチャレンジ動画の再生数だけが静かに伸び続けてる。『目線』切り抜きが定期的に回ってくる状態","489","1,203","7,650"]] },
+ igFlame:[["fan_account_s","この目線、今見ると…"],["news_hunter_jp","掘り返し組、到着しています"]],
+ igAfter:{ solid:[["cafe_lover22","信頼の記録として、これからも"]], cool:[["fan_account_s","今は静かに見守りたい"]], secret:[["news_hunter_jp","再生数、まだ伸びています"]] },
+ newsFlame:{ love:{ head:"続報：シオン×なおのチャレンジ動画が再拡散 — 『角度の一致』が語るもの", body:"NCT WISHのシオンとDALMÉのなおが過去に公開した『シグナル・ラブ』のダンスチャレンジ動画が掘り返され、再生数が急上昇している。リーダー同士の二人の振りが角度まで一致する様子に、「仕事の範疇を超えた信頼関係では」との声が広がる。一方で「音楽番組の企画として公に撮られたもの。堂々としていた証拠」と擁護する声も多い。" },
+  play:{ head:"続報：あのチャレンジ動画が燃料に — 誠実な彼の『目線』が波紋", body:"シオンとなお（DALMÉ）のダンスチャレンジ動画が再拡散し、「形のない関係」疑惑に新たな燃料を投じている。普段は誠実な印象の強い彼だけに、動画の中の目線や距離感を「遊びの相手に向けるものではない」と読む声が目立つ。動画は番組企画として公開されたもので、削除の動きはない。" } },
+ newsAfter:{ solid:{ head:"その後の二人：チャレンジ動画は『信頼の記録』へ — 評価が一変", body:"騒動の着地後、シオンとなおのチャレンジ動画は「信頼関係の記録」として再評価され、祝福の声が大半を占めるようになった。再生数は過去最高を更新している。" },
+  cool:{ head:"その後の二人：動画の熱は冷めても — 『揃った角度』の記憶", body:"距離を置いたとみられる二人。チャレンジ動画の再生数の伸びは落ち着いたが、当時の二人の息の合い方に触れる投稿は今も散発的に現れる。静かになった分だけ、余韻は長い。" },
+  secret:{ head:"鎮火の裏側：チャレンジ動画の再生数が止まらない", body:"表向き騒動は鎮火した。しかしシオンとなおのチャレンジ動画は再生数を伸ばし続け、「目線」の切り抜きが定期的に拡散されている。公式な説明がないまま、憶測だけが静かに残っている。" } },
+ xDig:{ love:"シオン×DALMÉなお の『シグナル・ラブ』チャレンジ、掘り返されて再生数跳ね上がり中。リーダー同士の角度の揃い方、今見ると仕事の範疇超えてる", play:"シオン×なおのチャレンジ動画が再拡散。『形のない関係』の憶測に過去映像が燃料足してる。あの目線は遊びの相手に向けないって声が大半" },
+ xDigAfter:{ solid:"シオン×なおのチャレンジ動画、『信頼の記録』として祝福モード。再生数は過去最高らしい", cool:"シオン×なおのチャレンジ動画、再生数は落ち着いてきた。でも『揃った角度』の話になると今も少しざわつく", secret:"鎮火したはずなのに、シオン×なおのチャレンジ動画だけ再生数が伸び続けてる。『目線』の切り抜きが定期的に回ってくる" } },
+yushi:{ user:"yushi_tokuno", img:"assets/sns/chal-yushi.webp", song:"帰り道フリースタイル ・ DALMÉ",
+ cap:"DALMÉの『帰り道フリースタイル』、なおさんとチャレンジしました。…一発撮り、緊張しました #ダンスチャレンジ",
+ views:1580000, likes:82100, cmts:694, cr:"…見てくれたんですね。…一発撮り、緊張しました",
+ calm:[["wish_daily","相手のグループの曲に挑むユウシ、静かな本気が伝わる",745],["wish_kr_gram","긴장한 얼굴까지 귀여워요 ㅠㅠ 한 번에 끝낸 거 대단해",312,"緊張した顔まで可愛いです ㅠㅠ 一発で終えたのすごい"],["wish_global_fan","his shy smile at the end broke me",267],["sea_dalme","なおの曲を選んでくれてありがとうございます",176]],
+ flameLove:[["fan_account_y","この頃から…？ 終わりの照れ笑い、今見ると完全に『特別な人への顔』じゃん",987],["book_lover_88","静かな彼が他グループの曲を覚えて挑むの、当時から相当だったんだよ",654],["news_hunter_jp","掘り返しで再生数が跳ね上がっています",587],["gachi_love_y","公のコラボ。隠れてないのが全部だよ",543],["wish_daily","一発撮りの緊張、今思えば嘘のない人の顔だった",376]],
+ flamePlay:[["karakuchi_observer","静かな人を形のない関係に置く側が、この動画では笑ってる側なのが一番きつい",823],["fan_account_y","仕事の絡みまで燃やすな…でも彼のあの照れ方、仕事で出る顔じゃない",689],["news_hunter_jp","過去動画の掘り返しが加速。コメント欄は心配の声が中心",543],["gachi_love_y","彼は本気だった。それだけは、この動画が証明してる",512],["wish_daily","終わりの笑顔の意味、ずっと考えてる",345]],
+ afterSolid:[["fan_account_y","認めた後の今見ると、照れ笑い全部が伏線だった。幸せになって",923],["wish_daily","静かな二人の始まりは、この一発撮りだったんだね",687],["gachi_love_y","彼の『特別』は最初から本物だった",498],["book_lover_88","静かに祝福します",287]],
+ afterCool:[["fan_account_y","距離を置いたって聞いて、この終わりの笑顔を見返すのが一番つらい",654],["wish_daily","一発撮りの緊張も、全部本気だったのに",456],["news_hunter_jp","再生数は落ち着きつつある。心配の声は続く",365],["gachi_love_y","今はそっと。彼の気持ちだけは軽く扱わないで",276]],
+ afterSecret:[["fan_account_y","何もなかったことになってるのに、この動画の照れ笑いだけが消えない",687],["okusoku_watch","削除されない過去動画。事務所は『コラボ』で押し切る様子",476],["wish_daily","掘り返すたびに彼の本気が見えてしまうのが、複雑",356],["gachi_love_y","もう掘り返さないであげて。静かな人の記録だよ",234]],
+ buzzLove:[["動画切り抜き班","@kirinuki_ban","ユウシ×DALMÉなお のチャレンジが掘り返されてる。相手グループの曲に挑んだ彼の一発撮り、終わりの照れ笑いが『今見ると全部答え』って言われてる","945","2,687","14,560"],["考察おじさん","@kosatsu_oj","静かな彼が他グループの曲を覚えて挑む。それだけで当時から相当だったんだよ","267","765","5,670"]],
+ buzzPlay:[["動画切り抜き班","@kirinuki_ban","例のチャレンジ動画が再拡散。ユウシの照れ笑いの切り抜きが回りまくってる。『形のない関係』への心配が、過去映像で増幅中","876","2,340","12,180"],["辛口コメント屋","@karakuchi_c","静かな人の本気を軽く扱う関係が一番残酷だって、この動画が証明してる。彼は仕事でこんな顔しない","398","812","5,430"]],
+ buzzAfter:{ solid:[["動画切り抜き班","@kirinuki_ban","ユウシ×なおのチャレンジ動画、『静かな始まりの記録』として再評価中。終わりの照れ笑いに祝福コメントが殺到してる","654","1,876","10,230"]], cool:[["動画切り抜き班","@kirinuki_ban","例のチャレンジ動画、再生数は落ち着いてきた。でも照れ笑いの切り抜きが回るたび、少しざわつく","176","398","2,980"]], secret:[["動画切り抜き班","@kirinuki_ban","鎮火したはずなのに、ユウシ×なおのチャレンジ動画だけ再生数が伸び続けてる。掘り返しのたびに『彼の本気』が再確認される流れ","432","1,098","6,890"]] },
+ igFlame:[["fan_account_y","この照れ笑い、今見ると…"],["news_hunter_jp","掘り返し、始まっています"]],
+ igAfter:{ solid:[["book_lover_88","静かな始まりの記録ですね"]], cool:[["fan_account_y","今は見返すのがつらい時期かも"]], secret:[["news_hunter_jp","再生数、まだ伸びています"]] },
+ newsFlame:{ love:{ head:"続報：ユウシの『一発撮り』チャレンジが再拡散 — 照れ笑いが語るもの", body:"NCT WISHのユウシとDALMÉのなおが過去に公開したダンスチャレンジ動画が掘り返され、再生数が急上昇している。なおのグループの楽曲『帰り道フリースタイル』に挑んだ彼の一発撮りで、終わりに見せた照れ笑いが「今見ると特別な人への顔だった」と話題だ。一方、「公のコラボであり、隠す素振りは一切なかった」と擁護する声も多い。" },
+  play:{ head:"続報：過去のチャレンジ動画が波紋 — 静かな彼の本気を、軽く扱ったのか", body:"ユウシとなお（DALMÉ）のダンスチャレンジ動画が再拡散し、「形のない関係」疑惑の中で新たな焦点になっている。静かで一途な印象の彼が他グループの曲に挑んだ過去が、「彼は最初から本気だった」という見方を強め、お相手への批判とは別に、彼を案じる声が広がっている。" } },
+ newsAfter:{ solid:{ head:"その後の二人：照れ笑いは『伏線』だった — チャレンジ動画が祝福の的に", body:"騒動の着地後、ユウシとなおのチャレンジ動画は「静かな二人の始まり」として再評価され、終わりの照れ笑いに祝福のコメントが集まっている。再生数は過去最高を更新した。" },
+  cool:{ head:"その後の二人：見返すのがつらい、という声 — 動画の熱とファンの心配", body:"距離を置いたとみられる二人。チャレンジ動画の再生数の伸びは落ち着いたものの、当時の彼の照れ笑いに触れて「つらい」と漏らすファンは今も多い。静かな分だけ、心配は長引いている。" },
+  secret:{ head:"鎮火のはずが：ユウシの過去動画だけ、静かに伸び続ける", body:"表向き騒動は鎮火した。しかしユウシとなおのチャレンジ動画は再生数を伸ばし続け、掘り返しのたびに「彼の本気」が再確認されるという、静かで複雑な余波が続いている。" } },
+ xDig:{ love:"ユウシ×DALMÉなお のチャレンジ掘り返し中。相手グループの曲に挑んだ一発撮り、終わりの照れ笑いが『今見ると全部答え』って言われてる", play:"ユウシ×なおのチャレンジ動画が再拡散。静かな彼の照れ笑いが『形のない関係』への心配を増幅させてる。彼は本気だったって声が大半" },
+ xDigAfter:{ solid:"ユウシ×なおのチャレンジ動画、『静かな始まりの記録』として祝福モード。照れ笑いにコメント殺到らしい", cool:"ユウシ×なおのチャレンジ動画、再生数は落ち着いてきた。でも照れ笑いの切り抜きが回るたび少しざわつく", secret:"鎮火したはずなのに、ユウシ×なおのチャレンジ動画だけ再生数が伸び続けてる。掘り返しのたび彼の本気が再確認される流れ" } },
+jaehee:{ user:"jaehee_kim", img:"assets/sns/chal-jaehee.webp", song:"ダッシュ! ・ NCT WISH",
+ cap:"나오 씨랑 『대쉬!』 챌린지! 웃음을 참지 못해서 세 번 다시 찍었어요 ㅋㅋ DALMÉなおと『ダッシュ!』チャレンジ #ダンスチャレンジ",
+ views:2670000, likes:143800, cmts:1218, cr:"見てくれましたか！ 笑いすぎたのは内緒です",
+ calm:[["wish_daily","元気の塊。撮り直し3回の理由が『笑いすぎ』なの最高",1023],["wish_kr_gram","웃참 실패한 거 너무 재희답다 ㅋㅋㅋ 에너지 폭발",534,"笑いを堪えきれなかったの、ジェヒすぎる ㅋㅋㅋ エネルギー爆発"],["wish_global_fan","his energy is contagious, they both lost it laughing",412],["ryo_hirose","僕も混ざりたかったです…",231]],
+ flameLove:[["fan_account_j","この頃からだったのか… 笑いすぎて撮り直す関係、今見ると距離近すぎ",1156],["uta_lover_31","彼の歌も笑顔も、彼女の前だと一段違うの、当時からバレてたんだ",876],["news_hunter_jp","掘り返しで再生数が跳ね上がっています",712],["gachi_love_j","公のコラボだよ！ 堂々と笑ってるのが証拠",654],["wish_kr_gram","그때 웃던 얼굴이 진심이었구나…",423,"あの時笑ってた顔が本心だったんだ…"]],
+ flamePlay:[["karakuchi_observer","隠す気ゼロの男が『遊び』なわけない、という擁護と、『だからこそ軽い』という批判で割れてる",934],["fan_account_j","仕事の絡みまで燃やすな。でも彼の笑顔、仕事用のやつじゃないんだよな…",798],["news_hunter_jp","過去動画の掘り返し。再生数は当時の記録を大きく更新中",687],["gachi_love_j","チャレンジは番組企画。彼の人懐っこさまで疑わないで",598],["wish_daily","笑いすぎ3回、今思えば仲良すぎた証拠",432]],
+ afterSolid:[["fan_account_j","認めた今見ると、ただの幸せ映像。笑いすぎの理由が全部わかる",1045],["wish_daily","彼の笑顔は最初から彼女専用だったんだね",812],["gachi_love_j","逃げなかった二人の、始まりの記録",623],["uta_lover_31","歌の変化も、この頃からだったのかも",356]],
+ afterCool:[["fan_account_j","距離を置いたって聞いて、この無邪気な笑顔が一番刺さる",712],["wish_daily","彼の元気は彼女の前だけのやつだったから…",523],["news_hunter_jp","再生数の伸びは鈍化。静かになりつつある",412],["gachi_love_j","今はそっと。動画は悪くない",298]],
+ afterSecret:[["fan_account_j","何もなかったことになってるのに、この笑顔の動画だけ再生数伸び続けてる",789],["okusoku_watch","隠すのが下手な彼の動画が削除されない理由、考えちゃうよね",543],["wish_daily","掘り返すたびに彼の本気がバレるの、複雑",423],["gachi_love_j","もう掘り返さないで。ただの仕事の記録だよ",276]],
+ buzzLove:[["動画切り抜き班","@kirinuki_ban","ジェヒ×DALMÉなお の『ダッシュ!』チャレンジが掘り返されてる。笑いすぎで撮り直し3回のあの動画、今見ると『距離の近さ』しか目に入らないって声多数","1,156","3,310","17,890"],["考察おじさん","@kosatsu_oj","彼は隠せないタイプだよ。あの笑顔が当時から全部出てたんだと思う","312","890","6,780"]],
+ buzzPlay:[["動画切り抜き班","@kirinuki_ban","例のチャレンジ動画が再拡散中。ジェヒとなおの距離感が改めて話題に。『仕事の絡み』擁護と『遊びの証拠』憶測が真っ二つ","1,023","2,890","14,670"],["辛口コメント屋","@karakuchi_c","隠す気ゼロの男の『遊び』って何なんだよ。この笑顔を仕事で片付ける方が無理ある","445","934","6,120"]],
+ buzzAfter:{ solid:[["動画切り抜き班","@kirinuki_ban","ジェヒ×なおのチャレンジ動画、『始まりの記録』として祝福モードに。笑いすぎの撮り直しエピソードが、今は微笑ましい逸話として回ってる","812","2,340","13,450"]], cool:[["動画切り抜き班","@kirinuki_ban","例のチャレンジ動画、再生数は落ち着いてきた。あの無邪気な笑顔に触れると複雑、って声はまだある","212","476","3,430"]], secret:[["動画切り抜き班","@kirinuki_ban","鎮火したはずなのに、ジェヒ×なおのチャレンジ動画だけ再生数が伸び続けてる。隠せない彼の笑顔が、定期的に掘り返されてる","523","1,345","8,210"]] },
+ igFlame:[["fan_account_j","この笑顔、今見ると…"],["news_hunter_jp","掘り返し組が到着しています"]],
+ igAfter:{ solid:[["uta_lover_31","始まりの記録として残したい"]], cool:[["fan_account_j","今はそっとしておこう"]], secret:[["news_hunter_jp","再生数、まだ伸びています"]] },
+ newsFlame:{ love:{ head:"続報：ジェヒ×なおの『笑いすぎ』チャレンジが再拡散 — 距離の近さが話題に", body:"NCT WISHのジェヒとDALMÉのなおが過去に公開した『ダッシュ!』のダンスチャレンジ動画が掘り返され、再生数が急上昇している。笑いが止まらず3回撮り直したという当時のエピソードが、「今見ると距離の近さの証拠では」と話題だ。一方、「公のコラボであり、堂々としていたことこそ潔白の証拠」という擁護も根強い。" },
+  play:{ head:"続報：過去のチャレンジ動画で論争 — 『仕事の絡み』か『遊びの証拠』か", body:"ジェヒとなお（DALMÉ）のダンスチャレンジ動画が再拡散し、賛否が割れている。隠し事の下手な彼の無邪気な笑顔を「遊びの相手に向けるものではない」と読む声と、「番組企画のコラボを燃やすのは違う」という擁護が対立。動画の再生数は当時の記録を大きく更新している。" } },
+ newsAfter:{ solid:{ head:"その後の二人：『笑いすぎ』の動画は、始まりの記録になった", body:"騒動の着地を受け、ジェヒとなおのチャレンジ動画は「二人の始まりの記録」として再評価され、祝福の声が大半を占めるようになった。再生数は過去最高を更新している。" },
+  cool:{ head:"その後の二人：無邪気な笑顔の余韻 — 動画の熱は静かに", body:"距離を置いたとみられる二人。チャレンジ動画の再生数の伸びは落ち着いたが、当時の彼の無邪気な笑顔に触れて複雑な思いを漏らすファンは今も少なくない。" },
+  secret:{ head:"鎮火の裏側：隠せない彼の動画だけが、伸び続ける", body:"表向き騒動は鎮火した。しかしジェヒとなおのチャレンジ動画だけは再生数が伸び続け、「隠すのが下手な彼の笑顔が、すべてを物語っている」との憶測がくすぶっている。" } },
+ xDig:{ love:"ジェヒ×DALMÉなお の『ダッシュ!』チャレンジ掘り返し中。笑いすぎで撮り直し3回の動画、今見ると距離の近さしか目に入らないって声多数", play:"ジェヒ×なおのチャレンジ動画が再拡散。『仕事の絡み』擁護と『遊びの証拠』憶測で真っ二つ。隠せない彼の笑顔が燃料になってる" },
+ xDigAfter:{ solid:"ジェヒ×なおのチャレンジ動画、『始まりの記録』として祝福モード。笑いすぎエピソードが微笑ましい逸話に変わった", cool:"ジェヒ×なおのチャレンジ動画、再生数は落ち着いてきた。あの無邪気な笑顔に触れると複雑、って声はまだある", secret:"鎮火したはずなのに、ジェヒ×なおのチャレンジ動画だけ再生数が伸び続けてる。隠せない笑顔が定期的に掘り返されてる" } },
+riku:{ user:"riku_maeda", img:"assets/sns/chal-riku.webp", song:"ポップコーン・ハート ・ NCT WISH",
+ cap:"DALMÉ なおと『ポップコーン・ハート』チャレンジ。最後のポーズは俺のアレンジやで #ダンスチャレンジ",
+ views:2030000, likes:107500, cmts:934, cr:"見てくれたんや。…最後のポーズ、なおにだけのアレンジやで",
+ calm:[["wish_daily","最後のポーズのアレンジ、センス良すぎ。映画みたいな終わり方",856],["wish_kr_gram","마지막 포즈 거리… 심장 아파요",423,"最後のポーズの距離…心臓が痛いです"],["wish_global_fan","that ending pose was NOT in the original choreo, sir",398],["mio_dalme","お姉ちゃん、ポーズ決まってました！",187]],
+ flameLove:[["fan_account_r","最後のポーズの距離、当時から『近すぎ』って言われてたの思い出した。今見ると完全に本気の距離",1098],["furugi_lover9","彼は言葉より先に体が動くタイプ。この動画、全部出てる",765],["news_hunter_jp","掘り返しで再生数が跳ね上がっています",654],["wish_daily","アレンジのポーズ、彼女にだけ向けてたんだと思うと…",498],["wish_kr_gram","그 거리, 이제 와서 보니까 다 의미가 있네요",376,"あの距離、今になって見ると全部意味がありますね"]],
+ flamePlay:[["karakuchi_observer","『遊び』って言いながら最後のポーズで距離詰めるの、彼の悪い癖そのものじゃん",967],["fan_account_r","仕事の絡みまで燃やすなって言いたいけど、あのポーズは擁護しきれない…",812],["news_hunter_jp","過去動画の掘り返し。ポーズの切り抜きが拡散中",698],["furugi_lover9","彼は最初から本気だったと思う。遊びの男はあんな目をしない",587],["wish_daily","距離の詰め方、今見ると全部本気のやつだった",423]],
+ afterSolid:[["fan_account_r","認めた今見ると、最後のポーズは『答え』だった。逃げなかった二人、最高",1023],["wish_daily","批判を乗り越えた今、この動画は二人の強さの記録",798],["furugi_lover9","彼の本気は最初から本物だった",567],["wish_kr_gram","축하해요. 그 포즈, 이제는 당당하게",345,"おめでとうございます。そのポーズ、もう堂々と"]],
+ afterCool:[["fan_account_r","距離を置いたって聞いて、あのポーズの近さが逆に痛い…",723],["wish_daily","彼らしくない選択の後に見ると、全部が切ない",534],["news_hunter_jp","再生数の伸びは鈍化。切り抜きの拡散も落ち着きつつある",423],["furugi_lover9","今は静かに。彼の気持ちは本物だった",312]],
+ afterSecret:[["fan_account_r","何もなかったことになってるのに、最後のポーズの切り抜きだけ永遠に回ってる",834],["okusoku_watch","削除されないのは『ただのコラボ』で通すため。でも映像は正直だよ",567],["wish_daily","掘り返すたびに距離の話になるの、本人たちも知ってるのかな",445],["furugi_lover9","もう詮索は終わりにしよう。仕事の記録だよ",287]],
+ buzzLove:[["動画切り抜き班","@kirinuki_ban","リク×DALMÉなお の『ポップコーン・ハート』チャレンジが掘り返されてる。最後のアレンジポーズの距離が『当時から近すぎた』って再評価されてて、再生数が跳ね上がってる","1,098","3,045","16,230"],["辛口コメント屋","@karakuchi_c","一番批判してた口だけど、あの動画の彼は本気の目をしてる。言葉より先に体が出るタイプなんだよ","387","923","6,540"]],
+ buzzPlay:[["動画切り抜き班","@kirinuki_ban","例のチャレンジ動画が再拡散。リクが勝手に足した最後のポーズの距離が話題に。『遊びの証拠』と『彼は本気だった』で真っ二つ","1,045","2,876","15,120"],["辛口コメント屋","@karakuchi_c","『遊び』って言葉と、あのポーズの距離が釣り合ってないんだよ。どっちが本音か、映像見れば分かるだろ","476","1,023","7,210"]],
+ buzzAfter:{ solid:[["動画切り抜き班","@kirinuki_ban","リク×なおのチャレンジ動画、今は『本気の記録』として回ってる。最後のポーズは『答えだった』って評価に変わった。再生数、過去最高","876","2,430","13,980"]], cool:[["動画切り抜き班","@kirinuki_ban","例のチャレンジ動画、再生数は落ち着いてきた。最後のポーズの切り抜きも、静かに下火に","187","423","3,120"]], secret:[["動画切り抜き班","@kirinuki_ban","鎮火したはずなのに、リク×なおのチャレンジ動画だけ再生数が伸び続けてる。最後のポーズの切り抜きが定期的にバズる状態","534","1,398","8,430"]] },
+ igFlame:[["fan_account_r","最後のポーズの距離、今見ると…"],["news_hunter_jp","掘り返しの切り抜きが拡散中です"]],
+ igAfter:{ solid:[["furugi_lover9","あのポーズは答えだったね"]], cool:[["fan_account_r","今は静かに見守ろう"]], secret:[["news_hunter_jp","再生数、まだ伸びています"]] },
+ newsFlame:{ love:{ head:"続報：リクの『アレンジポーズ』が再評価 — チャレンジ動画の距離が語るもの", body:"NCT WISHのリクとDALMÉのなおが過去に公開した『ポップコーン・ハート』のダンスチャレンジ動画が掘り返され、再生数が急上昇している。リクがその場でアレンジしたという最後のポーズの距離の近さが、「当時から本気だった証拠では」と再評価されている。一方で「公のコラボ映像を後付けで読むのは違う」という声も上がっている。" },
+  play:{ head:"続報：チャレンジ動画の『距離』で論争 — 遊びか本気か、映像が燃料に", body:"リクとなお（DALMÉ）のダンスチャレンジ動画が再拡散し、最後のポーズの距離をめぐって論争が続いている。「形のない関係の証拠だ」とする憶測と、「彼は最初から本気だったはずだ」という擁護が対立。批判の的だった彼への見方が、この動画をきっかけに揺れている。" } },
+ newsAfter:{ solid:{ head:"その後の二人：最後のポーズは『答え』だった — 動画が祝福の的に", body:"騒動の着地後、リクとなおのチャレンジ動画は「彼の本気の記録」として再評価され、最後のポーズに祝福のコメントが集まっている。再生数は過去最高を更新した。" },
+  cool:{ head:"その後の二人：距離を置いた二人と、近すぎたポーズの記憶", body:"距離を置いたとみられる二人。チャレンジ動画の再生数の伸びは落ち着いたが、最後のポーズの近さに触れる投稿は今も時折現れ、複雑な余韻を残している。" },
+  secret:{ head:"鎮火の裏側：最後のポーズの切り抜きだけが回り続ける", body:"表向き騒動は鎮火した。しかしリクとなおのチャレンジ動画は再生数を伸ばし続け、最後のポーズの切り抜きが定期的に拡散されている。映像の正直さが、鎮火後も憶測を呼び続けている。" } },
+ xDig:{ love:"リク×DALMÉなお の『ポップコーン・ハート』チャレンジ掘り返し中。最後のアレンジポーズの距離が『当時から近すぎた』って再評価されてる", play:"リク×なおのチャレンジ動画が再拡散。勝手に足した最後のポーズの距離で『遊びの証拠』と『彼は本気だった』が真っ二つ" },
+ xDigAfter:{ solid:"リク×なおのチャレンジ動画、『本気の記録』として祝福モード。最後のポーズは『答えだった』って評価に", cool:"リク×なおのチャレンジ動画、再生数は落ち着いてきた。最後のポーズの切り抜きも静かに下火", secret:"鎮火したはずなのに、リク×なおのチャレンジ動画だけ再生数が伸び続けてる。最後のポーズの切り抜きが定期的にバズる" } },
+ryo:{ user:"ryo_hirose", img:"assets/sns/chal-ryo.webp", song:"マイクチェック、大阪 ・ DALMÉ",
+ cap:"DALMÉの『マイクチェック、大阪』、なおさんとチャレンジしました！ ラップパート、練習して臨みました #ダンスチャレンジ",
+ views:1410000, likes:73800, cmts:623, cr:"見てくれましたか！ ラップパート、練習した甲斐がありました",
+ calm:[["wish_daily","なおのラップパートを完璧に仕上げてくる年下の本気、尊い",689],["wish_kr_gram","랩 파트 연습한 거 티 나요 ㅋㅋ 열심히 한 게 보여서 좋아요",287,"ラップパート練習したの分かります ㅋㅋ 頑張ったのが見えて好きです"],["wish_global_fan","he really did his homework for her song, respect",234],["sea_dalme","なおの曲を選んでくれてありがとう",154]],
+ flameLove:[["fan_account_ry","この頃から…？ ラップパートを練習して臨む年下の本気、今見ると全部まっすぐすぎる",923],["eiga_lover_7","彼の『感想戦』みたいに、全部が本気の人の記録だよ",623],["news_hunter_jp","掘り返しで再生数が伸びています",534],["wish_daily","年下のまっすぐさは、当時から隠れてなかった",423],["wish_kr_gram","그때도 진심이 보였어요…",312,"あの時も本心が見えていました…"]],
+ flamePlay:[["karakuchi_observer","年下のまっすぐな本気を『形のない関係』に置くの、一番やってはいけないやつ",876],["fan_account_ry","仕事の絡みまで燃やすな。でも彼の練習量は仕事の範囲を超えてた",712],["news_hunter_jp","過去動画の掘り返し。心配の声が中心に広がっています",567],["eiga_lover_7","彼は本気だった。それだけは映像が証明してる",498],["wish_daily","ラップパートの完成度、今見ると泣ける",356]],
+ afterSolid:[["fan_account_ry","認めた今見ると、練習の跡全部が愛おしい。年下の本気、報われた",876],["wish_daily","まっすぐな二人の始まりは、この動画だった",654],["eiga_lover_7","彼の堂々とした姿の原点はここ",423],["sea_dalme","これからも応援します",213]],
+ afterCool:[["fan_account_ry","距離を置いたって聞いて、練習して臨んだ姿を見返すのがつらい",623],["wish_daily","彼の『感想戦』の相手は、最初から一人だけだったのに",445],["news_hunter_jp","再生数は落ち着きつつあります",356],["eiga_lover_7","今は静かに。彼の本気は本物だった",254]],
+ afterSecret:[["fan_account_ry","何もなかったことになってるのに、この動画のまっすぐさだけが残る",654],["okusoku_watch","削除されない過去動画。『コラボ』で通すつもりらしい",445],["wish_daily","掘り返すたびに彼の本気が見えてしまう",367],["eiga_lover_7","もう詮索は終わりにしよう",223]],
+ buzzLove:[["動画切り抜き班","@kirinuki_ban","リョウ×DALMÉなお のチャレンジが掘り返されてる。彼女のグループのラップパートを練習して臨んだ年下の本気、今見ると『まっすぐすぎる』って声が続出","923","2,567","13,760"],["考察おじさん","@kosatsu_oj","年下の本気ってのは隠せないんだよ。練習の跡が全部、映像に残ってる","254","712","5,340"]],
+ buzzPlay:[["動画切り抜き班","@kirinuki_ban","例のチャレンジ動画が再拡散。リョウの練習の跡が改めて話題に。『形のない関係』への批判が、過去映像で強まってる","845","2,234","11,890"],["辛口コメント屋","@karakuchi_c","年下のまっすぐな本気を軽く扱うのは一番残酷だよ。彼は仕事でここまで練習しない","376","789","5,120"]],
+ buzzAfter:{ solid:[["動画切り抜き班","@kirinuki_ban","リョウ×なおのチャレンジ動画、『年下の本気の記録』として祝福モードに。練習の跡に『報われた』ってコメントが殺到","698","1,945","10,870"]], cool:[["動画切り抜き班","@kirinuki_ban","例のチャレンジ動画、再生数は落ち着いてきた。練習して臨んだ姿を見返すのがつらい、って声はまだある","165","376","2,760"]], secret:[["動画切り抜き班","@kirinuki_ban","鎮火したはずなのに、リョウ×なおのチャレンジ動画だけ再生数が伸び続けてる。まっすぐな分だけ、掘り返しの破壊力が違う","412","1,045","6,540"]] },
+ igFlame:[["fan_account_ry","この練習の跡、今見ると…"],["news_hunter_jp","掘り返しが始まっています"]],
+ igAfter:{ solid:[["eiga_lover_7","彼の本気の原点ですね"]], cool:[["fan_account_ry","今は静かに見守りたい"]], secret:[["news_hunter_jp","再生数、まだ伸びています"]] },
+ newsFlame:{ love:{ head:"続報：リョウの『練習の跡』が語るもの — チャレンジ動画が再拡散", body:"NCT WISHのリョウとDALMÉのなおが過去に公開したダンスチャレンジ動画が掘り返され、再生数が急上昇している。なおのグループの楽曲『マイクチェック、大阪』のラップパートを練習して臨んだとされる彼の姿に、「年下の本気は当時から隠れていなかった」との声が広がる。一方、「番組企画のコラボを後から読むのは違う」という冷静な意見も目立つ。" },
+  play:{ head:"続報：年下の本気を軽く扱ったのか — 過去のチャレンジ動画が波紋", body:"リョウとなお（DALMÉ）のダンスチャレンジ動画が再拡散し、「形のない関係」疑惑の中で新たな焦点になっている。練習の跡が残る彼のまっすぐな姿が「彼は最初から本気だった」という見方を強め、お相手への批判とは別に、彼を案じる声が広がっている。" } },
+ newsAfter:{ solid:{ head:"その後の二人：年下の本気は報われた — チャレンジ動画に祝福", body:"騒動の着地後、リョウとなおのチャレンジ動画は「年下の本気の記録」として再評価され、祝福の声が大半を占めるようになった。再生数は過去最高を更新している。" },
+  cool:{ head:"その後の二人：一人の『練習』が切ない — 動画の余韻", body:"距離を置いたとみられる二人。チャレンジ動画の再生数の伸びは落ち着いたが、練習して臨んだ当時の彼の姿に触れて切なさを漏らすファンは今も多い。" },
+  secret:{ head:"鎮火の裏側：まっすぐな動画ほど、掘り返しは続く", body:"表向き騒動は鎮火した。しかしリョウとなおのチャレンジ動画は再生数を伸ばし続け、彼のまっすぐさが掘り返しのたびに再確認されるという余波が続いている。" } },
+ xDig:{ love:"リョウ×DALMÉなお のチャレンジ掘り返し中。彼女の曲のラップパートを練習して臨んだ年下の本気、今見るとまっすぐすぎるって声が続出", play:"リョウ×なおのチャレンジ動画が再拡散。年下のまっすぐな本気を『形のない関係』に置くなって批判が、過去映像で強まってる" },
+ xDigAfter:{ solid:"リョウ×なおのチャレンジ動画、『年下の本気の記録』として祝福モード。『報われた』ってコメントが殺到らしい", cool:"リョウ×なおのチャレンジ動画、再生数は落ち着いてきた。練習して臨んだ姿を見返すのがつらいって声はまだある", secret:"鎮火したはずなのに、リョウ×なおのチャレンジ動画だけ再生数が伸び続けてる。まっすぐな分だけ掘り返しの破壊力が違う" } },
+sakuya:{ user:"sakuya_fujinaga", img:"assets/sns/chal-sakuya.webp", song:"夏の輪郭 ・ NCT WISH",
+ cap:"DALMÉ なおさんと『夏の輪郭』チャレンジ。…言葉みたいなダンス、って言ってもらえたやつです #ダンスチャレンジ",
+ views:1690000, likes:89700, cmts:758, cr:"…見てくださったんですね。…あの動画、僕も大事にしています",
+ calm:[["wish_daily","『言葉みたいなダンス』って表現がぴったりな二人の空気",798],["wish_kr_gram","조용히 스며드는 챌린지… 두 사람 분위기가 닮았어요",365,"静かに染み込むチャレンジ…二人の雰囲気が似ています"],["wish_global_fan","the softest challenge on the internet, I keep rewatching",298],["mio_dalme","お姉ちゃん、楽しそうでした",176]],
+ flameLove:[["fan_account_sa","この頃から…？ 静かな二人の呼吸の合い方、今見ると全部特別だった",945],["pan_lover_3","言葉を選ぶ彼が、言葉なしで全部伝えてたんだね",623],["news_hunter_jp","掘り返しで再生数が伸びています",556],["wish_daily","穏やかな動画なのに、掘り返しの熱が一番高いの不思議",445],["wish_kr_gram","조용한데 확실한 무언가가 있어요…",334,"静かなのに確かな何かがあります…"]],
+ flamePlay:[["karakuchi_observer","言葉を大事にする彼を形のない関係に置くの、一番残酷なやつだと思う",845],["fan_account_sa","仕事の絡みまで燃やすな…でもこの呼吸の合い方は、仕事では作れない",698],["news_hunter_jp","過去動画の掘り返し。静かな動画ほどコメントが伸びています",578],["pan_lover_3","彼は本気だった。言葉にしない分、全部態度に出てた",487],["wish_daily","『言葉みたいなダンス』の意味、今なら分かる気がする",367]],
+ afterSolid:[["fan_account_sa","認めた今見ると、静かな二人の全部が伏線だった。穏やかに幸せになって",889],["wish_daily","言葉みたいなダンスは、二人の物語の始まりだった",645],["pan_lover_3","彼の穏やかな日常が戻ってよかった",398],["mio_dalme","お姉ちゃんの幸せが一番です",187]],
+ afterCool:[["fan_account_sa","距離を置いたって聞いて、この穏やかな動画が一番刺さる…",667],["wish_daily","クロワッサン二つの話と、この動画。静かに泣ける",478],["news_hunter_jp","再生数は落ち着きつつあります",378],["pan_lover_3","今は静かに。彼の言葉は本物だった",265]],
+ afterSecret:[["fan_account_sa","何もなかったことになってるのに、この動画の穏やかさだけが残り続ける",698],["okusoku_watch","削除されない過去動画。静かな分だけ、憶測が長引く",456],["wish_daily","掘り返すたびに二人の呼吸の合い方が見えてしまう",378],["pan_lover_3","もう詮索は終わりにしよう。静かな記録だよ",234]],
+ buzzLove:[["動画切り抜き班","@kirinuki_ban","サクヤ×DALMÉなお の『夏の輪郭』チャレンジが掘り返されてる。『言葉みたいなダンス』って言われたあの動画、静かな二人の呼吸の合い方が『今見ると全部特別』って再評価中","967","2,743","14,120"],["考察おじさん","@kosatsu_oj","言葉を選ぶ彼が、言葉なしで伝える相手を選んでたってことだよ。あの穏やかさは本物だ","276","798","5,890"]],
+ buzzPlay:[["動画切り抜き班","@kirinuki_ban","例のチャレンジ動画が再拡散。サクヤとなおの静かな呼吸の合い方が話題に。『形のない関係』への心配が、穏やかな映像で増幅してる","889","2,456","12,670"],["辛口コメント屋","@karakuchi_c","言葉を大事にする静かな子を、形のない関係に置くのが一番残酷だって、この動画が教えてくれる","389","834","5,560"]],
+ buzzAfter:{ solid:[["動画切り抜き班","@kirinuki_ban","サクヤ×なおのチャレンジ動画、『静かな始まりの記録』として祝福モードに。穏やかな二人の穏やかな再評価が進んでる","712","2,034","11,230"]], cool:[["動画切り抜き班","@kirinuki_ban","例のチャレンジ動画、再生数は落ち着いてきた。穏やかな映像だけに、見返すと静かに刺さるって声は残る","178","412","3,045"]], secret:[["動画切り抜き班","@kirinuki_ban","鎮火したはずなのに、サクヤ×なおのチャレンジ動画だけ再生数が伸び続けてる。静かな分だけ、掘り返しが長引くタイプ","445","1,123","7,120"]] },
+ igFlame:[["fan_account_sa","この呼吸の合い方、今見ると…"],["news_hunter_jp","掘り返しが始まっています"]],
+ igAfter:{ solid:[["pan_lover_3","穏やかな二人の穏やかな記録"]], cool:[["fan_account_sa","今は静かに見守ろう"]], secret:[["news_hunter_jp","再生数、まだ伸びています"]] },
+ newsFlame:{ love:{ head:"続報：『言葉みたいなダンス』が再評価 — サクヤ×なおのチャレンジ動画", body:"NCT WISHのサクヤとDALMÉのなおが過去に公開した『夏の輪郭』のダンスチャレンジ動画が掘り返され、再生数が急上昇している。公開当時「言葉みたいなダンス」と評された二人の静かな呼吸の合い方が、「今見ると全部特別だった」と再評価されている。一方、「公のコラボであり、当時から穏やかに見守られていた動画だ」という声も上がっている。" },
+  play:{ head:"続報：静かな動画が波紋を広げる — サクヤの『呼吸の合い方』が焦点に", body:"サクヤとなお（DALMÉ）のダンスチャレンジ動画が再拡散し、「形のない関係」疑惑の中で新たな焦点になっている。言葉を大事にする静かな彼だけに、言葉なしで通じ合う様子が「彼は最初から本気だった」という見方を強め、彼を案じる声が広がっている。" } },
+ newsAfter:{ solid:{ head:"その後の二人：言葉みたいなダンスは、始まりの記録だった", body:"騒動の着地後、サクヤとなおのチャレンジ動画は「静かな二人の始まり」として再評価され、穏やかな祝福の声が大半を占めるようになった。再生数は過去最高を更新している。" },
+  cool:{ head:"その後の二人：穏やかな動画の、静かな余韻", body:"距離を置いたとみられる二人。チャレンジ動画の再生数の伸びは落ち着いたが、当時の穏やかな空気に触れて切なさを漏らすファンは今も多い。静かな分だけ、余韻は長い。" },
+  secret:{ head:"鎮火の裏側：静かな動画ほど、掘り返しは長引く", body:"表向き騒動は鎮火した。しかしサクヤとなおのチャレンジ動画は再生数を伸ばし続け、静かな二人の呼吸の合い方が、掘り返しのたびに再確認されるという余波が続いている。" } },
+ xDig:{ love:"サクヤ×DALMÉなお の『夏の輪郭』チャレンジ掘り返し中。『言葉みたいなダンス』って言われた動画、静かな二人の呼吸の合い方が『今見ると全部特別』って再評価されてる", play:"サクヤ×なおのチャレンジ動画が再拡散。言葉を大事にする静かな彼を形のない関係に置くなって声が、穏やかな映像で増幅してる" },
+ xDigAfter:{ solid:"サクヤ×なおのチャレンジ動画、『静かな始まりの記録』として祝福モード。穏やかな再評価が進んでる", cool:"サクヤ×なおのチャレンジ動画、再生数は落ち着いてきた。穏やかな映像だけに、見返すと静かに刺さるって声は残る", secret:"鎮火したはずなのに、サクヤ×なおのチャレンジ動画だけ再生数が伸び続けてる。静かな分だけ掘り返しが長引くタイプ" } }
+};
+["hiroto","sion","yushi","jaehee","riku","ryo","sakuya"].forEach(function(st){
+  var C=CHAL[st]; if(!C) return;
+  IGX_REELS.push({ user:C.user, img:C.img, likes:C.likes, cmts:String(C.cmts), cap:C.cap, song:C.song, chal:st });
+});
+function chalChat(style){
+  for(var k=0;k<PEOPLE.length;k++) if(PEOPLE[k].style===style){ return state.chats[PEOPLE[k].id] || null; }
+  return null;
+}
+function chalPhase(style){
+  var c=chalChat(style); if(!c) return "calm";
+  if(c.flameDone) return "after";
+  if(c.route && c.flameReady) return "flame";
+  return "calm";
+}
+function chalViews(style){
+  var C=CHAL[style]; if(!C) return 0;
+  var v=C.views*(1+0.03*Math.min(state.day||0,10));
+  var ph=chalPhase(style);
+  if(ph==="flame") v*=8.6;
+  else if(ph==="after"){ var e=(chalChat(style)||{}).ending; v*= (e==="solid"? 13.5 : e==="cool"? 4.8 : 7.9); }
+  return Math.round(v);
+}
+function chalViewsFmt(style){
+  var v=chalViews(style);
+  return v>=10000? (Math.round(v/1000)/10).toString().replace(/\.0$/,"")+"万回再生" : igxFmt(v)+"回再生";
+}
+function chalViewsShort(style){
+  var v=chalViews(style);
+  return v>=10000? (Math.round(v/1000)/10).toString().replace(/\.0$/,"")+"万" : igxFmt(v);
+}
+function chalLikesOf(style){
+  var C=CHAL[style]; if(!C) return 0;
+  var n=C.likes, ph=chalPhase(style);
+  if(ph==="flame") n*=2.6;
+  else if(ph==="after"){ var e=(chalChat(style)||{}).ending; n*= (e==="solid"? 3.4 : e==="cool"? 1.5 : 2.2); }
+  return Math.round(n);
+}
+function chalCmtsOf(style){
+  var C=CHAL[style]; if(!C) return "0";
+  var n=C.cmts, ph=chalPhase(style);
+  if(ph==="flame") n*=6.2;
+  else if(ph==="after"){ var e=(chalChat(style)||{}).ending; n*= (e==="solid"? 4.1 : e==="cool"? 1.8 : 3.2); }
+  return igxFmt(Math.round(n));
+}
+function chalReelPost(style){
+  var C=CHAL[style]; if(!C) return null;
+  var c=chalChat(style), ph=chalPhase(style);
+  var key="chal-"+style+"-"+ph+(ph==="flame"? "-"+(c.route||"love") : ph==="after"? "-"+(c.ending||"solid") : "");
+  if(!window.__igxDyn) window.__igxDyn={};
+  if(!window.__igxDyn[key]){
+    var cmts = ph==="flame"? (c.route==="play"? C.flamePlay : C.flameLove)
+      : ph==="after"? (c.ending==="cool"? C.afterCool : c.ending==="secret"? C.afterSecret : C.afterSolid)
+      : C.calm;
+    var choices = ph==="calm"
+      ? [ {me:"チャレンジ、また一緒に撮りたいです", reply:[C.user, C.cr]}, {me:"息ぴったりでしたね", reply:null} ]
+      : ph==="flame"
+      ? [ {me:"…見守っています", reply:null}, {me:"当時の二人も、今の二人も応援してます", reply:null} ]
+      : [ {me:"この動画、大事な記録ですね", reply:null}, {me:"何度も見返しています", reply:null} ];
+    window.__igxDyn[key]={ id:key, user:C.user, loc:"ダンススタジオ", img:C.img, likes:chalLikesOf(style), time:"プロモ期", cap:C.cap, comments:cmts, choices:choices };
+  }
+  return window.__igxDyn[key];
+}
+function chalBuzzPosts(style, c){
+  var C=CHAL[style]; if(!C || !c) return null;
+  if(c.flameDone) return C.buzzAfter[c.ending] || C.buzzAfter.solid;
+  if(c.route && c.flameReady) return c.route==="play"? C.buzzPlay : C.buzzLove;
+  return null;
+}
+function chalIgCmts(style, c){
+  var C=CHAL[style]; if(!C || !c) return [];
+  if(c.flameDone) return C.igAfter[c.ending] || C.igAfter.solid;
+  if(c.route && c.flameReady) return C.igFlame;
+  return [];
+}
+function chalBuzzNews(style, c){
+  var C=CHAL[style]; if(!C || !c) return null;
+  if(c.flameDone) return C.newsAfter[c.ending] || C.newsAfter.solid;
+  if(c.route && c.flameReady) return c.route==="play"? C.newsFlame.play : C.newsFlame.love;
+  return null;
+}
 /* v37: the feed is no longer the same four posts in the same order —
    posts with a `day` appear when the story reaches that day (sorted
    newest-day first) and their time label ages from "◯時間前" into a
@@ -6235,6 +6491,7 @@ function igxVisiblePosts(){
 }
 var igxView = { tab:"home", single:null };
 function igxReelLikesOf(r, i){
+  if(r.chal){ var cn=chalLikesOf(r.chal); if(state.ig && state.ig.liked["reel"+i]) cn+=1; return cn; }
   var n = typeof r.likes==="number"? r.likes
     : String(r.likes).indexOf("万")>=0? Math.round(parseFloat(r.likes)*10000)
     : parseInt(String(r.likes).replace(/,/g,""),10)||0;
@@ -6882,6 +7139,14 @@ function xFeedAll(){
     var np=["ネットまとめ","@net_matome","最近、若い男性の目撃情報が増えているらしい。詳細はまだ出ていない","3","9","41"];
     np[8]=state.day||0; np[9]="gen"; feed.unshift(np);
   }
+  var ftid2=flameTargetId();
+  if(ftid2){
+    var fpp2=byId(ftid2), fcc2=state.chats[ftid2], CC2=(fpp2 && typeof CHAL!=="undefined")? CHAL[fpp2.style] : null;
+    if(CC2 && fcc2){
+      var dtx = fcc2.flameDone? (CC2.xDigAfter[fcc2.ending]||CC2.xDigAfter.solid) : CC2.xDig[fcc2.route||"love"];
+      if(dtx){ var dp2=["動画切り抜き班","@kirinuki_ban",dtx,"214","863","5,214"]; dp2[8]=state.day||0; dp2[9]="gen"; feed.unshift(dp2); }
+    }
+  }
   return feed;
 }
 function renderXMini(){
@@ -7180,6 +7445,7 @@ function miniIg(){
    Comments open the shared comment screen via a dynamic post. */
 function igxReelPost(i){
   var r=IGX_REELS[i];
+  if(r.chal) return chalReelPost(r.chal);
   return igxDynPost("igx-reel"+i, r.user, r.img, r.cap, typeof r.likes==="number"? r.likes : 0);
 }
 function renderIgxReels(){
@@ -7196,14 +7462,16 @@ function renderIgxReels(){
       + '<div class="igx-burst">'+IGX_SVG.burst+'</div>'
       + '<div class="rail">'
       + '<button data-xrlike="'+i+'"><span style="color:'+(on? "#ff3040":"#fff")+'">'+(on? IGX_SVG.heartFill : IGX_SVG.heart)+'</span>'+igxReelLikesFmt(igxReelLikesOf(r,i))+'</button>'
-      + '<button data-xrcmt="'+i+'">'+IGX_SVG.cmt+'<span>'+esc(r.cmts)+'</span></button>'
+      + '<button data-xrcmt="'+i+'">'+IGX_SVG.cmt+'<span>'+esc(r.chal? chalCmtsOf(r.chal) : r.cmts)+'</span></button>'
       + '<button data-xrshare="'+i+'">'+IGX_SVG.share+'<span>共有</span></button>'
       + '<button data-xrsave="'+i+'">'+(sv? IGX_SVG.saveFill : IGX_SVG.save)+'<span>保存</span></button>'
       + '<span class="igxr-disc"><i></i></span></div>'
       + '<div class="rmeta"><div class="who"><span class="igx-ava" style="width:28px;height:28px"><img src="'+igxAvaSrc(r.user)+'" alt=""></span>'+esc(r.user)
       + '<button class="fol'+(fol? " on":"")+'" data-xrfol="'+i+'">'+(fol? "フォロー中":"フォロー")+'</button></div>'
       + '<p>'+esc(r.cap)+'</p>'
-      + '<div class="igxr-song">'+IGX_SVG.music+'<span class="mq"><span>'+song+' ・ '+song+' ・&nbsp;</span></span></div></div>'
+      + '<div class="igxr-song">'+IGX_SVG.music+'<span class="mq"><span>'+song+' ・ '+song+' ・&nbsp;</span></span></div>'
+      + (r.chal? '<div class="igxr-views">'+IGX_SVG.play+'<span>'+chalViewsFmt(r.chal)+'</span></div>' : '')
+      + '</div>'
       + '</section>';
   }).join("");
   var nav=$("#igxrNav");
@@ -7413,7 +7681,7 @@ function renderIgxTab(){
       + '</div>'
       + '<div class="igx-gridtabs"><button data-igptab="posts" class="'+(pt==="posts"? "on":"")+'" aria-label="投稿">'+IGX_SVG.grid+'</button><button data-igptab="reels" class="'+(pt==="reels"? "on":"")+'" aria-label="リール">'+IGX_SVG.reel+'</button><button data-igptab="saved" class="'+(pt==="saved"? "on":"")+'" aria-label="保存済み">'+IGX_SVG.save+'</button></div>';
     if(pt==="reels"){
-      html += '<div class="igx-grid">'+ IGX_REELS.map(function(r, i){ return '<button data-igpreel="'+i+'"><img loading="lazy" src="'+r.img+'" alt="nao_daysのリール"><span class="vcount">'+IGX_SVG.play+igxReelLikesFmt(igxReelLikesOf(r,i))+'</span></button>'; }).join("") +'</div>';
+      html += '<div class="igx-grid">'+ IGX_REELS.map(function(r, i){ return '<button data-igpreel="'+i+'"><img loading="lazy" src="'+r.img+'" alt="nao_daysのリール"><span class="vcount">'+IGX_SVG.play+(r.chal? chalViewsShort(r.chal) : igxReelLikesFmt(igxReelLikesOf(r,i)))+'</span></button>'; }).join("") +'</div>';
     } else if(pt==="saved"){
       var savedKeys=Object.keys(state.ig.saved||{});
       var savedTiles=[];
