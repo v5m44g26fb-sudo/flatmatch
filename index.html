@@ -13,8 +13,12 @@
   /* v31: shell sizing follows the VISUAL viewport (set from JS via
      visualViewport): --app-h = visible height, --app-t = visible top
      offset inside the layout viewport, --app-b = hidden bottom strip
-     (browser toolbar area). Falls back to 100dvh / 0 where unsupported. */
-  --app-h:100dvh; --app-t:0px; --app-b:0px;
+     (browser toolbar area). Falls back to 100dvh / 0 where unsupported.
+     v35: --app-w / --app-l added (visible width / left offset) and the
+     JS fit became defensive — some in-app browsers report a shrunken,
+     offset visualViewport, which made the whole shell float inside
+     dark margins; see fitViewport(). */
+  --app-h:100dvh; --app-t:0px; --app-b:0px; --app-w:100vw; --app-l:0px;
   --bg:#F7F4F2; --surface:#FFFFFF; --surface2:#F3ECE9; --ink:#1F1518; --ink2:#7A6A70; --ink3:#A08E95;
   --line:#EADCD7; --accent:#FF4458; --accent2:#FF7A59; --accent-soft:#FFF0F1; --good:#00C853; --blue:#0095F6;
   --bubble-me:#FF4458; --bubble-them:#FFFFFF; --shadow:0 14px 34px rgba(90,30,40,.14);
@@ -34,7 +38,7 @@ body{ background:var(--bg); color:var(--ink); font-family:"Noto Sans JP",sans-se
 button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit}
 input{font-family:inherit}
 img{display:block}
-.app{ max-width:440px; margin:0 auto; margin-top:var(--app-t); height:var(--app-h); display:flex; flex-direction:column; background:var(--bg); position:relative; overflow:hidden; }
+.app{ width:min(var(--app-w),440px); margin-top:var(--app-t); margin-right:auto; margin-left:calc(var(--app-l) + max(0px, (var(--app-w) - 440px)/2)); height:var(--app-h); display:flex; flex-direction:column; background:var(--bg); position:relative; overflow:hidden; }
 @media(min-width:480px){ .app{ border-left:1px solid var(--line); border-right:1px solid var(--line); box-shadow:var(--shadow);} }
 
 /* ===== top bar (real app style) ===== */
@@ -185,7 +189,7 @@ img{ -webkit-user-drag:none; }
 .menu-list div span{ color:var(--ink3); font-weight:500;}
 
 /* chat room */
-.chatroom{ position:fixed; top:var(--app-t); left:0; right:0; height:var(--app-h); max-width:440px; margin:0 auto; background:var(--bg); z-index:50; display:none; flex-direction:column;}
+.chatroom{ position:fixed; top:var(--app-t); left:calc(var(--app-l) + max(0px, (var(--app-w) - 440px)/2)); width:min(var(--app-w),440px); height:var(--app-h); background:var(--bg); z-index:50; display:none; flex-direction:column;}
 .chatroom.open{ animation:roomIn .24s cubic-bezier(.3,.9,.35,1); }
 @keyframes roomIn{ from{ opacity:.4; transform:translateX(26px);} to{opacity:1; transform:none;} }
 .chatroom.open{ display:flex;}
@@ -222,7 +226,7 @@ img{ -webkit-user-drag:none; }
 .choice-wait{ margin:0; font-size:12px; color:var(--ink3); padding:10px 2px; }
 
 /* match modal */
-.modal-bg{ position:fixed; top:var(--app-t); left:0; right:0; height:var(--app-h); background:rgba(20,6,10,.78); z-index:80; display:none; place-items:center; padding:20px;}
+.modal-bg{ position:fixed; top:var(--app-t); left:var(--app-l); width:var(--app-w); height:var(--app-h); background:rgba(20,6,10,.78); z-index:80; display:none; place-items:center; padding:20px;}
 .modal-bg.open{ display:grid;}
 .match-modal{ text-align:center; color:#fff; max-width:340px; width:100%; animation:pop .3s ease; position:relative;}
 .match-modal h2{ font-family:"M PLUS Rounded 1c"; font-size:38px; margin:8px 0 2px;}
@@ -236,7 +240,7 @@ img{ -webkit-user-drag:none; }
 .btn-keep{ background:rgba(255,255,255,.14); color:#fff; border:1.5px solid rgba(255,255,255,.5); font-weight:800; padding:13px; border-radius:999px; min-height:48px; width:100%;}
 
 .lock-notif .lkn-head,.lock-notif .lkn-title,.lock-notif .lkn-body{display:block}
-.toast{ position:fixed; left:50%; bottom:calc(var(--app-b) + 92px); transform:translateX(-50%) translateY(16px); background:#1F1518; color:#fff; padding:10px 17px; border-radius:999px; font-size:13px; font-weight:700; opacity:0; pointer-events:none; transition:opacity .18s ease-out, transform .18s ease-out; z-index:95; max-width:88vw; text-align:center; box-shadow:0 10px 24px rgba(0,0,0,.25);}
+.toast{ position:fixed; left:calc(var(--app-l) + var(--app-w)/2); bottom:calc(var(--app-b) + 92px); transform:translateX(-50%) translateY(16px); background:#1F1518; color:#fff; padding:10px 17px; border-radius:999px; font-size:13px; font-weight:700; opacity:0; pointer-events:none; transition:opacity .18s ease-out, transform .18s ease-out; z-index:95; max-width:88vw; text-align:center; box-shadow:0 10px 24px rgba(0,0,0,.25);}
 .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); transition-duration:.25s; }
 @media (prefers-color-scheme: dark){ .toast{ background:#FFF3EF; color:#1F1518; } }
 /* ===== evolution: depth / sheets / viewer / tabs ===== */
@@ -266,10 +270,10 @@ img{ -webkit-user-drag:none; }
 .foot-row .mid{ flex:1; min-width:0; }
 .foot-row b{ font-size:14px; }
 .foot-row p{ margin:1px 0 0; font-size:12px; color:var(--ink2); }
-.sheet-bg{ position:fixed; top:var(--app-t); left:0; right:0; height:var(--app-h); background:rgba(15,5,8,.55); z-index:60; opacity:0; visibility:hidden; transition:opacity .22s ease-out, visibility 0s linear .22s; }
+.sheet-bg{ position:fixed; top:var(--app-t); left:var(--app-l); width:var(--app-w); height:var(--app-h); background:rgba(15,5,8,.55); z-index:60; opacity:0; visibility:hidden; transition:opacity .22s ease-out, visibility 0s linear .22s; }
 .sheet-bg.open{ opacity:1; visibility:visible; transition:opacity .3s ease-out; }
-.sheet{ position:fixed; left:50%; transform:translate(-50%,106%); bottom:var(--app-b); width:100%; max-width:440px; max-height:calc(var(--app-h)*.88); background:var(--surface); z-index:61; border-radius:22px 22px 0 0; transition:transform .26s ease-out; display:flex; flex-direction:column; overflow:hidden; }
-.sheet.open{ transform:translate(-50%,0); transition:transform .34s cubic-bezier(.32,.9,.35,1); }
+.sheet{ position:fixed; left:calc(var(--app-l) + max(0px, (var(--app-w) - 440px)/2)); transform:translate(0,106%); bottom:var(--app-b); width:min(var(--app-w),440px); max-height:calc(var(--app-h)*.88); background:var(--surface); z-index:61; border-radius:22px 22px 0 0; transition:transform .26s ease-out; display:flex; flex-direction:column; overflow:hidden; }
+.sheet.open{ transform:translate(0,0); transition:transform .34s cubic-bezier(.32,.9,.35,1); }
 .sheet .grab{ width:42px; height:5px; border-radius:99px; background:var(--line); margin:9px auto 2px; flex:none; }
 .sheet-body{ overflow-y:auto; padding:6px 18px 20px; }
 .sheet-photo{ width:100%; height:300px; object-fit:cover; object-position:50% 20%; border-radius:16px; }
@@ -285,7 +289,7 @@ img{ -webkit-user-drag:none; }
 .toggle.on{ background:var(--accent); }
 .toggle.on i{ left:23px; }
 .savecode{ width:100%; border:1.5px solid var(--line); border-radius:12px; background:var(--surface2); color:var(--ink); font-size:11.5px; padding:10px; min-height:84px; font-family:ui-monospace,monospace; word-break:break-all; resize:vertical; }
-.viewer{ position:fixed; top:var(--app-t); left:0; right:0; height:var(--app-h); background:#000; z-index:90; display:none; flex-direction:column; }
+.viewer{ position:fixed; top:var(--app-t); left:var(--app-l); width:var(--app-w); height:var(--app-h); background:#000; z-index:90; display:none; flex-direction:column; }
 .viewer.open{ display:flex; }
 .viewer .v-head{ display:flex; align-items:center; gap:10px; padding:10px 14px; color:#fff; }
 .viewer .v-head b{ flex:1; font-size:15px; }
@@ -309,7 +313,7 @@ img{ -webkit-user-drag:none; }
 .ep-card.bzcard{ border-color:#5B6B7C; background:linear-gradient(120deg,#E9EEF3,var(--surface2)); box-shadow:0 8px 20px rgba(91,107,124,.20); }
 .ep-card.bzcard .ep-go{ color:#41556B; }
 /* ---- BUZZ: fake SNS / news during the firestorm ---- */
-.buzz{ position:fixed; top:var(--app-t); left:0; right:0; height:var(--app-h); background:#F4F1F4; z-index:97; display:none; flex-direction:column; color:#241A20; }
+.buzz{ position:fixed; top:var(--app-t); left:var(--app-l); width:var(--app-w); height:var(--app-h); background:#F4F1F4; z-index:97; display:none; flex-direction:column; color:#241A20; }
 .buzz.open{ display:flex; }
 .buzz .bz-head{ display:flex; align-items:center; gap:10px; padding:12px 14px; background:#fff; border-bottom:1px solid #E7DFE5; }
 .buzz .bz-head b{ flex:1; font-size:15px; }
@@ -417,7 +421,7 @@ img{ -webkit-user-drag:none; }
 .igx-reel .rmeta{ position:absolute; left:12px; right:64px; bottom:14px; color:#fff; text-shadow:0 1px 4px rgba(0,0,0,.45); }
 .igx-reel .rmeta b{ font-size:13.5px; display:flex; align-items:center; gap:8px; }
 .igx-reel .rmeta p{ font-size:12.5px; margin:5px 0 0; line-height:1.5; }
-#igxComments{ position:fixed; top:var(--app-t); left:0; right:0; height:var(--app-h); max-width:440px; margin:0 auto; background:#fff; z-index:101; display:none; flex-direction:column; color:#111; }
+#igxComments{ position:fixed; top:var(--app-t); left:calc(var(--app-l) + max(0px, (var(--app-w) - 440px)/2)); width:min(var(--app-w),440px); height:var(--app-h); background:#fff; z-index:101; display:none; flex-direction:column; color:#111; }
 #igxComments.open{ display:flex; animation:ovView .3s cubic-bezier(.22,.9,.28,1); }
 .igxc-head{ display:flex; align-items:center; gap:6px; padding:10px 12px; border-bottom:1px solid #efefef; flex:none; }
 .igxc-head b{ flex:1; text-align:center; font-size:15.5px; margin-right:34px; }
@@ -480,7 +484,7 @@ img{ -webkit-user-drag:none; }
 .newsrow img{ width:74px; height:62px; object-fit:cover; border-radius:9px; flex:none; }
 .newsrow .h{ font-size:13.5px; font-weight:700; line-height:1.5; }
 .newsrow .m{ font-size:11px; color:#8A7680; margin-top:3px; font-weight:700; }
-.episode{ position:fixed; top:var(--app-t); left:0; right:0; height:var(--app-h); background:#171014; z-index:98; display:none; flex-direction:column; color:#FFF4F0; }
+.episode{ position:fixed; top:var(--app-t); left:var(--app-l); width:var(--app-w); height:var(--app-h); background:#171014; z-index:98; display:none; flex-direction:column; color:#FFF4F0; }
 .episode.open{ display:flex; }
 .episode .ep-head{ display:flex; align-items:center; gap:10px; padding:10px 14px; }
 .episode .ep-head b{ flex:1; font-size:15px; }
@@ -613,7 +617,7 @@ input[type=range]{ cursor:pointer; }
    whole-icon press scale, dock 26px radius with TD blur/border/shadow,
    push banner now drops to top:58px at r20, and all entrances/exits
    use the TD ovView motion (.34s cubic-bezier(.22,.9,.28,1)). */
-.p-layer{ position:fixed; top:var(--app-t); left:0; right:0; height:var(--app-h); max-width:440px; margin:0 auto; overflow:hidden; }
+.p-layer{ position:fixed; top:var(--app-t); left:calc(var(--app-l) + max(0px, (var(--app-w) - 440px)/2)); width:min(var(--app-w),440px); height:var(--app-h); overflow:hidden; }
 .p-layer, #pushBanner{ font-family:-apple-system,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; }
 .p-status{ position:relative; z-index:2; display:flex; align-items:flex-end; justify-content:space-between; height:52px; padding:0 30px 4px; font-size:14.5px; font-weight:600; color:#fff; text-shadow:0 1px 4px rgba(0,0,0,.35); font-variant-numeric:tabular-nums; flex:none; mix-blend-mode:difference; }
 .p-status.dark{ mix-blend-mode:normal; }
@@ -700,7 +704,7 @@ input[type=range]{ cursor:pointer; }
 .p-dock{ background:rgba(255,255,255,.22); backdrop-filter:blur(16px); border-radius:26px; padding:10px 14px; display:flex; justify-content:space-between; border:1px solid rgba(255,255,255,.28); box-shadow:0 12px 28px rgba(0,0,0,.32); }
 .p-dock .p-icon .ic{ border-radius:13.5px; }
 /* ---- push banner ---- */
-#pushBanner{ position:fixed; top:calc(var(--app-t) + 58px); left:50%; transform:translate(-50%,-190%); width:min(calc(100% - 20px),420px); z-index:126; background:rgba(248,248,250,.86); backdrop-filter:blur(22px) saturate(1.6); -webkit-backdrop-filter:blur(22px) saturate(1.6); border-radius:26px; padding:12px 14px; display:flex; gap:10px; box-shadow:0 12px 32px rgba(0,0,0,.28); transition:transform .55s cubic-bezier(.2,.9,.25,1); color:#111; text-align:left; border:1px solid rgba(255,255,255,.55); }
+#pushBanner{ position:fixed; top:calc(var(--app-t) + 58px); left:calc(var(--app-l) + var(--app-w)/2); transform:translate(-50%,-190%); width:min(calc(var(--app-w) - 20px),420px); z-index:126; background:rgba(248,248,250,.86); backdrop-filter:blur(22px) saturate(1.6); -webkit-backdrop-filter:blur(22px) saturate(1.6); border-radius:26px; padding:12px 14px; display:flex; gap:10px; box-shadow:0 12px 32px rgba(0,0,0,.28); transition:transform .55s cubic-bezier(.2,.9,.25,1); color:#111; text-align:left; border:1px solid rgba(255,255,255,.55); }
 #pushBanner.in{ transform:translate(-50%,0); }
 #pushBanner:not(.in){ transition-duration:.35s; }
 #pushBanner .p-ic{ width:38px; height:38px; border-radius:10px; flex:none; display:grid; place-items:center; color:#fff; overflow:hidden; }
@@ -708,7 +712,7 @@ input[type=range]{ cursor:pointer; }
 #pushBanner .p-title{ font-size:14.5px; font-weight:600; margin-top:2px; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 #pushBanner .p-body{ font-size:13.5px; color:#3a3a3c; line-height:1.4; margin-top:1px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 /* ---- home bar ---- */
-#homeBar{ position:fixed; bottom:var(--app-b); left:50%; transform:translateX(-50%); width:220px; height:calc(20px + env(safe-area-inset-bottom)); z-index:124; display:grid; place-items:end center; padding-bottom:calc(6px + env(safe-area-inset-bottom)); background:none; }
+#homeBar{ position:fixed; bottom:var(--app-b); left:calc(var(--app-l) + var(--app-w)/2); transform:translateX(-50%); width:220px; height:calc(20px + env(safe-area-inset-bottom)); z-index:124; display:grid; place-items:end center; padding-bottom:calc(6px + env(safe-area-inset-bottom)); background:none; }
 #homeBar i{ width:134px; height:5px; border-radius:3px; background:#fff; mix-blend-mode:difference; display:block; box-shadow:0 0 3px rgba(0,0,0,.25); }
 /* ---- mini apps ---- */
 #miniApp{ z-index:96; background:#f2f2f7; color:#1c1c1e; display:none; flex-direction:column; }
@@ -776,7 +780,7 @@ input[type=range]{ cursor:pointer; }
 .flush .igx-stories{ padding-left:14px; padding-right:14px; }
 /* ---- v22: stories + X profiles ---- */
 button.igx-story{ background:none; font-family:inherit; cursor:pointer; }
-#storyView{ position:fixed; top:var(--app-t); left:0; right:0; height:var(--app-h); max-width:440px; margin:0 auto; background:#000; z-index:99; display:none; flex-direction:column; overflow:hidden; }
+#storyView{ position:fixed; top:var(--app-t); left:calc(var(--app-l) + max(0px, (var(--app-w) - 440px)/2)); width:min(var(--app-w),440px); height:var(--app-h); background:#000; z-index:99; display:none; flex-direction:column; overflow:hidden; }
 #storyView.open{ display:flex; }
 .sv-segs{ display:flex; gap:4px; padding:calc(10px + env(safe-area-inset-top)) 12px 0; flex:none; }
 .sv-segs span{ flex:1; height:2.5px; border-radius:99px; background:rgba(255,255,255,.35); overflow:hidden; }
@@ -4342,18 +4346,55 @@ function cloneIcon(key,size){
    so with the browser toolbar shown the shell overflowed at both
    ends: status bar pushed off the top, chat choices hidden behind
    the toolbar. --app-h/--app-t/--app-b track visualViewport so the
-   shell's top and bottom are always the visible top and bottom. ---- */
+   shell's top and bottom are always the visible top and bottom.
+   ---- v35: defensive fit. In some in-app browsers (the Muse app's
+   web view) visualViewport reports a SMALLER height and a large
+   offsetTop than what is actually visible, and v31 trusted those
+   numbers verbatim — the whole shell shrank inside dark page
+   margins (the wallpaper colour showing around a floating shell).
+   The document never scrolls (body is position:fixed), so a real
+   top/left offset can only be a few px of rounding: anything
+   larger is a reporting quirk and is ignored. The height takes the
+   LARGER of visualViewport.height and a measured 100dvh, so an
+   under-reporting viewport can no longer shrink the shell, while
+   in real Mobile Safari (where dvh == visualViewport.height) the
+   v31 toolbar behaviour is unchanged. --app-w/--app-l do the same
+   for the horizontal axis: full visible width, no side margins. */
+var _dvProbe=null;
+function dvProbe(){
+  if(!_dvProbe){
+    _dvProbe=document.createElement("div");
+    _dvProbe.style.cssText="position:fixed;left:0;top:0;width:100dvw;height:100dvh;visibility:hidden;pointer-events:none;";
+    document.documentElement.appendChild(_dvProbe);
+  }
+  var r=_dvProbe.getBoundingClientRect();
+  return { w:r.width||0, h:r.height||0 };
+}
 function fitViewport(){
   var vv=window.visualViewport, rs=document.documentElement.style;
   if(vv){
     var lh=document.documentElement.clientHeight||vv.height;
-    rs.setProperty("--app-h", vv.height+"px");
-    rs.setProperty("--app-t", vv.offsetTop+"px");
-    rs.setProperty("--app-b", Math.max(0, lh-vv.offsetTop-vv.height)+"px");
+    var lw=document.documentElement.clientWidth||vv.width;
+    var dv=dvProbe();
+    var h=Math.max(vv.height||0, dv.h);
+    if(h>lh) h=lh;                    /* never taller than the layout viewport */
+    if(!(h>0)) h=lh;
+    var t=vv.offsetTop||0;  if(t<0||t>4) t=0;   /* non-scrollable page: real offset is ~0 */
+    var w=Math.max(vv.width||0, dv.w);
+    if(lw>0 && w>lw) w=lw;            /* never wider than the layout viewport */
+    if(!(w>0)) w=lw||window.innerWidth;
+    var l=vv.offsetLeft||0; if(l<0||l>4) l=0;
+    rs.setProperty("--app-h", h+"px");
+    rs.setProperty("--app-t", t+"px");
+    rs.setProperty("--app-b", Math.max(0, lh-t-h)+"px");
+    rs.setProperty("--app-w", w+"px");
+    rs.setProperty("--app-l", l+"px");
   } else {
     rs.setProperty("--app-h", window.innerHeight+"px");
     rs.setProperty("--app-t", "0px");
     rs.setProperty("--app-b", "0px");
+    rs.setProperty("--app-w", window.innerWidth+"px");
+    rs.setProperty("--app-l", "0px");
   }
 }
 fitViewport();
