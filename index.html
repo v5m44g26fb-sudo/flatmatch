@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>マチアプ体感アプリ</title>
@@ -10,14 +10,17 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* v31: shell sizing follows the VISUAL viewport (set from JS via
-     visualViewport): --app-h = visible height, --app-t = visible top
-     offset inside the layout viewport, --app-b = hidden bottom strip
-     (browser toolbar area). Falls back to 100dvh / 0 where unsupported.
-     v35: --app-w / --app-l added (visible width / left offset) and the
-     JS fit became defensive — some in-app browsers report a shrunken,
-     offset visualViewport, which made the whole shell float inside
-     dark margins; see fitViewport(). */
+  /* v37: shell sizing now follows the Tinder version's mechanism
+     (see fitViewport()): width comes from the LAYOUT viewport
+     (documentElement.clientWidth — the same source as the Tinder
+     frame's 100vw), height is the only JS-driven dimension and comes
+     from visualViewport.height; offsets are never tracked. The
+     v31/v35 scheme (width and offsets derived from visualViewport,
+     cross-checked with a 100dvw probe) could shrink the whole shell
+     inside the page whenever an in-app browser reported a smaller,
+     offset visual viewport — on iOS the dvw probe follows the visual
+     viewport too, so the "take the larger" rescue never engaged and
+     the shell rendered at 364px wide on a 402px-wide phone. */
   --app-h:100dvh; --app-t:0px; --app-b:0px; --app-w:100vw; --app-l:0px;
   --bg:#F7F4F2; --surface:#FFFFFF; --surface2:#F3ECE9; --ink:#1F1518; --ink2:#7A6A70; --ink3:#A08E95;
   --line:#EADCD7; --accent:#FF4458; --accent2:#FF7A59; --accent-soft:#FFF0F1; --good:#00C853; --blue:#0095F6;
@@ -29,12 +32,15 @@
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 html{ height:100%; }
-/* v31: the document itself never scrolls. On iOS Safari a scrollable
-   document lets the whole fixed shell drift with the toolbar / bounce,
-   which pushed the shell status bar off the top and hid the chat
-   choices behind the bottom toolbar. All scrolling lives inside the
-   app's own overflow areas. */
-body{ background:var(--bg); color:var(--ink); font-family:"Noto Sans JP",sans-serif; position:fixed; inset:0; width:100%; overflow:hidden; overscroll-behavior:none; touch-action:manipulation; }
+/* v31: the document itself never scrolls; all scrolling lives inside
+   the app's own overflow areas.
+   v37: body is a plain in-flow column again (the Tinder version's
+   structure). The v31 position:fixed body sized itself against the
+   visual viewport on iOS, which could leave it narrower than the
+   layout viewport the shell is centred in. With the shell height set
+   from visualViewport.height there is nothing left to scroll, so the
+   fixed body is no longer needed to stop drift. */
+body{ background:var(--bg); color:var(--ink); font-family:"Noto Sans JP",sans-serif; min-height:100dvh; overflow:hidden; overscroll-behavior:none; touch-action:manipulation; }
 button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit}
 input{font-family:inherit}
 img{display:block}
@@ -4447,66 +4453,53 @@ function cloneIcon(key,size){
   n.style.width=size+"px"; n.style.height=size+"px"; n.style.borderRadius=Math.round(size*0.26)+"px"; n.style.flex="none";
   return n;
 }
-/* ---- v31: pin the shell to the VISUAL viewport. iOS Safari sizes
-   fixed layers against the layout viewport (toolbar-hidden height),
-   so with the browser toolbar shown the shell overflowed at both
-   ends: status bar pushed off the top, chat choices hidden behind
-   the toolbar. --app-h/--app-t/--app-b track visualViewport so the
-   shell's top and bottom are always the visible top and bottom.
-   ---- v35: defensive fit. In some in-app browsers (the Muse app's
-   web view) visualViewport reports a SMALLER height and a large
-   offsetTop than what is actually visible, and v31 trusted those
-   numbers verbatim — the whole shell shrank inside dark page
-   margins (the wallpaper colour showing around a floating shell).
-   The document never scrolls (body is position:fixed), so a real
-   top/left offset can only be a few px of rounding: anything
-   larger is a reporting quirk and is ignored. The height takes the
-   LARGER of visualViewport.height and a measured 100dvh, so an
-   under-reporting viewport can no longer shrink the shell, while
-   in real Mobile Safari (where dvh == visualViewport.height) the
-   v31 toolbar behaviour is unchanged. --app-w/--app-l do the same
-   for the horizontal axis: full visible width, no side margins. */
-var _dvProbe=null;
-function dvProbe(){
-  if(!_dvProbe){
-    _dvProbe=document.createElement("div");
-    _dvProbe.style.cssText="position:fixed;left:0;top:0;width:100dvw;height:100dvh;visibility:hidden;pointer-events:none;";
-    document.documentElement.appendChild(_dvProbe);
-  }
-  var r=_dvProbe.getBoundingClientRect();
-  return { w:r.width||0, h:r.height||0 };
-}
+/* ---- v37: shell sizing ported from the Tinder version, whose frame
+   renders full-bleed in the same in-app browser on the same phone.
+   The Tinder mechanism: the frame's WIDTH is pure CSS against the
+   layout viewport (min(400px,100vw) there; min(440px,100vw) here via
+   --app-w), and JS sets only the frame's HEIGHT, from
+   visualViewport.height (falling back to innerHeight), re-run on
+   resize / orientation / load / a tap, plus a few timed re-fits for
+   web views that settle late. No offsets are ever tracked.
+   Why the change: v31/v35 derived the shell's width (and top/left
+   offsets) from visualViewport. In the Muse app's in-app browser
+   the visual viewport is reported smaller and offset (364 wide,
+   offsetLeft 19, offsetTop ~62 on a 402x874 phone — the exact
+   geometry in the user's screenshots: shell 364 wide = 90.6%,
+   starting ~7% down, rendered at scale 1.0). The v35 rescue ("take
+   the larger of visualViewport and a 100dvw probe") could not fire
+   there: on iOS the fixed-element dvw probe follows the visual
+   viewport too, so both sources agreed on 364 and the cap at the
+   layout width never engaged. Taking the width from
+   documentElement.clientWidth (the layout viewport — the quantity
+   100vw itself resolves against) makes the shell span the full
+   width it is given in every environment, by construction.
+   Deviations from the Tinder original, both deliberate: (1) no
+   420..844px height clamp — Tinder's frame is a designed object
+   with a capped height, flatmatch's shell must fill real phones
+   taller than 844px (874/956pt models); the visible height is used
+   as-is. (2) The height is published as --app-h instead of an
+   inline style on one frame element, because flatmatch's ~9
+   full-screen layers all size from the same variables; the
+   variables' consumers are unchanged, only their producer is. */
 function fitViewport(){
   var vv=window.visualViewport, rs=document.documentElement.style;
-  if(vv){
-    var lh=document.documentElement.clientHeight||vv.height;
-    var lw=document.documentElement.clientWidth||vv.width;
-    var dv=dvProbe();
-    var h=Math.max(vv.height||0, dv.h);
-    if(h>lh) h=lh;                    /* never taller than the layout viewport */
-    if(!(h>0)) h=lh;
-    var t=vv.offsetTop||0;  if(t<0||t>4) t=0;   /* non-scrollable page: real offset is ~0 */
-    var w=Math.max(vv.width||0, dv.w);
-    if(lw>0 && w>lw) w=lw;            /* never wider than the layout viewport */
-    if(!(w>0)) w=lw||window.innerWidth;
-    var l=vv.offsetLeft||0; if(l<0||l>4) l=0;
-    rs.setProperty("--app-h", h+"px");
-    rs.setProperty("--app-t", t+"px");
-    rs.setProperty("--app-b", Math.max(0, lh-t-h)+"px");
-    rs.setProperty("--app-w", w+"px");
-    rs.setProperty("--app-l", l+"px");
-  } else {
-    rs.setProperty("--app-h", window.innerHeight+"px");
-    rs.setProperty("--app-t", "0px");
-    rs.setProperty("--app-b", "0px");
-    rs.setProperty("--app-w", window.innerWidth+"px");
-    rs.setProperty("--app-l", "0px");
-  }
+  var h=(vv&&vv.height)? vv.height : window.innerHeight;
+  if(!(h>0)) h=document.documentElement.clientHeight||window.innerHeight;
+  var w=document.documentElement.clientWidth||window.innerWidth;
+  rs.setProperty("--app-h", Math.round(h)+"px");
+  rs.setProperty("--app-t", "0px");
+  rs.setProperty("--app-b", "0px");
+  rs.setProperty("--app-w", w+"px");
+  rs.setProperty("--app-l", "0px");
 }
 fitViewport();
 if(window.visualViewport){ visualViewport.addEventListener("resize", fitViewport); visualViewport.addEventListener("scroll", fitViewport); }
 window.addEventListener("resize", fitViewport);
-window.addEventListener("orientationchange", function(){ setTimeout(fitViewport, 60); });
+window.addEventListener("orientationchange", function(){ fitViewport(); setTimeout(fitViewport, 350); });
+window.addEventListener("load", function(){ fitViewport(); setTimeout(fitViewport, 400); setTimeout(fitViewport, 1200); });
+document.addEventListener("click", function(){ setTimeout(fitViewport, 320); }, true);
+setTimeout(fitViewport, 600); setTimeout(fitViewport, 1800);
 /* ---- live clock (status bars, lock screen, calendar icon) ---- */
 function tickClock(){
   var d=new Date(), h=d.getHours(), m=d.getMinutes(), s=d.getSeconds();
