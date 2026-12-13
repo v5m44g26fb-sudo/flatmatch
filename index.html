@@ -1151,6 +1151,97 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
 .igd-choices{ padding:6px 12px 16px; display:flex; flex-direction:column; gap:7px; }
 .igd-choices button{ background:#fff; border:1.5px solid #dbdbdb; border-radius:999px; padding:9px 13px; font-size:13.5px; font-family:inherit; cursor:pointer; color:#111; }
 .igd-choices button:active{ transform:scale(.96); }
+/* ---- v35: IG deep dive — caption fold, comment threads, story bar,
+   full-screen reels, profile tabs / followers / edit, DM manners ---- */
+.igx-cap.clamped{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; position:relative; }
+.igx-cap .cmore{ position:absolute; right:0; bottom:0; color:#737373; font-size:13.5px; padding:0 0 0 24px; background:linear-gradient(90deg,transparent,#fff 34%); }
+.igx-act.pop svg{ animation:igxpop .3s ease-out; }
+@keyframes igxpop{ 0%{ transform:scale(1); } 40%{ transform:scale(1.28); } 100%{ transform:scale(1); } }
+.igx-ring.hl{ background:#dcdcdc; padding:2px; }
+.igxc.rp{ padding:4px 14px 4px 58px; }
+.igxc.rp .igx-ava{ width:24px; height:24px; font-size:10px; }
+.igxc .meta button{ color:#737373; font-weight:600; font-size:11.5px; padding:0; }
+.igxc-replyto{ display:flex; align-items:center; gap:8px; font-size:12px; color:#737373; font-weight:700; margin:0 2px 7px; }
+.igxc-replyto button{ margin-left:auto; color:#111; font-size:12px; font-weight:700; padding:2px 4px; }
+.sv-bar{ flex:none; display:flex; align-items:center; gap:14px; padding:10px 14px calc(12px + env(safe-area-inset-bottom)); background:linear-gradient(0deg,rgba(0,0,0,.55),transparent); }
+.sv-pill{ flex:1; text-align:left; border:1.5px solid rgba(255,255,255,.85); border-radius:999px; color:#fff; font-size:13.5px; padding:10px 14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; transition:transform .15s ease-out; }
+.sv-pill:active{ transform:scale(.96); }
+.sv-icobtn{ color:#fff; width:40px; height:40px; display:grid; place-items:center; flex:none; transition:transform .15s ease-out; }
+.sv-icobtn:active{ transform:scale(.9); }
+.sv-chips{ flex:none; display:none; gap:7px; padding:0 14px 4px; flex-wrap:wrap; }
+.sv-chips.open{ display:flex; }
+.sv-chips button{ border:1.5px solid rgba(255,255,255,.85); color:#fff; border-radius:999px; padding:8px 13px; font-size:13px; font-weight:600; background:rgba(0,0,0,.35); transition:transform .15s ease-out; }
+.sv-chips button:active{ transform:scale(.96); }
+#igxReels{ position:fixed; top:var(--app-t); left:calc(var(--app-l) + max(0px, (var(--app-w) - 440px)/2)); width:min(var(--app-w),440px); height:var(--app-h); background:#000; z-index:100; display:none; flex-direction:column; color:#fff; }
+#igxReels.open{ display:flex; }
+.igxr-list{ flex:1; overflow-y:auto; scroll-snap-type:y mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
+.igxr-list::-webkit-scrollbar{ display:none; }
+.igxr{ height:100%; scroll-snap-align:start; scroll-snap-stop:always; position:relative; overflow:hidden; background:#000; }
+.igxr img.bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.igxr .shade{ position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 22%,transparent 62%,rgba(0,0,0,.55)); pointer-events:none; }
+.igxr .rhead{ position:absolute; top:0; left:0; right:0; display:flex; align-items:center; padding:calc(12px + env(safe-area-inset-top)) 14px 0; z-index:3; }
+.igxr .rhead b{ font-size:16.5px; font-weight:800; text-shadow:0 1px 4px rgba(0,0,0,.4); }
+.igxr .rhead span{ margin-left:auto; color:#fff; display:grid; place-items:center; width:36px; height:36px; }
+.igxr .rail{ position:absolute; right:8px; bottom:86px; display:flex; flex-direction:column; gap:18px; align-items:center; z-index:3; }
+.igxr .rail button{ color:#fff; display:flex; flex-direction:column; align-items:center; gap:3px; font-size:11px; font-weight:700; text-shadow:0 1px 3px rgba(0,0,0,.45); transition:transform .15s ease-out; }
+.igxr .rail button:active{ transform:scale(.9); }
+.igxr-disc{ width:32px; height:32px; border-radius:50%; background:conic-gradient(#3a3a3c,#111 30%,#3a3a3c 55%,#111 80%,#3a3a3c); border:1px solid rgba(255,255,255,.35); display:grid; place-items:center; animation:igxspin 4s linear infinite; }
+.igxr-disc i{ width:11px; height:11px; border-radius:50%; background:#f5f5f5; display:block; }
+@keyframes igxspin{ to{ transform:rotate(360deg); } }
+.igxr .rmeta{ position:absolute; left:12px; right:70px; bottom:78px; z-index:3; text-shadow:0 1px 4px rgba(0,0,0,.5); }
+.igxr .rmeta .who{ display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:700; }
+.igxr .rmeta .fol{ border:1.4px solid #fff; color:#fff; border-radius:9px; padding:4px 11px; font-size:12px; font-weight:700; margin-left:2px; }
+.igxr .rmeta .fol.on{ background:rgba(255,255,255,.22); border-color:transparent; }
+.igxr .rmeta p{ font-size:13px; margin:8px 0 0; line-height:1.55; }
+.igxr-song{ display:flex; align-items:center; gap:6px; margin-top:9px; font-size:12px; max-width:200px; }
+.igxr-song .mq{ overflow:hidden; white-space:nowrap; flex:1; -webkit-mask-image:linear-gradient(90deg,#000 82%,transparent); mask-image:linear-gradient(90deg,#000 82%,transparent); }
+.igxr-song .mq span{ display:inline-block; animation:igxmq 9s linear infinite; }
+@keyframes igxmq{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+.igxr-nav{ flex:none; display:flex; background:rgba(0,0,0,.92); border-top:1px solid rgba(255,255,255,.14); padding:6px 4px calc(8px + env(safe-area-inset-bottom)); }
+.igxr-nav button{ flex:1; height:44px; display:grid; place-items:center; color:#fff; transition:transform .15s ease-out; }
+.igxr-nav button:active{ transform:scale(.92); }
+.igx-grid .big{ grid-column:span 2; grid-row:span 2; }
+.igx-grid .rbadge{ position:absolute; top:6px; right:6px; color:#fff; filter:drop-shadow(0 1px 3px rgba(0,0,0,.5)); pointer-events:none; }
+.igx-grid .vcount{ position:absolute; left:7px; bottom:6px; color:#fff; font-size:11.5px; font-weight:700; display:flex; align-items:center; gap:3px; text-shadow:0 1px 3px rgba(0,0,0,.55); pointer-events:none; }
+.igx-empty{ padding:44px 30px; text-align:center; color:#737373; font-size:13.5px; line-height:1.7; }
+.igx-gridtabs button{ flex:1; text-align:center; padding:8px 0 6px; color:#737373; display:grid; place-items:center; }
+.igx-gridtabs button.on{ color:#111; box-shadow:inset 0 -1.5px 0 #111; }
+.igx-stats button.num{ flex:1; text-align:center; padding:2px 0; }
+.igx-stats button.num b{ display:block; font-size:16.5px; font-weight:800; }
+.igx-stats button.num span{ font-size:12.5px; }
+.ige-wrap{ padding:16px 14px; }
+.ige-ava{ display:flex; flex-direction:column; align-items:center; gap:7px; margin-bottom:14px; }
+.ige-ava .igx-ring{ width:76px; height:76px; margin:0; }
+.ige-ava span{ font-size:12.5px; color:#0095f6; font-weight:700; }
+.ige-row{ display:flex; align-items:center; gap:12px; padding:11px 0; border-bottom:1px solid #efefef; font-size:13.5px; }
+.ige-row label{ width:96px; flex:none; color:#111; }
+.ige-row input,.ige-row textarea{ flex:1; border:none; outline:none; font:inherit; font-size:13.5px; color:#111; background:none; resize:none; line-height:1.5; padding:0; }
+.ige-row .dis{ color:#8e8e93; }
+.ige-save{ width:100%; margin-top:18px; background:#0095f6; color:#fff; border-radius:10px; padding:11px 0; font-size:14px; font-weight:700; transition:transform .15s ease-out; }
+.ige-save:active{ transform:scale(.97); }
+#igxCreate{ position:fixed; top:var(--app-t); left:calc(var(--app-l) + max(0px, (var(--app-w) - 440px)/2)); width:min(var(--app-w),440px); height:var(--app-h); background:#fff; z-index:102; display:none; flex-direction:column; color:#111; }
+#igxCreate.open{ display:flex; animation:ovView .3s cubic-bezier(.22,.9,.28,1); }
+.igc-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:2px; overflow-y:auto; }
+.igc-grid button{ padding:0; aspect-ratio:1; overflow:hidden; position:relative; }
+.igc-grid button.sel{ outline:3px solid #0095f6; outline-offset:-3px; }
+.igc-grid img{ width:100%; height:100%; object-fit:cover; display:block; }
+.igc-foot{ flex:none; border-top:1px solid #efefef; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); }
+.igd-mwrap{ display:flex; flex-direction:column; }
+.igd-bub{ position:relative; }
+.igd-bub.has-react{ margin-bottom:9px; }
+.igd-react{ position:absolute; bottom:-10px; background:#fff; border:1px solid #efefef; box-shadow:0 2px 6px rgba(0,0,0,.14); border-radius:999px; padding:2.5px 5px; display:grid; place-items:center; color:#ff3040; z-index:2; }
+.igd-bub.them .igd-react{ left:8px; }
+.igd-bub.me .igd-react{ right:8px; }
+.igd-seen{ align-self:flex-end; font-size:10.5px; color:#8e8e93; margin:1px 2px 0; }
+.igd-bub.imgb{ padding:0; background:none; max-width:72%; }
+.igd-bub.imgb img{ width:200px; max-width:100%; border-radius:17px; display:block; }
+.igd-tools{ display:flex; gap:7px; }
+.igd-tools button{ display:inline-flex; align-items:center; gap:6px; border:1.5px solid #dbdbdb; border-radius:999px; padding:8px 13px; font-size:13px; font-weight:600; color:#111; background:#fff; font-family:inherit; cursor:pointer; transition:transform .15s ease-out; }
+.igd-tools button:active{ transform:scale(.96); }
+.igd-bar{ display:flex; align-items:center; gap:10px; padding:8px 12px calc(10px + env(safe-area-inset-bottom)); border-top:1px solid #efefef; background:#fff; }
+.igd-cam{ width:34px; height:34px; border-radius:50%; background:#0095f6; color:#fff; display:grid; place-items:center; flex:none; }
+.igd-pill{ flex:1; display:flex; align-items:center; gap:8px; border:1px solid #dbdbdb; border-radius:999px; padding:8px 8px 8px 13px; color:#8e8e93; font-size:13.5px; }
+.igd-pill .icns{ margin-left:auto; display:flex; gap:11px; color:#111; align-items:center; }
 /* -- News: article comments + bookmark (TD .ycmt values) -- */
 .ncm{ border-top:1px solid #e5e5ea; padding:11px 0; }
 .ncm .yh{ display:flex; gap:8px; align-items:center; font-size:12.5px; color:#3a3a3c; }
@@ -1391,7 +1482,9 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
 <div id="storyView">
   <div class="sv-segs" id="svSegs"></div>
   <div class="sv-head"><img id="svAva" alt=""><b id="svName"></b><span class="tm" id="svTime"></span><button id="svClose" aria-label="ストーリーを閉じる"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-  <div class="sv-stage"><img class="main" id="svImg" alt="ストーリー"><div class="sv-cap" id="svCap"></div><button class="sv-zone left" id="svPrev" aria-label="前のストーリー"></button><button class="sv-zone right" id="svNext" aria-label="次のストーリー"></button></div>
+  <div class="sv-stage"><img class="main" id="svImg" alt="ストーリー"><div class="sv-cap" id="svCap"></div><div class="igx-burst" id="svBurst"><svg width="88" height="88" viewBox="0 0 24 24" fill="#fff" style="filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><button class="sv-zone left" id="svPrev" aria-label="前のストーリー"></button><button class="sv-zone right" id="svNext" aria-label="次のストーリー"></button></div>
+  <div class="sv-chips" id="svChips"></div>
+  <div class="sv-bar" id="svBar"><button class="sv-pill" id="svReplyOpen">メッセージを送信…</button><button class="sv-icobtn" id="svHeart" aria-label="リアクションを送る"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button><button class="sv-icobtn" id="svShare" aria-label="シェア"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button></div>
 </div>
 
 <!-- ===== v24: IG comments screen (shared by the IG mini app + BUZZ IG) ===== -->
@@ -1399,6 +1492,17 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
   <div class="igxc-head"><button id="igxcBack" aria-label="コメントを閉じる" style="color:#111;padding:6px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button><b>コメント</b></div>
   <div class="igxc-list" id="igxcList"></div>
   <div class="igxc-foot" id="igxcFoot"></div>
+</div>
+
+<!-- ===== v35: full-screen reels surface + create-post sheet ===== -->
+<div id="igxReels">
+  <div class="igxr-list" id="igxrList"></div>
+  <div class="igxr-nav" id="igxrNav"></div>
+</div>
+<div id="igxCreate">
+  <div class="igxc-head"><button id="igcBack" aria-label="投稿作成を閉じる" style="color:#111;padding:6px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button><b>新規投稿</b></div>
+  <div class="igc-grid" id="igcGrid"></div>
+  <div class="igc-foot" id="igcFoot"></div>
 </div>
 
 <!-- ===== v17: iPhone shell (lock / home / mini apps / push / home bar) ===== -->
@@ -4196,8 +4300,10 @@ function applySaveCode(code){
   state.sound = d.sound!==false;
   state.day = d.day||0; state.day0 = d.day0||isoOf(new Date()); state.seq = d.seq||0; state.introSeen = !!d.introSeen;
   state.xOwn=d.xOwn||[]; state.newsLike=d.newsLike||{}; state.newsSaved=d.newsSaved||[];
-  state.ig=d.ig||{ liked:{}, saved:{}, added:{}, clikes:{}, fback:{}, dm:{} };
+  state.ig=d.ig||{ liked:{}, saved:{}, added:{}, clikes:{}, fback:{}, dm:{}, replies:{}, own:[], bio:null };
   if(!state.ig.liked) state.ig.liked={}; if(!state.ig.saved) state.ig.saved={}; if(!state.ig.added) state.ig.added={}; if(!state.ig.clikes) state.ig.clikes={}; if(!state.ig.fback) state.ig.fback={}; if(!state.ig.dm) state.ig.dm={};
+  if(!state.ig.replies) state.ig.replies={}; if(!state.ig.own) state.ig.own=[]; if(state.ig.bio===undefined) state.ig.bio=null;
+  if(typeof igxRegOwn==="function") igxRegOwn();
   updateCounts(); updateNavBadge(); renderStack(); renderMatches(); renderStats();
 }
 
@@ -4560,7 +4666,7 @@ function openMini(key){
   renderMini(key);
   $("#miniApp").classList.add("open");
 }
-function closeMini(){ closeStory(); muStopTimer(); phone.xprof=null; $("#miniApp").classList.remove("open"); phone.mini=null; if(phone.layer==="mini") phone.layer= $("#homeScreen").classList.contains("gone")? "app":"home"; }
+function closeMini(){ closeStory(); muStopTimer(); phone.xprof=null; $("#miniApp").classList.remove("open"); var _ro=$("#igxReels"); if(_ro) _ro.classList.remove("open"); var _rc=$("#igxCreate"); if(_rc) _rc.classList.remove("open"); phone.mini=null; if(phone.layer==="mini") phone.layer= $("#homeScreen").classList.contains("gone")? "app":"home"; }
 function sceneSrcs(){ var out=[]; PEOPLE.forEach(function(p){ [30,60,90].forEach(function(k){ out.push({src:"assets/scenes/scene-"+p.style+k+".webp", cap:p.name+"とのエピソード（"+k+"%）の場面"}); }); }); return out; }
 /* ---- v23 mini data: 7-day weather, music tracks, news articles ---- */
 var WX7=[
@@ -4881,8 +4987,31 @@ var IGX_SVG = {
  search:'<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.8-4.8"/></svg>',
  reel:'<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4.5"/><path d="M3 8.5h18M8 3l3 5.5M14.5 3l3 5.5"/><path d="m10.5 12.8 4.5 2.7-4.5 2.7z" fill="currentColor" stroke="none"/></svg>',
  grid:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/></svg>',
- burst:'<svg width="88" height="88" viewBox="0 0 24 24" fill="#fff" style="filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'
+ burst:'<svg width="88" height="88" viewBox="0 0 24 24" fill="#fff" style="filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+ create:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>',
+ camera:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+ mic:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v4"/></svg>',
+ image:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>',
+ music:'<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+ play:'<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m6 4 14 8-14 8z"/></svg>'
 };
+/* v35: guarantee the full state.ig shape (older saves lack the
+   newer fields) and re-register the player's own posts as dynamic
+   posts so likes / comments / grids can find them after a reload. */
+function igEnsure(){
+  if(!state.ig) state.ig={ liked:{}, saved:{}, added:{}, clikes:{}, fback:{}, dm:{}, replies:{}, own:[], bio:null };
+  if(!state.ig.liked) state.ig.liked={}; if(!state.ig.saved) state.ig.saved={}; if(!state.ig.added) state.ig.added={};
+  if(!state.ig.clikes) state.ig.clikes={}; if(!state.ig.fback) state.ig.fback={}; if(!state.ig.dm) state.ig.dm={};
+  if(!state.ig.replies) state.ig.replies={}; if(!state.ig.own) state.ig.own=[];
+  return state.ig;
+}
+function igxRegOwn(){
+  if(!state.ig || !state.ig.own) return;
+  state.ig.own.forEach(function(o){
+    var p=igxDynPost(o.id, "nao_days", o.img, o.cap, o.likes||0);
+    p.loc=""; p.time=o.time||"たった今"; p.cap=o.cap; p.likes=o.likes||0; p.comments=o.comments||[];
+  });
+}
 /* v25: the player's own SNS icon — a generated portrait of Nao,
    used only as her avatar in the in-world SNS apps (user-approved
    2026-12-01, SNS-icon use only). Swap by replacing the file. */
@@ -4904,12 +5033,14 @@ function igxAcc(user){ return IGX_ACC[user] || { name:user, color:"#8A7680", let
 function igxFmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
 var IGX_POSTS = [
  { id:"igp-bakery", user:"bakery_morning", loc:"パン屋 こむぎ", img:"assets/scenes/scene-sakuya60.webp", likes:1208, time:"3時間前",
-   cap:"焼きたての朝。クロワッサンの層、今日は特にきれいに焼けました",
+   cap:"焼きたての朝。クロワッサンの層、今日は特にきれいに焼けました。バターの香りが店の外まで届いていて、開店前に並んでくれた方の顔を見て、今日も焼いてよかったと思いました",
    comments:[["cafe_hopping","朝から並んだ甲斐がありました…！",24],["osaka_gourmet","ここのクロワッサン、大阪でいちばん好きです",18],["movie_diary","写真から匂いがしてきそう",9]],
+   replies:{ 0:[["bakery_morning","並んでいただいてありがとうございました。焼きたてを渡せてよかったです",12]] },
    choices:[ {me:"焼きたての匂い、想像できました", reply:["bakery_morning","ありがとうございます。明日の朝焼きも自信作です"]}, {me:"今度、朝から並びます", reply:["bakery_morning","お待ちしています。焼きたての時間を狙ってくださいね"]} ] },
  { id:"igp-gourmet", user:"osaka_gourmet", loc:"海鮮カウンター 〇〇", img:"assets/scenes/scene-hiroto60.webp", likes:2418, time:"5時間前",
    cap:"カンジャンセウ、優勝でした。醤油漬けのエビは並ぶ価値あり。殻は店員さんが剥いてくれる派と、自分で剥く派で分かれるところ",
    comments:[["osaka_night","自分で剥く派です。あの時間も含めて美味しい",31],["bakery_morning","海鮮も守備範囲なんですね…！",12],["cafe_hopping","週末、行列すごかったです",8]],
+   replies:{ 0:[["osaka_gourmet","その時間ごと味わうのが正解です",9],["osaka_night","ですよね。静かに剥く時間、好きなんです",4]] },
    choices:[ {me:"自分で剥く派です", reply:["osaka_gourmet","分かります。あの時間も含めて美味しいですよね"]}, {me:"エビ好きには天国みたいな店…", reply:["osaka_gourmet","天国、間違いないです。次はカンジャンケジャンもぜひ"]} ] },
  { id:"igp-cafe", user:"cafe_hopping", loc:"中崎町の小さなカフェ", img:"assets/scenes/scene-yushi60.webp", likes:864, time:"8時間前",
    cap:"看板猫のいるカフェ。膝に乗ってきてくれて、動けなくなりました。静かな午後",
@@ -4921,8 +5052,9 @@ var IGX_POSTS = [
    choices:[ {me:"夜景の写真、きれいです", reply:["osaka_night","ありがとうございます。実物はもっと静かで綺麗です"]}, {me:"寄り道、上手ですね", reply:["osaka_night","まっすぐ帰る日ばかりだと、息が詰まるので"]} ] }
 ];
 var IGX_REELS = [
- { user:"osaka_gourmet", img:"assets/scenes/scene-jaehee60.webp", likes:"1.2万", cmts:"214", cap:"カラオケのからあげ盛り、破壊力。衣サクサク、歌う前から勝ち" },
- { user:"osaka_night", img:"assets/scenes/scene-hiroto90.webp", likes:"8,431", cmts:"96", cap:"ライブ後の会場。余韻まで含めて音楽だった" }
+ { user:"osaka_gourmet", img:"assets/scenes/scene-jaehee60.webp", likes:"1.2万", cmts:"214", cap:"カラオケのからあげ盛り、破壊力。衣サクサク、歌う前から勝ち", song:"からあげロック ・ Karaage Band" },
+ { user:"osaka_night", img:"assets/scenes/scene-hiroto90.webp", likes:"8,431", cmts:"96", cap:"ライブ後の会場。余韻まで含めて音楽だった", song:"Midnight Drive ・ Neon Waves" },
+ { user:"movie_diary", img:"assets/scenes/scene-yushi90.webp", likes:"5,214", cmts:"61", cap:"レイトショーの帰り道。エンドロールの余韻と、この静けさが好き", song:"Cinema Rain ・ slow film" }
 ];
 var igxView = { tab:"home", single:null };
 function igxReelLikesOf(r, i){
@@ -4944,6 +5076,21 @@ function igxCommentsOf(post){
   var added = (state.ig && state.ig.added[post.id]) || [];
   return base.concat(added.map(function(a){ return [a.u, a.t, 0, true]; }));
 }
+/* v35: threaded replies — static ones ride on the post (post.replies,
+   keyed by comment index); the player's replies ride the save code in
+   state.ig.replies[post.id] as {ci, u, t}. */
+function igxRepliesOf(post, ci){
+  var out = ((post.replies && post.replies[ci]) || []).map(function(r){ return [r[0], r[1], r[2]||0]; });
+  var mine = (state.ig && state.ig.replies && state.ig.replies[post.id]) || [];
+  mine.forEach(function(r){ if(r.ci===ci) out.push([r.u, r.t, 0]); });
+  return out;
+}
+function igxCommentCount(post){
+  var n = igxCommentsOf(post).length;
+  var cmts = igxCommentsOf(post);
+  for(var i=0;i<cmts.length;i++) n += igxRepliesOf(post, i).length;
+  return n;
+}
 function igxPostHTML(post, delay){
   var acc = igxAcc(post.user);
   var liked = !!(state.ig && state.ig.liked[post.id]);
@@ -4960,8 +5107,10 @@ function igxPostHTML(post, delay){
     + '<button class="igx-act" data-igact="share" aria-label="シェア">'+IGX_SVG.share+'</button>'
     + '<button class="igx-act bm" data-igact="save" aria-label="保存">'+(saved? IGX_SVG.saveFill : IGX_SVG.save)+'</button></div>'
     + '<div class="igx-likes">いいね！'+igxFmt(igxLikesOf(post))+'件</div>'
-    + '<div class="igx-cap"><b>'+esc(post.user)+'</b>'+esc(post.cap)+'</div>';
-  if(cmts.length>2) h += '<button class="igx-viewall" data-igact="cmt">コメント'+cmts.length+'件をすべて見る</button>';
+    + (post.cap && post.cap.length>46
+        ? '<div class="igx-cap clamped"><b>'+esc(post.user)+'</b><span class="ctx">'+esc(post.cap)+'</span><button class="cmore" data-igact="more">続きを読む</button></div>'
+        : '<div class="igx-cap"><b>'+esc(post.user)+'</b>'+esc(post.cap)+'</div>');
+  if(igxCommentCount(post)>2) h += '<button class="igx-viewall" data-igact="cmt">コメント'+igxCommentCount(post)+'件をすべて見る</button>';
   else if(shown.length) h += shown.map(function(cm){ return '<div class="igx-cap"><b>'+esc(cm[0])+'</b>'+esc(cm[1])+'</div>'; }).join("");
   h += '<button class="igx-addrow" data-igact="cmt"><span class="igx-ava"><img src="'+NAO_ICON+'" alt="" style="object-position:50% 22%"></span><span>コメントを追加…</span></button>'
     + '<div class="igx-ptime">'+esc(post.time)+'</div></article>';
@@ -4973,12 +5122,12 @@ function igxFindPost(pid){
   return null;
 }
 function igxSetLiked(post, on){
-  if(!state.ig) state.ig={ liked:{}, saved:{}, added:{}, clikes:{}, fback:{}, dm:{} };
+  if(!state.ig) state.ig={ liked:{}, saved:{}, added:{}, clikes:{}, fback:{}, dm:{}, replies:{}, own:[], bio:null };
   if(!state.ig.fback) state.ig.fback={}; if(!state.ig.dm) state.ig.dm={};
   if(on) state.ig.liked[post.id]=true; else delete state.ig.liked[post.id];
   document.querySelectorAll('[data-igpost="'+post.id+'"]').forEach(function(el){
     var btn=el.querySelector('[data-igact="like"]');
-    if(btn) btn.innerHTML = on? '<span class="fill-heart">'+IGX_SVG.heartFill+'</span>' : IGX_SVG.heart;
+    if(btn){ btn.innerHTML = on? '<span class="fill-heart">'+IGX_SVG.heartFill+'</span>' : IGX_SVG.heart; if(on){ btn.classList.remove("pop"); void btn.offsetWidth; btn.classList.add("pop"); } }
     var lk=el.querySelector(".igx-likes"); if(lk) lk.textContent="いいね！"+igxFmt(igxLikesOf(post))+"件";
   });
 }
@@ -5001,6 +5150,8 @@ function igxWirePost(root, post){
     toast(on? "保存しました" : "保存を取り消しました");
   });
   el.querySelectorAll('[data-igact="cmt"]').forEach(function(b){ b.addEventListener("click", function(){ openIgxComments(post); }); });
+  var moreBtn = el.querySelector('[data-igact="more"]');
+  if(moreBtn) moreBtn.addEventListener("click", function(){ var cap=el.querySelector(".igx-cap"); if(cap) cap.classList.remove("clamped"); moreBtn.remove(); });
   el.querySelector('[data-igact="share"]').addEventListener("click", function(){ toast("シェア先は体感版ではお休み中です"); });
 }
 function igxWireAll(root){
@@ -5009,50 +5160,90 @@ function igxWireAll(root){
   });
 }
 /* ---- comments screen ---- */
+var igxcReplyTo = null;
 function openIgxComments(post){
-  igxcPost = post;
+  igxcPost = post; igxcReplyTo = null;
   renderIgxComments();
   $("#igxComments").classList.add("open");
 }
-function closeIgxComments(){ $("#igxComments").classList.remove("open"); igxcPost=null; }
+function closeIgxComments(){ $("#igxComments").classList.remove("open"); igxcPost=null; igxcReplyTo=null; }
 function renderIgxComments(){
   var post = igxcPost; if(!post) return;
   var cmts = igxCommentsOf(post);
   var times = ["2時間前","1時間前","46分前","23分前","12分前","5分前","たった今"];
+  function heartBtn(key, on){
+    return '<button data-igclk="'+key+'" aria-label="コメントにいいね"><svg width="13" height="13" viewBox="0 0 24 24" fill="'+(on? "currentColor":"none")+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>';
+  }
   var html = '<div class="igxc">'+igxAvaHTML(post.user)+'<div class="tx"><b>'+esc(post.user)+'</b>'+esc(post.cap)+'<div class="meta"><span>'+esc(post.time)+'</span></div></div></div>'
     + '<div style="border-bottom:1px solid #efefef; margin:4px 0 2px;"></div>'
     + cmts.map(function(cm, i){
-        var acc = igxAcc(cm[0]);
         var lk = cm[2] || 0; var key = post.id+":"+i; var on = !!(state.ig && state.ig.clikes[key]);
         if(on) lk += 1;
-        return '<div class="igxc">'+igxAvaHTML(cm[0])
-          + '<div class="tx"><b>'+esc(cm[0])+'</b>'+esc(cm[1])+'<div class="meta"><span>'+times[Math.min(i, times.length-1)]+'</span><span>いいね！'+lk+'件</span><span>返信する</span></div></div>'
-          + '<div class="lk'+(on? " on":"")+'"><button data-igclk="'+i+'" aria-label="コメントにいいね"><svg width="13" height="13" viewBox="0 0 24 24" fill="'+(on? "currentColor":"none")+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>'+(lk||"")+'</div></div>';
+        var row = '<div class="igxc">'+igxAvaHTML(cm[0])
+          + '<div class="tx"><b>'+esc(cm[0])+'</b>'+esc(cm[1])+'<div class="meta"><span>'+times[Math.min(i, times.length-1)]+'</span><span>いいね！'+lk+'件</span><button data-igreply="'+i+'">返信する</button></div></div>'
+          + '<div class="lk'+(on? " on":"")+'">'+heartBtn(key, on)+(lk||"")+'</div></div>';
+        row += igxRepliesOf(post, i).map(function(rp, j){
+          var rkey = post.id+":"+i+"r"+j; var ron = !!(state.ig && state.ig.clikes[rkey]); var rlk = (rp[2]||0) + (ron? 1:0);
+          return '<div class="igxc rp">'+igxAvaHTML(rp[0])
+            + '<div class="tx"><b>'+esc(rp[0])+'</b>'+esc(rp[1])+'<div class="meta"><span>'+times[Math.min(i+1, times.length-1)]+'</span><span>いいね！'+rlk+'件</span></div></div>'
+            + '<div class="lk'+(ron? " on":"")+'">'+heartBtn(rkey, ron)+(rlk||"")+'</div></div>';
+        }).join("");
+        return row;
       }).join("");
   $("#igxcList").innerHTML = html;
   var added = (state.ig && state.ig.added[post.id]) || [];
   var foot = $("#igxcFoot");
-  if(added.length){
+  if(added.length && igxcReplyTo===null){
     foot.innerHTML = '<p class="igxc-done">あなたのコメントは投稿されました</p>';
   } else {
-    foot.innerHTML = '<p class="lab">nao_days としてコメントする</p><div class="igxc-chips">'
+    var toRow = igxcReplyTo!==null && cmts[igxcReplyTo]
+      ? '<div class="igxc-replyto"><span>'+esc(cmts[igxcReplyTo][0])+' さんに返信する</span><button id="igxcReplyCancel">やめる</button></div>' : "";
+    foot.innerHTML = toRow + '<p class="lab">nao_days として'+(igxcReplyTo!==null? "返信":"コメント")+'する</p><div class="igxc-chips">'
       + (post.choices||[]).map(function(ch, i){ return '<button data-igchoice="'+i+'">'+esc(ch.me)+'</button>'; }).join("") + '</div>';
     foot.querySelectorAll("[data-igchoice]").forEach(function(b){ b.addEventListener("click", function(){ igxAddComment(parseInt(this.getAttribute("data-igchoice"),10)); }); });
+    var cx = $("#igxcReplyCancel"); if(cx) cx.addEventListener("click", function(){ igxcReplyTo=null; renderIgxComments(); });
   }
   $("#igxcList").querySelectorAll("[data-igclk]").forEach(function(b){ b.addEventListener("click", function(){
-    var i = this.getAttribute("data-igclk"); var key = post.id+":"+i;
+    var key = this.getAttribute("data-igclk");
     if(state.ig.clikes[key]) delete state.ig.clikes[key]; else state.ig.clikes[key]=true;
     renderIgxComments();
+  }); });
+  $("#igxcList").querySelectorAll("[data-igreply]").forEach(function(b){ b.addEventListener("click", function(){
+    igxcReplyTo = parseInt(this.getAttribute("data-igreply"),10);
+    renderIgxComments();
+    $("#igxcList").scrollTop = $("#igxcList").scrollHeight;
   }); });
   $("#igxcList").scrollTop = 0;
 }
 function igxAddComment(i){
   var post = igxcPost; if(!post) return;
   var ch = (post.choices||[])[i]; if(!ch) return;
+  igEnsure();
+  if(igxcReplyTo!==null){
+    /* v35: reply mode — the comment lands as a nested reply under the
+       target comment, and the account may answer inside the thread */
+    var ci = igxcReplyTo; igxcReplyTo = null;
+    if(!state.ig.replies[post.id]) state.ig.replies[post.id]=[];
+    state.ig.replies[post.id].push({ ci:ci, u:"nao_days", t:ch.me });
+    renderIgxComments();
+    var list = $("#igxcList"); list.scrollTop = list.scrollHeight;
+    if(ch.reply){
+      setTimeout(function(){
+        if(!state.ig.replies[post.id]) state.ig.replies[post.id]=[];
+        state.ig.replies[post.id].push({ ci:ci, u:ch.reply[0], t:ch.reply[1] });
+        igxRefreshPostCards(post);
+        if(!igxcPost || igxcPost.id!==post.id) return;
+        renderIgxComments();
+        var l2 = $("#igxcList"); l2.scrollTop = l2.scrollHeight;
+      }, 1400);
+    }
+    igxRefreshPostCards(post);
+    return;
+  }
   if(!state.ig.added[post.id]) state.ig.added[post.id]=[];
   state.ig.added[post.id].push({ u:"nao_days", t:ch.me });
   renderIgxComments();
-  var list = $("#igxcList"); list.scrollTop = list.scrollHeight;
+  var list2 = $("#igxcList"); list2.scrollTop = list2.scrollHeight;
   if(ch.reply){
     setTimeout(function(){
       /* the reply data always lands; only the re-render is limited
@@ -5061,14 +5252,14 @@ function igxAddComment(i){
       igxRefreshPostCards(post);
       if(!igxcPost || igxcPost.id!==post.id) return;
       renderIgxComments();
-      var l2 = $("#igxcList"); l2.scrollTop = l2.scrollHeight;
+      var l3 = $("#igxcList"); l3.scrollTop = l3.scrollHeight;
     }, 1400);
   }
   igxRefreshPostCards(post);
 }
 function igxRefreshPostCards(post){
   document.querySelectorAll('[data-igpost="'+post.id+'"]').forEach(function(el){
-    var n = igxCommentsOf(post).length;
+    var n = igxCommentCount(post);
     if(n<=2) return;
     var va = el.querySelector(".igx-viewall");
     if(va){ va.textContent = "コメント"+n+"件をすべて見る"; return; }
@@ -5106,19 +5297,65 @@ var STORIES = {
    {src:"assets/scenes/scene-yushi60.webp", cap:"猫のいるカフェ。癒された", time:"4時間前"} ]},
  osaka_night:{ name:"osaka_night", frames:[
    {src:"assets/scenes/scene-ryo90.webp", cap:"窓辺からの夜景", time:"6時間前"},
-   {src:"assets/scenes/scene-hiroto90.webp", cap:"ライブ後の会場、余韻がすごい", time:"6時間前"} ]}
+   {src:"assets/scenes/scene-hiroto90.webp", cap:"ライブ後の会場、余韻がすごい", time:"6時間前"} ]},
+ /* v35: the player's own profile highlights (labelled, grey rings) */
+ hl_gohan:{ name:"nao_days", frames:[
+   {src:"assets/scenes/scene-hiroto60.webp", cap:"カンジャンセウの日。また行きたい", time:"ハイライト"} ]},
+ hl_cafe:{ name:"nao_days", frames:[
+   {src:"assets/scenes/scene-yushi60.webp", cap:"看板猫のいるカフェ", time:"ハイライト"},
+   {src:"assets/scenes/scene-sion60.webp", cap:"ラテアートがきれいな店", time:"ハイライト"} ]},
+ hl_yoru:{ name:"nao_days", frames:[
+   {src:"assets/scenes/scene-ryo90.webp", cap:"夜景の日", time:"ハイライト"} ]},
+ hl_tabiji:{ name:"nao_days", frames:[
+   {src:"assets/scenes/scene-sakuya30.webp", cap:"おでかけの記録", time:"ハイライト"} ]}
 };
 function storyList(){ return ["osaka_gourmet","bakery_morning","cafe_hopping","osaka_night"]; }
-var sv={ key:null, idx:0, timer:null };
+var sv={ key:null, idx:0, timer:null, t0:0, elapsed:0, hold:false };
+var SV_DUR = 5000;
 function openStory(key){ if(!STORIES[key]) return; sv.key=key; sv.idx=0; $("#storyView").classList.add("open"); showStoryFrame(); }
 function showStoryFrame(){
   var st=STORIES[sv.key]; if(!st){ closeStory(); return; }
   var f=st.frames[sv.idx]; if(!f){ closeStory(); return; }
   $("#svSegs").innerHTML= st.frames.map(function(_,i){ return '<span class="'+(i<sv.idx?"done":i===sv.idx?"now":"")+'"><i></i></span>'; }).join("");
-  $("#svAva").src= (sv.key==="nao_days")? NAO_ICON : f.src; $("#svName").textContent=st.name; $("#svTime").textContent=f.time;
+  $("#svAva").src= (sv.key==="nao_days" || sv.key.indexOf("hl_")===0)? NAO_ICON : f.src; $("#svName").textContent=st.name; $("#svTime").textContent=f.time;
   var _svi=$("#svImg"); _svi.src=f.src; $("#svCap").textContent=f.cap; _svi.classList.remove("sv-in"); void _svi.offsetWidth; _svi.classList.add("sv-in");
+  /* v35: the reply bar belongs to other people's stories; on her own
+     stories / highlights it hides, like the real app */
+  var own = sv.key==="nao_days" || sv.key.indexOf("hl_")===0;
+  $("#svBar").style.display = own? "none":"flex";
+  var pill=$("#svReplyOpen"); if(pill) pill.textContent = st.name+"さんにメッセージを送信…";
+  var chips=$("#svChips"); if(chips) chips.classList.remove("open");
   if(sv.idx>=st.frames.length-1) markStorySeen(sv.key);
-  clearTimeout(sv.timer); sv.timer=setTimeout(storyNext, 5000);
+  sv.elapsed=0; sv.hold=false; sv.t0=Date.now();
+  clearTimeout(sv.timer); sv.timer=setTimeout(storyNext, SV_DUR);
+}
+/* v35: hold to pause — freezes the segment bar and the auto-advance
+   timer together, resumes with the time that was left */
+function svPause(){
+  if(!sv.key || sv.hold) return;
+  sv.hold=true; sv.elapsed += Date.now()-sv.t0;
+  clearTimeout(sv.timer);
+  var fill=$("#svSegs .now i"); if(fill) fill.style.animationPlayState="paused";
+}
+function svResume(){
+  if(!sv.key || !sv.hold) return;
+  sv.hold=false; sv.t0=Date.now();
+  var fill=$("#svSegs .now i"); if(fill) fill.style.animationPlayState="running";
+  clearTimeout(sv.timer); sv.timer=setTimeout(storyNext, Math.max(350, SV_DUR-sv.elapsed));
+}
+function svSendReply(txt){
+  var key=sv.key; if(!key) return;
+  if(window.IGX_DM && IGX_DM[key]){
+    var d=igDmOf(key);
+    d.msgs.push({ from:"me", t:txt });
+    if(!d.started){ /* seed their opener behind the reply so the thread reads in order */
+      d.started=true; d.unread=0;
+      var seed=IGX_DM[key].steps[0].them.slice();
+      d.msgs = seed.map(function(t){ return { from:"them", t:t }; }).concat(d.msgs);
+    }
+  }
+  toast("返信を送りました");
+  var chips=$("#svChips"); if(chips) chips.classList.remove("open");
 }
 function storyNext(){
   var st=STORIES[sv.key]; if(!st){ closeStory(); return; }
@@ -5320,6 +5557,7 @@ function igxTabbarHTML(){
   return '<div class="igx-tabbar">'
     + '<button data-igtab="home" style="position:relative" aria-label="ホーム">'+(t==="home"? IGX_SVG.homeFill : IGX_SVG.home)+'</button>'
     + '<button data-igtab="search" style="position:relative" aria-label="検索">'+IGX_SVG.search+dot(t==="search")+'</button>'
+    + '<button data-igcreate="1" style="position:relative" aria-label="新規投稿">'+IGX_SVG.create+'</button>'
     + '<button data-igtab="reels" style="position:relative" aria-label="リール">'+IGX_SVG.reel+dot(t==="reels")+'</button>'
     + '<button data-igtab="profile" style="position:relative" aria-label="プロフィール"><span class="igx-tava"'+(t==="profile"? ' style="box-shadow:0 0 0 2px #fff,0 0 0 3.5px #111"' : '')+'><img src="'+NAO_ICON+'" alt=""></span></button>'
     + '</div>';
@@ -5335,7 +5573,7 @@ var IGX_ACT=[
  { u:"osaka_gourmet", txt:"さんがあなたの投稿にいいねしました", time:"昨日", thumb:5 },
  { u:"movie_diary", txt:"さんがあなたをフォローし始めました", time:"2日前", follow:true } ];
 var IGX_DM={
- bakery_morning:{ steps:[
+ bakery_morning:{ photoReply:"写真まで…！ 焼きたての顔してますね", steps:[
    { them:["おはようございます。昨日のクロワッサン、どうでしたか"], choices:[
      { me:"朝から幸せでした", reply:["ありがとうございます。明日の朝焼きも自信作です"] },
      { me:"層がきれいで驚きました", reply:["見てくれて嬉しいです。焼く時間で全然違うんです"] } ] },
@@ -5344,7 +5582,7 @@ var IGX_DM={
      { me:"明日は様子を見てからにします", reply:["もちろんです。焼きたては8時ですよ"] } ] } ],
   loop:[ { me:"新作はありますか", reply:["季節のデニッシュが出ます。楽しみにしていてください"] },
          { me:"今日もお疲れさまです", reply:["ありがとうございます。なおさんも良い一日を"] } ] },
- cafe_hopping:{ steps:[
+ cafe_hopping:{ photoReply:"写真ありがとうございます。その場所、静かそうでいいですね", steps:[
    { them:["この前の猫カフェの投稿、見ました。膝に乗ってくる子、羨ましいです"], choices:[
      { me:"人懐っこい子なんです", reply:["静かな店が好きな人、なかなか出会えないので嬉しいです"] },
      { me:"動けなくなりました…", reply:["分かります。あの時間、贅沢ですよね"] } ] },
@@ -5353,14 +5591,14 @@ var IGX_DM={
      { me:"予定を見てから返事します", reply:["もちろんです。無理のない時で大丈夫ですよ"] } ] } ],
   loop:[ { me:"おすすめのカフェありますか", reply:["中崎町に新しい店ができました。静かで良さそうです"] },
          { me:"今日もお疲れさまです", reply:["ありがとうございます。温かい飲み物で休んでくださいね"] } ] },
- movie_diary:{ steps:[
+ movie_diary:{ photoReply:"写真の空気、映画みたいですね", steps:[
    { them:["昨日の映画、席が2つ空いてたのが気になって仕方ないんです"], choices:[
      { me:"その感想、すごく分かります", reply:["空席の理由、勝手に想像してしまいますよね"] },
      { me:"次は誰かと行けたらいいですね", reply:["それが一番の感想でした。レイトショー、誘ってください"] } ] } ],
   loop:[ { me:"最近のおすすめは？", reply:["古い映画の特集上映が始まります。静かなやつです"] },
          { me:"感想戦、しましょう", reply:["望むところです。まず最初の10分から"] } ] } };
 function igDmOf(u){
-  if(!state.ig) state.ig={ liked:{}, saved:{}, added:{}, clikes:{}, fback:{}, dm:{} };
+  if(!state.ig) state.ig={ liked:{}, saved:{}, added:{}, clikes:{}, fback:{}, dm:{}, replies:{}, own:[], bio:null };
   if(!state.ig.dm) state.ig.dm={};
   if(!state.ig.dm[u]) state.ig.dm[u]={ msgs:[], step:0, loopAt:0, unread:(u==="movie_diary"? 0:1), started:false };
   return state.ig.dm[u];
@@ -5388,7 +5626,8 @@ function renderIgxDmList(body){
   var html='<div class="igx"><button class="igx-back" id="igxDmBack"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg>nao_days</button>'
     + Object.keys(IGX_DM).map(function(u){
       var acc=igxAcc(u); var d=igDmOf(u); var T=IGX_DM[u];
-      var pv= d.msgs.length? d.msgs[d.msgs.length-1].t : T.steps[0].them[0];
+      var lastM= d.msgs.length? d.msgs[d.msgs.length-1] : null;
+      var pv= lastM? (lastM.img? "写真を送信しました" : lastM.t) : T.steps[0].them[0];
       return '<button class="igd-row" data-igdm="'+u+'"><span class="iga-ava" style="background:'+acc.color+'">'+esc(acc.letter)+'</span><span style="flex:1;min-width:0"><span class="nm">'+esc(u)+'</span><div class="pv">'+esc(pv)+'</div></span>'+(d.unread? '<span class="unread-dot"></span>':"")+'</button>';
     }).join("") + '</div>';
   body.innerHTML=html; body.scrollTop=0;
@@ -5399,19 +5638,62 @@ function renderIgxDmThread(body){
   var u=igxView.dmUser; var T=IGX_DM[u]; if(!T){ igxView.tab="dm"; renderIgxTab(); return; }
   var d=igDmOf(u); var acc=igxAcc(u);
   if(!d.started){ d.started=true; d.unread=0; T.steps[0].them.forEach(function(t){ d.msgs.push({from:"them", t:t}); }); }
+  if(!d.react) d.react={};
+  /* v35: the real app marks her latest message as read once a reply
+     has landed after it */
+  var seenAt=-1;
+  d.msgs.forEach(function(m, i){ if(m.from==="me"){ var later=d.msgs.slice(i+1).some(function(x){ return x.from==="them"; }); if(later) seenAt=i; } });
+  var heartSm='<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
   var html='<div class="igx"><button class="igx-back" id="igxThBack"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg>'+esc(u)+'</button>'
-    + '<div class="igd-scroll">' + d.msgs.map(function(m){ return '<div class="igd-bub '+(m.from==="me"? "me":"them")+'">'+esc(m.t)+'</div>'; }).join("") + '</div>'
-    + '<div class="igd-choices" id="igdChoices"></div></div>';
+    + '<div class="igd-scroll">' + d.msgs.map(function(m, i){
+        var inner = m.img? '<img src="'+m.img+'" alt="送信した写真">' : esc(m.t);
+        var row='<div class="igd-bub '+(m.from==="me"? "me":"them")+(m.img? " imgb":"")+(d.react[i]? " has-react":"")+'" data-igdmsg="'+i+'">'+inner
+          + (d.react[i]? '<span class="igd-react">'+heartSm+'</span>' : "") + '</div>';
+        if(i===seenAt) row += '<div class="igd-seen">既読</div>';
+        return row;
+      }).join("") + '</div>'
+    + '<div class="igd-choices" id="igdChoices"></div>'
+    + '<div class="igd-bar"><span class="igd-cam">'+IGX_SVG.camera+'</span><span class="igd-pill">メッセージ…<span class="icns">'+IGX_SVG.mic+'<button data-igdphoto="1" aria-label="写真を送る" style="color:#111;display:grid;place-items:center">'+IGX_SVG.image+'</button></span></span></div></div>';
   body.innerHTML=html; body.scrollTop=body.scrollHeight;
   $("#igxThBack").addEventListener("click", function(){ igxView.tab="dm"; renderIgxTab(); });
+  /* v35: double-tap a bubble to leave a heart reaction on it */
+  body.querySelectorAll("[data-igdmsg]").forEach(function(el){
+    var lt=0;
+    el.addEventListener("click", function(){
+      var now=Date.now();
+      if(now-lt<320){
+        var i=this.getAttribute("data-igdmsg");
+        if(d.react[i]) delete d.react[i]; else d.react[i]=true;
+        renderIgxTab();
+      }
+      lt=now;
+    });
+  });
+  body.querySelectorAll("[data-igdphoto]").forEach(function(b){ b.addEventListener("click", function(){ igDmSendPhoto(u); }); });
   igDmShowChoices(u);
+}
+/* v35: send a photo into the DM thread; the account answers it like
+   any other message. Photos cycle through the scene library. */
+function igDmSendPhoto(u){
+  var T=IGX_DM[u]; if(!T) return;
+  var d=igDmOf(u);
+  var scs=sceneSrcs();
+  var src=scs[(d.msgs.length*3+1)%scs.length].src;
+  d.msgs.push({ from:"me", img:src });
+  if(igxView.tab==="dmth" && igxView.dmUser===u) renderIgxTab();
+  setTimeout(function(){
+    d.msgs.push({ from:"them", t:T.photoReply || "写真ありがとうございます" });
+    if(igxView.tab==="dmth" && igxView.dmUser===u) renderIgxTab();
+  }, 900);
 }
 function igDmShowChoices(u){
   var box=$("#igdChoices"); if(!box || igxView.tab!=="dmth" || igxView.dmUser!==u) return;
   var T=IGX_DM[u]; var d=igDmOf(u); var chs;
   if(d.step < T.steps.length) chs=T.steps[d.step].choices;
   else { var off=d.loopAt%T.loop.length; chs=[T.loop[off]]; }
-  box.innerHTML=chs.map(function(ch,i){ return '<button data-igdch="'+i+'">'+esc(ch.me)+'</button>'; }).join("");
+  box.innerHTML='<div class="igd-tools"><button data-igdphoto2="1">'+IGX_SVG.image.replace('width="21" height="21"','width="16" height="16"')+'写真を送る</button></div>'
+    + chs.map(function(ch,i){ return '<button data-igdch="'+i+'">'+esc(ch.me)+'</button>'; }).join("");
+  var pb=box.querySelector("[data-igdphoto2]"); if(pb) pb.addEventListener("click", function(){ igDmSendPhoto(u); });
   box.querySelectorAll("[data-igdch]").forEach(function(b){ b.addEventListener("click", function(){
     var ch=chs[parseInt(this.getAttribute("data-igdch"),10)]; if(!ch) return;
     d.msgs.push({from:"me", t:ch.me});
@@ -5429,8 +5711,170 @@ function miniIg(){
   body.style.paddingBottom="0px";
   renderIgxTab();
 }
+/* v35: full-screen reels — one reel per snap page, right-hand action
+   rail in the real app's layout, song marquee and a spinning disc.
+   Likes reuse state.ig.liked["reel"+i]; saves land in
+   state.ig.saved["reel"+i] and show up on the profile's saved tab.
+   Comments open the shared comment screen via a dynamic post. */
+function igxReelPost(i){
+  var r=IGX_REELS[i];
+  return igxDynPost("igx-reel"+i, r.user, r.img, r.cap, typeof r.likes==="number"? r.likes : 0);
+}
+function renderIgxReels(){
+  var list=$("#igxrList"); if(!list) return;
+  igEnsure();
+  var keepTop=list.scrollTop;
+  list.innerHTML = IGX_REELS.map(function(r, i){
+    var key="reel"+i; var on=!!state.ig.liked[key]; var sv=!!state.ig.saved[key]; var acc=igxAcc(r.user);
+    var fol=!!state.ig.fback[r.user];
+    var song=esc(r.song||"オリジナル音源");
+    return '<section class="igxr" data-igxr="'+i+'"><img class="bg" src="'+r.img+'" alt="リール動画">'
+      + '<div class="shade"></div>'
+      + '<div class="rhead"><b>リール</b><span>'+IGX_SVG.camera.replace('width="17" height="17"','width="24" height="24"')+'</span></div>'
+      + '<div class="igx-burst">'+IGX_SVG.burst+'</div>'
+      + '<div class="rail">'
+      + '<button data-xrlike="'+i+'"><span style="color:'+(on? "#ff3040":"#fff")+'">'+(on? IGX_SVG.heartFill : IGX_SVG.heart)+'</span>'+igxReelLikesFmt(igxReelLikesOf(r,i))+'</button>'
+      + '<button data-xrcmt="'+i+'">'+IGX_SVG.cmt+'<span>'+esc(r.cmts)+'</span></button>'
+      + '<button data-xrshare="'+i+'">'+IGX_SVG.share+'<span>共有</span></button>'
+      + '<button data-xrsave="'+i+'">'+(sv? IGX_SVG.saveFill : IGX_SVG.save)+'<span>保存</span></button>'
+      + '<span class="igxr-disc"><i></i></span></div>'
+      + '<div class="rmeta"><div class="who"><span class="igx-ava" style="background:'+acc.color+';width:28px;height:28px;font-size:11px">'+esc(acc.letter)+'</span>'+esc(r.user)
+      + '<button class="fol'+(fol? " on":"")+'" data-xrfol="'+i+'">'+(fol? "フォロー中":"フォロー")+'</button></div>'
+      + '<p>'+esc(r.cap)+'</p>'
+      + '<div class="igxr-song">'+IGX_SVG.music+'<span class="mq"><span>'+song+' ・ '+song+' ・&nbsp;</span></span></div></div>'
+      + '</section>';
+  }).join("");
+  var nav=$("#igxrNav");
+  if(nav){
+    var tmp=document.createElement("div"); tmp.innerHTML=igxTabbarHTML();
+    var bar=tmp.firstElementChild; nav.innerHTML="";
+    if(bar){ while(bar.firstChild) nav.appendChild(bar.firstChild); }
+  }
+  if(keepTop) list.scrollTop=keepTop;
+  list.querySelectorAll("[data-xrlike]").forEach(function(b){ b.addEventListener("click", function(){
+    var key="reel"+this.getAttribute("data-xrlike");
+    if(state.ig.liked[key]) delete state.ig.liked[key]; else state.ig.liked[key]=true;
+    renderIgxReels();
+  }); });
+  list.querySelectorAll("[data-xrsave]").forEach(function(b){ b.addEventListener("click", function(){
+    var key="reel"+this.getAttribute("data-xrsave");
+    var on=!state.ig.saved[key];
+    if(on) state.ig.saved[key]=true; else delete state.ig.saved[key];
+    toast(on? "保存しました":"保存を取り消しました");
+    renderIgxReels();
+  }); });
+  list.querySelectorAll("[data-xrcmt]").forEach(function(b){ b.addEventListener("click", function(){
+    openIgxComments(igxReelPost(parseInt(this.getAttribute("data-xrcmt"),10)));
+  }); });
+  list.querySelectorAll("[data-xrshare]").forEach(function(b){ b.addEventListener("click", function(){ toast("シェア先は体感版ではお休み中です"); }); });
+  list.querySelectorAll("[data-xrfol]").forEach(function(b){ b.addEventListener("click", function(){
+    var u=IGX_REELS[parseInt(this.getAttribute("data-xrfol"),10)].user;
+    if(state.ig.fback[u]) delete state.ig.fback[u]; else state.ig.fback[u]=true;
+    renderIgxReels();
+  }); });
+  list.querySelectorAll(".igxr").forEach(function(sec){
+    var lastTap=0;
+    sec.addEventListener("click", function(e){
+      if(e.target.closest("button")) return;
+      var now=Date.now();
+      if(now-lastTap<320){
+        var i=parseInt(sec.getAttribute("data-igxr"),10); var key="reel"+i;
+        var burst=sec.querySelector(".igx-burst"); if(burst){ burst.classList.remove("go"); void burst.offsetWidth; burst.classList.add("go"); }
+        if(!state.ig.liked[key]){ state.ig.liked[key]=true; renderIgxReels(); }
+      }
+      lastTap=now;
+    });
+  });
+  var ro=$("#igxReels"); if(ro) wireIgxTabs(ro);
+}
+/* v35: create a post — pick a photo, pick a caption, and it lands at
+   the top of the feed and on her profile grid. The post itself rides
+   the save code in state.ig.own; igxRegOwn() re-registers it as a
+   dynamic post so likes and comments work like any other post. */
+var igcSel=null;
+function openIgxCreate(){
+  igEnsure(); igcSel=null;
+  var grid=$("#igcGrid"); if(!grid) return;
+  grid.innerHTML = sceneSrcs().map(function(sc, i){ return '<button data-igc="'+i+'"><img loading="lazy" src="'+sc.src+'" alt="投稿する写真"></button>'; }).join("");
+  renderIgcFoot();
+  $("#igxCreate").classList.add("open");
+  grid.querySelectorAll("[data-igc]").forEach(function(b){ b.addEventListener("click", function(){
+    igcSel=parseInt(this.getAttribute("data-igc"),10);
+    grid.querySelectorAll("button").forEach(function(x){ x.classList.remove("sel"); });
+    this.classList.add("sel");
+    renderIgcFoot();
+  }); });
+}
+function renderIgcFoot(){
+  var foot=$("#igcFoot"); if(!foot) return;
+  if(igcSel===null){ foot.innerHTML='<p class="igxc-done">写真を選ぶと、キャプションを選べます</p>'; return; }
+  var caps=["今日の記録","おでかけ日和","また行きたい場所"];
+  foot.innerHTML='<p class="lab" style="font-size:11px;color:#737373;font-weight:700;margin:0 2px 7px">キャプションを選ぶ</p><div class="igxc-chips">'
+    + caps.map(function(c, i){ return '<button data-igccap="'+i+'">'+esc(c)+'</button>'; }).join("") + '</div>';
+  foot.querySelectorAll("[data-igccap]").forEach(function(b){ b.addEventListener("click", function(){
+    var cap=caps[parseInt(this.getAttribute("data-igccap"),10)];
+    var sc=sceneSrcs()[igcSel]; if(!sc) return;
+    igEnsure();
+    var entry={ id:"igx-own"+Date.now(), img:sc.src, cap:cap, likes:6+state.ig.own.length*3, time:"たった今", comments:[] };
+    state.ig.own.unshift(entry);
+    igxRegOwn();
+    $("#igxCreate").classList.remove("open");
+    igxView.tab="home"; igxView.single=null;
+    renderIgxTab();
+    toast("投稿しました");
+  }); });
+}
+/* v35: followers / following list — the follow buttons share the
+   state.ig.fback store with the activity panel, so both surfaces
+   always agree. */
+var IGX_FOL_ACCOUNTS=["osaka_gourmet","bakery_morning","cafe_hopping","osaka_night","movie_diary"];
+function renderIgxFol(body){
+  igEnsure();
+  var mode=igxView.folMode||"followers";
+  var html='<div class="igx"><button class="igx-back" id="igxFolBack"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg>'+(mode==="followers"? "フォロワー":"フォロー中")+'</button>'
+    + '<div class="igx-searchbar"><span>'+ico('search',15)+'</span><span>検索</span></div>'
+    + IGX_FOL_ACCOUNTS.map(function(u){
+      var acc=igxAcc(u); var on=!!state.ig.fback[u];
+      var label= on? "フォロー中" : (mode==="followers"? "フォローバック" : "フォローする");
+      return '<div class="iga-row">'+igxAvaHTML(u)+'<span style="flex:1;min-width:0"><b>'+esc(u)+'</b><div style="color:#737373;font-size:12px">'+esc(acc.name)+'</div></span>'
+        + '<button class="iga-fb'+(on? " done":"")+'" data-igfolb="'+u+'">'+label+'</button></div>';
+    }).join("") + '</div>';
+  body.innerHTML=html; body.scrollTop=0;
+  $("#igxFolBack").addEventListener("click", function(){ igxView.tab="profile"; renderIgxTab(); });
+  body.querySelectorAll("[data-igfolb]").forEach(function(b){ b.addEventListener("click", function(){
+    var u=this.getAttribute("data-igfolb");
+    if(state.ig.fback[u]) delete state.ig.fback[u]; else state.ig.fback[u]=true;
+    renderIgxTab();
+  }); });
+}
+/* v35: profile edit — the bio is editable and rides the save code in
+   state.ig.bio; name / username rows keep the real app's layout. */
+function renderIgxEdit(body){
+  igEnsure();
+  var bio = state.ig.bio || '大阪出身 / K-POPアイドル（ラップ担当）\n好き： エビ、からあげ、サウナ、韓国旅行（釜山）\n拠点は韓国。大阪に帰る日の記録も';
+  var html='<div class="igx"><button class="igx-back" id="igxEditBack"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg>プロフィールを編集</button>'
+    + '<div class="ige-wrap"><div class="ige-ava"><div class="igx-ring"><img src="'+NAO_ICON+'" alt="nao_daysのプロフィール写真" style="object-position:50% 22%"></div><span>写真を変更</span></div>'
+    + '<div class="ige-row"><label>名前</label><input id="igeName" value="なお" aria-label="名前"></div>'
+    + '<div class="ige-row"><label>ユーザーネーム</label><span class="dis">nao_days</span></div>'
+    + '<div class="ige-row"><label>自己紹介</label><textarea id="igeBio" rows="3" aria-label="自己紹介">'+esc(bio)+'</textarea></div>'
+    + '<div class="ige-row"><label>リンク</label><span class="dis">リンクを追加</span></div>'
+    + '<button class="ige-save" id="igeSave">保存する</button></div></div>';
+  body.innerHTML=html; body.scrollTop=0;
+  $("#igxEditBack").addEventListener("click", function(){ igxView.tab="profile"; renderIgxTab(); });
+  $("#igeSave").addEventListener("click", function(){
+    var t=$("#igeBio"); state.ig.bio = t? t.value : bio;
+    igxView.tab="profile"; renderIgxTab();
+    toast("プロフィールを更新しました");
+  });
+}
 function renderIgxTab(){
   var body=$("#miniBody"); if(!body) return;
+  var ro=$("#igxReels");
+  if(ro){
+    var showReels = igxView.tab==="reels" && !igxView.single;
+    ro.classList.toggle("open", !!showReels);
+    if(showReels) renderIgxReels();
+  }
   var html="";
   if(igxView.single){
     var sp=igxFindPost(igxView.single);
@@ -5444,19 +5888,23 @@ function renderIgxTab(){
   }
   if(igxView.tab==="home"){
     html='<div class="igx"><div class="igx-top"><span class="igx-logo">Instagram</span><span class="sp"></span>'
+      + '<button class="igx-icobtn" data-igcreate="1" aria-label="新規投稿">'+IGX_SVG.create+'</button>'
       + '<button class="igx-icobtn" data-igx="notif" aria-label="お知らせ">'+IGX_SVG.heart+'<span class="dot"></span></button>'
       + '<button class="igx-icobtn" data-igx="dm" aria-label="メッセージ">'+IGX_SVG.share+(igDmUnread()? '<span class="cnt">'+igDmUnread()+'</span>' : "")+'</button></div>'
       + '<div class="igx-stories">'
       + '<button class="igx-story" data-story="nao_days"><div class="igx-ring plain"><img src="'+NAO_ICON+'" alt="" style="object-position:50% 22%"><span class="plus">+</span></div><p>nao_days</p></button>'
       + storyList().map(function(k){ var st=STORIES[k]; var seen=state.storySeen && state.storySeen[k]; return '<button class="igx-story" data-story="'+k+'"><div class="igx-ring'+(seen? " seen":"")+'"><img src="'+st.frames[0].src+'" alt=""></div><p>'+esc(st.name)+'</p></button>'; }).join("")
       + '</div>'
-      + IGX_POSTS.map(function(p, i){ return igxPostHTML(p, i); }).join("")
+      + (igEnsure().own||[]).map(function(o, i){ var op=igxFindPost(o.id); return op? igxPostHTML(op, i) : ""; }).join("")
+      + IGX_POSTS.map(function(p, i){ return igxPostHTML(p, i+2); }).join("")
       + '</div>' + igxTabbarHTML();
   }
   else if(igxView.tab==="search"){
     var scs=sceneSrcs();
     html='<div class="igx"><div class="igx-searchbar"><span>'+ico('search',15)+'</span><span>検索</span></div>'
-      + '<div class="igx-grid">'+ scs.map(function(sc, i){ return '<button data-iggrid="'+i+'"><img loading="lazy" src="'+sc.src+'" alt="おすすめの投稿"></button>'; }).join("") +'</div></div>' + igxTabbarHTML();
+      + '<div class="igx-grid">'+ scs.map(function(sc, i){ return '<button data-iggrid="'+i+'"'+(i%7===3? ' class="big"':"")+'>'
+        + (i%5===2? '<span class="rbadge">'+IGX_SVG.reel.replace('width="25" height="25"','width="19" height="19"')+'</span>' : "")
+        + '<img loading="lazy" src="'+sc.src+'" alt="おすすめの投稿"></button>'; }).join("") +'</div></div>' + igxTabbarHTML();
     body.innerHTML=html; body.scrollTop=0;
     body.querySelectorAll("[data-iggrid]").forEach(function(b){ b.addEventListener("click", function(){
       var i=parseInt(this.getAttribute("data-iggrid"),10); var sc=scs[i];
@@ -5469,47 +5917,74 @@ function renderIgxTab(){
     return;
   }
   else if(igxView.tab==="reels"){
-    html='<div class="igx">' + IGX_REELS.map(function(r, i){
-      var key="reel"+i; var on=!!(state.ig && state.ig.liked[key]); var acc=igxAcc(r.user);
-      return '<div class="igx-reel"><img src="'+r.img+'" alt="リール動画のサムネイル">'
-        + '<div class="rail"><button data-reellike="'+i+'"><span style="color:'+(on? "#ff3040":"#fff")+'">'+(on? IGX_SVG.heartFill : IGX_SVG.heart)+'</span>'+igxReelLikesFmt(igxReelLikesOf(r,i))+'</button>'
-        + '<button data-reelcmt="'+i+'">'+IGX_SVG.cmt+r.cmts+'</button>'
-        + '<button>'+IGX_SVG.share+'</button></div>'
-        + '<div class="rmeta"><b><span class="igx-ava" style="background:'+acc.color+';width:27px;height:27px;font-size:11px">'+esc(acc.letter)+'</span>'+esc(r.user)+'</b><p>'+esc(r.cap)+'</p></div></div>';
-    }).join("") + '</div>' + igxTabbarHTML();
+    /* v35: reels live on their own full-screen snap surface now
+       (see renderIgxReels); the tab underneath just carries the bar */
+    html='<div class="igx"></div>' + igxTabbarHTML();
     body.innerHTML=html; body.scrollTop=0;
-    body.querySelectorAll("[data-reellike]").forEach(function(b){ b.addEventListener("click", function(){
-      var key="reel"+this.getAttribute("data-reellike");
-      if(state.ig.liked[key]) delete state.ig.liked[key]; else state.ig.liked[key]=true;
-      renderIgxTab();
-    }); });
-    body.querySelectorAll("[data-reelcmt]").forEach(function(b){ b.addEventListener("click", function(){ toast("リールのコメントは体感版ではお休み中です"); }); });
     wireIgxTabs(body);
     return;
   }
   else if(igxView.tab==="act"){ renderIgxAct(body); return; }
   else if(igxView.tab==="dm"){ renderIgxDmList(body); return; }
   else if(igxView.tab==="dmth"){ renderIgxDmThread(body); return; }
+  else if(igxView.tab==="fol"){ renderIgxFol(body); return; }
+  else if(igxView.tab==="edit"){ renderIgxEdit(body); return; }
   else { /* profile */
+    igEnsure();
     var scs2=sceneSrcs().slice(2,14);
-    html='<div class="igx"><div class="igx-profhead"><b>nao_days</b>'
+    var ownPosts=state.ig.own||[];
+    var bio = state.ig.bio || '大阪出身 / K-POPアイドル（ラップ担当）\n好き： エビ、からあげ、サウナ、韓国旅行（釜山）\n拠点は韓国。大阪に帰る日の記録も';
+    var pt = igxView.profTab || "posts";
+    html='<div class="igx"><div class="igx-profhead"><b>nao_days</b>'+VERIFIED_SVG
+      + '<button class="igx-icobtn" data-igcreate="1" aria-label="新規投稿">'+IGX_SVG.create+'</button>'
       + '<button class="igx-icobtn" data-igx="dm" aria-label="メッセージ">'+IGX_SVG.share+'</button></div>'
       + '<div class="igx-stats"><div class="igx-ring"><img src="'+NAO_ICON+'" alt="nao_daysのプロフィール写真" style="object-position:50% 22%"></div>'
-      + '<div class="igx-nums"><div><b>12</b><span>投稿</span></div><div><b>342</b><span>フォロワー</span></div><div><b>186</b><span>フォロー中</span></div></div></div>'
-      + '<div class="igx-bio">大阪出身 / K-POPアイドル（ラップ担当）\n好き： エビ、からあげ、サウナ、韓国旅行（釜山）\n拠点は韓国。大阪に帰る日の記録も</div>'
-      + '<div class="igx-profbtns"><span>プロフィールを編集</span><span>プロフィールをシェア</span></div>'
+      + '<div class="igx-nums"><div><b>'+(12+ownPosts.length)+'</b><span>投稿</span></div>'
+      + '<button class="num" data-igfol="followers"><b>342</b><span>フォロワー</span></button>'
+      + '<button class="num" data-igfol="following"><b>186</b><span>フォロー中</span></button></div></div>'
+      + '<div class="igx-bio">'+esc(bio)+'</div>'
+      + '<div class="igx-profbtns"><span data-igedit="1" style="cursor:pointer">プロフィールを編集</span><span data-igshare="1" style="cursor:pointer">プロフィールをシェア</span></div>'
       + '<div class="igx-stories" style="padding-top:14px">'
-      + storyList().map(function(k){ var st=STORIES[k]; var seen=state.storySeen && state.storySeen[k]; return '<button class="igx-story" data-story="'+k+'"><div class="igx-ring'+(seen? " seen":"")+'"><img src="'+st.frames[0].src+'" alt=""></div><p>'+esc(st.name)+'</p></button>'; }).join("")
+      + [["hl_gohan","ごはん"],["hl_cafe","カフェ"],["hl_yoru","夜景"],["hl_tabiji","旅の記録"]].map(function(hl){ var st=STORIES[hl[0]]; return '<button class="igx-story" data-story="'+hl[0]+'"><div class="igx-ring hl"><img src="'+st.frames[0].src+'" alt=""></div><p>'+hl[1]+'</p></button>'; }).join("")
       + '</div>'
-      + '<div class="igx-gridtabs"><span class="on">'+IGX_SVG.grid+'</span><span>'+IGX_SVG.reel+'</span></div>'
-      + '<div class="igx-grid">'+ scs2.map(function(sc, i){ return '<button data-igprof="'+i+'"><img loading="lazy" src="'+sc.src+'" alt="nao_daysの投稿"></button>'; }).join("") +'</div>'
-      + '</div>' + igxTabbarHTML();
+      + '<div class="igx-gridtabs"><button data-igptab="posts" class="'+(pt==="posts"? "on":"")+'" aria-label="投稿">'+IGX_SVG.grid+'</button><button data-igptab="reels" class="'+(pt==="reels"? "on":"")+'" aria-label="リール">'+IGX_SVG.reel+'</button><button data-igptab="saved" class="'+(pt==="saved"? "on":"")+'" aria-label="保存済み">'+IGX_SVG.save+'</button></div>';
+    if(pt==="reels"){
+      html += '<div class="igx-grid">'+ IGX_REELS.map(function(r, i){ return '<button data-igpreel="'+i+'"><img loading="lazy" src="'+r.img+'" alt="nao_daysのリール"><span class="vcount">'+IGX_SVG.play+igxReelLikesFmt(igxReelLikesOf(r,i))+'</span></button>'; }).join("") +'</div>';
+    } else if(pt==="saved"){
+      var savedKeys=Object.keys(state.ig.saved||{});
+      var savedTiles=[];
+      savedKeys.forEach(function(k){
+        if(k.indexOf("reel")===0){ var ri=parseInt(k.slice(4),10); if(IGX_REELS[ri]) savedTiles.push({ img:IGX_REELS[ri].img, reel:ri }); }
+        else { var sp=igxFindPost(k); if(sp) savedTiles.push({ img:sp.img, post:k }); }
+      });
+      html += savedTiles.length
+        ? '<div class="igx-grid">'+ savedTiles.map(function(t, i){ return '<button data-igsaved="'+i+'" data-kind="'+(t.post? "post":"reel")+'" data-ref="'+(t.post|| t.reel)+'"><img loading="lazy" src="'+t.img+'" alt="保存した投稿"></button>'; }).join("") +'</div>'
+        : '<div class="igx-empty">保存した投稿はまだありません。<br>投稿の右下のブックマークから保存できます。</div>';
+    } else {
+      html += '<div class="igx-grid">'
+        + ownPosts.map(function(o){ return '<button data-igown="'+o.id+'"><img loading="lazy" src="'+o.img+'" alt="nao_daysの投稿"></button>'; }).join("")
+        + scs2.map(function(sc, i){ return '<button data-igprof="'+i+'"><img loading="lazy" src="'+sc.src+'" alt="nao_daysの投稿"></button>'; }).join("") +'</div>';
+    }
+    html += '</div>' + igxTabbarHTML();
     body.innerHTML=html; body.scrollTop=0;
     body.querySelectorAll("[data-igprof]").forEach(function(b){ b.addEventListener("click", function(){
       var i=parseInt(this.getAttribute("data-igprof"),10);
       igxDynPost("igx-me"+i, "nao_days", scs2[i].src, "おでかけの記録。その"+(i+1), 48+i*13);
       igxView.single="igx-me"+i; renderIgxTab();
     }); });
+    body.querySelectorAll("[data-igown]").forEach(function(b){ b.addEventListener("click", function(){
+      igxView.single=this.getAttribute("data-igown"); renderIgxTab();
+    }); });
+    body.querySelectorAll("[data-igpreel]").forEach(function(b){ b.addEventListener("click", function(){ igxView.tab="reels"; igxView.single=null; renderIgxTab(); }); });
+    body.querySelectorAll("[data-igsaved]").forEach(function(b){ b.addEventListener("click", function(){
+      if(this.getAttribute("data-kind")==="reel"){ igxView.tab="reels"; igxView.single=null; }
+      else igxView.single=this.getAttribute("data-ref");
+      renderIgxTab();
+    }); });
+    body.querySelectorAll("[data-igptab]").forEach(function(b){ b.addEventListener("click", function(){ igxView.profTab=this.getAttribute("data-igptab"); renderIgxTab(); }); });
+    body.querySelectorAll("[data-igfol]").forEach(function(b){ b.addEventListener("click", function(){ igxView.folMode=this.getAttribute("data-igfol"); igxView.tab="fol"; igxView.single=null; renderIgxTab(); }); });
+    body.querySelectorAll("[data-igedit]").forEach(function(b){ b.addEventListener("click", function(){ igxView.tab="edit"; igxView.single=null; renderIgxTab(); }); });
+    body.querySelectorAll("[data-igshare]").forEach(function(b){ b.addEventListener("click", function(){ toast("プロフィールのリンクをコピーしました"); }); });
     body.querySelectorAll("[data-story]").forEach(function(b){ b.addEventListener("click", function(){ openStory(this.getAttribute("data-story")); }); });
     body.querySelectorAll("[data-igx]").forEach(function(b){ b.addEventListener("click", function(){ igxView.tab="dm"; igxView.single=null; renderIgxTab(); }); });
     wireIgxTabs(body);
@@ -5525,6 +6000,7 @@ function wireIgxTabs(body){
   body.querySelectorAll("[data-igtab]").forEach(function(b){ b.addEventListener("click", function(){
     igxView.tab=this.getAttribute("data-igtab"); igxView.single=null; renderIgxTab();
   }); });
+  body.querySelectorAll("[data-igcreate]").forEach(function(b){ b.addEventListener("click", function(){ openIgxCreate(); }); });
 }
 
 /* ============ v21: LINE-style app — engine ============
@@ -5877,6 +6353,25 @@ function initPhone(){
   $("#svClose").addEventListener("click", function(){ closeStory(); });
   $("#svNext").addEventListener("click", function(){ storyNext(); });
   $("#svPrev").addEventListener("click", function(){ storyPrev(); });
+  /* v35: hold-to-pause on the stage, and the story reply bar */
+  var svStage=$("#storyView .sv-stage");
+  if(svStage){
+    svStage.addEventListener("pointerdown", function(){ svPause(); });
+    ["pointerup","pointercancel","pointerleave"].forEach(function(ev){ svStage.addEventListener(ev, function(){ svResume(); }); });
+  }
+  $("#svHeart").addEventListener("click", function(){
+    var b=$("#svBurst"); if(b){ b.classList.remove("go"); void b.offsetWidth; b.classList.add("go"); }
+    toast("リアクションを送信しました");
+  });
+  $("#svShare").addEventListener("click", function(){ toast("シェア先は体感版ではお休み中です"); });
+  var igcBk=$("#igcBack"); if(igcBk) igcBk.addEventListener("click", function(){ $("#igxCreate").classList.remove("open"); });
+  $("#svReplyOpen").addEventListener("click", function(){
+    var chips=$("#svChips"); if(!chips) return;
+    if(chips.classList.contains("open")){ chips.classList.remove("open"); return; }
+    chips.innerHTML=["素敵です","その場所、気になります","いいですね！"].map(function(t){ return '<button data-svchip="'+esc(t)+'">'+esc(t)+'</button>'; }).join("");
+    chips.classList.add("open");
+    chips.querySelectorAll("[data-svchip]").forEach(function(b){ b.addEventListener("click", function(){ svSendReply(this.getAttribute("data-svchip")); }); });
+  });
   $("#lnBackList").addEventListener("click", function(){ closeLineApp(); });
   $("#lnRoomBack").addEventListener("click", function(){ closeLineRoom(); });
   document.querySelectorAll("[data-lntab]").forEach(function(b){ b.addEventListener("click", function(){ lnTab=this.getAttribute("data-lntab"); renderLineList(); }); });
