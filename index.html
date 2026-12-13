@@ -351,6 +351,9 @@ img{ -webkit-user-drag:none; }
 .xpost .xmeta [data-xact]{ cursor:pointer; }
 .xpost .xmeta .xm-l.on{ color:#F91880; } .xpost .xmeta .xm-l.on svg{ fill:#F91880; stroke:#F91880; }
 .xpost .xmeta .xm-r.on{ color:#00BA7C; }
+/* ---- v42: X post translation (real-app style link under the text) ---- */
+.xpost .xtrans{ display:inline-block; margin-top:5px; padding:2px 0; background:none; border:none; font-family:inherit; font-size:12.5px; font-weight:600; color:#1D9BF0; cursor:pointer; }
+.xpost .xtrans-body{ font-size:13.5px; line-height:1.65; margin-top:2px; white-space:pre-wrap; color:#0F1419; }
 .act:active{ transform:scale(.9); }
 .btn-primary:active,.btn-ghost:active{ transform:scale(.97); }
 .choice-btn:active,.ep-choice:active{ transform:scale(.98); }
@@ -464,6 +467,11 @@ img{ -webkit-user-drag:none; }
 .igxc .lk{ flex:none; text-align:center; color:#737373; font-size:10px; padding-top:3px; width:34px; }
 .igxc .lk button{ color:#737373; display:block; margin:0 auto 1px; }
 .igxc .lk.on{ color:#ff3040; } .igxc .lk.on button{ color:#ff3040; }
+/* ---- v42: IG translation links (「翻訳を見る」, real-app style) ---- */
+.igx-trbtn{ display:block; background:none; border:none; font-family:inherit; font-size:12px; font-weight:600; color:#737373; padding:3px 12px 0; cursor:pointer; text-align:left; }
+.igx-trbody{ padding:3px 12px 0; font-size:13.5px; line-height:1.5; color:#111; }
+.igx-trbtn.inl{ padding:3px 0 0; }
+.igx-trbody.inl{ padding:3px 0 0; }
 .igxc-foot{ flex:none; border-top:1px solid #efefef; padding:9px 12px calc(10px + env(safe-area-inset-bottom)); background:#fff; }
 .igxc-foot .lab{ font-size:11px; color:#737373; font-weight:700; margin:0 2px 7px; }
 .igxc-chips{ display:flex; flex-direction:column; gap:7px; }
@@ -3645,7 +3653,37 @@ var BZ_TIMES=["・2分","・9分","・21分","・47分","・1時間","・2時間
    X app (xWireActs) — BUZZ stays a read-only surface. */
 function xParseNum(s){ s=String(s==null?"0":s); if(s.indexOf("万")>=0) return Math.round(parseFloat(s)*10000)||0; return parseInt(s.replace(/,/g,""),10)||0; }
 function xFmtNum(n, orig){ if(orig && String(orig).indexOf("万")>=0){ var v=n/10000; return (Math.round(v*10)/10).toString().replace(/\.0$/,"")+"万"; } return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
-function xKeyOf(post){ return post[1]+"|"+String(post[2]).slice(0,28); }
+/* v42: translation text for a post array rides at [10] when the post
+   object can carry it (idol posts, profile pins). Array literals that
+   cannot grow a safe slot (fan-reply pools, scripted replies, profile
+   extras) resolve through X_TR_MAP below, keyed by handle + the first
+   20 chars of the (Korean) text. xKeyOf prefers the translation —
+   which is the original Japanese text — so keys, stat seeds and the
+   saved like/repost state of the posts whose text turned Korean stay
+   bit-identical to before. */
+function xTrText(post){
+  if(!post) return null;
+  if(post[10]) return post[10];
+  if(typeof X_TR_MAP!=="undefined"){
+    var m=X_TR_MAP[post[1]+"|"+String(post[2]).slice(0,20)];
+    if(m) return m;
+  }
+  return null;
+}
+function xKeyOf(post){ var t=xTrText(post); return post[1]+"|"+String(t||post[2]).slice(0,28); }
+var X_TR_LIST=[
+ ["@jaehee_kim","김치찜인 날은 밥이 멈추질 않아요","キムチチムの日は、ご飯が止まりません"],
+ ["@jaehee_kim","케이크, 제 몫도 있었어요?","ケーキ、僕の分もありました？"],
+ ["@wish_hako2","데뷔 때부터 봤는데 리더로서 점점 단단해지는 게 보여서 눈물남 ㅠㅠ","デビュー時から見てきたけど、リーダーとしてどんどん頼もしくなっていくのが見えて泣ける ㅠㅠ"],
+ ["@yushi_hand","연습 끝나고도 저렇게까지 하는 거 진짜 존경…","練習が終わってもあそこまでやるの、本当に尊敬…"],
+ ["@daegu_pride_kr","우리 재희 오늘도 밝네 ㅎㅎ 그 에너지가 팀을 살린다","うちのジェヒ、今日も明るい ㅎㅎ そのエネルギーがチームを活かしてる"],
+ ["@wish_genba","오늘 무대 랩 파트에서 소리 질렀어요 ㅋㅋ 최고","今日のステージ、ラップパートで叫んじゃった ㅋㅋ 最高"],
+ ["@pan_joren","크로와상 비유 매번 신선해요 ㅋㅋ 다음 표현도 기대 중","クロワッサンの例え、毎回新鮮 ㅋㅋ 次の表現も期待してる"],
+ ["@busan_nao_fan","수고했어요 ㅠㅠ 다음 무대도 기대할게요","お疲れさまでした ㅠㅠ 次のステージも期待してます"],
+ ["@wishzen_kr_home","사진만으로 단정하지 마세요. 두 사람 다 소중한 사람들이에요","写真だけで決めつけないでください。二人とも大切な人たちです"]
+];
+var X_TR_MAP={};
+X_TR_LIST.forEach(function(e){ X_TR_MAP[e[0]+"|"+e[1].slice(0,20)]=e[2]; });
 /* v39: real-X number formatting (JP locale: comma under 10k, x.x万
    under 1000万, integer 万 under 1億, x.x億 above) and a deterministic
    stats engine. A post array may carry [8]=story day it was posted and
@@ -3728,10 +3766,22 @@ function bzPostHTML(post, i, ctx){
   var rpN = st.rp, rtN = st.rt + (xa.r?1:0), lkN = st.lk + (xa.l?1:0);
   var img = post[6]? '<img class="ximg" loading="lazy" src="'+post[6]+'" alt="">' : "";
   var kq = esc(key).replace(/"/g,"&quot;");
-  return '<div class="xpost">'+ava+'<div class="xmain"><div class="xname"><b>'+esc(post[0])+'</b>'+badge+' <span>'+esc(post[1])+' '+esc(tm)+'</span></div><div class="xtext">'+esc(post[2])+'</div>'+img+'<div class="xmeta"><span class="xm xm-c">'+ico('chat',14)+' <span class="xnum">'+xFmtX(rpN)+'</span></span><span class="xm xm-r'+(xa.r?" on":"")+'" data-xact="r" data-xkey="'+kq+'" data-xbase="'+st.rt+'">'+ico('repeat',14)+' <span class="xnum">'+xFmtX(rtN)+'</span></span><span class="xm xm-l'+(xa.l?" on":"")+'" data-xact="l" data-xkey="'+kq+'" data-xbase="'+st.lk+'">'+ico('heart',14)+' <span class="xnum">'+xFmtX(lkN)+'</span></span><span class="xm xm-v">'+icoF('views',14)+' <span class="xnum">'+xFmtX(st.vw)+'</span></span><span class="xm xm-b'+(xa.b?" on":"")+'" data-xact="b" data-xkey="'+kq+'">'+ico('bookmark',14)+'</span></div></div></div>';
+  /* v42: 「ポストを翻訳」 — only in the X app; BUZZ renders the same
+     markup read-only and never carries translation data */
+  var trTxt = ctx!=="buzz"? xTrText(post) : null;
+  var trHTML = trTxt? '<button class="xtrans" data-xtrans="1">ポストを翻訳</button><div class="xtrans-body" hidden>'+esc(trTxt)+'</div>' : "";
+  return '<div class="xpost">'+ava+'<div class="xmain"><div class="xname"><b>'+esc(post[0])+'</b>'+badge+' <span>'+esc(post[1])+' '+esc(tm)+'</span></div><div class="xtext">'+esc(post[2])+'</div>'+trHTML+img+'<div class="xmeta"><span class="xm xm-c">'+ico('chat',14)+' <span class="xnum">'+xFmtX(rpN)+'</span></span><span class="xm xm-r'+(xa.r?" on":"")+'" data-xact="r" data-xkey="'+kq+'" data-xbase="'+st.rt+'">'+ico('repeat',14)+' <span class="xnum">'+xFmtX(rtN)+'</span></span><span class="xm xm-l'+(xa.l?" on":"")+'" data-xact="l" data-xkey="'+kq+'" data-xbase="'+st.lk+'">'+ico('heart',14)+' <span class="xnum">'+xFmtX(lkN)+'</span></span><span class="xm xm-v">'+icoF('views',14)+' <span class="xnum">'+xFmtX(st.vw)+'</span></span><span class="xm xm-b'+(xa.b?" on":"")+'" data-xact="b" data-xkey="'+kq+'">'+ico('bookmark',14)+'</span></div></div></div>';
 }
 function xWireActs(root){
   if(!root) return;
+  root.querySelectorAll("[data-xtrans]").forEach(function(el){
+    el.addEventListener("click", function(e){
+      e.stopPropagation();
+      var body=this.nextElementSibling; if(!body) return;
+      var open=body.hidden; body.hidden=!open;
+      this.textContent= open? "翻訳を隠す" : "ポストを翻訳";
+    });
+  });
   root.querySelectorAll("[data-xact]").forEach(function(el){
     el.addEventListener("click", function(e){
       e.stopPropagation();
@@ -5818,7 +5868,11 @@ var IGX_ACC = {
  riku_maeda:{ name:"riku_maeda", color:"#7048B6", letter:"リ" },
  ryo_hirose:{ name:"ryo_hirose", color:"#E56B9F", letter:"リョ" },
  sakuya_fujinaga:{ name:"sakuya_fujinaga", color:"#B26BFF", letter:"サ" },
- wish_daily:{ name:"wish_daily", color:"#5B8DEF", letter:"W" }
+ wish_daily:{ name:"wish_daily", color:"#5B8DEF", letter:"W" },
+ /* v42: fan accounts keep one fixed language — this one always
+    comments in Korean, the global one always in English */
+ wish_kr_gram:{ name:"wish_kr_gram", color:"#7FB069", letter:"W" },
+ wish_global_fan:{ name:"wish_global_fan", color:"#4F5BD5", letter:"G" }
 };
 /* v37: face avatars for the men's IG accounts */
 var IGX_AVA_PHOTO={ hiroto_ikumi:"assets/hiroto-1.webp", sion_oh:"assets/sion-1.webp", yushi_tokuno:"assets/yushi-1.webp", jaehee_kim:"assets/jaehee-1.webp", riku_maeda:"assets/riku-1.webp", ryo_hirose:"assets/ryo-1.webp", sakuya_fujinaga:"assets/sakuya-1.webp" };
@@ -5848,16 +5902,18 @@ var IGX_POSTS = [
     stamps them with the relative day. Likes are idol-scale, and the
     members talk to each other in the comments. */
  { id:"igp-sion-selfie", user:"sion_oh", loc:"音楽番組の控え室", img:"assets/sns/sns-sion-selfie.webp", likes:48213, time:"2時間前", day:0, ago:"2時間前",
-   cap:"収録前の控え室。差し入れのケーキをいただきました。本番、行ってきます",
-   comments:[["jaehee_kim","ケーキ、僕の分はありますか…？",842],["sakuya_fujinaga","リーダー、今日もよろしくお願いします",517],["wish_daily","朝からお疲れさまです！",203]],
-   choices:[ {me:"ケーキ、美味しそうですね", reply:["sion_oh","甘いものは本番前の燃料です"]}, {me:"今日のステージ、楽しみにしています", reply:["sion_oh","ありがとうございます。見ていてください"]} ] },
+   cap:"녹화 전 대기실. 챙겨주신 케이크 잘 먹었습니다. 본방, 다녀오겠습니다",
+   capJa:"収録前の控え室。差し入れのケーキをいただきました。本番、行ってきます",
+   comments:[["jaehee_kim","케이크, 제 몫은 있나요…?",842,"ケーキ、僕の分はありますか…？"],["sakuya_fujinaga","リーダー、今日もよろしくお願いします",517],["wish_daily","朝からお疲れさまです！",203],["wish_kr_gram","리더 오늘도 수고했어요 ㅠㅠ 케이크 맛있겠다",312,"リーダー、今日もお疲れさまでした ㅠㅠ ケーキ美味しそう"]],
+   choices:[ {me:"ケーキ、美味しそうですね", reply:["sion_oh","단 건 본방 전의 연료예요","甘いものは本番前の燃料です"]}, {me:"今日のステージ、楽しみにしています", reply:["sion_oh","감사합니다. 지켜봐 주세요","ありがとうございます。見ていてください"]} ] },
  { id:"igp-jaehee-selfie", user:"jaehee_kim", loc:"待機室", img:"assets/sns/sns-jaehee-selfie.webp", likes:39864, time:"3時間前", day:0, ago:"3時間前",
-   cap:"収録の合間！ からあげとゼロコーラで充電完了です。午後も笑顔でいきます",
-   comments:[["ryo_hirose","僕の分は…聞くだけ無駄でしたね",623],["riku_maeda","その組み合わせ、最強やな",388]],
-   choices:[ {me:"充電の仕方が豪快ですね", reply:["jaehee_kim","食べたら動けるタイプなんです"]}, {me:"ゼロコーラ、私も好きです", reply:["jaehee_kim","仲間ですね！ これは譲れない組み合わせです"]} ] },
+   cap:"녹화 중간! 가라아게랑 제로콜라로 충전 완료예요. 오후에도 웃으면서 갈게요",
+   capJa:"収録の合間！ からあげとゼロコーラで充電完了です。午後も笑顔でいきます",
+   comments:[["ryo_hirose","僕の分は…聞くだけ無駄でしたね",623],["riku_maeda","その組み合わせ、最強やな",388],["wish_kr_gram","가라아게랑 제로콜라 조합은 못 참지 ㅋㅋ",274,"からあげとゼロコーラの組み合わせは我慢できない ㅋㅋ"]],
+   choices:[ {me:"充電の仕方が豪快ですね", reply:["jaehee_kim","먹으면 움직일 수 있는 타입이에요","食べたら動けるタイプなんです"]}, {me:"ゼロコーラ、私も好きです", reply:["jaehee_kim","동지네요! 이건 양보 못 하는 조합이에요","仲間ですね！ これは譲れない組み合わせです"]} ] },
  { id:"igp-riku-stage", user:"riku_maeda", loc:"音楽番組ステージ", img:"assets/sns/sns-riku-stage.webp", likes:52147, time:"7時間前", day:0, ago:"7時間前",
    cap:"今日のラップ、自分でも手応えあった。ステージの熱は嘘つかへん",
-   comments:[["sion_oh","入り、完璧でした",764],["wish_daily","紫の照明と相性良すぎました",291]],
+   comments:[["sion_oh","인트로, 완벽했어요",764,"入り、完璧でした"],["wish_daily","紫の照明と相性良すぎました",291]],
    choices:[ {me:"ラップ、痺れました", reply:["riku_maeda","ほんま？ その言葉で明日も頑張れるわ"]}, {me:"ステージの写真、迫力あります", reply:["riku_maeda","撮ってくれた人に感謝やね"]} ] },
  { id:"igp-group-fan", user:"wish_daily", loc:"音楽番組 会場", img:"assets/sns/sns-wish-group-stage.webp", likes:31208, time:"4時間前", day:0, ago:"4時間前",
    cap:"今日のWISHのステージ、フォーメーションが美しすぎて息を止めて見ていました。現地レポです",
@@ -5865,11 +5921,11 @@ var IGX_POSTS = [
    choices:[ {me:"現地うらやましいです", reply:["wish_daily","次はぜひ会場で！"]}, {me:"フォーメーション、私も見入りました", reply:["wish_daily","ですよね、あの揃い方は芸術です"]} ] },
  { id:"igp-yushi-ramen", user:"yushi_tokuno", loc:"収録の合間", img:"assets/sns/sns-yushi-selfie.webp", likes:27653, time:"4時間前", day:1, ago:"4時間前",
    cap:"激辛ラーメン、完食。汗はかいたけど、負けてない",
-   comments:[["jaehee_kim","僕は一口で無理なやつです…",402],["riku_maeda","辛いもの強いのは知ってたけど、これは別格",265]],
+   comments:[["jaehee_kim","저는 한 입에 무리인 거예요…",402,"僕は一口で無理なやつです…"],["riku_maeda","辛いもの強いのは知ってたけど、これは別格",265]],
    choices:[ {me:"完食、すごいです", reply:["yushi_tokuno","…ありがとうございます。辛いのは、得意なんです"]}, {me:"汗の量が想像できます", reply:["yushi_tokuno","見ないふりしてください…"]} ] },
  { id:"igp-yushi-practice", user:"yushi_tokuno", loc:"練習室", img:"assets/sns/sns-yushi-practice.webp", likes:24318, time:"32分前", day:1, ago:"32分前",
    cap:"深夜練、終わり。鏡の中の自分にだけは負けたくなくて、もう少しだけ残りました",
-   comments:[["sion_oh","無理はしないでください。でも、その姿勢は尊敬します",511]],
+   comments:[["sion_oh","무리하지 마세요. 그래도 그 자세는 존경합니다",511,"無理はしないでください。でも、その姿勢は尊敬します"]],
    choices:[ {me:"お疲れさまです。ゆっくり休んでください", reply:["yushi_tokuno","ありがとうございます。…その言葉で、今日は終われます"]}, {me:"鏡越しの写真、いいですね", reply:["yushi_tokuno","練習終わりの顔なので、恥ずかしいです"]} ] },
  { id:"igp-sakuya-bakery", user:"sakuya_fujinaga", loc:"朝のパン屋さん", img:"assets/sns/sns-sakuya-selfie.webp", likes:33972, time:"5時間前", day:1, ago:"5時間前",
    cap:"クロワッサンは「層の本」。チーズケーキは「静かなケーキ」。今日の言葉と、朝の収穫です",
@@ -5880,40 +5936,44 @@ var IGX_POSTS = [
    comments:[["sakuya_fujinaga","ダンスブレイク、鳥肌でした",428],["wish_daily","ソロの存在感、すごかったです",176]],
    choices:[ {me:"ダンス、圧巻でした", reply:["hiroto_ikumi","…ありがとう。見ててくれたんやな"]}, {me:"足の裏が熱い、って表現いいですね", reply:["hiroto_ikumi","ほんまに熱いねん。嘘ちゃうで"]} ] },
  { id:"igp-sion-stage", user:"sion_oh", loc:"音楽番組ステージ", img:"assets/sns/sns-sion-stage.webp", likes:61420, time:"5時間前", day:2, ago:"5時間前",
-   cap:"今日のステージ。反省点は自分の中にしまって、次に繋げます。応援ありがとうございました",
+   cap:"오늘 무대. 아쉬운 점은 제 안에 담아두고, 다음으로 이어가겠습니다. 응원 감사합니다",
+   capJa:"今日のステージ。反省点は自分の中にしまって、次に繋げます。応援ありがとうございました",
    comments:[["riku_maeda","リーダー、お疲れさまです。今日の締め、完璧でした",693],["yushi_tokuno","お疲れさまでした。…かっこよかったです",402]],
-   choices:[ {me:"お疲れさまでした", reply:["sion_oh","ありがとうございます。その一言で十分です"]}, {me:"締めのポーズ、決まってました", reply:["sion_oh","見ていてくれて、ありがとうございます"]} ] },
+   choices:[ {me:"お疲れさまでした", reply:["sion_oh","감사합니다. 그 한마디로 충분해요","ありがとうございます。その一言で十分です"]}, {me:"締めのポーズ、決まってました", reply:["sion_oh","봐 주셔서 감사합니다","見ていてくれて、ありがとうございます"]} ] },
  { id:"igp-jaehee-backstage", user:"jaehee_kim", loc:"楽屋", img:"assets/sns/sns-jaehee-backstage.webp", likes:35741, time:"6時間前", day:2, ago:"6時間前",
-   cap:"本番直前、イヤモニ調整中。この静かな時間が、けっこう好きです",
+   cap:"본방 직전, 인이어 조정 중. 이 조용한 시간이 꽤 좋아요",
+   capJa:"本番直前、イヤモニ調整中。この静かな時間が、けっこう好きです",
    comments:[["sakuya_fujinaga","その顔、もう本番モードですね",318]],
-   choices:[ {me:"本番前の顔、違いますね", reply:["jaehee_kim","スイッチ入ると変わるって、よく言われます"]}, {me:"楽屋の空気、伝わります", reply:["jaehee_kim","静かなのに熱い、不思議な場所です"]} ] },
+   choices:[ {me:"本番前の顔、違いますね", reply:["jaehee_kim","스위치 켜지면 달라진다고 자주 들어요","スイッチ入ると変わるって、よく言われます"]}, {me:"楽屋の空気、伝わります", reply:["jaehee_kim","조용한데 뜨거운, 신기한 곳이에요","静かなのに熱い、不思議な場所です"]} ] },
  { id:"igp-ryo-practice", user:"ryo_hirose", loc:"練習室", img:"assets/sns/sns-ryo-practice.webp", likes:28935, time:"3時間前", day:2, ago:"3時間前",
    cap:"間違えた瞬間、笑ってしまった。悔しいより先に楽しいが来る日もある",
-   comments:[["jaehee_kim","笑ってる写真、いいですね！",445],["sion_oh","次は間違えないように。…でも、楽しそうで何よりです",297]],
+   comments:[["jaehee_kim","웃는 사진, 좋네요!",445,"笑ってる写真、いいですね！"],["sion_oh","다음엔 틀리지 않게. …그래도 즐거워 보여서 다행이에요",297,"次は間違えないように。…でも、楽しそうで何よりです"]],
    choices:[ {me:"楽しそうな練習室ですね", reply:["ryo_hirose","笑いながら覚えるのが一番早いんです"]}, {me:"間違えたとこ、気になります", reply:["ryo_hirose","内緒です。次は完璧にします"]} ] },
  { id:"igp-trio", user:"sion_oh", loc:"控え室", img:"assets/sns/sns-collab-trio.webp", likes:83754, time:"1時間前", day:2, ago:"1時間前",
-   cap:"控え室にて。リクとジェヒと。本番前の、いつもの景色です",
-   comments:[["jaehee_kim","ゼロコーラは僕の相方です",921],["riku_maeda","ピース、決まってるやろ",655],["wish_daily","3人の空気感、最高です",384]],
-   choices:[ {me:"3人の空気、いいですね", reply:["sion_oh","いつもこんな感じです。うるさいくらいに"]}, {me:"本番前とは思えないリラックス感", reply:["sion_oh","この時間が、本番の力になっています"]} ] },
+   cap:"대기실에서. 리쿠랑 재희랑. 본방 전의, 늘 있는 풍경입니다",
+   capJa:"控え室にて。リクとジェヒと。本番前の、いつもの景色です",
+   comments:[["jaehee_kim","제로콜라는 제 단짝이에요",921,"ゼロコーラは僕の相方です"],["riku_maeda","ピース、決まってるやろ",655],["wish_daily","3人の空気感、最高です",384],["wish_global_fan","the three of you together is my favorite view",428]],
+   choices:[ {me:"3人の空気、いいですね", reply:["sion_oh","늘 이런 느낌이에요. 시끄러울 정도로요","いつもこんな感じです。うるさいくらいに"]}, {me:"本番前とは思えないリラックス感", reply:["sion_oh","이 시간이 본방의 힘이 되고 있어요","この時間が、本番の力になっています"]} ] },
  { id:"igp-riku-night", user:"riku_maeda", loc:"帰り道", img:"assets/sns/sns-riku-selfie.webp", likes:26409, time:"1時間前", day:3, ago:"1時間前",
    cap:"練習帰りの寄り道。おにぎりと和菓子、今日の締めはこれで決まり",
    comments:[["yushi_tokuno","和菓子、僕の分は…",289]],
    choices:[ {me:"夜のコンビニ、わかります", reply:["riku_maeda","この時間のコンビニは、ご褒美やねん"]}, {me:"和菓子までがセットなんですね", reply:["riku_maeda","セットやないと一日が終わらへん"]} ] },
  { id:"igp-hiroto-car", user:"hiroto_ikumi", loc:"移動中の車内", img:"assets/sns/sns-hiroto-selfie.webp", likes:21873, time:"48分前", day:3, ago:"48分前",
    cap:"移動中。コーラは瓶派やねん",
-   comments:[["jaehee_kim","僕はゼロコーラ派です！",356],["sakuya_fujinaga","車内の写真、雰囲気あります",204]],
+   comments:[["jaehee_kim","저는 제로콜라파예요!",356,"僕はゼロコーラ派です！"],["sakuya_fujinaga","車内の写真、雰囲気あります",204]],
    choices:[ {me:"瓶コーラ、わかります", reply:["hiroto_ikumi","お、仲間やな。瓶は格別やねん"]}, {me:"移動お疲れさまです", reply:["hiroto_ikumi","ありがとう。…もう少しで着くわ"]} ] },
  { id:"igp-jaehee-ryo", user:"jaehee_kim", loc:"楽屋", img:"assets/sns/sns-collab-jaehee-ryo.webp", likes:49386, time:"2時間前", day:4, ago:"2時間前",
-   cap:"楽屋にて、リョウとポップコーン。映画館の味がしたのは内緒にできない",
-   comments:[["ryo_hirose","半分以上、僕が食べました",587],["sion_oh","二人とも、本番前ですよ",342]],
-   choices:[ {me:"仲の良さが伝わります", reply:["jaehee_kim","リョウは弟みたいな存在です"]}, {me:"ポップコーン、楽屋にあるんですね", reply:["jaehee_kim","リョウのおやつです。つまみ食いしました"]} ] },
+   cap:"대기실에서 료랑 팝콘. 영화관 맛이 난 건 비밀로 못 하겠어요",
+   capJa:"楽屋にて、リョウとポップコーン。映画館の味がしたのは内緒にできない",
+   comments:[["ryo_hirose","半分以上、僕が食べました",587],["sion_oh","두 사람 다, 본방 전이에요",342,"二人とも、本番前ですよ"]],
+   choices:[ {me:"仲の良さが伝わります", reply:["jaehee_kim","료는 동생 같은 존재예요","リョウは弟みたいな存在です"]}, {me:"ポップコーン、楽屋にあるんですね", reply:["jaehee_kim","료 간식이에요. 몰래 집어먹었어요","リョウのおやつです。つまみ食いしました"]} ] },
  { id:"igp-sakuya-stage", user:"sakuya_fujinaga", loc:"音楽番組ステージ", img:"assets/sns/sns-sakuya-stage.webp", likes:37620, time:"3時間前", day:4, ago:"3時間前",
    cap:"本番終わり。今日置いてきた言葉が、誰かのところに届いていますように",
    comments:[["hiroto_ikumi","低音、効いてたで",463],["riku_maeda","ラップ組、今日は特に良かった",371]],
    choices:[ {me:"言葉の置き方、素敵です", reply:["sakuya_fujinaga","…届いたなら、それで十分です"]}, {me:"ラップ、低く響いてました", reply:["sakuya_fujinaga","床まで届いたなら、本望です"]} ] },
  { id:"igp-ryo-movie", user:"ryo_hirose", loc:"映画館", img:"assets/sns/sns-ryo-selfie.webp", likes:23164, time:"4時間前", day:5, ago:"4時間前",
    cap:"ポップコーンとマンゴースムージー。予告編の時点で、今日は当たりの日です",
-   comments:[["movie_diary","予告編で当たりがわかる感覚、あります",245],["jaehee_kim","マンゴー、僕も好きです",198]],
+   comments:[["movie_diary","予告編で当たりがわかる感覚、あります",245],["jaehee_kim","망고, 저도 좋아해요",198,"マンゴー、僕も好きです"]],
    choices:[ {me:"映画館の組み合わせ、完璧ですね", reply:["ryo_hirose","この2つがないと始まらないんです"]}, {me:"当たりの日でよかったですね", reply:["ryo_hirose","本編も当たりでした！ ネタバレはしません"]} ] },
  { id:"igp-collab-dance", user:"hiroto_ikumi", loc:"ダンススタジオ", img:"assets/sns/sns-collab-hiroto-sakuya.webp", likes:44927, time:"2時間前", day:5, ago:"2時間前",
    cap:"サクヤとの合わせ練。鏡の中で息が揃う瞬間が増えてきた",
@@ -5968,15 +6028,15 @@ function igxLikesOf(post){
 function igxCommentsOf(post){
   var base = post.comments || [];
   var added = (state.ig && state.ig.added[post.id]) || [];
-  return base.concat(added.map(function(a){ return [a.u, a.t, 0, true]; }));
+  return base.concat(added.map(function(a){ return [a.u, a.t, 0, a.tj || true]; }));
 }
 /* v35: threaded replies — static ones ride on the post (post.replies,
    keyed by comment index); the player's replies ride the save code in
    state.ig.replies[post.id] as {ci, u, t}. */
 function igxRepliesOf(post, ci){
-  var out = ((post.replies && post.replies[ci]) || []).map(function(r){ return [r[0], r[1], r[2]||0]; });
+  var out = ((post.replies && post.replies[ci]) || []).map(function(r){ return [r[0], r[1], r[2]||0, r[3]||null]; });
   var mine = (state.ig && state.ig.replies && state.ig.replies[post.id]) || [];
-  mine.forEach(function(r){ if(r.ci===ci) out.push([r.u, r.t, 0]); });
+  mine.forEach(function(r){ if(r.ci===ci) out.push([r.u, r.t, 0, r.tj||null]); });
   return out;
 }
 function igxCommentCount(post){
@@ -5984,6 +6044,26 @@ function igxCommentCount(post){
   var cmts = igxCommentsOf(post);
   for(var i=0;i<cmts.length;i++) n += igxRepliesOf(post, i).length;
   return n;
+}
+/* v42: translation (real-IG style 「翻訳を見る」). Korean captions and
+   comments carry their Japanese translation — post.capJa for captions,
+   index [3] (a string) for comments/replies. The toggle state is
+   view-only and never rides the save code. */
+function igxTrHTML(ja, cls){
+  if(!ja) return "";
+  return '<button class="igx-trbtn '+(cls||"")+'" data-igtr="1">翻訳を見る</button><div class="igx-trbody '+(cls||"")+'" hidden>'+esc(ja)+'</div>';
+}
+function igxWireTr(scope){
+  if(!scope) return;
+  scope.querySelectorAll("[data-igtr]").forEach(function(b){
+    if(b.__trw) return; b.__trw=true;
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      var body=b.nextElementSibling; if(!body) return;
+      var open=body.hidden; body.hidden=!open;
+      b.textContent= open? "翻訳を隠す" : "翻訳を見る";
+    });
+  });
 }
 function igxPostHTML(post, delay){
   var acc = igxAcc(post.user);
@@ -6004,8 +6084,9 @@ function igxPostHTML(post, delay){
     + (post.cap && post.cap.length>46
         ? '<div class="igx-cap clamped"><b>'+esc(post.user)+'</b><span class="ctx">'+esc(post.cap)+'</span><button class="cmore" data-igact="more">続きを読む</button></div>'
         : '<div class="igx-cap"><b>'+esc(post.user)+'</b>'+esc(post.cap)+'</div>');
+  if(post.capJa) h += igxTrHTML(post.capJa);
   if(igxCommentCount(post)>2) h += '<button class="igx-viewall" data-igact="cmt">コメント'+igxCommentCount(post)+'件をすべて見る</button>';
-  else if(shown.length) h += shown.map(function(cm){ return '<div class="igx-cap"><b>'+esc(cm[0])+'</b>'+esc(cm[1])+'</div>'; }).join("");
+  else if(shown.length) h += shown.map(function(cm){ return '<div class="igx-cap"><b>'+esc(cm[0])+'</b>'+esc(cm[1])+(typeof cm[3]==="string"? igxTrHTML(cm[3], "inl") : "")+'</div>'; }).join("");
   h += '<button class="igx-addrow" data-igact="cmt"><span class="igx-ava"><img src="'+NAO_ICON+'" alt="" style="object-position:50% 22%"></span><span>コメントを追加…</span></button>'
     + '<div class="igx-ptime">'+esc(post.time)+'</div></article>';
   return h;
@@ -6027,6 +6108,7 @@ function igxSetLiked(post, on){
 }
 function igxWirePost(root, post){
   var el = root.querySelector('[data-igpost="'+post.id+'"]'); if(!el) return;
+  igxWireTr(el);
   var lastTap = 0;
   el.querySelector('[data-igact="dbl"]').addEventListener("click", function(){
     var now = Date.now();
@@ -6068,23 +6150,24 @@ function renderIgxComments(){
   function heartBtn(key, on){
     return '<button data-igclk="'+key+'" aria-label="コメントにいいね"><svg width="13" height="13" viewBox="0 0 24 24" fill="'+(on? "currentColor":"none")+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>';
   }
-  var html = '<div class="igxc">'+igxAvaHTML(post.user)+'<div class="tx"><b>'+esc(post.user)+'</b>'+esc(post.cap)+'<div class="meta"><span>'+esc(post.time)+'</span></div></div></div>'
+  var html = '<div class="igxc">'+igxAvaHTML(post.user)+'<div class="tx"><b>'+esc(post.user)+'</b>'+esc(post.cap)+(post.capJa? igxTrHTML(post.capJa, "inl") : "")+'<div class="meta"><span>'+esc(post.time)+'</span></div></div></div>'
     + '<div style="border-bottom:1px solid #efefef; margin:4px 0 2px;"></div>'
     + cmts.map(function(cm, i){
         var lk = cm[2] || 0; var key = post.id+":"+i; var on = !!(state.ig && state.ig.clikes[key]);
         if(on) lk += 1;
         var row = '<div class="igxc">'+igxAvaHTML(cm[0])
-          + '<div class="tx"><b>'+esc(cm[0])+'</b>'+esc(cm[1])+'<div class="meta"><span>'+times[Math.min(i, times.length-1)]+'</span><span>いいね！'+lk+'件</span><button data-igreply="'+i+'">返信する</button></div></div>'
+          + '<div class="tx"><b>'+esc(cm[0])+'</b>'+esc(cm[1])+'<div class="meta"><span>'+times[Math.min(i, times.length-1)]+'</span><span>いいね！'+lk+'件</span><button data-igreply="'+i+'">返信する</button></div>'+(typeof cm[3]==="string"? igxTrHTML(cm[3], "inl") : "")+'</div>'
           + '<div class="lk'+(on? " on":"")+'">'+heartBtn(key, on)+(lk||"")+'</div></div>';
         row += igxRepliesOf(post, i).map(function(rp, j){
           var rkey = post.id+":"+i+"r"+j; var ron = !!(state.ig && state.ig.clikes[rkey]); var rlk = (rp[2]||0) + (ron? 1:0);
           return '<div class="igxc rp">'+igxAvaHTML(rp[0])
-            + '<div class="tx"><b>'+esc(rp[0])+'</b>'+esc(rp[1])+'<div class="meta"><span>'+times[Math.min(i+1, times.length-1)]+'</span><span>いいね！'+rlk+'件</span></div></div>'
+            + '<div class="tx"><b>'+esc(rp[0])+'</b>'+esc(rp[1])+'<div class="meta"><span>'+times[Math.min(i+1, times.length-1)]+'</span><span>いいね！'+rlk+'件</span></div>'+(typeof rp[3]==="string"? igxTrHTML(rp[3], "inl") : "")+'</div>'
             + '<div class="lk'+(ron? " on":"")+'">'+heartBtn(rkey, ron)+(rlk||"")+'</div></div>';
         }).join("");
         return row;
       }).join("");
   $("#igxcList").innerHTML = html;
+  igxWireTr($("#igxcList"));
   var added = (state.ig && state.ig.added[post.id]) || [];
   var foot = $("#igxcFoot");
   if(added.length && igxcReplyTo===null){
@@ -6124,7 +6207,7 @@ function igxAddComment(i){
     if(ch.reply){
       setTimeout(function(){
         if(!state.ig.replies[post.id]) state.ig.replies[post.id]=[];
-        state.ig.replies[post.id].push({ ci:ci, u:ch.reply[0], t:ch.reply[1] });
+        state.ig.replies[post.id].push({ ci:ci, u:ch.reply[0], t:ch.reply[1], tj:(typeof ch.reply[2]==="string"? ch.reply[2] : null) });
         igxRefreshPostCards(post);
         if(!igxcPost || igxcPost.id!==post.id) return;
         renderIgxComments();
@@ -6142,7 +6225,7 @@ function igxAddComment(i){
     setTimeout(function(){
       /* the reply data always lands; only the re-render is limited
          to the case where this post's comment screen is still open */
-      state.ig.added[post.id].push({ u:ch.reply[0], t:ch.reply[1] });
+      state.ig.added[post.id].push({ u:ch.reply[0], t:ch.reply[1], tj:(typeof ch.reply[2]==="string"? ch.reply[2] : null) });
       igxRefreshPostCards(post);
       if(!igxcPost || igxcPost.id!==post.id) return;
       renderIgxComments();
@@ -6305,14 +6388,14 @@ var X_AVA={ hiroto_ikumi:"assets/hiroto-1.webp", sion_oh:"assets/sion-1.webp", y
    after that — so a late-night practice post never shows up stamped
    as this morning. Counts are idol-scale. */
 var X_IDOL=[
- {day:0, ago:"2時間", n:"シオン", h:"@sion_oh", t:"収録前の控え室。差し入れのケーキ、ありがたくいただきました。今日もよろしくお願いします", img:"assets/sns/sns-sion-selfie.webp", rp:"312", rt:"4,208", lk:"38,540"},
- {day:2, ago:"5時間", n:"シオン", h:"@sion_oh", t:"今日のステージ、反省点は自分の中にしまっておきます。応援ありがとうございました", img:"assets/sns/sns-sion-stage.webp", rp:"486", rt:"6,930", lk:"52,117"},
- {day:2, ago:"1時間", n:"シオン", h:"@sion_oh", t:"控え室にて。リクとジェヒと", img:"assets/sns/sns-collab-trio.webp", rp:"529", rt:"9,412", lk:"71,208"},
+ {day:0, ago:"2時間", n:"シオン", h:"@sion_oh", t:"녹화 전 대기실. 챙겨주신 케이크 맛있게 먹었습니다. 오늘도 잘 부탁드립니다", tJa:"収録前の控え室。差し入れのケーキ、ありがたくいただきました。今日もよろしくお願いします", img:"assets/sns/sns-sion-selfie.webp", rp:"312", rt:"4,208", lk:"38,540"},
+ {day:2, ago:"5時間", n:"シオン", h:"@sion_oh", t:"오늘 무대, 아쉬운 점은 제 안에 담아두겠습니다. 응원해 주셔서 감사합니다 #SION #NCTWISH", tJa:"今日のステージ、反省点は自分の中にしまっておきます。応援ありがとうございました #SION #NCTWISH", img:"assets/sns/sns-sion-stage.webp", rp:"486", rt:"6,930", lk:"52,117"},
+ {day:2, ago:"1時間", n:"シオン", h:"@sion_oh", t:"대기실에서. 리쿠랑 재희랑", tJa:"控え室にて。リクとジェヒと", img:"assets/sns/sns-collab-trio.webp", rp:"529", rt:"9,412", lk:"71,208"},
  {day:1, ago:"4時間", n:"ユウシ", h:"@yushi_tokuno", t:"激辛ラーメン、完食しました。…汗は、かきました", img:"assets/sns/sns-yushi-selfie.webp", rp:"203", rt:"2,845", lk:"24,930"},
  {day:1, ago:"32分", n:"ユウシ", h:"@yushi_tokuno", t:"練習終わり。鏡の中の自分にだけは負けたくないので、もう少しだけ", img:"assets/sns/sns-yushi-practice.webp", rp:"178", rt:"2,102", lk:"21,447"},
- {day:0, ago:"3時間", n:"ジェヒ", h:"@jaehee_kim", t:"収録の合間のからあげと、相方のゼロコーラ。今日も頑張れます", img:"assets/sns/sns-jaehee-selfie.webp", rp:"264", rt:"3,517", lk:"31,286"},
- {day:2, ago:"6時間", n:"ジェヒ", h:"@jaehee_kim", t:"本番直前、イヤモニ調整中。この静かな時間がけっこう好きです", img:"assets/sns/sns-jaehee-backstage.webp", rp:"231", rt:"3,208", lk:"28,764"},
- {day:4, ago:"2時間", n:"ジェヒ", h:"@jaehee_kim", t:"リョウと楽屋で。ポップコーンは映画館の味がしました", img:"assets/sns/sns-collab-jaehee-ryo.webp", rp:"342", rt:"5,026", lk:"44,318"},
+ {day:0, ago:"3時間", n:"ジェヒ", h:"@jaehee_kim", t:"녹화 중간에 먹는 가라아게랑 단짝 제로콜라. 오늘도 힘낼 수 있어요 #JAEHEE", tJa:"収録の合間のからあげと、相方のゼロコーラ。今日も頑張れます #JAEHEE", img:"assets/sns/sns-jaehee-selfie.webp", rp:"264", rt:"3,517", lk:"31,286"},
+ {day:2, ago:"6時間", n:"ジェヒ", h:"@jaehee_kim", t:"본방 직전, 인이어 조정 중. 이 조용한 시간이 꽤 좋아요", tJa:"本番直前、イヤモニ調整中。この静かな時間がけっこう好きです", img:"assets/sns/sns-jaehee-backstage.webp", rp:"231", rt:"3,208", lk:"28,764"},
+ {day:4, ago:"2時間", n:"ジェヒ", h:"@jaehee_kim", t:"료랑 대기실에서. 팝콘에서 영화관 맛이 났어요", tJa:"リョウと楽屋で。ポップコーンは映画館の味がしました", img:"assets/sns/sns-collab-jaehee-ryo.webp", rp:"342", rt:"5,026", lk:"44,318"},
  {day:0, ago:"7時間", n:"リク", h:"@riku_maeda", t:"今日のステージ、ラップの入りは完璧やったと思う。自画自賛", img:"assets/sns/sns-riku-stage.webp", rp:"289", rt:"3,964", lk:"35,672"},
  {day:3, ago:"1時間", n:"リク", h:"@riku_maeda", t:"帰り道のコンビニ。白いご飯のおにぎりと和菓子は外されへん", img:"assets/sns/sns-riku-selfie.webp", rp:"197", rt:"2,433", lk:"22,851"},
  {day:2, ago:"3時間", n:"リョウ", h:"@ryo_hirose", t:"練習で間違えて笑ってしまった日。でも、こういう日の方がよく覚えています", img:"assets/sns/sns-ryo-practice.webp", rp:"186", rt:"2,690", lk:"26,540"},
@@ -6326,6 +6409,7 @@ var X_IDOL=[
  {day:0, ago:"4時間", n:"WISHレポ垢", h:"@wish_live_repo", t:"今日の音楽番組、WISHのステージが鳥肌ものだった…。フォーメーションの美しさ、会場の全員が見入ってた", img:"assets/sns/sns-wish-group-stage.webp", rp:"412", rt:"8,930", lk:"19,540"},
  {day:0, ago:"8時間", n:"ステージカメラ", h:"@stage_cam_jp", t:"今日の音楽番組まとめ。各グループのダンスブレイクだけ集めたら、一本の映画になった", rp:"167", rt:"2,940", lk:"11,208"},
  {day:6, ago:"2時間", n:"WISHレポ垢", h:"@wish_live_repo", t:"空港でWISHを見かけた方々のレポが流れてくる。マスクでもオーラが隠れてないらしい", rp:"238", rt:"3,410", lk:"8,214"},
+ {day:3, ago:"3時間", n:"위시 직캠러", h:"@wish_fancam_kr", t:"오늘 무대 직캠 올렸어요. 랩 파트에서 소름 돋은 사람 저만 아니죠", tJa:"今日のステージの推しカメラ上げました。ラップパートで鳥肌立った人、私だけじゃないですよね", img:"assets/sns/sns-wish-group-stage.webp", rp:"64", rt:"812", lk:"3,940"},
  {day:2, ago:"1時間", gate:"route", n:"ネットまとめ", h:"@net_matome", t:"最近、音楽番組の楽屋まわりがざわついているという話。真偽はまだ不明", rp:"96", rt:"1,120", lk:"2,340"}
 ];
 function xDaySeed(n){ var x=(n*2654435761)>>>0; if(!x) x=97; return function(){ x^=x<<13; x>>>=0; x^=x>>17; x^=x<<5; x>>>=0; return x/4294967296; }; }
@@ -6345,6 +6429,7 @@ function xIdolArray(p){
   var tm = p.day>=day? "・"+p.ago : "・"+relDayLabel(p.day);
   var a=[p.n, p.h, p.t, p.rp, p.rt, p.lk, p.img||"", tm];
   a[8]=p.day; a[9]="idol";
+  if(p.tJa) a[10]=p.tJa; /* v42: Japanese translation of a Korean post */
   return a;
 }
 var XPROFILES={
@@ -6355,9 +6440,9 @@ var XPROFILES={
  movie_diary:{ name:"映画好きのつぶやき", bio:"年間100本観る映画好き。感想はネタバレなしで。レイトショー派です", loc:"映画館", since:"2023年2月", following:96, followers:"512", color:"#5B8DEF", banner:"linear-gradient(120deg,#2f80ed,#56ccf2)", verified:false, pinned:"今年のベスト3はメディア欄に。感想の言い合いはいつでも歓迎です", extra:[["映画好きのつぶやき","@movie_diary","昨日のレイトショー、客席の静けさまで含めて良かった","4","11","73"]] },
  net_matome:{ name:"ネットまとめ", bio:"ネットの目撃情報と話題を淡々とまとめます。真偽不明のものはその旨を書きます", loc:"ネット", since:"2024年6月", following:54, followers:"1.1万", color:"#5B6B7C", banner:"linear-gradient(120deg,#3a4a5c,#5b6b7c)", verified:false, pinned:"目撃情報は随時更新。続報が出たらここに足します", extra:[["ネットまとめ","@net_matome","目撃情報のまとめ方は固定ポストに。憶測は憶測と書きます","18","52","301"]] },
  hiroto_ikumi:{ name:"ヒロト", bio:"ソロでダンスと歌をやっています。大阪出身。コーラとコーヒーと、よく食べること。愛犬マロン", loc:"大阪 / ソウル", since:"2022年8月", following:96, followers:"18.6万", color:"#E8552F", banner:"linear-gradient(120deg,#ff9a56,#e8552f)", verified:true, img:"assets/hiroto-1.webp", pinned:"ダンス動画は不定期で上げます。ステージで会いましょう", extra:[["ヒロト","@hiroto_ikumi","朝のコーヒー、2杯目。今日もレッスンから","21","96","1,842"]] },
- sion_oh:{ name:"シオン", bio:"NCT WISHのリーダーです。よろしくお願いします", loc:"ソウル", since:"2024年2月", following:41, followers:"92.4万", color:"#2E6B4F", banner:"linear-gradient(120deg,#2e6b4f,#7fb069)", verified:true, img:"assets/sion-1.webp", pinned:"いつも応援ありがとうございます。ステージで返せるように頑張ります", extra:[["シオン","@sion_oh","ミントチョコ、今日も正解でした","88","412","6,930"]] },
+ sion_oh:{ name:"シオン", bio:"NCT WISHのリーダーです。よろしくお願いします", loc:"ソウル", since:"2024年2月", following:41, followers:"92.4万", color:"#2E6B4F", banner:"linear-gradient(120deg,#2e6b4f,#7fb069)", verified:true, img:"assets/sion-1.webp", pinned:"항상 응원해 주셔서 감사합니다. 무대에서 보답할 수 있도록 노력하겠습니다", pinnedJa:"いつも応援ありがとうございます。ステージで返せるように頑張ります", extra:[["シオン","@sion_oh","ミントチョコ、今日も正解でした","88","412","6,930"]] },
  yushi_tokuno:{ name:"ユウシ", bio:"NCT WISHのユウシです。激辛とカレーとラーメン", loc:"ソウル", since:"2024年2月", following:38, followers:"78.1万", color:"#3B5BDB", banner:"linear-gradient(120deg,#3b5bdb,#74c0fc)", verified:true, img:"assets/yushi-1.webp", pinned:"静かに、でも確実に。練習の記録もたまに上げます", extra:[["ユウシ","@yushi_tokuno","今日のカレー、辛さは上から2番目","45","198","3,842"]] },
- jaehee_kim:{ name:"ジェヒ", bio:"NCT WISHのジェヒです！ キムチチムとからあげとゼロコーラ", loc:"ソウル", since:"2024年2月", following:57, followers:"81.3万", color:"#E8A100", banner:"linear-gradient(120deg,#e8a100,#ffd43b)", verified:true, img:"assets/jaehee-1.webp", pinned:"みんなの笑顔が僕のエネルギーです", extra:[["ジェヒ","@jaehee_kim","キムチチムの日は、ご飯が止まりません","64","230","4,512"]] },
+ jaehee_kim:{ name:"ジェヒ", bio:"NCT WISHのジェヒです！ キムチチムとからあげとゼロコーラ", loc:"ソウル", since:"2024年2月", following:57, followers:"81.3万", color:"#E8A100", banner:"linear-gradient(120deg,#e8a100,#ffd43b)", verified:true, img:"assets/jaehee-1.webp", pinned:"여러분의 미소가 제 에너지예요", pinnedJa:"みんなの笑顔が僕のエネルギーです", extra:[["ジェヒ","@jaehee_kim","김치찜인 날은 밥이 멈추질 않아요","64","230","4,512"]] },
  riku_maeda:{ name:"リク", bio:"NCT WISHのリクです。福井出身。白いご飯と和菓子", loc:"ソウル", since:"2024年2月", following:44, followers:"77.5万", color:"#7048B6", banner:"linear-gradient(120deg,#7048b6,#b197fc)", verified:true, img:"assets/riku-1.webp", pinned:"ステージの上では誰にも負けません", extra:[["リク","@riku_maeda","今日のどら焼き、皮がふわふわやった","52","176","3,208"]] },
  ryo_hirose:{ name:"リョウ", bio:"NCT WISHのリョウです。映画とマンゴーとマカロン", loc:"ソウル", since:"2024年2月", following:63, followers:"69.8万", color:"#E56B9F", banner:"linear-gradient(120deg,#e56b9f,#ffa8c5)", verified:true, img:"assets/ryo-1.webp", pinned:"気になったことは、とりあえずやってみる派です", extra:[["リョウ","@ryo_hirose","マカロン、新作の味が出てた。即買いでした","39","154","2,967"]] },
  sakuya_fujinaga:{ name:"サクヤ", bio:"NCT WISHのサクヤです。パンとチーズ。言葉を集めています", loc:"ソウル", since:"2024年2月", following:35, followers:"74.2万", color:"#B26BFF", banner:"linear-gradient(120deg,#b26bff,#e599f7)", verified:true, img:"assets/sakuya-1.webp", pinned:"今日の言葉は、投稿の端っこに置いておきます", extra:[["サクヤ","@sakuya_fujinaga","クロワッサンは朝の挨拶。今日もいい挨拶でした","47","189","3,540"]] }
@@ -6369,6 +6454,7 @@ function renderXProfile(handle){
   var body=$("#miniBody"); if(!body) return;
   var mine=xFeedAll().filter(function(pt){ return pt[1]===handle; });
   var pinned=xClonePost([pr.name, handle, pr.pinned, "12","48","320"], -30, "prof");
+  if(pr.pinnedJa) pinned[10]=pr.pinnedJa; /* v42: translation of a Korean pinned post */
   var extras=(pr.extra||[]).map(function(pt,i){ return xClonePost(pt, -(2+((xHashStr(pt[1]+pt[2].slice(0,10)))%4)), "prof"); });
   var tabBody="";
   if(tab==="media"){
@@ -6444,7 +6530,7 @@ var X_REPLIES={
  "@bakery_morning":[["カフェ巡り記録","@cafe_hopping","朝の匂いだけで起きられるやつ…","2","5","64"],["パン好きの近所の人","@pan_shufu","明日の分、取り置きできますか？","0","1","18"]],
  "@osaka_dekake":[["夜景カメラ部","@yakei_cam","手持ちでもこの明るさ、すごい","1","4","52"],["大阪おでかけ情報","@osaka_dekake","点灯は17時半から。早めの時間がおすすめです","0","2","31"]],
  "@movie_diary":[["映画好きのつぶやき","@movie_diary","空席の理由、勝手に想像してしまうんですよね","3","1","47"],["レイトショー派","@late_show","次は誰かと、が一番の感想でした","0","0","12"]],
- "@sion_oh":[["WISH応援垢","@wish_ouen","リーダー、今日もお疲れさまでした","24","86","1,204"],["ジェヒ","@jaehee_kim","ケーキ、僕の分もありました？","31","102","1,587"]],
+ "@sion_oh":[["WISH応援垢","@wish_ouen","リーダー、今日もお疲れさまでした","24","86","1,204"],["ジェヒ","@jaehee_kim","케이크, 제 몫도 있었어요?","31","102","1,587"]],
  "@jaehee_kim":[["WISHファン","@wish_mom_jp","からあげとゼロコーラ、最強の組み合わせ","12","44","986"],["リョウ","@ryo_hirose","僕の分は…ないんですか","18","63","1,102"]],
  "@yushi_tokuno":[["激辛部","@gekikara_bu","完食すごい。次は一番辛いやつで","7","19","456"]],
  "@riku_maeda":[["和菓子部","@wagashi_club","どら焼きもおすすめです","4","15","388"]],
@@ -6464,21 +6550,21 @@ var X_REPLIES_FALLBACK=[["大阪の日常","@osaka_daily","わかります、そ
    Reply counts scale with the parent post's reach. Nothing is
    stored — everything derives from the post key + story day. */
 var X_FAN_BY_HANDLE={
- "@sion_oh":[["シオンの笑顔担当","@sion_smile_jp","リーダー今日もお疲れさまです。ケーキの差し入れ、メンバーの分もあったのか気になります","3","18","412"],["WISH箱推し歴2年","@wish_hako2","데뷔 때부터 봤는데 리더로서 점점 단단해지는 게 보여서 눈물남 ㅠㅠ","5","41","968"],["新規のウィシズニ","@wish_new2026","最近好きになったんですけど、この人の穏やかさに毎日救われてます","2","9","287"]],
- "@yushi_tokuno":[["激辛部 部長","@gekikara_bucho","完食報告待ってました。汗かくユウシも含めて最高です","4","22","503"],["ユウシの手元担","@yushi_hand","연습 끝나고도 저렇게까지 하는 거 진짜 존경…","1","14","366"],["カレー同好会","@curry_do_jp","次は一番辛いの行くって言ってましたよね？ 期待してます","0","6","198"]],
- "@jaehee_kim":[["ジェヒのゼロコーラ","@jaehee_zero","からあげ＋ゼロコーラは公式の燃料ですよね。今日も一日お疲れさま","6","28","621"],["大邱の誇り","@daegu_pride_kr","우리 재희 오늘도 밝네 ㅎㅎ 그 에너지가 팀을 살린다","3","19","445"],["ジェヒ沼の住人","@jaehee_numa","イヤモニ調整中の静かなジェヒ、ギャップで毎回やられます","2","11","354"]],
- "@riku_maeda":[["リクのラップ担","@riku_rap_line","ラップの入り、自画自賛していいやつでした。現場で鳥肌立った","7","35","812"],["福井の星を応援","@fukui_star_jp","地元から応援してます。和菓子差し入れしたい…","1","8","243"],["WISH現場レポ","@wish_genba","오늘 무대 랩 파트에서 소리 질렀어요 ㅋㅋ 최고","4","26","590"]],
+ "@sion_oh":[["シオンの笑顔担当","@sion_smile_jp","リーダー今日もお疲れさまです。ケーキの差し入れ、メンバーの分もあったのか気になります","3","18","412"],["데뷔부터 함께한 위시즈니","@wish_hako2","데뷔 때부터 봤는데 리더로서 점점 단단해지는 게 보여서 눈물남 ㅠㅠ","5","41","968"],["新規のウィシズニ","@wish_new2026","最近好きになったんですけど、この人の穏やかさに毎日救われてます","2","9","287"]],
+ "@yushi_tokuno":[["激辛部 部長","@gekikara_bucho","完食報告待ってました。汗かくユウシも含めて最高です","4","22","503"],["유우시 손 덕후","@yushi_hand","연습 끝나고도 저렇게까지 하는 거 진짜 존경…","1","14","366"],["カレー同好会","@curry_do_jp","次は一番辛いの行くって言ってましたよね？ 期待してます","0","6","198"]],
+ "@jaehee_kim":[["ジェヒのゼロコーラ","@jaehee_zero","からあげ＋ゼロコーラは公式の燃料ですよね。今日も一日お疲れさま","6","28","621"],["대구의 자랑","@daegu_pride_kr","우리 재희 오늘도 밝네 ㅎㅎ 그 에너지가 팀을 살린다","3","19","445"],["ジェヒ沼の住人","@jaehee_numa","イヤモニ調整中の静かなジェヒ、ギャップで毎回やられます","2","11","354"]],
+ "@riku_maeda":[["リクのラップ担","@riku_rap_line","ラップの入り、自画自賛していいやつでした。現場で鳥肌立った","7","35","812"],["福井の星を応援","@fukui_star_jp","地元から応援してます。和菓子差し入れしたい…","1","8","243"],["위시 현장 레포","@wish_genba","오늘 무대 랩 파트에서 소리 질렀어요 ㅋㅋ 최고","4","26","590"]],
  "@ryo_hirose":[["リョウの映画部","@ryo_eigabu","予告編で当たりがわかるの分かりすぎます。ポップコーンは塩派ですか","2","13","389"],["年下組の母心","@wish_mother","間違えて笑っちゃうリョウ、可愛いがすぎる。でも覚えてるって言えるのが偉い","3","17","471"],["mango club","@mango_club_en","mango smoothie + movie day = perfect ryo day","0","5","176"]],
- "@sakuya_fujinaga":[["言葉集めの人","@kotoba_hiroi","「層の本」今日もいただきました。サクヤの言葉は保存版","5","24","655"],["パン屋の常連（自称）","@pan_joren","크로와상 비유 매번 신선해요 ㅋㅋ 다음 표현도 기대 중","2","12","298"],["サクヤの低音担","@sakuya_low","ラップの低さ、床に響くの現地で体感しました。語彙力も含めて唯一無二","4","21","527"]],
+ "@sakuya_fujinaga":[["言葉集めの人","@kotoba_hiroi","「層の本」今日もいただきました。サクヤの言葉は保存版","5","24","655"],["크로와상 단골","@pan_joren","크로와상 비유 매번 신선해요 ㅋㅋ 다음 표현도 기대 중","2","12","298"],["サクヤの低音担","@sakuya_low","ラップの低さ、床に響くの現地で体感しました。語彙力も含めて唯一無二","4","21","527"]],
  "@hiroto_ikumi":[["ダンス動画の住人","@dance_junin","足の裏が熱いって表現、踊る人にしか分からないやつ。ステージ最高でした","3","16","438"],["瓶コーラ派","@bin_cola_ha","瓶派の人見つけて嬉しい。車内セルカの空気感すき","1","9","264"],["大阪のダンス担","@osaka_dance_tan","地元出身として誇らしい。ソロでもこの存在感","2","12","341"]],
- "@nao_days":[["なお応援垢","@nao_ouen_jp","今日のラップ、入りから鳥肌でした。本当にお疲れさま","8","36","924"],["ラップパート担","@nao_rap_ouen","なおさんのラップは言葉が立つんですよね。現場の空気変わるの分かる","4","19","587"],["釜山で会いたい","@busan_nao_fan","수고했어요 ㅠㅠ 다음 무대도 기대할게요","2","11","402"]]
+ "@nao_days":[["なお応援垢","@nao_ouen_jp","今日のラップ、入りから鳥肌でした。本当にお疲れさま","8","36","924"],["ラップパート担","@nao_rap_ouen","なおさんのラップは言葉が立つんですよね。現場の空気変わるの分かる","4","19","587"],["부산의 나오팬","@busan_nao_fan","수고했어요 ㅠㅠ 다음 무대도 기대할게요","2","11","402"]]
 };
 var X_FAN_SPICY=[["激辛チャレンジ部","@gekikara_ch","辛さの向こう側の感想も待ってます","1","7","203"],["汗だく観察日記","@ase_kan","汗かいてる報告まで含めて推せる","0","4","156"]];
 var X_FAN_STAGE=[["現場の空気レポ","@genba_kuuki","今日のステージ、現地の歓声すごかったです。映像でも伝わる熱量","6","29","743"],["双眼鏡の奥","@sogankyo_oku","フォーメーションの美しさ、双眼鏡越しでも完璧でした","3","15","402"]];
 var X_FAN_PRACTICE=[["練習室の住人","@renshu_junin","鏡の前の一人反省会、そういう積み重ねがステージに出るんですよね","2","10","311"],["努力の目撃者","@doryoku_moku","誰も見てない時間の努力が一番尊い","1","8","267"]];
 var X_FAN_FOOD=[["差し入れ研究会","@sashiire_lab","食べ物の話してる時が一番楽しそうで、こっちまで幸せになります","2","12","356"],["グルメなファン","@gourmet_fan_jp","その組み合わせ、今度真似します","0","5","148"]];
 var X_FAN_GENERIC=[["ウィシズニ2年生","@wishini_2","毎日投稿ありがとうございます。それだけで頑張れる","3","14","389"],["新規参入組","@wish_newcomer","最近沼に入りました。過去の投稿遡ってます、全部いい","1","6","203"],["global wishzen","@wishzen_global","your stage today was insane. thank you for always giving 100%","5","23","618"],["古参の余裕","@wish_kosama","古参です。新規さんが増えてて嬉しい、現場で会いましょう","2","9","276"]];
-var X_FLAME_REPLIES=[["心配なファン","@shinpai_fan","本人たちから何か出るまでは、憶測で叩かないでほしい","12","48","1,204"],["擁護したい人","@yougo_shitai","目撃だけで全部決めつけるのは違うと思う。幸せならそれでいい","9","37","986"],["憶測まとめ観察","@okusoku_watch","写真の時系列、前に出てた話と合わない気がするんだけど","21","86","1,587"],["しんぱい組","@sinpai_gumi","お相手の子への攻撃だけはやめて…どっちのファンも冷静に","15","52","1,342"],["冷静な古参","@reisei_kosama","事務所のコメント出るまで待ちましょう。今までも誠実だった人たちです","18","64","1,468"]];
+var X_FLAME_REPLIES=[["心配なファン","@shinpai_fan","本人たちから何か出るまでは、憶測で叩かないでほしい","12","48","1,204"],["擁護したい人","@yougo_shitai","目撃だけで全部決めつけるのは違うと思う。幸せならそれでいい","9","37","986"],["憶測まとめ観察","@okusoku_watch","写真の時系列、前に出てた話と合わない気がするんだけど","21","86","1,587"],["しんぱい組","@sinpai_gumi","お相手の子への攻撃だけはやめて…どっちのファンも冷静に","15","52","1,342"],["冷静な古参","@reisei_kosama","事務所のコメント出るまで待ちましょう。今までも誠実だった人たちです","18","64","1,468"],["한국 위시즈니","@wishzen_kr_home","사진만으로 단정하지 마세요. 두 사람 다 소중한 사람들이에요","14","45","1,120"],["global wishzen","@wishzen_global","please don't spread unconfirmed photos. wait for the official statement","8","31","764"]];
 function xTopicPool(text){
   text=String(text||"");
   if(/激辛|辛い|辛さ|カレー/.test(text)) return X_FAN_SPICY;
