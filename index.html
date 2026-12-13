@@ -10,6 +10,11 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
+  /* v31: shell sizing follows the VISUAL viewport (set from JS via
+     visualViewport): --app-h = visible height, --app-t = visible top
+     offset inside the layout viewport, --app-b = hidden bottom strip
+     (browser toolbar area). Falls back to 100dvh / 0 where unsupported. */
+  --app-h:100dvh; --app-t:0px; --app-b:0px;
   --bg:#F7F4F2; --surface:#FFFFFF; --surface2:#F3ECE9; --ink:#1F1518; --ink2:#7A6A70; --ink3:#A08E95;
   --line:#EADCD7; --accent:#FF4458; --accent2:#FF7A59; --accent-soft:#FFF0F1; --good:#00C853; --blue:#0095F6;
   --bubble-me:#FF4458; --bubble-them:#FFFFFF; --shadow:0 14px 34px rgba(90,30,40,.14);
@@ -19,11 +24,17 @@
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{ background:var(--bg); color:var(--ink); font-family:"Noto Sans JP",sans-serif; min-height:100dvh; overscroll-behavior:none; touch-action:manipulation; }
+html{ height:100%; }
+/* v31: the document itself never scrolls. On iOS Safari a scrollable
+   document lets the whole fixed shell drift with the toolbar / bounce,
+   which pushed the shell status bar off the top and hid the chat
+   choices behind the bottom toolbar. All scrolling lives inside the
+   app's own overflow areas. */
+body{ background:var(--bg); color:var(--ink); font-family:"Noto Sans JP",sans-serif; position:fixed; inset:0; width:100%; overflow:hidden; overscroll-behavior:none; touch-action:manipulation; }
 button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit}
 input{font-family:inherit}
 img{display:block}
-.app{ max-width:440px; margin:0 auto; height:100dvh; display:flex; flex-direction:column; background:var(--bg); position:relative; overflow:hidden; }
+.app{ max-width:440px; margin:0 auto; margin-top:var(--app-t); height:var(--app-h); display:flex; flex-direction:column; background:var(--bg); position:relative; overflow:hidden; }
 @media(min-width:480px){ .app{ border-left:1px solid var(--line); border-right:1px solid var(--line); box-shadow:var(--shadow);} }
 
 /* ===== top bar (real app style) ===== */
@@ -173,7 +184,7 @@ img{ -webkit-user-drag:none; }
 .menu-list div span{ color:var(--ink3); font-weight:500;}
 
 /* chat room */
-.chatroom{ position:fixed; inset:0; max-width:440px; margin:0 auto; background:var(--bg); z-index:50; display:none; flex-direction:column;}
+.chatroom{ position:fixed; top:var(--app-t); left:0; right:0; height:var(--app-h); max-width:440px; margin:0 auto; background:var(--bg); z-index:50; display:none; flex-direction:column;}
 .chatroom.open{ animation:roomIn .24s cubic-bezier(.3,.9,.35,1); }
 @keyframes roomIn{ from{ opacity:.4; transform:translateX(26px);} to{opacity:1; transform:none;} }
 .chatroom.open{ display:flex;}
@@ -210,7 +221,7 @@ img{ -webkit-user-drag:none; }
 .choice-wait{ margin:0; font-size:12px; color:var(--ink3); padding:10px 2px; }
 
 /* match modal */
-.modal-bg{ position:fixed; inset:0; background:rgba(20,6,10,.78); z-index:80; display:none; place-items:center; padding:20px;}
+.modal-bg{ position:fixed; top:var(--app-t); left:0; right:0; height:var(--app-h); background:rgba(20,6,10,.78); z-index:80; display:none; place-items:center; padding:20px;}
 .modal-bg.open{ display:grid;}
 .match-modal{ text-align:center; color:#fff; max-width:340px; width:100%; animation:pop .3s ease; position:relative;}
 .match-modal h2{ font-family:"M PLUS Rounded 1c"; font-size:38px; margin:8px 0 2px;}
@@ -224,7 +235,7 @@ img{ -webkit-user-drag:none; }
 .btn-keep{ background:rgba(255,255,255,.14); color:#fff; border:1.5px solid rgba(255,255,255,.5); font-weight:800; padding:13px; border-radius:999px; min-height:48px; width:100%;}
 
 .lock-notif .lkn-head,.lock-notif .lkn-title,.lock-notif .lkn-body{display:block}
-.toast{ position:fixed; left:50%; bottom:92px; transform:translateX(-50%) translateY(16px); background:#1F1518; color:#fff; padding:10px 17px; border-radius:999px; font-size:13px; font-weight:700; opacity:0; pointer-events:none; transition:opacity .18s ease-out, transform .18s ease-out; z-index:95; max-width:88vw; text-align:center; box-shadow:0 10px 24px rgba(0,0,0,.25);}
+.toast{ position:fixed; left:50%; bottom:calc(var(--app-b) + 92px); transform:translateX(-50%) translateY(16px); background:#1F1518; color:#fff; padding:10px 17px; border-radius:999px; font-size:13px; font-weight:700; opacity:0; pointer-events:none; transition:opacity .18s ease-out, transform .18s ease-out; z-index:95; max-width:88vw; text-align:center; box-shadow:0 10px 24px rgba(0,0,0,.25);}
 .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); transition-duration:.25s; }
 @media (prefers-color-scheme: dark){ .toast{ background:#FFF3EF; color:#1F1518; } }
 /* ===== evolution: depth / sheets / viewer / tabs ===== */
@@ -254,9 +265,9 @@ img{ -webkit-user-drag:none; }
 .foot-row .mid{ flex:1; min-width:0; }
 .foot-row b{ font-size:14px; }
 .foot-row p{ margin:1px 0 0; font-size:12px; color:var(--ink2); }
-.sheet-bg{ position:fixed; inset:0; background:rgba(15,5,8,.55); z-index:60; opacity:0; visibility:hidden; transition:opacity .22s ease-out, visibility 0s linear .22s; }
+.sheet-bg{ position:fixed; top:var(--app-t); left:0; right:0; height:var(--app-h); background:rgba(15,5,8,.55); z-index:60; opacity:0; visibility:hidden; transition:opacity .22s ease-out, visibility 0s linear .22s; }
 .sheet-bg.open{ opacity:1; visibility:visible; transition:opacity .3s ease-out; }
-.sheet{ position:fixed; left:50%; transform:translate(-50%,106%); bottom:0; width:100%; max-width:440px; max-height:88dvh; background:var(--surface); z-index:61; border-radius:22px 22px 0 0; transition:transform .26s ease-out; display:flex; flex-direction:column; overflow:hidden; }
+.sheet{ position:fixed; left:50%; transform:translate(-50%,106%); bottom:var(--app-b); width:100%; max-width:440px; max-height:calc(var(--app-h)*.88); background:var(--surface); z-index:61; border-radius:22px 22px 0 0; transition:transform .26s ease-out; display:flex; flex-direction:column; overflow:hidden; }
 .sheet.open{ transform:translate(-50%,0); transition:transform .34s cubic-bezier(.32,.9,.35,1); }
 .sheet .grab{ width:42px; height:5px; border-radius:99px; background:var(--line); margin:9px auto 2px; flex:none; }
 .sheet-body{ overflow-y:auto; padding:6px 18px 20px; }
@@ -273,7 +284,7 @@ img{ -webkit-user-drag:none; }
 .toggle.on{ background:var(--accent); }
 .toggle.on i{ left:23px; }
 .savecode{ width:100%; border:1.5px solid var(--line); border-radius:12px; background:var(--surface2); color:var(--ink); font-size:11.5px; padding:10px; min-height:84px; font-family:ui-monospace,monospace; word-break:break-all; resize:vertical; }
-.viewer{ position:fixed; inset:0; background:#000; z-index:90; display:none; flex-direction:column; }
+.viewer{ position:fixed; top:var(--app-t); left:0; right:0; height:var(--app-h); background:#000; z-index:90; display:none; flex-direction:column; }
 .viewer.open{ display:flex; }
 .viewer .v-head{ display:flex; align-items:center; gap:10px; padding:10px 14px; color:#fff; }
 .viewer .v-head b{ flex:1; font-size:15px; }
@@ -297,7 +308,7 @@ img{ -webkit-user-drag:none; }
 .ep-card.bzcard{ border-color:#5B6B7C; background:linear-gradient(120deg,#E9EEF3,var(--surface2)); box-shadow:0 8px 20px rgba(91,107,124,.20); }
 .ep-card.bzcard .ep-go{ color:#41556B; }
 /* ---- BUZZ: fake SNS / news during the firestorm ---- */
-.buzz{ position:fixed; inset:0; background:#F4F1F4; z-index:97; display:none; flex-direction:column; color:#241A20; }
+.buzz{ position:fixed; top:var(--app-t); left:0; right:0; height:var(--app-h); background:#F4F1F4; z-index:97; display:none; flex-direction:column; color:#241A20; }
 .buzz.open{ display:flex; }
 .buzz .bz-head{ display:flex; align-items:center; gap:10px; padding:12px 14px; background:#fff; border-bottom:1px solid #E7DFE5; }
 .buzz .bz-head b{ flex:1; font-size:15px; }
@@ -405,7 +416,7 @@ img{ -webkit-user-drag:none; }
 .igx-reel .rmeta{ position:absolute; left:12px; right:64px; bottom:14px; color:#fff; text-shadow:0 1px 4px rgba(0,0,0,.45); }
 .igx-reel .rmeta b{ font-size:13.5px; display:flex; align-items:center; gap:8px; }
 .igx-reel .rmeta p{ font-size:12.5px; margin:5px 0 0; line-height:1.5; }
-#igxComments{ position:fixed; inset:0; max-width:440px; margin:0 auto; background:#fff; z-index:101; display:none; flex-direction:column; color:#111; }
+#igxComments{ position:fixed; top:var(--app-t); left:0; right:0; height:var(--app-h); max-width:440px; margin:0 auto; background:#fff; z-index:101; display:none; flex-direction:column; color:#111; }
 #igxComments.open{ display:flex; animation:ovView .3s cubic-bezier(.22,.9,.28,1); }
 .igxc-head{ display:flex; align-items:center; gap:6px; padding:10px 12px; border-bottom:1px solid #efefef; flex:none; }
 .igxc-head b{ flex:1; text-align:center; font-size:15.5px; margin-right:34px; }
@@ -468,7 +479,7 @@ img{ -webkit-user-drag:none; }
 .newsrow img{ width:74px; height:62px; object-fit:cover; border-radius:9px; flex:none; }
 .newsrow .h{ font-size:13.5px; font-weight:700; line-height:1.5; }
 .newsrow .m{ font-size:11px; color:#8A7680; margin-top:3px; font-weight:700; }
-.episode{ position:fixed; inset:0; background:#171014; z-index:98; display:none; flex-direction:column; color:#FFF4F0; }
+.episode{ position:fixed; top:var(--app-t); left:0; right:0; height:var(--app-h); background:#171014; z-index:98; display:none; flex-direction:column; color:#FFF4F0; }
 .episode.open{ display:flex; }
 .episode .ep-head{ display:flex; align-items:center; gap:10px; padding:10px 14px; }
 .episode .ep-head b{ flex:1; font-size:15px; }
@@ -601,7 +612,7 @@ input[type=range]{ cursor:pointer; }
    whole-icon press scale, dock 26px radius with TD blur/border/shadow,
    push banner now drops to top:58px at r20, and all entrances/exits
    use the TD ovView motion (.34s cubic-bezier(.22,.9,.28,1)). */
-.p-layer{ position:fixed; inset:0; max-width:440px; margin:0 auto; overflow:hidden; }
+.p-layer{ position:fixed; top:var(--app-t); left:0; right:0; height:var(--app-h); max-width:440px; margin:0 auto; overflow:hidden; }
 .p-layer, #pushBanner{ font-family:-apple-system,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; }
 .p-status{ position:relative; z-index:2; display:flex; align-items:flex-end; justify-content:space-between; height:52px; padding:0 30px 4px; font-size:14.5px; font-weight:600; color:#fff; text-shadow:0 1px 4px rgba(0,0,0,.35); font-variant-numeric:tabular-nums; flex:none; mix-blend-mode:difference; }
 .p-status.dark{ mix-blend-mode:normal; }
@@ -672,14 +683,11 @@ input[type=range]{ cursor:pointer; }
 .ic-cal{ background:#fff; color:#1c1c1e; flex-direction:column; gap:0; line-height:1; }
 .ic-cal .dow{ font-size:9.5px; font-weight:800; color:#ff3b30; letter-spacing:.08em; }
 .ic-cal .dnum{ font-size:27px; font-weight:400; color:#1c1c1e; }
-.ic-clock{ background:#000; }
 .ic-memo{ background:linear-gradient(180deg,#fff 26%,#fef9e7 26%); }
 .ic-weather{ background:linear-gradient(180deg,#3a7bd5,#5db9f5); }
 .ic-settings{ background:linear-gradient(180deg,#a2a2a8,#6d6d72); }
 .ic-maps{ background:#e8f5d8; }
-.ic-tel{ background:linear-gradient(180deg,#6fe86e,#23cc3e); }
 .ic-line{ background:#06c755; }
-.ic-safari{ background:#fff; }
 .ic-music{ background:linear-gradient(180deg,#fc5c7d,#fa2d48); }
 .p-pages{ display:flex; align-items:center; justify-content:center; gap:7px; margin-top:auto; padding:10px 0 8px; }
 .p-pages i{ width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,.45); }
@@ -688,7 +696,7 @@ input[type=range]{ cursor:pointer; }
 .p-dock{ background:rgba(255,255,255,.22); backdrop-filter:blur(16px); border-radius:26px; padding:10px 14px; display:flex; justify-content:space-between; border:1px solid rgba(255,255,255,.28); box-shadow:0 12px 28px rgba(0,0,0,.32); }
 .p-dock .p-icon .ic{ border-radius:13.5px; }
 /* ---- push banner ---- */
-#pushBanner{ position:fixed; top:58px; left:50%; transform:translate(-50%,-190%); width:min(calc(100% - 20px),420px); z-index:126; background:rgba(245,245,247,.92); backdrop-filter:blur(16px); border-radius:20px; padding:11px 13px; display:flex; gap:10px; box-shadow:0 10px 30px rgba(0,0,0,.35); transition:transform .55s cubic-bezier(.2,.9,.25,1); color:#111; text-align:left; border:1px solid rgba(255,255,255,.6); }
+#pushBanner{ position:fixed; top:calc(var(--app-t) + 58px); left:50%; transform:translate(-50%,-190%); width:min(calc(100% - 20px),420px); z-index:126; background:rgba(245,245,247,.92); backdrop-filter:blur(16px); border-radius:20px; padding:11px 13px; display:flex; gap:10px; box-shadow:0 10px 30px rgba(0,0,0,.35); transition:transform .55s cubic-bezier(.2,.9,.25,1); color:#111; text-align:left; border:1px solid rgba(255,255,255,.6); }
 #pushBanner.in{ transform:translate(-50%,0); }
 #pushBanner:not(.in){ transition-duration:.35s; }
 #pushBanner .p-ic{ width:34px; height:34px; border-radius:9px; flex:none; display:grid; place-items:center; color:#fff; overflow:hidden; }
@@ -696,7 +704,7 @@ input[type=range]{ cursor:pointer; }
 #pushBanner .p-title{ font-size:13.5px; font-weight:800; margin-top:1px; }
 #pushBanner .p-body{ font-size:12.5px; color:#3a3a3c; line-height:1.45; margin-top:1px; }
 /* ---- home bar ---- */
-#homeBar{ position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:220px; height:calc(20px + env(safe-area-inset-bottom)); z-index:124; display:grid; place-items:end center; padding-bottom:calc(6px + env(safe-area-inset-bottom)); background:none; }
+#homeBar{ position:fixed; bottom:var(--app-b); left:50%; transform:translateX(-50%); width:220px; height:calc(20px + env(safe-area-inset-bottom)); z-index:124; display:grid; place-items:end center; padding-bottom:calc(6px + env(safe-area-inset-bottom)); background:none; }
 #homeBar i{ width:134px; height:5px; border-radius:3px; background:#fff; mix-blend-mode:difference; display:block; box-shadow:0 0 3px rgba(0,0,0,.25); }
 /* ---- mini apps ---- */
 #miniApp{ z-index:96; background:#f2f2f7; color:#1c1c1e; display:none; flex-direction:column; }
@@ -727,13 +735,6 @@ input[type=range]{ cursor:pointer; }
 .m-cal td{ padding:5px 0; border-radius:50%; }
 .m-cal td.today{ background:#ff3b30; color:#fff; font-weight:800; border-radius:999px; }
 .m-cal td.dim{ color:#c7c7cc; }
-.m-big-clock{ text-align:center; padding:16px 0 4px; }
-.m-big-clock .bt{ font-size:64px; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums; line-height:1; }
-.m-big-clock .bd{ color:#8e8e93; font-size:13.5px; margin-top:7px; font-weight:600; }
-.m-keypad{ display:grid; grid-template-columns:repeat(3,1fr); gap:11px; max-width:250px; margin:14px auto 4px; }
-.m-keypad button{ height:58px; border-radius:50%; background:#fff; font-size:23px; font-weight:600; box-shadow:0 1px 3px rgba(0,0,0,.06); }
-.m-keypad button:active{ background:#e5e5ea; }
-.m-num{ text-align:center; font-size:29px; font-weight:600; min-height:40px; letter-spacing:.04em; font-variant-numeric:tabular-nums; }
 .m-toggle{ width:51px; height:31px; border-radius:99px; background:#e9e9ea; position:relative; flex:none; transition:background-color .2s ease-out; }
 .m-toggle i{ position:absolute; top:2px; left:2px; width:27px; height:27px; border-radius:50%; background:#fff; box-shadow:0 2px 5px rgba(0,0,0,.22); transition:left .2s ease-out; }
 .m-toggle.on{ background:#34c759; } .m-toggle.on i{ left:22px; }
@@ -749,17 +750,10 @@ input[type=range]{ cursor:pointer; }
    Camera, a gradient Weather, grouped inset Settings lists. ---- */
 #miniApp[data-th="flush"]{ background:#fff; }
 #miniApp[data-th="white"]{ background:#fff; }
-#miniApp[data-th="dark"]{ background:#000; color:#f2f2f7; }
 #miniApp[data-th="weather"]{ background:linear-gradient(180deg,#2b5ea7 0%,#6f9fd8 55%,#a9c7ea 100%); color:#fff; }
 .mini-body.flush{ padding:0 0 calc(26px + env(safe-area-inset-bottom)); }
-[data-th="dark"] .mini-head{ background:#000; border-bottom:1px solid #26262b; }
-[data-th="dark"] .mini-bar .t{ color:#fff; } [data-th="dark"] .mini-bar .s{ color:#98989f; }
 [data-th="weather"] .mini-head{ background:transparent; border-bottom:none; }
 [data-th="weather"] .mini-bar .t{ color:#fff; } [data-th="weather"] .mini-bar .back{ color:#fff; } [data-th="weather"] .mini-bar .s{ color:rgba(255,255,255,.8); }
-[data-th="dark"] .m-row{ background:#1c1c1e; color:#fff; box-shadow:none; }
-[data-th="dark"] .m-row span{ color:#98989f; }
-[data-th="dark"] .m-big-clock .bd{ color:#98989f; }
-[data-th="dark"] .sec-title{ color:#98989f; }
 [data-th="weather"] .m-card{ background:rgba(255,255,255,.16); box-shadow:none; color:#fff; }
 [data-th="weather"] .m-card p{ color:rgba(255,255,255,.88); }
 [data-th="weather"] .m-row{ background:rgba(255,255,255,.16); box-shadow:none; color:#fff; }
@@ -768,8 +762,6 @@ input[type=range]{ cursor:pointer; }
 [data-th="white"] .m-card{ box-shadow:none; }
 [data-th="white"] .m-row{ box-shadow:none; border-radius:0; margin-bottom:0; border-bottom:1px solid #e9e9ee; }
 [data-th="white"] [data-sf]{ background:#f2f2f7 !important; box-shadow:none !important; }
-[data-th="white"] .m-keypad button{ background:transparent; box-shadow:none; }
-[data-th="white"] .m-keypad button:active{ background:#e5e5ea; }
 .flush .xpost{ border:none; border-bottom:1px solid #eff3f4; border-radius:0; box-shadow:none; padding:12px 16px; margin-bottom:0; }
 .flush .xtrend{ background:#fff; color:#0f1419; border-radius:0; box-shadow:none; border-bottom:1px solid #eff3f4; padding:12px 16px; margin-bottom:0 !important; }
 .flush .xtrend small{ color:#536471; opacity:1; } .flush .xtrend span{ color:#536471; opacity:1; }
@@ -780,7 +772,7 @@ input[type=range]{ cursor:pointer; }
 .flush .igx-stories{ padding-left:14px; padding-right:14px; }
 /* ---- v22: stories + X profiles ---- */
 button.igx-story{ background:none; font-family:inherit; cursor:pointer; }
-#storyView{ position:fixed; inset:0; max-width:440px; margin:0 auto; background:#000; z-index:99; display:none; flex-direction:column; overflow:hidden; }
+#storyView{ position:fixed; top:var(--app-t); left:0; right:0; height:var(--app-h); max-width:440px; margin:0 auto; background:#000; z-index:99; display:none; flex-direction:column; overflow:hidden; }
 #storyView.open{ display:flex; }
 .sv-segs{ display:flex; gap:4px; padding:calc(10px + env(safe-area-inset-top)) 12px 0; flex:none; }
 .sv-segs span{ flex:1; height:2.5px; border-radius:99px; background:rgba(255,255,255,.35); overflow:hidden; }
@@ -829,7 +821,6 @@ button.igx-story{ background:none; font-family:inherit; cursor:pointer; }
 .m-group .m-row:last-child{ border-bottom:none; }
 .m-cal th:first-child{ color:#ff3b30; } .m-cal th:last-child{ color:#007aff; }
 .m-row b{ color:#1c1c1e; }
-[data-th="dark"] .m-row b{ color:#fff; }
 [data-th="weather"] .m-row b{ color:#fff; }
 /* ---- v21: LINE-style messages app (independent of the in-app chat) —
    structure and values照合 against the Tinder version's LINE view:
@@ -926,21 +917,13 @@ button.igx-story{ background:none; font-family:inherit; cursor:pointer; }
    (the dark .p-status was near-black on the black Clock head), keypad
    subletters, sticky in-app bars (Photos tabs / Safari address pill),
    world-clock rows and the weather hourly strip. */
-[data-th="dark"] .p-status{ color:#fff; text-shadow:none; }
-[data-th="dark"] .p-status .p-batt .box{ border-color:rgba(255,255,255,.55); }
-[data-th="dark"] .p-status .p-batt .fill{ background:#fff; }
 [data-th="weather"] .p-status{ color:#fff; }
 [data-th="weather"] .p-status .p-batt .box{ border-color:rgba(255,255,255,.65); }
 [data-th="weather"] .p-status .p-batt .fill{ background:#fff; }
-.m-keypad button{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; line-height:1; }
-.m-keypad .kn{ font-size:23px; font-weight:600; }
-.m-keypad .kl{ font-size:8px; letter-spacing:.16em; color:#8e8e93; font-weight:700; height:10px; margin-top:2px; }
 .m-stickybar{ position:sticky; bottom:0; display:flex; background:rgba(249,249,251,.94); backdrop-filter:blur(14px); border-top:1px solid #e5e5ea; padding:7px 6px calc(7px + env(safe-area-inset-bottom)); z-index:3; }
 .m-stickybar span{ flex:1; text-align:center; font-size:10px; font-weight:700; color:#8e8e93; display:flex; flex-direction:column; align-items:center; gap:2px; }
 .m-stickybar span .ti{ font-size:18px; }
 .m-stickybar span.on{ color:#007aff; }
-.m-addrbar{ position:sticky; bottom:0; padding:8px 12px calc(8px + env(safe-area-inset-bottom)); background:rgba(249,249,251,.94); backdrop-filter:blur(14px); z-index:3; }
-.m-addrbar .pill{ background:#e9e9ee; border-radius:11px; text-align:center; font-size:13.5px; color:#1c1c1e; padding:8px; font-weight:500; }
 .m-hours{ display:flex; gap:0; overflow-x:auto; scrollbar-width:none; }
 .m-hours::-webkit-scrollbar{ display:none }
 .m-hours .hh{ flex:none; width:52px; text-align:center; padding:7px 0 3px; }
@@ -986,7 +969,6 @@ button.igx-story:active,.match-circle:active{ transform:scale(.96); }
 .locbar .chev:active{ transform:scale(.96); }
 .m-row{ transition:background-color .15s ease-out; }
 .m-row:active{ background:#f2f2f7; }
-[data-th="dark"] .m-row:active{ background:#2c2c2e; }
 [data-th="weather"] .m-row:active{ background:rgba(255,255,255,.26); }
 .wc-row{ transition:background-color .15s ease-out; }
 .wc-row:active{ background:#2c2c2e; }
@@ -1058,7 +1040,6 @@ button.igx-story:active,.match-circle:active{ transform:scale(.96); }
 .ln-row .pv svg{ vertical-align:-2px; margin-right:2px; }
 .xp-meta{ display:flex; align-items:center; gap:4px; }
 .xp-pin{ display:flex; align-items:center; gap:5px; }
-.m-addrbar .pill svg{ vertical-align:-1px; }
 .mr-ic svg{ display:block; }
 .kv .row span{ display:inline-flex; align-items:center; gap:4px; }
 .mu-eq svg{ display:block; }
@@ -1321,7 +1302,6 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
       <button class="p-icon" data-app="news"><span class="ic ic-news"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M5 4h13a1 1 0 0 1 1 1v13.5a2.5 2.5 0 0 1-2.5 2.5H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1zm2.2 3v4.4h4.4V7H7.2zm0 6v1.8h9.6V13H7.2zm0 3.4v1.8h9.6v-1.8H7.2zM13.4 7v4.4h3.4V7h-3.4z" opacity=".96"/></svg></span><span class="lb">ニュース</span><span class="p-badge" id="bdNews"></span></button>
       <button class="p-icon" data-app="photos"><span class="ic ic-photo"><svg width="34" height="34" viewBox="0 0 60 60"><g fill-opacity=".55"><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#f7c948"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#f2994a" transform="rotate(45 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#eb5757" transform="rotate(90 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#bb6bd9" transform="rotate(135 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#2f80ed" transform="rotate(180 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#56ccf2" transform="rotate(225 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#219653" transform="rotate(270 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#6fcf97" transform="rotate(315 30 30)"/></g></svg></span><span class="lb">写真</span></button>
       <button class="p-icon" data-app="calendar"><span class="ic ic-cal"><span class="dow" data-cal-dow>—</span><span class="dnum" data-cal-num>—</span></span><span class="lb">カレンダー</span></button>
-      <button class="p-icon" data-app="clock"><span class="ic ic-clock"><svg width="40" height="40" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21.5" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.6"/><g stroke="#fff" stroke-width="2" stroke-linecap="round"><line x1="24" y1="5.5" x2="24" y2="8.5"/><line x1="24" y1="39.5" x2="24" y2="42.5"/><line x1="5.5" y1="24" x2="8.5" y2="24"/><line x1="39.5" y1="24" x2="42.5" y2="24"/></g><line data-hand="h" x1="24" y1="24" x2="24" y2="14.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><line data-hand="m" x1="24" y1="24" x2="24" y2="9.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><line data-hand="s" x1="24" y1="27" x2="24" y2="8" stroke="#ff9500" stroke-width="1.3" stroke-linecap="round"/><circle cx="24" cy="24" r="2.2" fill="#ff9500"/></svg></span><span class="lb">時計</span></button>
       <button class="p-icon" data-app="memo"><span class="ic ic-memo"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a8a29a" stroke-width="2" stroke-linecap="round"><path d="M5 8.5h14M5 12.5h14M5 16.5h9"/></svg></span><span class="lb">メモ</span></button>
       <button class="p-icon" data-app="weather"><span class="ic ic-weather"><svg width="32" height="32" viewBox="0 0 24 24"><circle cx="9" cy="9" r="4.4" fill="#ffd60a"/><path d="M8.5 20a4.8 4.8 0 0 1-.4-9.6 6 6 0 0 1 11.5 1.6A4.2 4.2 0 0 1 18.5 20h-10z" fill="#fff"/></svg></span><span class="lb">天気</span></button>
       <button class="p-icon" data-app="settings"><span class="ic ic-settings"><svg width="34" height="34" viewBox="0 0 48 48" fill="#f5f5f7"><g><rect x="21.4" y="4" width="5.2" height="11" rx="2.4"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(45 24 24)"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(90 24 24)"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(135 24 24)"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(180 24 24)"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(225 24 24)"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(270 24 24)"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(315 24 24)"/></g><circle cx="24" cy="24" r="10.5" fill="#f5f5f7"/><circle cx="24" cy="24" r="5.4" fill="#8e8e93"/></svg></span><span class="lb">設定</span></button>
@@ -1329,9 +1309,7 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
     </div>
     <div class="p-pages"><i class="on"></i><i></i><span class="p-search"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>検索</span></div>
     <div class="p-dock">
-      <button class="p-icon" data-app="phone"><span class="ic ic-tel"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span></button>
       <button class="p-icon" data-app="messages"><span class="ic ic-line"><svg width="34" height="34" viewBox="0 0 60 60"><path d="M30 8.5c11.6 0 21 7.6 21 17s-9.4 17-21 17c-2.6 0-5-.4-7.3-1.2L13.5 46l1.4-6.4C12 36.4 9 31.2 9 25.5c0-9.4 9.4-17 21-17z" fill="#fff"/><text x="30" y="30.5" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="900" letter-spacing=".2" fill="#06c755">LINE</text></svg></span><span class="p-badge" id="bdMsg"></span></button>
-      <button class="p-icon" data-app="safari"><span class="ic ic-safari"><svg width="36" height="36" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="#0a84ff" stroke-width="2.2"/><path d="M31 17 L26.5 26.5 L17 31 L21.5 21.5 Z" fill="#ff3b30"/><path d="M17 31 L21.5 21.5 L26.5 26.5 Z" fill="#d1d1d6"/></svg></span></button>
       <button class="p-icon" data-app="music"><span class="ic ic-music"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M9 18.6A2.6 2.6 0 1 1 6.4 16c.55 0 1.07.17 1.5.47V5.2L19 3v11.6a2.6 2.6 0 1 1-2-2.5V6.6L9 8.4v10.2z"/></svg></span></button>
     </div>
   </div>
@@ -3369,10 +3347,6 @@ clip:'<path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 1
 pin:'<path d="M12 21.5s-6.8-5.8-6.8-10.6a6.8 6.8 0 0 1 13.6 0c0 4.8-6.8 10.6-6.8 10.6z"/><circle cx="12" cy="10.6" r="2.5"/>',
 file:'<path d="M13.5 2.8H6.8A1.8 1.8 0 0 0 5 4.6v14.8A1.8 1.8 0 0 0 6.8 21.2h10.4a1.8 1.8 0 0 0 1.8-1.8V8.3z"/><path d="M13.5 2.8v5.5H19"/>',
 camera:'<path d="M4 8h2.6l2-2.8h6.8L17.4 8H20a1.8 1.8 0 0 1 1.8 1.8V18a1.8 1.8 0 0 1-1.8 1.8H4A1.8 1.8 0 0 1 2.2 18V9.8A1.8 1.8 0 0 1 4 8z"/><circle cx="12" cy="13.4" r="3.4"/>',
-globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14.5 14.5 0 0 1 3.8 9 14.5 14.5 0 0 1-3.8 9 14.5 14.5 0 0 1-3.8-9A14.5 14.5 0 0 1 12 3z"/>',
-alarm:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.8v3.7l2.6 2.6"/><path d="M5.6 3.4 3.2 6M18.4 3.4 20.8 6"/><path d="M7 20.5 5.4 22M17 20.5l1.6 1.5"/>',
-stopwatch:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.8v3.7l2.6 2.6"/><path d="M12 3v3"/><path d="M9.5 3h5"/><path d="m18.6 5.6 1.2-1.2"/>',
-timer:'<path d="M10.2 2.5h3.6"/><path d="M12 5v1.5"/><path d="M18.5 5.2a9 9 0 1 0 2.3 6.3"/><path d="M12 10.5V14l2.4 2"/>',
 mic:'<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.8 11.5a6.2 6.2 0 0 0 12.4 0"/><path d="M12 17.7V21"/><path d="M8.5 21h7"/>',
 lock:'<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.2 10.5V7.6a3.8 3.8 0 0 1 7.6 0v2.9"/><circle cx="12" cy="15.2" r="1.35" fill="currentColor" stroke="none"/>',
 albums:'<rect x="8.5" y="8.5" width="13" height="13" rx="2.5"/><path d="M15.5 8.5v-2A2.5 2.5 0 0 0 13 4H5.5A2.5 2.5 0 0 0 3 6.5v8A2.5 2.5 0 0 0 5.5 17h3"/>',
@@ -4136,8 +4110,8 @@ document.addEventListener("keydown", function(e){
    the home widget read the live game state; the firestorm (BUZZ) can
    be entered from the X / Instagram / news icons as well as from the
    card inside the chat. No TikTok-style app exists on this phone. */
-var phone={ layer:"lock", mini:null, prevUnread:-1, prevFlame:-1, pushTimer:null, pushTarget:null, pushApp:null, dial:"", playing:false };
-var MINI_TITLES={ photos:"写真", calendar:"カレンダー", clock:"時計", memo:"メモ", weather:"天気", settings:"設定", maps:"マップ", phone:"電話", safari:"Safari", music:"ミュージック", x:"X", ig:"Instagram", news:"ニュース" };
+var phone={ layer:"lock", mini:null, prevUnread:-1, prevFlame:-1, pushTimer:null, pushTarget:null, pushApp:null, playing:false };
+var MINI_TITLES={ photos:"写真", calendar:"カレンダー", memo:"メモ", weather:"天気", settings:"設定", maps:"マップ", music:"ミュージック", x:"X", ig:"Instagram", news:"ニュース" };
 function totalUnread(){ var t=0; matchedIds().forEach(function(id){ t+=(state.chats[id]?state.chats[id].unread:0); }); return t; }
 function flameIds(){ return matchedIds().filter(function(id){ var c=state.chats[id]; return c && c.route && (c.flameReady||c.flameDone); }); }
 function flameTargetId(){ var ids=flameIds(); if(!ids.length) return null;
@@ -4150,7 +4124,30 @@ function cloneIcon(key,size){
   n.style.width=size+"px"; n.style.height=size+"px"; n.style.borderRadius=Math.round(size*0.26)+"px"; n.style.flex="none";
   return n;
 }
-/* ---- live clock (status bars, lock screen, clock icon, calendar icon) ---- */
+/* ---- v31: pin the shell to the VISUAL viewport. iOS Safari sizes
+   fixed layers against the layout viewport (toolbar-hidden height),
+   so with the browser toolbar shown the shell overflowed at both
+   ends: status bar pushed off the top, chat choices hidden behind
+   the toolbar. --app-h/--app-t/--app-b track visualViewport so the
+   shell's top and bottom are always the visible top and bottom. ---- */
+function fitViewport(){
+  var vv=window.visualViewport, rs=document.documentElement.style;
+  if(vv){
+    var lh=document.documentElement.clientHeight||vv.height;
+    rs.setProperty("--app-h", vv.height+"px");
+    rs.setProperty("--app-t", vv.offsetTop+"px");
+    rs.setProperty("--app-b", Math.max(0, lh-vv.offsetTop-vv.height)+"px");
+  } else {
+    rs.setProperty("--app-h", window.innerHeight+"px");
+    rs.setProperty("--app-t", "0px");
+    rs.setProperty("--app-b", "0px");
+  }
+}
+fitViewport();
+if(window.visualViewport){ visualViewport.addEventListener("resize", fitViewport); visualViewport.addEventListener("scroll", fitViewport); }
+window.addEventListener("resize", fitViewport);
+window.addEventListener("orientationchange", function(){ setTimeout(fitViewport, 60); });
+/* ---- live clock (status bars, lock screen, calendar icon) ---- */
 function tickClock(){
   var d=new Date(), h=d.getHours(), m=d.getMinutes(), s=d.getSeconds();
   var t=(h<10?"0"+h:h)+":"+(m<10?"0"+m:m);
@@ -4160,9 +4157,6 @@ function tickClock(){
   document.querySelectorAll("[data-lockdate]").forEach(function(e){ e.textContent=(sd.getMonth()+1)+"月"+sd.getDate()+"日 "+days[sd.getDay()]; });
   document.querySelectorAll("[data-cal-dow]").forEach(function(e){ e.textContent=days[sd.getDay()]; });
   document.querySelectorAll("[data-cal-num]").forEach(function(e){ e.textContent=sd.getDate(); });
-  var hh=document.querySelector("[data-hand='h']"), mm=document.querySelector("[data-hand='m']"), ss=document.querySelector("[data-hand='s']");
-  if(hh){ hh.setAttribute("transform","rotate("+(((h%12)+m/60)*30)+" 24 24)"); mm.setAttribute("transform","rotate("+((m+s/60)*6)+" 24 24)"); ss.setAttribute("transform","rotate("+(s*6)+" 24 24)"); }
-  var bc=document.getElementById("miniBigClock"); if(bc) bc.textContent=t+":"+(s<10?"0"+s:s);
 }
 setInterval(tickClock, 1000);
 /* ---- badges / widget / lock notifications, all from live state ---- */
@@ -4396,7 +4390,7 @@ function miniMusic(){
   drawMu();
   if(phone.music.playing) muStartTimer();
 }
-var MINI_THEMES={ photos:"flush", x:"flush", ig:"flush", news:"flush", memo:"flush", maps:"flush", clock:"dark", weather:"weather", phone:"white", safari:"white", music:"white" };
+var MINI_THEMES={ photos:"flush", x:"flush", ig:"flush", news:"flush", memo:"flush", maps:"flush", weather:"weather", music:"white" };
 var MINI_FLUSH={ photos:1, x:1, ig:1, news:1, memo:1, maps:1 };
 function renderMini(key){
   if(key!=="music") muStopTimer();
@@ -4442,17 +4436,6 @@ function renderMini(key){
       body.querySelectorAll("[data-calday]").forEach(function(x){ x.classList.remove("sel"); });
       this.classList.add("sel"); drawCal(parseInt(this.getAttribute("data-calday"),10));
     }); });
-  }
-  else if(key==="clock"){
-    var d2=new Date(); var days=["日曜日","月曜日","火曜日","水曜日","木曜日","金曜日","土曜日"];
-    function tz(tzName){ try{ return new Intl.DateTimeFormat("ja-JP",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:tzName}).format(d2); }catch(e){ return "—"; } }
-    html='<div class="m-big-clock"><div class="bt" id="miniBigClock">--:--:--</div><div class="bd">'+(d2.getMonth()+1)+'月'+d2.getDate()+'日 '+days[d2.getDay()]+' ・ 大阪</div></div>'
-      +'<div class="sec-title">世界時計</div>'
-      +'<button class="m-row"><span style="flex:1"><b>大阪</b><span>今日</span></span><b style="font-size:21px">'+tz("Asia/Tokyo")+'</b></button>'
-      +'<button class="m-row"><span style="flex:1"><b>ソウル</b><span>今日 ・ 時差なし</span></span><b style="font-size:21px">'+tz("Asia/Seoul")+'</b></button>'
-      +'<button class="m-row"><span style="flex:1"><b>ニューヨーク</b><span>昨日 ・ 日本より-14時間</span></span><b style="font-size:21px">'+tz("America/New_York")+'</b></button>'
-      +'<div class="m-stickybar" style="background:rgba(16,16,18,.96);border-top-color:#2c2c2e;margin-top:14px"><span class="on"><span class="ti">'+ico('globe',19)+'</span>世界時計</span><span><span class="ti">'+ico('alarm',19)+'</span>アラーム</span><span><span class="ti">'+ico('stopwatch',19)+'</span>ストップウォッチ</span><span><span class="ti">'+ico('timer',19)+'</span>タイマー</span></div>';
-    body.innerHTML=html; tickClock();
   }
   else if(key==="memo"){ miniMemoList(); }
   else if(key==="weather"){
@@ -4501,32 +4484,6 @@ function renderMini(key){
       var s=MAP_SPOTS[parseInt(this.getAttribute("data-map"),10)]; var det=$("#mapDetail");
       det.style.display=""; det.innerHTML='<h4>'+s.n+'</h4><p>'+s.d+'<br>'+s.note+'</p>';
     }); });
-  }
-  else if(key==="phone"){
-    html='<div class="m-num" id="dialNum">&nbsp;</div>'
-      +'<div class="m-keypad">'+ ["1","2","3","4","5","6","7","8","9","*","0","#"].map(function(n){ var sub={ "2":"ABC","3":"DEF","4":"GHI","5":"JKL","6":"MNO","7":"PQRS","8":"TUV","9":"WXYZ","0":"+" }[n]||""; return '<button data-dial="'+n+'"><span class="kn">'+n+'</span><span class="kl">'+sub+'</span></button>'; }).join("") +'</div>'
-      +'<div style="display:flex;justify-content:center;gap:14px;align-items:center;margin-top:10px"><button id="dialCall" style="width:60px;height:60px;border-radius:50%;background:#34c759;display:grid;place-items:center"><svg width="27" height="27" viewBox="0 0 24 24" fill="#fff"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button><button id="dialDel" style="font-size:13px;font-weight:700;color:#007aff;padding:10px">消す</button></div>'
-      +'<p id="dialStat" style="text-align:center;font-size:12.5px;color:#8e8e93;min-height:19px;margin:10px 0 0">番号を押してみて（ダミーの発信画面）</p>';
-    body.innerHTML=html;
-    function drawDial(){ $("#dialNum").textContent= phone.dial || " "; }
-    body.querySelectorAll("[data-dial]").forEach(function(b){ b.addEventListener("click", function(){ if(phone.dial.length<15){ phone.dial+=this.getAttribute("data-dial"); drawDial(); } }); });
-    $("#dialDel").addEventListener("click", function(){ phone.dial=phone.dial.slice(0,-1); drawDial(); });
-    $("#dialCall").addEventListener("click", function(){ var st=$("#dialStat"); if(!phone.dial){ st.textContent="番号が入ってないよ"; return; } st.textContent="発信中…"; setTimeout(function(){ var s2=$("#dialStat"); if(s2) s2.textContent="応答なし（ダミーの番号だよ）"; },1800); });
-  }
-  else if(key==="safari"){
-    var t=flameTargetId(); var p=t? byId(t):null;
-    html='<div class="searchbox" style="margin:0 0 12px"><span style="color:#8e8e93;display:inline-flex">'+ico('search',14)+'</span><input type="text" placeholder="検索またはWebサイト名を入力" readonly></div>'
-      +(t? '<button class="m-row" id="sfFlame"><span class="mr-ic" style="background:#be123c"><b>N</b></span><span style="flex:1"><b>速報： '+esc(p.name)+'さんとの目撃写真が拡散中</b><span>ゴシップ速報 ・ タップでニュースを開く</span></span><span class="chev">›</span></button>' : "")
-      +'<div class="sec-title">お気に入り</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">'
-      +[["news","ニュース"],["weather","天気"],["maps","マップ"],["photos","写真"]].map(function(f){ return '<button data-sf="'+f[0]+'" style="background:#fff;border-radius:14px;padding:11px 4px 8px;box-shadow:0 1px 3px rgba(0,0,0,.05)"><span data-ic="'+f[0]+'" style="display:flex;justify-content:center"></span><span style="font-size:11px;font-weight:700;display:block;margin-top:6px">'+f[1]+'</span></button>'; }).join("")
-      +'</div><div class="sec-title">リーディングリスト</div>'
-      +'<button class="m-row"><span style="flex:1"><b>大阪・御堂筋のイルミネーション点灯</b><span>週末は混雑予想 ・ 地域ニュース</span></span><span class="chev">›</span></button>'
-      +'<button class="m-row"><span style="flex:1"><b>人気パン屋の新作まとめ</b><span>大阪のベーカリー特集</span></span><span class="chev">›</span></button>'
-      +'<div class="m-addrbar"><div class="pill">'+ico('lock',11)+' osaka-guide.example</div></div>';
-    body.innerHTML=html;
-    body.querySelectorAll("[data-ic]").forEach(function(el){ el.appendChild(cloneIcon(el.getAttribute("data-ic"),36)); });
-    body.querySelectorAll("[data-sf]").forEach(function(b){ b.addEventListener("click", function(){ renderMini(this.getAttribute("data-sf")); $("#miniTitle").textContent=MINI_TITLES[this.getAttribute("data-sf")]; phone.mini=this.getAttribute("data-sf"); }); });
-    var sf=$("#sfFlame"); if(sf) sf.addEventListener("click", function(){ closeMini(); openBuzz("news", t); phone.layer="buzz"; });
   }
   else if(key==="music"){ miniMusic(); }
   else if(key==="x"){
