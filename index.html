@@ -731,9 +731,7 @@ input[type=range]{ cursor:pointer; }
 .ic-cal .dow{ font-size:9.5px; font-weight:800; color:#ff3b30; letter-spacing:.08em; }
 .ic-cal .dnum{ font-size:27px; font-weight:400; color:#1c1c1e; }
 .ic-memo{ background:linear-gradient(180deg,#fff 26%,#fef9e7 26%); }
-.ic-weather{ background:linear-gradient(180deg,#3a7bd5,#5db9f5); }
 .ic-settings{ background:linear-gradient(180deg,#a2a2a8,#6d6d72); }
-.ic-maps{ background:#e8f5d8; }
 .ic-line{ background:#06c755; }
 .ic-music{ background:linear-gradient(180deg,#fc5c7d,#fa2d48); }
 .p-pages{ display:flex; align-items:center; justify-content:center; gap:7px; margin-top:auto; padding:10px 0 8px; }
@@ -793,19 +791,11 @@ input[type=range]{ cursor:pointer; }
    and the fullscreen viewer is unchanged. */
 /* ---- v20: per-app realism — each mini app gets the structure of the
    real app (and of the Tinder-version in-app UIs): full-bleed feeds with
-   hairline separators instead of floating cards on grey, a black Clock /
-   Camera, a gradient Weather, grouped inset Settings lists. ---- */
+   hairline separators instead of floating cards on grey, grouped
+   inset Settings lists. ---- */
 #miniApp[data-th="flush"]{ background:#fff; }
 #miniApp[data-th="white"]{ background:#fff; }
-#miniApp[data-th="weather"]{ background:linear-gradient(180deg,#2b5ea7 0%,#6f9fd8 55%,#a9c7ea 100%); color:#fff; }
 .mini-body.flush{ padding:0 0 calc(26px + env(safe-area-inset-bottom)); }
-[data-th="weather"] .mini-head{ background:transparent; border-bottom:none; }
-[data-th="weather"] .mini-bar .t{ color:#fff; } [data-th="weather"] .mini-bar .back{ color:#fff; } [data-th="weather"] .mini-bar .s{ color:rgba(255,255,255,.8); }
-[data-th="weather"] .m-card{ background:rgba(255,255,255,.16); box-shadow:none; color:#fff; }
-[data-th="weather"] .m-card p{ color:rgba(255,255,255,.88); }
-[data-th="weather"] .m-row{ background:rgba(255,255,255,.16); box-shadow:none; color:#fff; }
-[data-th="weather"] .m-row span{ color:rgba(255,255,255,.78); }
-[data-th="weather"] .sec-title{ color:rgba(255,255,255,.85); }
 [data-th="white"] .m-card{ box-shadow:none; }
 [data-th="white"] .m-row{ box-shadow:none; border-radius:0; margin-bottom:0; border-bottom:1px solid #e9e9ee; }
 [data-th="white"] [data-sf]{ background:#f2f2f7 !important; box-shadow:none !important; }
@@ -860,15 +850,11 @@ button.igx-story{ background:none; font-family:inherit; cursor:pointer; }
 .flush .news-hero{ border-radius:0; margin-bottom:0; }
 .flush .m-row{ margin-left:14px; margin-right:14px; }
 .flush .m-note{ margin:0; border-radius:0; box-shadow:none; border-bottom:1px solid #e5e5ea; padding:12px 16px; }
-.flush .m-mapcard{ margin:0 0 6px; border-radius:0; box-shadow:none; padding:0; }
-.flush .m-mapcard svg{ border-radius:0; }
-.flush .m-mapcard p{ padding:2px 14px 10px; }
 .m-group{ background:#fff; border-radius:10px; overflow:hidden; margin-bottom:18px; }
 .m-group .m-row{ border-radius:0; box-shadow:none; margin-bottom:0; border-bottom:1px solid #e5e5ea; width:100%; }
 .m-group .m-row:last-child{ border-bottom:none; }
 .m-cal th:first-child{ color:#ff3b30; } .m-cal th:last-child{ color:#007aff; }
 .m-row b{ color:#1c1c1e; }
-[data-th="weather"] .m-row b{ color:#fff; }
 /* ---- v21: LINE-style messages app (independent of the in-app chat) —
    structure and values照合 against the Tinder version's LINE view:
    white list with hairline rows, #8ba6c9 chat background, white /
@@ -889,7 +875,7 @@ button.igx-story{ background:none; font-family:inherit; cursor:pointer; }
 .ln-row .mid{ flex:1; min-width:0; }
 .ln-row .nm{ font-size:15px; font-weight:700; display:flex; align-items:center; gap:7px; }
 .ln-row .pv{ font-size:12.5px; color:#8e8e93; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px; }
-.ln-row .tm{ margin-left:auto; font-size:11px; color:#8e8e93; text-align:right; flex:none; align-self:flex-start; padding-top:3px; }
+.ln-row .tm{ margin-left:auto; font-size:11px; color:#8e8e93; text-align:right; flex:none; align-self:flex-start; padding-top:3px; display:flex; flex-direction:column; align-items:flex-end; gap:4px; }
 .ln-badge{ min-width:19px; height:19px; border-radius:10px; background:#06c755; color:#fff; font-size:11px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; padding:0 5px; flex:none; }
 .ln-sec{ font-size:12px; color:#8e8e93; font-weight:700; padding:14px 16px 4px; }
 .ln-me{ display:flex; gap:11px; padding:12px 14px; align-items:center; }
@@ -913,6 +899,7 @@ button.igx-story{ background:none; font-family:inherit; cursor:pointer; }
 .ln-sys{ align-self:center; background:rgba(0,0,0,.16); color:#fff; font-size:11px; border-radius:11px; padding:3px 11px; text-align:center; max-width:88%; line-height:1.5; }
 .ln-msg{ display:flex; gap:7px; max-width:84%; }
 .ln-msg.new{ animation:lnUp .2s ease-out; }
+.ln-msg.him.cont{ margin-top:-5px; }
 @keyframes lnUp{ from{ opacity:0; transform:translateY(7px);} to{opacity:1; transform:none;} }
 .ln-msg.me{ align-self:flex-end; flex-direction:row-reverse; }
 .ln-msg img.ava{ width:34px; height:34px; border-radius:50%; object-fit:cover; object-position:50% 15%; flex:none; }
@@ -960,24 +947,12 @@ button.igx-story{ background:none; font-family:inherit; cursor:pointer; }
 .ln-input .field{ flex:1; background:#f0f0f3; border-radius:18px; padding:9px 13px; font-size:14px; color:#8e8e93; }
 .ln-input .send{ color:#06c755; font-size:19px; padding:2px 4px; }
 
-/* ---- v21 realism pass 2: status-bar contrast on dark/weather minis
-   (the dark .p-status was near-black on the black Clock head), keypad
-   subletters, sticky in-app bars (Photos tabs / Safari address pill),
-   world-clock rows and the weather hourly strip. */
-[data-th="weather"] .p-status{ color:#fff; }
-[data-th="weather"] .p-status .p-batt .box{ border-color:rgba(255,255,255,.65); }
-[data-th="weather"] .p-status .p-batt .fill{ background:#fff; }
+/* ---- v21 realism pass 2: status-bar contrast on dark minis,
+   keypad subletters, sticky in-app bars (Photos tabs). */
 .m-stickybar{ position:sticky; bottom:0; display:flex; background:rgba(249,249,251,.94); backdrop-filter:blur(14px); border-top:1px solid #e5e5ea; padding:7px 6px calc(7px + env(safe-area-inset-bottom)); z-index:3; }
 .m-stickybar span{ flex:1; text-align:center; font-size:10px; font-weight:700; color:#8e8e93; display:flex; flex-direction:column; align-items:center; gap:2px; }
 .m-stickybar span .ti{ font-size:18px; }
 .m-stickybar span.on{ color:#007aff; }
-.m-hours{ display:flex; gap:0; overflow-x:auto; scrollbar-width:none; }
-.m-hours::-webkit-scrollbar{ display:none }
-.m-hours .hh{ flex:none; width:52px; text-align:center; padding:7px 0 3px; }
-.m-hours .hh b{ display:block; font-size:15px; margin:5px 0 2px; }
-.m-hours .hh span{ font-size:11.5px; color:rgba(255,255,255,.85); font-weight:600; }
-.m-hours .hh .ic{ font-size:17px; }
-.m-searchpill{ margin:0 14px 10px; background:#e9e9ee; border-radius:10px; color:#8e8e93; font-size:13.5px; padding:8px 11px; display:flex; gap:6px; align-items:center; }
 .wc-row{ display:flex; align-items:center; gap:11px; background:#1c1c1e; padding:11px 13px; width:100%; text-align:left; border-bottom:1px solid #2c2c2e; }
 .wc-row .ct{ flex:1; min-width:0; }
 .wc-row .ct b{ font-size:16px; color:#fff; display:block; font-weight:600; }
@@ -989,7 +964,7 @@ button.igx-story{ background:none; font-family:inherit; cursor:pointer; }
 
 /* ===== polish pass: better-ui / better-motion values ===== */
 button{ -webkit-tap-highlight-color:transparent; }
-.cr-body,.sheet-body,.bz-body,.ep-body,.mini-body,.ln-body,.ln-scroll,.ln-choices,.ln-album,.filter-row,.match-scroll,.seg,.m-hours,.igx-stories{ overscroll-behavior:contain; }
+.cr-body,.sheet-body,.bz-body,.ep-body,.mini-body,.ln-body,.ln-scroll,.ln-choices,.ln-album,.filter-row,.match-scroll,.seg,.igx-stories{ overscroll-behavior:contain; }
 .ln-photo img,.m-photo-grid img,.igx-ph img,.igx-grid img,.igx-reel img,.news-hero img,.ln-album img{ outline:1px solid oklch(0 0 0 / .1); outline-offset:-1px; }
 .newsrow img,.ln-row img.ava,.ln-msg img.ava{ outline:1px solid oklch(0 0 0 / .1); outline-offset:-1px; }
 .ep-img,.sv-stage img.main{ outline:1px solid oklch(1 0 0 / .12); outline-offset:-1px; }
@@ -1016,13 +991,12 @@ button.igx-story:active,.match-circle:active{ transform:scale(.96); }
 .locbar .chev:active{ transform:scale(.96); }
 .m-row{ transition:background-color .15s ease-out; }
 .m-row:active{ background:#f2f2f7; }
-[data-th="weather"] .m-row:active{ background:rgba(255,255,255,.26); }
 .wc-row{ transition:background-color .15s ease-out; }
 .wc-row:active{ background:#2c2c2e; }
 .sv-stage img.main.sv-in{ animation:svFadeIn .3s ease-out; }
 @keyframes svFadeIn{ from{ opacity:.3 } }
 /* ===== v23: lock notification stacks / photos viewer / calendar event
-   dots / weather day detail / music play-pause cross-fade ===== */
+   dots / music play-pause cross-fade ===== */
 .lock-stack{ position:relative; padding-bottom:13px; animation:lockIn .4s ease-out both; }
 .lock-stack-behind{ position:absolute; left:7px; right:7px; top:0; height:calc(100% - 13px); background:rgba(30,30,34,.52); border-radius:26px; }
 .lock-stack-behind.b1{ transform:translateY(7px) scale(.965); opacity:.75; }
@@ -1049,9 +1023,6 @@ button.igx-story:active,.match-circle:active{ transform:scale(.96); }
 .m-cal td.today .cal-dot{ background:#fff; }
 .m-cal td.sel{ box-shadow:inset 0 0 0 2px #007aff; font-weight:800; }
 .m-cal td.sel.today{ box-shadow:inset 0 0 0 2px rgba(255,255,255,.9); }
-.wx-row.on{ background:rgba(255,255,255,.30); }
-.wx-bar{ position:relative; height:4px; border-radius:99px; background:rgba(255,255,255,.25); flex:1; margin:0 2px; min-width:44px; }
-.wx-bar i{ position:absolute; top:0; bottom:0; border-radius:99px; background:linear-gradient(90deg,#ffd60a,#ff9500); }
 .mu-btn{ position:relative; width:56px; height:56px; border-radius:50%; background:#1c1c1e; color:#fff; display:grid; place-items:center; margin:14px auto 0; transition:transform .15s ease-out; }
 .mu-btn:active{ transform:scale(.96); }
 .mu-btn .mu-ic{ grid-area:1/1; display:grid; place-items:center; transition:opacity .3s cubic-bezier(.2,0,0,1), scale .3s cubic-bezier(.2,0,0,1), filter .3s cubic-bezier(.2,0,0,1); }
@@ -1177,7 +1148,7 @@ button.igx-story:active,.match-circle:active{ transform:scale(.96); }
 }
 
 /* ===== v26: SVG icon alignment (emoji-free UI) ===== */
-.ln-head-ic span, .ln-search span, .m-searchpill span{ display:inline-flex; align-items:center; }
+.ln-head-ic span, .ln-search span{ display:inline-flex; align-items:center; }
 .ln-head-ic svg{ display:block; }
 .ln-tabs button .ti, .m-stickybar span .ti{ display:inline-flex; align-items:center; justify-content:center; }
 .ln-tabs button .ti svg, .m-stickybar span .ti svg{ display:block; }
@@ -1188,8 +1159,6 @@ button.igx-story:active,.match-circle:active{ transform:scale(.96); }
 .x-search .xs-pill svg{ vertical-align:-2px; }
 .heart-meter .hm-ic{ display:inline-flex; align-items:center; }
 #crHeartLabel{ display:inline-flex; align-items:center; gap:3px; }
-.m-hours .hh .ic{ display:flex; align-items:center; justify-content:center; }
-.wx-ic{ display:inline-flex; align-items:center; flex:none; }
 .phv-badge{ text-shadow:none; filter:drop-shadow(0 1px 3px rgba(0,0,0,.55)); display:inline-flex; }
 .ln-card .ci{ color:#7a7a80; display:inline-flex; align-items:center; }
 .mapthumb svg{ display:block; }
@@ -1683,9 +1652,7 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
       <button class="p-icon" data-app="photos"><span class="ic ic-photo"><svg width="34" height="34" viewBox="0 0 60 60"><g fill-opacity=".55"><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#f7c948"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#f2994a" transform="rotate(45 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#eb5757" transform="rotate(90 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#bb6bd9" transform="rotate(135 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#2f80ed" transform="rotate(180 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#56ccf2" transform="rotate(225 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#219653" transform="rotate(270 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#6fcf97" transform="rotate(315 30 30)"/></g></svg></span><span class="lb">写真</span></button>
       <button class="p-icon" data-app="calendar"><span class="ic ic-cal"><span class="dow" data-cal-dow>—</span><span class="dnum" data-cal-num>—</span></span><span class="lb">カレンダー</span></button>
       <button class="p-icon" data-app="memo"><span class="ic ic-memo"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a8a29a" stroke-width="2" stroke-linecap="round"><path d="M5 8.5h14M5 12.5h14M5 16.5h9"/></svg></span><span class="lb">メモ</span></button>
-      <button class="p-icon" data-app="weather"><span class="ic ic-weather"><svg width="32" height="32" viewBox="0 0 24 24"><circle cx="9" cy="9" r="4.4" fill="#ffd60a"/><path d="M8.5 20a4.8 4.8 0 0 1-.4-9.6 6 6 0 0 1 11.5 1.6A4.2 4.2 0 0 1 18.5 20h-10z" fill="#fff"/></svg></span><span class="lb">天気</span></button>
       <button class="p-icon" data-app="settings"><span class="ic ic-settings"><svg width="34" height="34" viewBox="0 0 48 48" fill="#f5f5f7"><g><rect x="21.4" y="4" width="5.2" height="11" rx="2.4"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(45 24 24)"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(90 24 24)"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(135 24 24)"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(180 24 24)"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(225 24 24)"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(270 24 24)"/><rect x="21.4" y="4" width="5.2" height="11" rx="2.4" transform="rotate(315 24 24)"/></g><circle cx="24" cy="24" r="10.5" fill="#f5f5f7"/><circle cx="24" cy="24" r="5.4" fill="#8e8e93"/></svg></span><span class="lb">設定</span></button>
-      <button class="p-icon" data-app="maps"><span class="ic ic-maps"><svg width="36" height="36" viewBox="0 0 48 48"><path d="M4 12 L18 6 L30 12 L44 6 L44 36 L30 42 L18 36 L4 42 Z" fill="#cdeac0"/><path d="M18 6 L18 36 M30 12 L30 42" stroke="#fff" stroke-width="3.4"/><path d="M4 22 L44 16 M4 33 L44 27" stroke="#fff" stroke-width="2.6"/><path d="M6 40 C14 30 12 20 20 12" stroke="#8ec9ee" stroke-width="3.4" fill="none"/><path d="M24 8a7.5 7.5 0 0 1 7.5 7.5c0 5.2-7.5 12.5-7.5 12.5S16.5 20.7 16.5 15.5A7.5 7.5 0 0 1 24 8z" fill="#ff3b30"/><circle cx="24" cy="15.5" r="2.9" fill="#fff"/></svg></span><span class="lb">マップ</span></button>
     </div>
     <div class="p-pages"><i class="on"></i><i></i><span class="p-search"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>検索</span></div>
     <div class="p-dock">
@@ -2104,12 +2071,12 @@ var FLOW = {
 };
 var LOOP = {
  hiroto:[["今、何食いたい気分？","俺はもう腹減ってるわ。なおの答え次第で店決まるで",6],["マロン自慢、聞く？","聞いてくれるんや。…自慢の前に、なおの話も聞かせて",6],["明日レッスンやねんけど、応援して","その一言で頑張れるわ。ほんまに",7],["大阪で行きたいとこ、ある？","メモしとくわ。案内する時のために",7],["最近、声出して笑ったことある？","なおの笑い声、聞いてみたいわ",6],["寝る前のルーティンある？","俺はコーラ…は我慢して水やな。たまに破るけど",6],["コーラの次に好きな飲み物は？","コーヒーやな。…なおはカフェオレ派やったっけ",6],["マロンの散歩コース、どこ行くの？","近所の公園やで。なおも今度、一緒に来る？",7],["ひろの休み、空いてる日ある？","あるで。…なおのためなら、作るけどな",7],["休みの日、なおは何してること多い？","サウナか。…なおの趣味、覚えたで。俺はマロンと昼寝やな",6],["コーラの話ばっかしてへん？俺","してるな笑 でも1日1本は守ってるで。…なおと飲む日は別枠やけど",6],["マロン、最近太った気がするねん","散歩、長めにしよかな。…なおも今度、付き合ってな",6],["レッスン着、なおが選ぶなら何色？","その色、着てみるわ。…客席から見つけやすいやつで頼む",7],["なおの手料理、食べてみたいわ","ほんま？ …何が出てくるか、楽しみにしてるわ",7]],
- sion:[["朝ごはん、ちゃんと食べましたか","偉いですね。僕はコーヒーだけでした",6],["今日の自分を、一言で言うと？","なるほど。なおさんらしい表現ですね",6],["疲れた時の回復法、教えてください","今度試してみます。なおさんの真似ですね",6],["次の休み、どんな計画を立てたいですか","立てるの手伝いますよ。段取りは任せてください",7],["雨の日は、家派ですか外派ですか","僕は家派です。静かな雨の音、好きですよ",6],["最近、誰かに感謝したことは？","そういう話を聞くと、なおさんの人柄が分かります",6],["朝のルーティン、教えてください","コーヒーを淹れて、窓を開けることです。静かな時間ですね",6],["計画立てるの、苦手な人にも優しい？","もちろんです。無理のない計画にしますよ",7],["ラテアート、進歩した？","ハート、だいぶ綺麗になりました。…なおさん専用の練習、増えています",7],["ドライブ、助手席の約束、覚えてる？","もちろんです。行き先も、もう決めてあります",7],["朝、弱い日ってどうしてる？","コーヒーを淹れて、窓を開けます。それでも駄目な日は…なおさんのメッセージを見返します",7],["本、最近何読んだ？","短編集です。…なおさんに貸したい一冊、見つけました",6],["まとめ役、今日はお休みできた？","はい。なおさんと話す時間は、役を下りられる時間です",7],["甘いもの、つい買っちゃう日ある？","あります。ケーキは、つい。…シロップ入りのコーヒーと一緒に",6]],
- yushi:[["…猫の動画、見すぎた日ある？","…あります。気づいたら1時間経ってました",6],["…今日の帰り道、曲聴いた？","…僕もです。同じ曲、聴いてたりして",6],["…静かな場所、新しく見つけた？","…教えてください。今度行ってみます",7],["…ゲームする時、一人派？誰かと派？","…僕は一人派です。…なおさんとなら、誰かと派もいいかも",7],["…緊張する場面、明日ある？","…大丈夫です。僕が応援してます",7],["…辛いもの、得意な方？","…はい。激辛ラーメン、汗かきながら食べるのが好きです",6],["…好きな季節は？","…秋です。静かで、少し涼しくて",6],["…セルカ、上達した？","…まだです。でも、なおさんに送る用は頑張ってます",7],["…猫カフェ、入る勇気、出た？","…まだです。…なおさんと一緒なら、たぶん入れます",7],["…この前送った曲、感想まだ聞いてない","…そわそわしてます。…辛口でも、大丈夫です",6],["…図書館の席、まだ内緒？","…内緒です。…行く日が決まったら、教えます",7],["…今日、セルカ撮ってみた","…送る勇気は、まだ出ません。…もう少し待ってください",6],["…雨の日、何して過ごす？","…窓の近くで曲を聴きます。…なおさんは？",6]],
- jaehee:[["今日のハイライト、発表して！","いいですね！僕は美味しいキムチチムに出会いました",6],["テンション上げたい時、何する？","僕は歌います！なおさんの方法、今度試します",6],["カラオケで絶対歌う曲、決めてる？","決めましょう！デュエットも考えておきます",7],["疲れた日、自分を甘やかす方法は？","大事です！僕は美味しいものを食べます",6],["最近覚えた歌い方、聞く？","聞いてください！…あ、僕が歌う側でした笑",7],["明日の自分に一言、言うなら？","いい言葉ですね。僕も言っておきます！",6],["元気がない日、どうやって分かる？","分かりますよ、声のトーンで。…僕には隠せません",7],["新しい曲、練習進んでる？","進んでます！なおさんに聞かせる日が楽しみです",7],["十八番、まだ内緒？","内緒です！…なおさんにだけ、次に会う日に。約束です",7],["店リスト、更新した？","しました！なおさん専用バージョン、完成です",7],["キムチチム以外で、最近の勝ち飯は？","勝ち飯…！天ぷらです。でもキムチチムは不動の一位です",6],["悔しい日、今日はなかった？","今日は大丈夫です！なおさんと話せてるので",7],["デュエットの相手、決まった？","決まってます。…なおさん以外、考えてません",8]],
- riku:[["服、今日はどんな感じ？","ええやん。なおのセンス、信用してる",6],["古着で一番の掘り出し物、何？","マジか。それは自慢していいやつやな",7],["ラップの言葉遊び、一個聞く？","…どう？ なおの感想、辛口で頼むわ",7],["会いたい気持ち、何％？","俺はもう100やで。…直球すぎ？",8],["休みの日、誘ったら来る？","即答、嬉しいわ。店、決めとく",7],["最近買ってよかったものは？","なおの買い物、センス出るな",6],["服を選ぶ基準って何？","着た時の気分やな。なおもそうやろ？",6],["音源、感想まだ聞いてへんけど","…焦らすなって。待ってる時間も悪くないわ",6],["今夜、電話する？","…する。なおの声、聞きたいねん。…長くなるかもやけどな",7],["私のこと、本気？冗談？","…半分本気って言ったら、引く？",7],["終電、逃したらどうする？","…その時は俺が何とかするわ。…なんて、冗談やで。半分",6],["新しい古着、また買ったん？","買った。シャツ一枚。…なおに見せる用に取ってある",6],["会話のネタの曲、進んだ？","進んだ。一節、完成したで。…聞かせる日、楽しみにしとけ",7],["終電の話、前したやん","したな。…冗談半分やったけど、帰したくないのは本気やで",7],["今日の服、誰かに褒められた？","褒められた。…でも、なおの感想が一番気になるねん",6],["電話、長くなるって言ったやん","言ったな。…今日も長くなるかもやで。覚悟しいや",7],["甘いもの、好きな方？","和菓子派やな。団子は常備してる。…なおは？",6]],
+ sion:[["朝ごはん、ちゃんと食べましたか","偉いですね。僕はコーヒーだけでした",6],["今日の自分を、一言で言うと？","なるほど。なおさんらしい表現ですね",6],["疲れた時の回復法、教えてください","今度試してみます。なおさんの真似ですね",6],["次の休み、どんな計画を立てたいですか","立てるの手伝いますよ。段取りは任せてください",7],["雨の日は、家派ですか外派ですか","僕は家派です。静かな雨の音、好きですよ",6],["最近、誰かに感謝したことは？","そういう話を聞くと、なおさんの人柄が分かります",6],["朝のルーティン、教えてください","コーヒーを淹れて、窓を開けることです。静かな時間ですね",6],["計画立てるの、苦手な人にも優しい？","もちろんです。無理のない計画にしますよ",7],["ラテアート、進歩した？","ハート、だいぶ綺麗になりました。…なおさん専用の練習、増えています",7],["次のドライブ、どこ行きたい？","海沿いですね。…助手席から見る景色、なおさんにも見せたいです",7],["朝、弱い日ってどうしてる？","コーヒーを淹れて、窓を開けます。それでも駄目な日は…なおさんのメッセージを見返します",7],["本、最近何読んだ？","短編集です。…なおさんに貸したい一冊、見つけました",6],["まとめ役、今日はお休みできた？","はい。なおさんと話す時間は、役を下りられる時間です",7],["甘いもの、つい買っちゃう日ある？","あります。ケーキは、つい。…シロップ入りのコーヒーと一緒に",6]],
+ yushi:[["…猫の動画、見すぎた日ある？","…あります。気づいたら1時間経ってました",6],["…今日の帰り道、曲聴いた？","…僕もです。同じ曲、聴いてたりして",6],["…静かな場所、新しく見つけた？","…教えてください。今度行ってみます",7],["…ゲームする時、一人派？誰かと派？","…僕は一人派です。…なおさんとなら、誰かと派もいいかも",7],["…緊張する場面、明日ある？","…大丈夫です。僕が応援してます",7],["…辛いもの、得意な方？","…はい。激辛ラーメン、汗かきながら食べるのが好きです",6],["…好きな季節は？","…秋です。静かで、少し涼しくて",6],["…セルカ、上達した？","…まだです。でも、なおさんに送る用は頑張ってます",7],["…猫カフェ、入る勇気、出た？","…まだです。…なおさんと一緒なら、たぶん入れます",7],["…今度、曲送ってもいいですか","…感想、聞きたいんです。…辛口でも、大丈夫です",6],["…図書館、今度行く時誘って","…はい。…静かな席、探しておきます",7],["…今日、セルカ撮ってみた","…送る勇気は、まだ出ません。…もう少し待ってください",6],["…雨の日、何して過ごす？","…窓の近くで曲を聴きます。…なおさんは？",6]],
+ jaehee:[["今日のハイライト、発表して！","いいですね！僕は行きつけの店で、新メニュー制覇しました",6],["テンション上げたい時、何する？","僕は歌います！なおさんの方法、今度試します",6],["カラオケで絶対歌う曲、決めてる？","決めましょう！デュエットも考えておきます",7],["疲れた日、自分を甘やかす方法は？","大事です！僕は美味しいものを食べます",6],["最近覚えた歌い方、聞く？","聞いてください！…あ、僕が歌う側でした笑",7],["明日の自分に一言、言うなら？","いい言葉ですね。僕も言っておきます！",6],["元気がない日、どうやって分かる？","分かりますよ、声のトーンで。…僕には隠せません",7],["新しい曲、練習進んでる？","進んでます！なおさんに聞かせる日が楽しみです",7],["十八番、まだ内緒？","内緒です！…なおさんにだけ、次に会う日に。約束です",7],["おすすめの店、また増えた？","増えました！なおさん専用リスト、更新中です",7],["キムチチム以外で、最近の勝ち飯は？","勝ち飯…！天ぷらです。でもキムチチムは不動の一位です",6],["悔しい日、今日はなかった？","今日は大丈夫です！なおさんと話せてるので",7],["デュエットの相手、決まった？","決まってます。…なおさん以外、考えてません",8]],
+ riku:[["服、今日はどんな感じ？","ええやん。なおのセンス、信用してる",6],["古着で一番の掘り出し物、何？","マジか。それは自慢していいやつやな",7],["ラップの言葉遊び、一個聞く？","…どう？ なおの感想、辛口で頼むわ",7],["会いたい気持ち、何％？","俺はもう100やで。…直球すぎ？",8],["休みの日、誘ったら来る？","即答、嬉しいわ。店、決めとく",7],["最近買ってよかったものは？","なおの買い物、センス出るな",6],["服を選ぶ基準って何？","着た時の気分やな。なおもそうやろ？",6],["音源、できたら最初に聞いてほしい","…まだ途中やけど。なおの感想が、一番欲しいねん",6],["今夜、電話する？","…する。なおの声、聞きたいねん。…長くなるかもやけどな",7],["私のこと、本気？冗談？","…半分本気って言ったら、引く？",7],["終電、逃したらどうする？","…その時は俺が何とかするわ。…なんて、冗談やで。半分",6],["新しい古着、また買ったん？","買った。シャツ一枚。…なおに見せる用に取ってある",6],["会話をネタに曲作るって、本当？","本当やで。一節、完成したで。…聞かせる日、楽しみにしとけ",7],["夜、帰る時間って気にする方？","…俺は気にせん。なおを帰したくない日は、特にやけどな",7],["今日の服、誰かに褒められた？","褒められた。…でも、なおの感想が一番気になるねん",6],["電話、長くなるタイプ？","俺は長くなるタイプやで。…なおとやと、特に",7],["甘いもの、好きな方？","和菓子派やな。団子は常備してる。…なおは？",6]],
  ryo:[["今日の映画メモ、見せて","見せます！感想も書いてあるんです",7],["描きたいもの、リクエストしていい？","いいですよ！…なおさんのリクエストなら頑張れます",8],["年上に甘えるのって、得意？私はちょっと苦手で","そうなんですか。…僕も、練習中です",6],["韓国の言葉、教えてほしいな","教えます！まず、美味しい、からいきましょう",7],["頑張った日は、何食べたい？","じゃあ今度、それ食べに行きましょう",7],["明日の目標、一個だけ言うなら？","いい目標ですね。僕も一緒に頑張ります",6],["描いた絵、誰かに見せたことある？","なおさんが初めてです。…内緒にしてくださいね",7],["緊張した日、どう切り替える？","深呼吸と、なおさんのメッセージを見返すことです",7],["感想戦の候補、考えた？","考えてきました！3本あります。選んでください",7],["絵、新しいの描いた？","描きました。…なおさんに見せるのが、一番緊張します",7],["釜山、調べた？","調べました！カンジャンセウのお店、目星つけました",7],["韓国語、まず何覚えたらいい？","『美味しい』です。…あと、『また会いたい』も",7],["先輩に褒められた日、報告したくなるって本当？","本当です。…今日も、その日です",7],["好きな果物、何？","マンゴーです。…あと、マカロンと抹茶も。きのこだけは、どうしても苦手で",7]],
- sakuya:[["今日のパン、報告していいですか","…どうぞ。聞く準備、できています",7],["言葉って、残るものだと思う？","思います。だから、丁寧に選びたいです",7],["朝の匂いで一番好きなのは？","焼きたての匂いです。…なおさんは？",6],["静かな場所、内緒のとこ教えて","教えます。…なおさんにだけですよ",8],["今日は甘い気分？","僕もです。チーズケーキを買って帰りました",7],["日記に書きたいこと、今日あった？","ありました。…なおさんと話したことです",8],["パンの次に好きな匂いは？","雨上がりの匂いです。…静かで、少し甘い",6],["ノート、どれくらい埋まった？","半分くらいです。なおさんのページが、一番多いです",8],["パン屋巡りのコース、まだ考えてる？","考えています。…3軒目まで決まりました",7],["ノート、最近書いた言葉ある？","『分け合う』です。…この前、半分こした日の言葉です",8],["今朝のパンは何でしたか","あんぱんでした。…焼きたての、少し甘い朝です",6],["言葉、今日はどんなのを書いた？","『帰したくない』の続きです。…まだ、内緒です",8],["一番好きなパン、変わらない？","変わりません。…クロワッサンです。なおさんと一緒の日は、分け合いたいです",7]]
+ sakuya:[["今日のパン、報告していいですか","…どうぞ。聞く準備、できています",7],["言葉って、残るものだと思う？","思います。だから、丁寧に選びたいです",7],["朝の匂いで一番好きなのは？","焼きたての匂いです。…なおさんは？",6],["静かな場所、内緒のとこ教えて","教えます。…なおさんにだけですよ",8],["今日は甘い気分？","僕もです。チーズケーキを買って帰りました",7],["日記に書きたいこと、今日あった？","ありました。…なおさんと話したことです",8],["パンの次に好きな匂いは？","雨上がりの匂いです。…静かで、少し甘い",6],["ノート、どれくらい埋まった？","半分くらいです。なおさんのページが、一番多いです",8],["パン屋巡り、行くなら何軒回りたい？","3軒は回りたいです。…コース、考えてあります",7],["ノート、最近書いた言葉ある？","『分け合う』です。…いつか半分こしたいもののことを、書きました",8],["今朝のパンは何でしたか","あんぱんでした。…焼きたての、少し甘い朝です",6],["言葉、今日はどんなのを書いた？","内緒の言葉です。…いつか、直接伝えます",8],["一番好きなパン、変わらない？","変わりません。…クロワッサンです。なおさんと一緒の日は、分け合いたいです",7]]
 };
 /* people who already liked you / who viewed your profile (fiction, same for everyone) */
 var LIKED_YOU = ["jaehee","sakuya","hiroto"];
@@ -2179,7 +2146,7 @@ var EPISODES = {
     ["n","店を出ると、ㅇㅅㅇが自然に車道側へ回って歩いた。"],
     ["t","今日は、帰すのが名残惜しいです。…もう一軒、静かな場所を知っています。よかったら、もう少しだけ"]],
    choices:[
-    {label:"「可愛いハート」と伝える", me:"可愛いハートやね", reply:"…よかった。次は、もっと綺麗なのを淹れられるようになります", heart:5},
+    {label:"「可愛いハート」と伝える", me:"可愛いハートやね", reply:"…よかった。練習した甲斐がありました。次は、なおさんの好みの味に寄せて淹れますね", heart:5},
     {label:"次のカフェ巡りの約束を取り付ける", me:"またカフェ巡りしよう", reply:"ぜひ。なおさんと行く店、もう何軒か目星をつけています", heart:4}]},
   90:{ title:"エピソード：収録の帰り道", img:2, imgSrc:"assets/scenes/scene-sion90.webp", scenes:[
     ["n","夜遅く、ㅇㅅㅇからの電話。収録が長引いた帰り道だという。"],
@@ -2489,7 +2456,7 @@ var BRANCHES = {
    so the shared time is not forgotten the moment the reader closes. */
 var EP_ECHO = {
  hiroto:{ 30:"さっきのレッスンの話、続き気になる？ …なおと話すと、合間の時間が短く感じるわ", 60:"今日の店、なおが喜んでくれてよかったわ。…帰り道、ずっと考えてた。次は、もっと長くいられる店にする", 90:"昨日の今日で、まだ頭の中ライブやわ。…客席のなお、他の誰にも見せたくなかったな、ほんまは", d2:"今日の店、全部メモしといたで。…次は、もっと遅くまで開いてる方な" },
- sion:{ 30:"朝の一杯、思い出していました。…なおさんにも淹れたいです", 60:"今日はありがとうございました。帰ってからも、ラテの練習をしてしまいました", 90:"昨夜は聞いてくれてありがとうございました。よく眠れました", d2:"今日もありがとうございました。…帰り道、もう一度だけ思い出していました" },
+ sion:{ 30:"朝の一杯、思い出していました。…なおさんにも淹れたいです", 60:"今日はありがとうございました。…帰り道、車道側を歩いたこと、気づきましたか。ああいうのが、素で出るようになりました", 90:"昨夜は聞いてくれてありがとうございました。よく眠れました", d2:"今日もありがとうございました。…帰り道、もう一度だけ思い出していました" },
  yushi:{ 30:"…猫の話、思い出してました。…また聞いてください", 60:"…今日のこと、思い出してます。猫も、なおさんも、来てくれてよかった", 90:"…本番、終わりました。最初に報告する約束、守れました", d2:"…今日の猫、あくびしてました。…僕も、安心してました" },
  jaehee:{ 30:"ボイトレ帰りの話、続きがあります！…また聞いてくださいね", 60:"今日のカラオケ、楽しかったです！なおさんの選曲、センスよかったです", 90:"歌、もう一回聞いてくれましたか？…感想、待ってます", d2:"今日はありがとうございました！キムチチム、また一緒に食べましょう！" },
  riku:{ 30:"掘り出し物の話、まだ途中やったな。…続きは会った時に", 60:"今日の服、着てる写真送ってや。…似合ってたから。あと、単純にまた見たいねん", 90:"音源、完成に近づいてる。…最後のフレーズ、なおにしか分からん意味やで", d2:"今日はありがとな。…レコード、スタジオで一緒に聞こな" },
@@ -2931,9 +2898,9 @@ var LINETALK = {
    { them:["レッスン終わった","…帰り道、猫いた。塀の上"], choices:[
      {me:"写真撮った？", reply:["撮った。…ぶれてたけど","なおさんには、見せたいなって思った"]},
      {me:"猫に好かれるタイプ？", reply:["…たぶん、静かだから","なおさんも、静かな場所好きだよね"]}]},
-   { them:["あのさ","こういう感じなの、なおさんとだけです"], choices:[
-     {me:"…ありがとう", reply:["…うん","他の人と楽しそうに話してたら、少しだけ拗ねるかもしれません"]},
-     {me:"どういう感じ？", reply:["…言葉にするのは、まだ難しい","でも、特別なのは本当です"]}]},
+   { them:["あのさ","…LINEだと、少しだけ素直になれます"], choices:[
+     {me:"…ありがとう", reply:["…うん","…なおさんの返信が来ると、安心します"]},
+     {me:"素直なゆう、いいと思う", reply:["…ありがとうございます","…なおさんの前だけです、こういうの"]}]},
    { them:["…この前の猫、また会えた","塀の上じゃなくて、今日は下にいた"], choices:[
      {me:"懐かれたんや", reply:["…みたい。近づいても逃げなかった","なおさんと行ったら、紹介できるかも"]},
      {me:"名前つけた？", reply:["…まだ。つけるなら、なおさんと決めたい","勝手に決めるのは、違う気がして"]}]}],
@@ -3907,10 +3874,11 @@ function storyDayIdxOf(dateObj){ return Math.round((new Date(dateObj.getFullYear
 var DOW_JA=["日","月","火","水","木","金","土"];
 function storyDateLabel(){ var d=storyToday(); return (d.getMonth()+1)+"月"+d.getDate()+"日（"+DOW_JA[d.getDay()]+"）"; }
 function relDayLabel(dayIdx){ if(dayIdx==null) return "今"; var diff=(state.day||0)-dayIdx; if(diff<=0) return "今"; if(diff===1) return "昨日"; if(diff<=6) return diff+"日前"; var d=storyDateOf(dayIdx); return (d.getMonth()+1)+"/"+d.getDate(); }
-function chatWhen(c){ if(!c) return "今"; if(c.lastDay==null || c.lastDay>=(state.day||0)) return c.lastTime||"今"; return relDayLabel(c.lastDay); }
+function lastMsgTime(msgs){ if(!msgs) return ""; for(var i=msgs.length-1; i>=0; i--){ if(msgs[i] && msgs[i].time) return msgs[i].time; } return ""; }
+function chatWhen(c){ if(!c) return "今"; if(c.lastDay==null || c.lastDay>=(state.day||0)){ var lt=lastMsgTime(c.msgs); return lt || c.lastTime || "今"; } return relDayLabel(c.lastDay); }
 /* v37: full date label for any story day (chat / LINE day separators) */
 function storyDateLabelOf(dayIdx){ var d=storyDateOf(dayIdx); return (d.getMonth()+1)+"月"+d.getDate()+"日（"+DOW_JA[d.getDay()]+"）"; }
-function lineWhen(L){ if(!L || !L.msgs || !L.msgs.length) return ""; if(L.lastDay==null || L.lastDay>=(state.day||0)) return L.lastTime||""; return relDayLabel(L.lastDay); }
+function lineWhen(L){ if(!L || !L.msgs || !L.msgs.length) return ""; if(L.lastDay==null || L.lastDay>=(state.day||0)){ var lt=lastMsgTime(L.msgs); return lt || L.lastTime || ""; } return relDayLabel(L.lastDay); }
 function touchC(c){ if(!c) return; state.seq=(state.seq||0)+1; c.seq=state.seq; c.lastDay=state.day||0; }
 function touchL(L){ if(!L) return; state.seq=(state.seq||0)+1; L.seq=state.seq; L.lastDay=state.day||0; }
 function advanceStory(n){ if(n>0) state.day=(state.day||0)+n; }
@@ -4007,17 +3975,6 @@ sparkle:'<path d="M11 3c.5 4.8 1.9 7 7 8-5.1 1-6.5 3.2-7 8-.5-4.8-1.9-7-7-8 5.1-
 function ico(name,size){ size=size||24; return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICO[name]||'')+'</svg>'; }
 function icoF(name,size){ size=size||24; return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'+(ICOF[name]||'')+'</svg>'; }
 function badgeSVG(size){ size=size||13; return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9.4" fill="#0AA5FF"/><path d="m8.2 12.4 2.6 2.6 5-5.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
-/* weather icons (iOS-style colours) */
-var WX_CLOUD='M7 19a4.2 4.2 0 0 1-.6-8.35A6 6 0 0 1 18.2 12 3.4 3.4 0 0 1 17.4 19z';
-function wxIcon(key,size){ size=size||24; var b='';
-  if(key==='sun') b='<circle cx="12" cy="12" r="4.6" fill="#FFCC02"/><g stroke="#FFCC02" stroke-width="2" stroke-linecap="round"><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></g>';
-  else if(key==='suncloud') b='<circle cx="7.5" cy="7" r="3" fill="#FFCC02"/><g stroke="#FFCC02" stroke-width="1.8" stroke-linecap="round"><path d="M7.5 1.6v1.3M1.7 7h1.3M3.4 2.9l.9.9"/></g><path d="M9.8 20a3.8 3.8 0 0 1-.5-7.55A5.4 5.4 0 0 1 19.6 13.6a3 3 0 0 1-.7 6.4z" fill="#fff"/>';
-  else if(key==='cloud') b='<path d="'+WX_CLOUD+'" fill="#EDF1F6"/>';
-  else if(key==='rain') b='<g transform="translate(0 -1.6)"><path d="'+WX_CLOUD+'" fill="#D8E1EC"/></g><g stroke="#3D8BFD" stroke-width="2" stroke-linecap="round"><path d="M9 19.8 8.2 22M13.4 19.8l-.8 2.2M17.8 19.8l-.8 2.2"/></g>';
-  else if(key==='moon') b='<path d="M19.5 15.5A8 8 0 1 1 8.5 4.5a6.5 6.5 0 0 0 11 11z" fill="#FFD60A"/><path d="M18.6 3.2c.25 1.9.9 2.8 2.7 3.2-1.8.4-2.45 1.3-2.7 3.2-.25-1.9-.9-2.8-2.7-3.2 1.8-.4 2.45-1.3 2.7-3.2z" fill="#FFD60A"/>';
-  else if(key==='sunset') b='<path d="M6.8 16.5a5.2 5.2 0 0 1 10.4 0z" fill="#FFB340"/><g stroke="#FF9500" stroke-width="1.9" stroke-linecap="round"><path d="M12 6.8V4.4M5.6 9.9 4.4 8.7M18.4 9.9l1.2-1.2M2.5 16.5h19M5 20.5h14"/></g>';
-  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" aria-hidden="true">'+b+'</svg>';
-}
 /* LINE stamps, drawn as SVG (keys; legacy emoji values still resolve) */
 var STAMP_ART={
 dog:'<ellipse cx="13" cy="27" rx="7.5" ry="13" fill="#A9743F" transform="rotate(12 13 27)"/><ellipse cx="51" cy="27" rx="7.5" ry="13" fill="#A9743F" transform="rotate(-12 51 27)"/><circle cx="32" cy="35" r="20.5" fill="#F5E3C2"/><ellipse cx="32" cy="43" rx="10" ry="7.8" fill="#FFF8EC"/><circle cx="24.5" cy="31" r="2.6" fill="#33302B"/><circle cx="39.5" cy="31" r="2.6" fill="#33302B"/><ellipse cx="32" cy="38.5" rx="4.1" ry="3.1" fill="#33302B"/><path d="M32 41.5v2.6M32 44.1c-1.4 1.9-4.2 2.3-6.2 1.1M32 44.1c1.4 1.9 4.2 2.3 6.2 1.1" stroke="#33302B" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M28.5 46.8c1 1.5 6 1.5 7 0l-.8 3.8a3.2 3.2 0 0 1-5.4 0z" fill="#FF8FA3"/>',
@@ -4481,13 +4438,23 @@ function chooseReply(i){
         }
       }
     }
-    /* memory callback: they bring up something you picked earlier */
+    /* memory callback: they bring up something you picked earlier.
+       v43: catch-up firing — callbacks keyed atTopic<=answeredTopic that
+       lost a same-topic race (or whose topic was answered while another
+       callback fired) stay eligible and surface on later turns, oldest
+       topic first, still at most one per reply turn. */
     var cbs=CALLBACKS[p.style]||[];
+    var cbCands=[];
     for(var ci=0; ci<cbs.length; ci++){
-      var cb=cbs[ci];
-      if(c["cb"+ci] || cb.atTopic!==answeredTopic) continue;
-      if(!c.picks || c.picks[cb.pickTopic]!==cb.pickIdx) continue;
-      c["cb"+ci]=true;
+      var cb0=cbs[ci];
+      if(c["cb"+ci] || cb0.atTopic>answeredTopic) continue;
+      if(!c.picks || c.picks[cb0.pickTopic]!==cb0.pickIdx) continue;
+      cbCands.push(ci);
+    }
+    cbCands.sort(function(a,b){ return (cbs[a].atTopic-cbs[b].atTopic) || (a-b); });
+    if(cbCands.length){
+      var cb=cbs[cbCands[0]];
+      c["cb"+cbCands[0]]=true;
       (function(line, gain){
         setTimeout(function(){
           var cc=state.chats[id]; if(!cc) return;
@@ -4497,7 +4464,6 @@ function chooseReply(i){
           renderMatches();
         }, 5400+Math.random()*1600);
       })(cb.line, cb.gain||3);
-      break;
     }
   }, delay);
 }
@@ -4796,8 +4762,8 @@ document.addEventListener("keydown", function(e){
    be entered from the X / Instagram / news icons as well as from the
    card inside the chat. No TikTok-style app exists on this phone. */
 var phone={ layer:"lock", mini:null, prevUnread:-1, prevFlame:-1, pushTimer:null, pushTarget:null, pushApp:null, playing:false };
-var MINI_TITLES={ photos:"写真", calendar:"カレンダー", memo:"メモ", weather:"天気", settings:"設定", maps:"マップ", music:"ミュージック", x:"X", ig:"Instagram", news:"ニュース" };
-function totalUnread(){ var t=0; matchedIds().forEach(function(id){ t+=(state.chats[id]?state.chats[id].unread:0); }); return t; }
+var MINI_TITLES={ photos:"写真", calendar:"カレンダー", memo:"メモ", settings:"設定", music:"ミュージック", x:"X", ig:"Instagram", news:"ニュース" };
+function totalUnread(){ var t=0; matchedIds().forEach(function(id){ t+=(state.chats[id]?(state.chats[id].unread||0):0); }); return t; }
 function flameIds(){ return matchedIds().filter(function(id){ var c=state.chats[id]; return c && c.route && (c.flameReady||c.flameDone); }); }
 function flameTargetId(){ var ids=flameIds(); if(!ids.length) return null;
   ids.sort(function(a,b){ var ca=state.chats[a], cb=state.chats[b]; return ((cb.flameReady&&!cb.flameDone)?1:0)-((ca.flameReady&&!ca.flameDone)?1:0); }); return ids[0]; }
@@ -4989,7 +4955,7 @@ function lockNotifItems(){
   if(fresh.length){ var fp=byId(fresh[0]); items.push({app:"flatmatch", appName:"flatmatch", title:fp.name+"、"+fp.age, body:"マッチしました。トークを始めよう"+(fresh.length>1? "（他にも"+(fresh.length-1)+"件の新しいマッチ）":""), when:relDayLabel(state.chats[fresh[0]]? state.chats[fresh[0]].matchDay : null), act:"chat:"+fresh[0]}); }
   var pend=LIKED_YOU.filter(function(id){ return !state.matches[id]; });
   if(pend.length && !un && !fresh.length){ var kp=byId(pend[0]); items.push({app:"flatmatch", appName:"flatmatch", title:kp.name+"、"+kp.age, body:"あなたに「いいね」を送りました"+(pend.length>1? " 他にも"+(pend.length-1)+"件届いています":""), when:"1時間前", act:"fm"}); }
-  if(!items.length) items.push({app:"weather", appName:"天気", title:"大阪市は晴れ", body:"このあとも晴れが続くよ。お出かけ日和", when:"今", act:"mini:weather"});
+  if(!items.length) items.push({app:"calendar", appName:"カレンダー", title:"カレンダー", body:"今日の予定を確認しましょう", when:"今", act:"mini:calendar"});
   return items.slice(0,5);
 }
 function lockNotifCard(it){
@@ -5091,16 +5057,6 @@ function sceneSrcs(){ var out=[]; PEOPLE.forEach(function(p){ [30,60,90].forEach
   out.push({src:"assets/sns/sns-nao-selfie.webp", cap:"楽屋でのオフショット"});
   out.push({src:"assets/sns/sns-collab-trio.webp", cap:"控室での集合写真"});
   return out; }
-/* ---- v23 mini data: 7-day weather, music tracks, news articles ---- */
-var WX7=[
- { d:"今日", ic:"sun", cond:"晴れ", hi:21, lo:12, note:"夕方まで晴れ。夜は少し冷えるから、上着があると安心。週末もおおむね晴れで、お出かけ日和が続きそう" },
- { d:"明日", ic:"suncloud", cond:"晴れのちくもり", hi:20, lo:12, note:"午前は晴れ、午後から雲が広がる。洗濯ものは午前中に干すのがおすすめ" },
- { d:"明後日", ic:"cloud", cond:"くもり", hi:19, lo:11, note:"一日くもり。気温は少し下がるけど、過ごしやすい一日になりそう" },
- { d:"3日後", ic:"rain", cond:"雨のち晴れ", hi:18, lo:10, note:"朝は雨、昼から回復する見込み。傘は折りたたみで十分そう" },
- { d:"4日後", ic:"sun", cond:"晴れ", hi:20, lo:11, note:"朝から快晴。洗濯にもお出かけにも向く一日" },
- { d:"5日後", ic:"sun", cond:"晴れ", hi:22, lo:13, note:"この先一週間で一番暖かい日。日中は薄着でもいけるかも" },
- { d:"6日後", ic:"suncloud", cond:"晴れのちくもり", hi:19, lo:12, note:"夕方から雲が増える。夜のお出かけは上着を忘れずに" }
-];
 /* ---- v40 music catalog: fictional in-world songs (original titles
    and lyrics written for this app — no real tracks are used). Albums
    group the songs; playlists are curated per person so each member's
@@ -5203,6 +5159,41 @@ function miniNewsView(i){
     var key=i+":"+this.getAttribute("data-nlike");
     if(state.newsLike[key]) delete state.newsLike[key]; else state.newsLike[key]=true;
     miniNewsView(i);
+  }); });
+}
+/* ---- v43: the News mini app follows the firestorm. When a flame is
+   live (or its aftermath has landed), the matching BUZZ gossip article
+   leads the news list and opens as a full article here. Kept out of
+   NEWS_ARTS so saved-article indices never shift. ---- */
+var NEWS_FLAME_CMTS={
+ love:[["目撃した人","#5B8DEF","同じ店にいました。二人とも自然な感じで、隠す素振りもなかったです",18],["ファン歴3年","#B26BFF","叩くのは違うと思う。本人たちが幸せなら、それでいい",42],["通りすがり","#43A673","関係者のコメントが一番憶測を呼ぶやつ",7]],
+ play:[["目撃した人","#5B8DEF","時間帯が時間帯だけに、擁護しきれない気持ちも分かる",11],["ファン歴3年","#B26BFF","相手の子のことを思うと複雑。でも決めるのは本人たち",26],["考察勢","#E8871E","写真の距離感が全てを物語っている気がする",9]] };
+var NEWS_FLAME_CMTS_AFTER={
+ solid:[["ファン歴3年","#B26BFF","落ち着いてよかった。静かに見守ります",31],["通りすがり","#43A673","二人の今の様子が答えだと思う",12]],
+ cool:[["しょんぼり担当","#E8871E","心配は続くけど、信じて待つしかない",14],["ファン歴3年","#B26BFF","距離を置くのも守り方の一つだよね",19]],
+ secret:[["考察勢","#5B6B7C","表向き静かなのが一番の答え合わせかも",8],["通りすがり","#43A673","続報がないのが、むしろ順調な証拠では",10]] };
+function miniNewsFlame(id){
+  var c=state.chats[id]; if(!c) return; var p=byId(id); var body=$("#miniBody");
+  if(!state.newsLike) state.newsLike={};
+  var title, meta, paras, cmts, rel=null;
+  var ba=(c.flameDone && typeof BUZZ_AFTER!=="undefined" && BUZZ_AFTER[p.style])? BUZZ_AFTER[p.style][c.ending] : null;
+  if(ba){ title=ba.news; meta="芸能ニュース · "+relDayLabel(c.flameDay); paras=[ba.newsBody]; cmts=NEWS_FLAME_CMTS_AFTER[c.ending]||[]; }
+  else { var fz=(typeof BUZZ!=="undefined" && BUZZ[p.style])? BUZZ[p.style][c.route||"love"] : null; if(!fz) return;
+    title=fz.newsHead; meta=fz.newsMeta+" · 芸能ニュース"; paras=fz.newsBody; rel=fz.newsRel; cmts=NEWS_FLAME_CMTS[c.route||"love"]||[]; }
+  body.innerHTML='<div style="display:flex;align-items:center"><button class="back" id="newsBack" style="color:#007aff;font-size:14.5px;font-weight:600;padding:4px 0 10px">‹ ニュース一覧</button></div>'
+    +'<img src="'+sceneSrcs()[PEOPLE.indexOf(p)*3+2].src+'" style="width:100%;border-radius:14px;margin-bottom:11px" alt="">'
+    +'<div class="newsart" style="border:1px solid #E7DFE5;border-radius:14px"><div class="n-cat" style="color:#FF3B30">芸能</div><h3>'+esc(title)+'</h3><div class="n-meta">'+esc(meta)+'</div>'
+    + paras.map(function(t){ return '<p>'+esc(t)+'</p>'; }).join("") +'</div>'
+    +(rel? '<div class="bz-note">— 関連記事 —</div>'+ rel.map(function(r){ return '<div class="newsrow"><div><div class="h" style="font-size:14px">'+esc(r)+'</div><div class="m">芸能ニュース</div></div></div>'; }).join("") : "")
+    +'<h3 class="ncm-head">コメント <span>'+cmts.length+'件</span></h3>'
+    + cmts.map(function(cm, ci){ var key="fz:"+id+":"+ci; var on=!!state.newsLike[key]; var n=cm[3]+(on? 1:0);
+      return '<div class="ncm"><div class="yh"><span class="ncm-ava" style="background:'+cm[1]+'">'+esc(cm[0].slice(0,1))+'</span> '+esc(cm[0])+'さん</div><div class="yt">'+esc(cm[2])+'</div><div class="yb"><button class="like-btn" data-fnlike="'+ci+'">'+icoF('thumb',12)+' そう思う '+n+'</button><span>返信</span></div></div>'; }).join("");
+  body.scrollTop=0;
+  $("#newsBack").addEventListener("click", function(){ renderMini("news"); });
+  body.querySelectorAll("[data-fnlike]").forEach(function(b){ b.addEventListener("click", function(){
+    var key="fz:"+id+":"+this.getAttribute("data-fnlike");
+    if(state.newsLike[key]) delete state.newsLike[key]; else state.newsLike[key]=true;
+    miniNewsFlame(id);
   }); });
 }
 /* ---- v40 music: queue-based playback engine + Apple-Music-style UI.
@@ -5615,8 +5606,8 @@ function miniMusic(){
   if(phone.music.playing) muStartTimer();
 }
 
-var MINI_THEMES={ photos:"flush", x:"flush", ig:"flush", news:"flush", memo:"flush", maps:"flush", weather:"weather", music:"white" };
-var MINI_FLUSH={ photos:1, x:1, ig:1, news:1, memo:1, maps:1 };
+var MINI_THEMES={ photos:"flush", x:"flush", ig:"flush", news:"flush", memo:"flush", music:"white" };
+var MINI_FLUSH={ photos:1, x:1, ig:1, news:1, memo:1 };
 function renderMini(key){
   if(key!=="music") muStopTimer();
   if(key!=="x"){ var _xcb=$("#xCompose"); if(_xcb) _xcb.style.display="none"; var _xov=$("#xCompOv"); if(_xov) _xov.classList.remove("open"); }
@@ -5635,6 +5626,8 @@ function renderMini(key){
       var ev=[]; var dow=new Date(y,mo,dd).getDay(); var idx=storyDayIdxOf(new Date(y,mo,dd));
       if(dow===6) ev.push({t:"サウナ", s:"週末のいつものやつ"});
       if(dd===25) ev.push({t:"給料日", s:"毎月の楽しみ"});
+      var IDOL_EV={1:[["ダンスレッスン","13:00〜 スタジオ・振り入れ"]],2:[["ラップレッスン","15:00〜 録音ブース"]],3:[["音楽番組の収録","午前入り・事前収録"]],4:[["ダンスレッスン","13:00〜 フォーメーション確認"]],5:[["音楽番組の収録","夕方から・生放送の日"]]};
+      if(IDOL_EV[dow]) IDOL_EV[dow].forEach(function(e){ ev.push({t:e[0], s:e[1]}); });
       matchedIds().forEach(function(id){ var c=state.chats[id]; if(!c) return; var nm=byId(id).name;
         if(c.matchDay===idx) ev.push({t:nm+"さんとマッチした日", s:"flatmatch"});
         if(c.dateDay!=null){ var pd=c.dateDay+((7-storyDateOf(c.dateDay).getDay())%7||7); if(pd===idx) ev.push({t:nm+"さんと会う約束", s:"flatmatchで決めた予定"}); }
@@ -5665,22 +5658,6 @@ function renderMini(key){
     }); });
   }
   else if(key==="memo"){ miniMemoList(); }
-  else if(key==="weather"){
-    html='<div class="m-card" style="text-align:center;padding:20px 14px"><div style="font-size:14px;font-weight:700">大阪市</div><div style="font-size:56px;font-weight:800;line-height:1.1">18°</div><div style="color:rgba(255,255,255,.88);font-size:12.5px;font-weight:600">晴れ ・ 最高 21° / 最低 12°</div></div>'
-      +'<div class="m-card" style="padding:10px 4px 8px"><h4 style="padding:0 10px">時間ごとの予報</h4><div class="m-hours">'+[["現在","sun","18°"],["15時","sun","20°"],["16時","sun","21°"],["17時","suncloud","20°"],["18時","sunset","18°"],["19時","moon","16°"],["20時","moon","15°"],["21時","moon","14°"]].map(function(h){ return '<div class="hh"><span>'+h[0]+'</span><div class="ic">'+wxIcon(h[1],20)+'</div><b>'+h[2]+'</b></div>'; }).join("")+'</div></div>'
-      +'<div class="m-card" id="wxDetail"></div>'
-      +'<div class="sec-title">週間予報</div>'
-      + WX7.map(function(r,i){ var left=((r.lo-8)/16*100).toFixed(1), w=((r.hi-r.lo)/16*100).toFixed(1);
-          return '<button class="m-row wx-row'+(i===0?" on":"")+'" data-wx="'+i+'"><b style="width:44px;flex:none">'+r.d+'</b><span class="wx-ic">'+wxIcon(r.ic,19)+'</span><span style="color:rgba(255,255,255,.8);font-weight:700;flex:none">'+r.lo+'°</span><span class="wx-bar"><i style="left:'+left+'%;width:'+w+'%"></i></span><b style="flex:none">'+r.hi+'°</b></button>'; }).join("");
-    body.innerHTML=html;
-    function drawWx(i){
-      var r=WX7[i];
-      $("#wxDetail").innerHTML='<h4>'+r.d+' ・ '+r.cond+'</h4><p>最高 '+r.hi+'° / 最低 '+r.lo+'°。'+r.note+'</p>';
-      body.querySelectorAll("[data-wx]").forEach(function(x){ x.classList.toggle("on", parseInt(x.getAttribute("data-wx"),10)===i); });
-    }
-    drawWx(0);
-    body.querySelectorAll("[data-wx]").forEach(function(b){ b.addEventListener("click", function(){ drawWx(parseInt(this.getAttribute("data-wx"),10)); }); });
-  }
   else if(key==="settings"){
     html='<div class="m-group"><button class="m-row"><img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'76\' height=\'76\'%3E%3Crect width=\'76\' height=\'76\' fill=\'%23FFB08A\'/%3E%3Ctext x=\'38\' y=\'50\' font-size=\'32\' text-anchor=\'middle\' fill=\'white\' font-family=\'sans-serif\' font-weight=\'bold\'%3E%E3%81%AA%3C/text%3E%3C/svg%3E" style="width:52px;height:52px;border-radius:50%" alt="なお"><span style="flex:1"><b style="font-size:16.5px">なお</b><span>Appleアカウント ・ この電話の持ち主</span></span><span class="chev">›</span></button></div>'
       +'<div class="m-group"><div class="m-row"><span class="mr-ic" style="background:#ff9500"><b>'+icoF('plane',16)+'</b></span><span style="flex:1"><b>機内モード</b></span><button class="m-toggle" data-tgl="air" aria-label="機内モードの切り替え"><i></i></button></div>'
@@ -5696,44 +5673,37 @@ function renderMini(key){
       if(this.getAttribute("data-tgl")==="1"){ state.sound=this.classList.contains("on"); if(state.sound) sfx("recv"); }
     }); });
   }
-  else if(key==="maps"){
-    html='<div class="m-searchpill"><span>'+ico('search',15)+'</span><span style="flex:1">場所や住所を検索</span><span>'+ico('mic',15)+'</span></div>'
-      +'<div class="m-card m-mapcard"><svg viewBox="0 0 360 240" style="width:100%;display:block;border-radius:10px"><rect width="360" height="240" fill="#e9f4dc"/><path d="M0 168 C70 150 120 178 190 158 C260 138 310 160 360 146 L360 240 L0 240 Z" fill="#bfe0f2"/><path d="M40 0 L70 240 M130 0 L140 240 M225 0 L215 240 M305 0 L320 240" stroke="#fff" stroke-width="13"/><path d="M0 52 L360 40 M0 104 L360 96" stroke="#fff" stroke-width="10"/><path d="M0 52 L360 40" stroke="#ffd60a" stroke-width="3" stroke-dasharray="10 8"/><g font-size="12.5" font-weight="700" fill="#3a3a3c"><text x="52" y="44">梅田</text><text x="150" y="96">心斎橋</text><text x="238" y="130">難波</text><text x="86" y="196" fill="#2f7fc4">淀川</text></g><g fill="#8e8e93"><circle cx="66" cy="50" r="4"/><circle cx="168" cy="102" r="4"/><circle cx="252" cy="136" r="4"/></g><circle cx="180" cy="76" r="16" fill="rgba(0,122,255,.18)"/><circle cx="180" cy="76" r="6.5" fill="#007aff" stroke="#fff" stroke-width="2.5"/></svg><p style="margin-top:9px">現在地： <b>大阪市内</b> ・ flatmatch の表示範囲（半径10km）と連動中</p></div>'
-      +'<div class="m-card" id="mapDetail" style="display:none"></div>'
-      +'<button class="m-row" data-map="0"><span style="flex:1"><b>梅田</b><span>ここから約 2.1km</span></span><span class="chev">›</span></button>'
-      +'<button class="m-row" data-map="1"><span style="flex:1"><b>難波</b><span>ここから約 3.4km</span></span><span class="chev">›</span></button>';
-    body.innerHTML=html;
-    var MAP_SPOTS=[
-      { n:"梅田", d:"ここから約 2.1km ・ 電車で約6分（御堂筋線）", note:"待ち合わせの定番。駅前は人が多いから、少し外れた場所で待つのがおすすめ" },
-      { n:"難波", d:"ここから約 3.4km ・ 電車で約11分（御堂筋線）", note:"食べ歩きならここ。夜も明るいエリアで、帰りの電車も遅くまで動いている" }
-    ];
-    body.querySelectorAll("[data-map]").forEach(function(b){ b.addEventListener("click", function(){
-      var s=MAP_SPOTS[parseInt(this.getAttribute("data-map"),10)]; var det=$("#mapDetail");
-      det.style.display=""; det.innerHTML='<h4>'+s.n+'</h4><p>'+s.d+'<br>'+s.note+'</p>';
-    }); });
-  }
   else if(key==="music"){ miniMusic(); }
   else if(key==="x"){ renderXMini(); }
   else if(key==="ig"){ miniIg(); }
   else if(key==="news"){
-    html=((state.newsSaved||[]).length? '<div class="bz-note" style="margin-top:2px">— 保存した記事 —</div>'+ state.newsSaved.map(function(si){ var sa=NEWS_ARTS[si]; return sa? '<div class="newsrow" data-news="'+si+'" style="cursor:pointer"><img src="'+sceneSrcs()[sa.img||1].src+'" alt=""><div><div class="h">'+esc(sa.title)+'</div><div class="m">'+esc(sa.meta)+'</div></div></div>' : ""; }).join("") : "")
+    var flIds=flameIds(); var flameHtml="";
+    if(flIds.length){
+      var fc=state.chats[flIds[0]]; var fpp=byId(flIds[0]);
+      var fba=(fc.flameDone && typeof BUZZ_AFTER!=="undefined" && BUZZ_AFTER[fpp.style])? BUZZ_AFTER[fpp.style][fc.ending] : null;
+      var ffz=(!fba && typeof BUZZ!=="undefined" && BUZZ[fpp.style])? BUZZ[fpp.style][fc.route||"love"] : null;
+      if(fba) flameHtml='<div class="bz-note" style="margin-top:2px">— 速報の続報 —</div><div class="newsart" data-flamenews="'+flIds[0]+'" style="cursor:pointer"><div class="n-cat" style="color:#FF3B30">芸能・続報</div><h3>'+esc(fba.news)+'</h3><div class="n-meta">'+esc(fpp.name)+'さんとの件 · 芸能ニュース</div><p>'+esc(fba.newsBody)+'</p></div>';
+      else if(ffz) flameHtml='<div class="bz-note" style="margin-top:2px">— 速報 —</div><div class="news-hero" data-flamenews="'+flIds[0]+'" style="cursor:pointer"><img src="'+sceneSrcs()[PEOPLE.indexOf(fpp)*3+2].src+'" alt=""><div class="in"><span class="tag" style="background:#FF3B30">芸能</span><h3>'+esc(ffz.newsHead)+'</h3><p>'+esc(ffz.newsBody[0].slice(0,58))+'…</p></div></div>';
+    }
+    html= flameHtml + ((state.newsSaved||[]).length? '<div class="bz-note" style="margin-top:2px">— 保存した記事 —</div>'+ state.newsSaved.map(function(si){ var sa=NEWS_ARTS[si]; return sa? '<div class="newsrow" data-news="'+si+'" style="cursor:pointer"><img src="'+sceneSrcs()[sa.img||1].src+'" alt=""><div><div class="h">'+esc(sa.title)+'</div><div class="m">'+esc(sa.meta)+'</div></div></div>' : ""; }).join("") : "")
       +'<div class="news-hero" data-news="0" style="cursor:pointer"><img src="'+sceneSrcs()[1].src+'" alt=""><div class="in"><span class="tag">地域</span><h3>大阪の海鮮カウンターが人気　週末は予約で満席</h3><p>醤油漬けの海鮮を求めて、開店前から行列ができる店も…</p></div></div>'
       +'<div class="newsart" data-news="1" style="cursor:pointer"><div class="n-cat">天気・交通</div><h3>週末は広く晴れ　行楽日和に</h3><div class="n-meta">本日配信 · 地域ニュース</div><p>高気圧に覆われ、週末は広い範囲で晴れる見込み。日中は上着いらずの陽気になりそうだ。</p></div>'
       +'<div class="bz-note">— 関連記事 —</div>'
       +[["人気パン屋の新作まとめ、大阪のベーカリー特集","2時間前",19,2],["大阪の海鮮カウンター特集、行列のできる店","5時間前",1,3],["映画館の週末イベント、レイトショー特集","8時間前",16,4]].map(function(r){ return '<div class="newsrow" data-news="'+r[3]+'" style="cursor:pointer"><img src="'+sceneSrcs()[r[2]].src+'" alt=""><div><div class="h">'+r[0]+'</div><div class="m">地域ニュース · '+r[1]+'</div></div></div>'; }).join("");
     body.innerHTML=html;
     body.querySelectorAll("[data-news]").forEach(function(el){ el.addEventListener("click", function(){ miniNewsView(parseInt(this.getAttribute("data-news"),10)); }); });
+    body.querySelectorAll("[data-flamenews]").forEach(function(el){ el.addEventListener("click", function(){ miniNewsFlame(this.getAttribute("data-flamenews")); }); });
   }
 }
 var MEMOS=[
   { t:"買い物リスト", w:"今日", d:"コーラ\nカフェオレ\nエビ（カンジャンセウ用）\nパン\nシャンプーの詰め替え" },
-  { t:"やること", w:"昨日", d:"・プロフィール写真を増やす\n・セーブコードを控えておく\n・次の予定を確認する" },
+  { t:"やること", w:"昨日", d:"・次の収録の台本を確認する\n・振り入れの動画を見返す\n・衣装のフィッティング日を聞く" },
   { t:"韓国旅行メモ", w:"先週", d:"釜山： カンジャンセウ、オリーブヤング、スーパーでお菓子。\n移動は短めに、現地で食べ物と買い物をゆっくり。" },
   { t:"今週のスケジュール", w:"今日", d:"・ボーカルレッスン\n・韓国語の台本確認\n・振り入れの復習\n・帰国便の時間を確認\n・メンバーには内緒の予定を確認" }
 ];
 function miniMemoList(){
   var body=$("#miniBody");
-  body.innerHTML= MEMOS.map(function(m,i){ return '<button class="m-row m-note" data-memo="'+i+'"><span style="flex:1"><b>'+esc(m.t)+'</b><span>'+m.w+' ・ '+esc(m.d.split("\n")[0])+'</span></span><span class="chev">›</span></button>'; }).join("");
+  body.innerHTML= MEMOS.map(function(m,i){ return '<button class="m-row m-note" data-memo="'+i+'"><span style="flex:1"><b>'+esc(m.t)+'</b><span>'+m.w+' ・ '+esc(m.d.split("\n")[0].replace(/^・/,""))+'</span></span><span class="chev">›</span></button>'; }).join("");
   body.querySelectorAll("[data-memo]").forEach(function(b){ b.addEventListener("click", function(){ var m=MEMOS[parseInt(this.getAttribute("data-memo"),10)];
     body.innerHTML='<button class="back" id="memoBack" style="color:#007aff;font-size:14.5px;font-weight:600;padding:4px 0 10px">‹ メモ一覧</button><div class="m-card"><h4>'+esc(m.t)+'</h4><p style="white-space:pre-line">'+esc(m.d)+'</p><p style="color:#8e8e93;font-size:11.5px;margin-top:9px">'+m.w+'に編集</p></div>';
     $("#memoBack").addEventListener("click", miniMemoList);
@@ -5748,6 +5718,7 @@ function miniMemoList(){
 function photoList(){
   var out=[];
   PEOPLE.forEach(function(p){ p.photos.forEach(function(ph,i){ out.push({src:ph.src, cap:p.name+"の写真", key:"ph:"+p.id+":"+i}); }); });
+  if(typeof ME!=="undefined" && ME.photos) ME.photos.forEach(function(ph,i){ out.push({src:ph.src, cap:"なおの写真", key:"ph:nao:"+i}); });
   sceneSrcs().forEach(function(sc,i){ out.push({src:sc.src, cap:sc.cap, key:"sc:"+i}); });
   return out;
 }
@@ -5755,21 +5726,46 @@ var phv={ list:[], idx:0 };
 function miniPhotos(mode){
   var body=$("#miniBody"); var all=photoList(); var favs=state.favs||{};
   function cell(x){ var gi=all.indexOf(x); return '<button data-phv="'+gi+'"><img loading="lazy" src="'+x.src+'" alt="'+esc(x.cap)+'">'+(favs[x.key]? '<span class="phv-badge">'+icoF('heart',13)+'</span>':"")+'</button>'; }
-  var html="";
-  if(mode==="fav"){
-    var favList=all.filter(function(x){ return favs[x.key]; });
-    html= favList.length? '<div class="m-photo-grid">'+favList.map(cell).join("")+'</div>'
-      : '<div class="ln-empty">まだお気に入りがないよ。<br>写真を開いて右上のハートを押すと、ここに集まるよ。</div>';
-  } else {
-    var np=PEOPLE.reduce(function(n,p){ return n+p.photos.length; },0);
-    html='<div class="m-photo-grid">'+ all.slice(0,np).map(cell).join("") +'</div>'
-      +'<div class="sec-title" style="margin:16px 16px 8px;">エピソードの場面</div><div class="m-photo-grid">'
-      + all.slice(np).map(cell).join("") +'</div>';
+  function gridOf(items){ return '<div class="m-photo-grid">'+items.map(cell).join("")+'</div>'; }
+  function albumDefs(){
+    var defs=[];
+    PEOPLE.forEach(function(p){ defs.push({key:"p:"+p.id, title:p.name+"の写真", items:all.filter(function(x){ return x.key.indexOf("ph:"+p.id+":")===0; })}); });
+    defs.push({key:"nao", title:"なおの写真", items:all.filter(function(x){ return x.key.indexOf("ph:nao:")===0; })});
+    defs.push({key:"scenes", title:"エピソードの場面", items:all.filter(function(x){ return x.key.indexOf("sc:")===0; })});
+    defs.push({key:"fav", title:"お気に入り", items:all.filter(function(x){ return favs[x.key]; })});
+    return defs.filter(function(d){ return d.items.length; });
   }
-  html+='<div class="m-stickybar"><span data-phtab="all" class="'+(mode==="all"?"on":"")+'"><span class="ti">'+ico('image',19)+'</span>ライブラリ</span><span data-phtab="fav" class="'+(mode==="fav"?"on":"")+'"><span class="ti">'+ico('heart',19)+'</span>For You</span><span><span class="ti">'+ico('albums',19)+'</span>アルバム</span><span><span class="ti">'+ico('search',19)+'</span>検索</span></div>';
+  var html="", tab="all";
+  if(mode==="fav"){ tab="fav";
+    var favList=all.filter(function(x){ return favs[x.key]; });
+    html= favList.length? gridOf(favList)
+      : '<div class="ln-empty">まだお気に入りがないよ。<br>写真を開いて右上のハートを押すと、ここに集まるよ。</div>';
+  } else if(mode==="albums"){ tab="albums";
+    html='<div style="padding:8px 0 10px">'+albumDefs().map(function(d){ return '<button class="m-row" data-album="'+d.key+'" style="margin:0 12px 8px;width:calc(100% - 24px)"><img src="'+d.items[0].src+'" alt="" style="width:52px;height:52px;border-radius:9px;object-fit:cover;flex:none"><span style="flex:1"><b>'+esc(d.title)+'</b><span>'+d.items.length+'枚</span></span><span class="chev">›</span></button>'; }).join("")+'</div>';
+  } else if(mode && mode.indexOf("album:")===0){ tab="albums";
+    var dk=mode.slice(6); var def=albumDefs().filter(function(d){ return d.key===dk; })[0];
+    html= def? '<button class="back" id="phAlbBack" style="color:#007aff;font-size:14.5px;font-weight:600;padding:10px 14px 2px">‹ アルバム</button><div class="sec-title" style="margin:8px 16px;">'+esc(def.title)+'</div>'+gridOf(def.items) : gridOf(all);
+  } else if(mode==="search"){ tab="search";
+    html='<div style="padding:10px 12px 4px"><input id="phSearch" type="search" placeholder="写真を検索（名前・場面）" style="width:100%;border:none;background:#e9e9ee;border-radius:10px;padding:9px 12px;font-size:14px;outline:none"></div><div id="phResults">'+gridOf(all)+'</div>';
+  } else {
+    var people=all.filter(function(x){ return x.key.indexOf("sc:")!==0; });
+    var scenes=all.filter(function(x){ return x.key.indexOf("sc:")===0; });
+    html=gridOf(people)
+      +'<div class="sec-title" style="margin:16px 16px 8px;">エピソードの場面</div>'+gridOf(scenes);
+  }
+  html+='<div class="m-stickybar"><span data-phtab="all" class="'+(tab==="all"?"on":"")+'"><span class="ti">'+ico('image',19)+'</span>ライブラリ</span><span data-phtab="fav" class="'+(tab==="fav"?"on":"")+'"><span class="ti">'+ico('heart',19)+'</span>For You</span><span data-phtab="albums" class="'+(tab==="albums"?"on":"")+'"><span class="ti">'+ico('albums',19)+'</span>アルバム</span><span data-phtab="search" class="'+(tab==="search"?"on":"")+'"><span class="ti">'+ico('search',19)+'</span>検索</span></div>';
   body.innerHTML=html;
   body.querySelectorAll("[data-phv]").forEach(function(b){ b.addEventListener("click", function(){ miniPhotoView(parseInt(this.getAttribute("data-phv"),10)); }); });
   body.querySelectorAll("[data-phtab]").forEach(function(b){ b.addEventListener("click", function(){ miniPhotos(this.getAttribute("data-phtab")); }); });
+  body.querySelectorAll("[data-album]").forEach(function(b){ b.addEventListener("click", function(){ miniPhotos("album:"+this.getAttribute("data-album")); }); });
+  var bk=$("#phAlbBack"); if(bk) bk.addEventListener("click", function(){ miniPhotos("albums"); });
+  var si=$("#phSearch");
+  if(si){ si.addEventListener("input", function(){
+    var q=this.value.trim(); var res=q? all.filter(function(x){ return x.cap.indexOf(q)>=0; }) : all;
+    var box=$("#phResults"); if(!box) return;
+    box.innerHTML= res.length? gridOf(res) : '<div class="ln-empty">「'+esc(q)+'」に合う写真はないよ。</div>';
+    box.querySelectorAll("[data-phv]").forEach(function(b){ b.addEventListener("click", function(){ miniPhotoView(parseInt(this.getAttribute("data-phv"),10)); }); });
+  }); }
 }
 function miniPhotoView(idx){
   phv.list=photoList(); phv.idx=Math.max(0, Math.min(idx, phv.list.length-1));
@@ -7266,11 +7262,12 @@ function renderLineList(){
     var pv = L.last || "連絡先を交換しました。話しかけてみよう";
     var pvIc="", lm=L.msgs && L.msgs[L.msgs.length-1];
     if(lm && lm.from==="me"){ if(lm.img) pvIc=ico('camera',13); else if(lm.stamp) pvIc=ico('smile',13); else if(lm.loc) pvIc=ico('pin',13); else if(lm.file) pvIc=ico('clip',13); }
-    return '<button class="ln-row" data-lnroom="'+id+'"><img class="ava" loading="lazy" src="'+p.photos[0].src+'" alt="'+esc(p.name)+'"><span class="mid"><span class="nm">'+esc(p.name)+(L.unread>0? ' <span class="ln-badge">'+L.unread+'</span>':"")+'</span><div class="pv">'+pvIc+esc(pv)+'</div></span><span class="tm">'+esc(lineWhen(L))+'</span></button>';
+    return '<button class="ln-row" data-lnroom="'+id+'"><img class="ava" loading="lazy" src="'+p.photos[0].src+'" alt="'+esc(p.name)+'"><span class="mid"><span class="nm">'+esc(p.name)+'</span><div class="pv">'+pvIc+esc(pv)+'</div></span><span class="tm">'+esc(lineWhen(L))+(L.unread>0? '<span class="ln-badge">'+L.unread+'</span>':"")+'</span></button>';
   }).join("");
   body.querySelectorAll("[data-lnroom]").forEach(function(b){ b.addEventListener("click", function(){ openLineRoom(this.getAttribute("data-lnroom")); }); });
 }
-function lnMsgHTML(m, p, isNew){
+function lnMsgHTML(m, p, isNew, o){
+  o=o||{};
   if(m.from==="sys") return '<div class="ln-sys">'+esc(m.text)+'</div>';
   var nw = isNew ? " new" : "";
   var inner;
@@ -7279,8 +7276,11 @@ function lnMsgHTML(m, p, isNew){
   else if(m.loc) inner='<span class="ln-card"><span class="mapthumb" style="color:#FF3B30">'+icoF('pin',26)+'</span><span><b>'+esc(m.loc)+'</b><span>現在地を共有しました</span></span></span>';
   else if(m.file) inner='<span class="ln-card"><span class="ci">'+ico('file',26)+'</span><span><b>'+esc(m.file)+'</b><span>ファイル</span></span></span>';
   else inner='<span class="ln-bub">'+esc(m.text)+'</span>';
-  if(m.from==="me") return '<div class="ln-msg me'+nw+'"><span class="ln-meta">'+(m.read? "既読<br>":"")+esc(m.time||"")+'</span>'+inner+'</div>';
-  return '<div class="ln-msg him'+nw+'"><img class="ava" loading="lazy" src="'+p.photos[0].src+'" alt=""><span><div class="who">'+esc(p.name)+'</div>'+inner+'</span><span class="ln-meta">'+esc(m.time||"")+'</span></div>';
+  var tm= o.hideTime? "" : esc(m.time||"");
+  if(m.from==="me") return '<div class="ln-msg me'+nw+'"><span class="ln-meta">'+(m.read? "既読"+(tm? "<br>":""):"")+tm+'</span>'+inner+'</div>';
+  var ava= o.cont? '<img class="ava" style="visibility:hidden" src="'+p.photos[0].src+'" alt="">' : '<img class="ava" loading="lazy" src="'+p.photos[0].src+'" alt="">';
+  var who= o.cont? "" : '<div class="who">'+esc(p.name)+'</div>';
+  return '<div class="ln-msg him'+nw+(o.cont? " cont":"")+'">'+ava+'<span>'+who+inner+'</span><span class="ln-meta">'+tm+'</span></div>';
 }
 var lnSeen={};
 function renderLineRoom(){
@@ -7292,11 +7292,17 @@ function renderLineRoom(){
   var seen=lnSeen[id]||0;
   /* v37: day chips follow the messages' own day stamps, like the
      flatmatch chat — not one permanent "today" header */
-  var parts=[], lastD=null;
+  var parts=[], lastD=null, prevFrom=null;
   L.msgs.forEach(function(m, mi){
     var md=(m.d!=null)? m.d : (lastD!=null? lastD : 0);
-    if(md!==lastD){ parts.push('<div class="ln-day">'+storyDateLabelOf(md)+'</div>'); lastD=md; }
-    parts.push(lnMsgHTML(m, p, mi>=seen));
+    var newDay= (md!==lastD);
+    if(newDay){ parts.push('<div class="ln-day">'+storyDateLabelOf(md)+'</div>'); lastD=md; }
+    var next=(mi+1<L.msgs.length)? L.msgs[mi+1] : null;
+    var nextD= next? ((next.d!=null)? next.d : md) : null;
+    var o={ cont: (!newDay && prevFrom==="them" && m.from==="them"),
+            hideTime: !!(next && next.from===m.from && m.from!=="sys" && nextD===md && (next.time||"")===(m.time||"")) };
+    parts.push(lnMsgHTML(m, p, mi>=seen, o));
+    prevFrom= (m.from==="sys")? null : m.from;
   });
   var html= parts.length? parts.join("") : '<div class="ln-day">'+storyDateLabel()+'</div>';
   lnSeen[id]=L.msgs.length;
