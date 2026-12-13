@@ -625,10 +625,12 @@ input[type=range]{ cursor:pointer; }
 .p-status.dark .p-batt .box{ border-color:rgba(0,0,0,.4); }
 .p-status.dark .p-batt .fill{ background:#1c1c1e; }
 .p-island{ position:absolute; top:10px; left:50%; transform:translateX(-50%); width:112px; height:30px; background:#000; border-radius:20px; z-index:5; }
-/* wallpaper: generated photo portrait (dusk rooftop) — the same image is
-   trimmed differently on the home screen (zoomed toward the lower half)
-   so the two screens share one world. Chosen from 3 candidates kept in
-   assets/wallpaper-candidates/ (cand2 = this one). */
+/* wallpaper: generated photo portrait (the player herself, night skyline,
+   black dress) — the same image is trimmed differently on the home screen
+   (zoomed toward the lower half) so the two screens share one world.
+   Adopted by the user 2026-12-13 from assets/wallpaper-candidates/
+   (new-lock1-nao-celeb.webp); the previous Hiroto rooftop portrait is
+   kept there as prev-lock-hiroto-rooftop.webp. */
 .p-wall{ position:absolute; inset:0; background:#1a2340 url("assets/wallpaper-lock.webp") 50% 50%/cover no-repeat; }
 .p-wall::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,8,24,.26),rgba(10,8,24,0) 26%,rgba(10,8,24,0) 62%,rgba(10,8,24,.30)); }
 #homeScreen .p-wall{ background-size:auto 110%; background-position:50% 92%; }
@@ -642,13 +644,14 @@ input[type=range]{ cursor:pointer; }
 .lock-date{ text-align:center; font-size:17px; font-weight:600; text-shadow:0 2px 8px rgba(0,0,0,.5); }
 .lock-time{ text-align:center; font-size:88px; font-weight:800; letter-spacing:-1.5px; line-height:1.04; text-shadow:0 4px 24px rgba(0,0,0,.35); font-variant-numeric:tabular-nums; }
 .lock-notifs{ margin-top:26px; display:flex; flex-direction:column; gap:8px; }
-.lock-notif{ display:flex; gap:10px; background:rgba(28,28,32,.48); backdrop-filter:blur(20px) saturate(1.5); -webkit-backdrop-filter:blur(20px) saturate(1.5); border-radius:20px; padding:10px 12px; text-align:left; color:#fff; width:100%; border:none; box-shadow:0 6px 20px rgba(0,0,0,.18); animation:lockIn .4s ease-out both; }
+.lock-notif{ display:flex; gap:10px; background:rgba(30,30,34,.52); backdrop-filter:blur(22px) saturate(1.6); -webkit-backdrop-filter:blur(22px) saturate(1.6); border-radius:26px; padding:12px 14px; text-align:left; color:#fff; width:100%; border:none; box-shadow:0 10px 28px rgba(0,0,0,.22); animation:lockIn .4s ease-out both; }
 .lock-notifs>*:nth-child(2){ animation-delay:.1s } .lock-notifs>*:nth-child(3){ animation-delay:.2s }
 @keyframes lockIn{ from{ opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;} }
-.lock-notif .ln-ic{ width:36px; height:36px; border-radius:9px; flex:none; display:grid; place-items:center; overflow:hidden; }
-.lock-notif .lkn-head{ display:flex; justify-content:space-between; font-size:11px; color:rgba(255,255,255,.75); }
-.lock-notif .lkn-title{ font-size:13.5px; font-weight:700; margin-top:1px; }
-.lock-notif .lkn-body{ font-size:12.5px; color:rgba(255,255,255,.88); line-height:1.5; margin-top:1px; }
+.lock-notif .ln-ic{ width:38px; height:38px; border-radius:10px; flex:none; display:grid; place-items:center; overflow:hidden; }
+.lock-notif .lkn-head{ display:flex; justify-content:space-between; gap:8px; font-size:11.5px; color:rgba(255,255,255,.55); letter-spacing:.02em; }
+.lock-notif .lkn-head span:last-child{ flex:none; }
+.lock-notif .lkn-title{ font-size:14.5px; font-weight:600; margin-top:2px; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.lock-notif .lkn-body{ font-size:13.5px; color:rgba(255,255,255,.85); line-height:1.4; margin-top:1px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 .lock-hint{ margin-top:auto; text-align:center; font-size:13px; letter-spacing:.04em; color:rgba(255,255,255,.92); text-shadow:0 1px 6px rgba(0,0,0,.4); animation:pulseHint 2.2s ease infinite; }
 @keyframes pulseHint{ 0%,100%{ opacity:.55 } 50%{ opacity:1 } }
 #lockFlash{ position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; transition:opacity .45s ease; z-index:40; }
@@ -697,13 +700,13 @@ input[type=range]{ cursor:pointer; }
 .p-dock{ background:rgba(255,255,255,.22); backdrop-filter:blur(16px); border-radius:26px; padding:10px 14px; display:flex; justify-content:space-between; border:1px solid rgba(255,255,255,.28); box-shadow:0 12px 28px rgba(0,0,0,.32); }
 .p-dock .p-icon .ic{ border-radius:13.5px; }
 /* ---- push banner ---- */
-#pushBanner{ position:fixed; top:calc(var(--app-t) + 58px); left:50%; transform:translate(-50%,-190%); width:min(calc(100% - 20px),420px); z-index:126; background:rgba(245,245,247,.92); backdrop-filter:blur(16px); border-radius:20px; padding:11px 13px; display:flex; gap:10px; box-shadow:0 10px 30px rgba(0,0,0,.35); transition:transform .55s cubic-bezier(.2,.9,.25,1); color:#111; text-align:left; border:1px solid rgba(255,255,255,.6); }
+#pushBanner{ position:fixed; top:calc(var(--app-t) + 58px); left:50%; transform:translate(-50%,-190%); width:min(calc(100% - 20px),420px); z-index:126; background:rgba(248,248,250,.86); backdrop-filter:blur(22px) saturate(1.6); -webkit-backdrop-filter:blur(22px) saturate(1.6); border-radius:26px; padding:12px 14px; display:flex; gap:10px; box-shadow:0 12px 32px rgba(0,0,0,.28); transition:transform .55s cubic-bezier(.2,.9,.25,1); color:#111; text-align:left; border:1px solid rgba(255,255,255,.55); }
 #pushBanner.in{ transform:translate(-50%,0); }
 #pushBanner:not(.in){ transition-duration:.35s; }
-#pushBanner .p-ic{ width:34px; height:34px; border-radius:9px; flex:none; display:grid; place-items:center; color:#fff; overflow:hidden; }
-#pushBanner .p-head{ display:flex; justify-content:space-between; font-size:11px; color:#6e6e73; }
-#pushBanner .p-title{ font-size:13.5px; font-weight:800; margin-top:1px; }
-#pushBanner .p-body{ font-size:12.5px; color:#3a3a3c; line-height:1.45; margin-top:1px; }
+#pushBanner .p-ic{ width:38px; height:38px; border-radius:10px; flex:none; display:grid; place-items:center; color:#fff; overflow:hidden; }
+#pushBanner .p-head{ display:flex; justify-content:space-between; gap:8px; font-size:11.5px; color:#6e6e73; letter-spacing:.02em; }
+#pushBanner .p-title{ font-size:14.5px; font-weight:600; margin-top:2px; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#pushBanner .p-body{ font-size:13.5px; color:#3a3a3c; line-height:1.4; margin-top:1px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 /* ---- home bar ---- */
 #homeBar{ position:fixed; bottom:var(--app-b); left:50%; transform:translateX(-50%); width:220px; height:calc(20px + env(safe-area-inset-bottom)); z-index:124; display:grid; place-items:end center; padding-bottom:calc(6px + env(safe-area-inset-bottom)); background:none; }
 #homeBar i{ width:134px; height:5px; border-radius:3px; background:#fff; mix-blend-mode:difference; display:block; box-shadow:0 0 3px rgba(0,0,0,.25); }
@@ -978,7 +981,7 @@ button.igx-story:active,.match-circle:active{ transform:scale(.96); }
 /* ===== v23: lock notification stacks / photos viewer / calendar event
    dots / weather day detail / music play-pause cross-fade ===== */
 .lock-stack{ position:relative; padding-bottom:13px; animation:lockIn .4s ease-out both; }
-.lock-stack-behind{ position:absolute; left:7px; right:7px; top:0; height:calc(100% - 13px); background:rgba(28,28,32,.48); border-radius:20px; }
+.lock-stack-behind{ position:absolute; left:7px; right:7px; top:0; height:calc(100% - 13px); background:rgba(30,30,34,.52); border-radius:26px; }
 .lock-stack-behind.b1{ transform:translateY(7px) scale(.965); opacity:.75; }
 .lock-stack-behind.b2{ transform:translateY(13px) scale(.93); opacity:.5; }
 .lock-stack .lock-notif{ position:relative; z-index:2; }
@@ -1507,7 +1510,7 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
 <button id="pushBanner" aria-live="polite">
   <span class="p-ic" id="pushIc"></span>
   <span style="flex:1;min-width:0">
-    <span class="p-head" style="display:flex;justify-content:space-between;font-size:11px;color:#6e6e73"><span id="pushApp">ニュース</span><span>今</span></span>
+    <span class="p-head"><span id="pushApp">ニュース</span><span>今</span></span>
     <span class="p-title" id="pushTitle" style="display:block"></span>
     <span class="p-body" id="pushBody" style="display:block"></span>
   </span>
@@ -3329,7 +3332,7 @@ function finishAfter(st, p, c, ch){
       cc.flameReady=true;
       if(typeof maybeLineEvents==="function") maybeLineEvents(p.id);
       updatePhoneUI();
-      phonePush("news","速報：目撃写真が拡散中", p.name+"さんとの写真が出回っているみたい…", p.id);
+      phonePush("news", p.name+"さんとの目撃写真が拡散中", "SNSで目撃情報の投稿が増えています", p.id);
       if(state.currentChat===p.id){ renderChatBody(); sfx("recv"); } else { cc.unread++; updateNavBadge(); }
       renderMatches();
     }, 6000);
@@ -4326,6 +4329,7 @@ function flameIds(){ return matchedIds().filter(function(id){ var c=state.chats[
 function flameTargetId(){ var ids=flameIds(); if(!ids.length) return null;
   ids.sort(function(a,b){ var ca=state.chats[a], cb=state.chats[b]; return ((cb.flameReady&&!cb.flameDone)?1:0)-((ca.flameReady&&!ca.flameDone)?1:0); }); return ids[0]; }
 function latestUnreadId(){ var best=null, bs=-1; matchedIds().forEach(function(id){ var c=state.chats[id]; if(c&&c.unread>0 && (c.seq||0)>bs){ bs=c.seq||0; best=id; } }); return best; }
+function lastThemText(c){ if(!c || !c.msgs) return ""; for(var i=c.msgs.length-1;i>=0;i--){ var m=c.msgs[i]; if(m && m.from==="them" && m.text) return m.text; } return ""; }
 function setBadge(sel,n){ var b=$(sel); if(!b) return; if(n>0){ b.textContent=n; b.classList.add("on"); } else b.classList.remove("on"); }
 function cloneIcon(key,size){
   var src=document.querySelector('#homeGrid [data-app="'+key+'"] .ic') || document.querySelector('.p-dock [data-app="'+key+'"] .ic');
@@ -4393,11 +4397,17 @@ function updatePhoneUI(){
   }
   renderLockNotifs();
   if(phone.layer==="home"){
-    if(phone.prevUnread>=0 && un>phone.prevUnread){ var nid=latestUnreadId(); if(nid){ var pp=byId(nid); phonePush("flatmatch", pp.name+"、"+pp.age, "新しいメッセージが届いています", null); } }
-    if(phone.prevFlame>=0 && fl.length>phone.prevFlame){ phonePush("news","速報：目撃情報が拡散中","SNSで写真が出回っているみたい…", flameTargetId()); }
+    if(phone.prevUnread>=0 && un>phone.prevUnread){ var nid=latestUnreadId(); if(nid){ var pp=byId(nid); phonePush("flatmatch", pp.name+"、"+pp.age, lastThemText(state.chats[nid]) || "新しいメッセージが届いています", null); } }
+    if(phone.prevFlame>=0 && fl.length>phone.prevFlame){ var fid=flameTargetId(); var fpp=fid? byId(fid):null; phonePush("news", fpp? fpp.name+"さんとの目撃写真が拡散中" : "目撃写真が拡散中", "SNSで目撃情報の投稿が増えています", fid); }
   }
   phone.prevUnread=un; phone.prevFlame=fl.length;
 }
+/* ---- v34: notification cards/banners restyled to real-iOS manners
+   (26px radius, softer material blur, app name small and grey, title
+   semibold one line, body clamped to 2 lines, 38px icons) and the copy
+   de-duplicated: the title names the sender, the body shows the actual
+   message preview, and extra senders/likes aggregate as 「他N件」 —
+   no more title and body saying the same thing twice. ---- */
 /* ---- v23: lock notifications — more kinds, grouped by app, and a
    group with 2+ items collapses into an iPhone-style stack (the top
    card with the edges of the cards behind it peeking out below).
@@ -4407,20 +4417,24 @@ function updatePhoneUI(){
    v22 .ln-head collision is not repeated. ---- */
 function lockNotifItems(){
   var items=[]; var fl=flameIds();
-  if(fl.length){ var p=byId(fl[0]); var fc=state.chats[fl[0]]; items.push({app:"news", appName:"ニュース", title:"目撃写真が拡散中", body:p.name+"さんとの写真がSNSで出回っています", when:relDayLabel(fc? fc.flameDay : null), act:"buzz:"+fl[0]}); }
+  if(fl.length){ var p=byId(fl[0]); var fc=state.chats[fl[0]]; items.push({app:"news", appName:"ニュース", title:p.name+"さんとの目撃写真、拡散中", body:"目撃情報の投稿がSNSで増えています", when:relDayLabel(fc? fc.flameDay : null), act:"buzz:"+fl[0]}); }
   var lun=(typeof lineUnreadTotal==="function")? lineUnreadTotal():0;
   if(lun>0){
-    var lid=null, lbs=-1; matchedIds().forEach(function(id){ var c=state.chats[id]; if(c && c.line && (c.line.unread||0)>0 && (c.line.seq||0)>lbs){ lbs=c.line.seq||0; lid=id; } });
+    var lid=null, lbs=-1, lsenders=0; matchedIds().forEach(function(id){ var c=state.chats[id]; if(c && c.line && (c.line.unread||0)>0){ lsenders++; if((c.line.seq||0)>lbs){ lbs=c.line.seq||0; lid=id; } } });
     var lp=lid? byId(lid):null; var lc=(lid && state.chats[lid].line)? state.chats[lid].line : null;
-    items.push({app:"messages", appName:"LINE", title:(lp? lp.name+"さんから新着メッセージ":"新着メッセージ"), body:(lc && lc.last)? lc.last : "未読が "+lun+" 件あります", when:relDayLabel(lc? lc.lastDay : null), act:"line"});
+    var lbody=(lc && lc.last)? lc.last : "未読のメッセージがあります";
+    if(lsenders>1) lbody+="（ほか"+(lsenders-1)+"人からも新着があります）";
+    items.push({app:"messages", appName:"LINE", title:(lp? lp.name:"新着メッセージ"), body:lbody, when:relDayLabel(lc? lc.lastDay : null), act:"line"});
   }
   var un=totalUnread();
-  if(un>0){ var nid=latestUnreadId(); var pp=nid? byId(nid):null;
-    items.push({app:"flatmatch", appName:"flatmatch", title:"新しいメッセージ", body:(pp? pp.name+"さんから ":"")+"未読が "+un+" 件あります", when: nid? chatWhen(state.chats[nid]) : "今", act: nid? "chat:"+nid : "fm"}); }
+  if(un>0){ var nid=latestUnreadId(); var pp=nid? byId(nid):null; var nc=pp? state.chats[nid]:null;
+    var usenders=matchedIds().filter(function(id){ var c=state.chats[id]; return c && (c.unread||0)>0; }).length;
+    var ubody=lastThemText(nc) || "新しいメッセージが届いています";
+    items.push({app:"flatmatch", appName:"flatmatch", title:(pp? pp.name+(usenders>1? "、他"+(usenders-1)+"人":""):"メッセージ"), body:ubody, when: nid? chatWhen(state.chats[nid]) : "今", act: nid? "chat:"+nid : "fm"}); }
   var fresh=matchedIds().filter(function(id){ var c=state.chats[id]; return c && (!c.msgs || !c.msgs.length) && !c.flameDone; });
-  if(fresh.length){ var fp=byId(fresh[0]); items.push({app:"flatmatch", appName:"flatmatch", title:"マッチしました", body:fp.name+"さんとマッチ。話しかけてみよう", when:relDayLabel(state.chats[fresh[0]]? state.chats[fresh[0]].matchDay : null), act:"chat:"+fresh[0]}); }
+  if(fresh.length){ var fp=byId(fresh[0]); items.push({app:"flatmatch", appName:"flatmatch", title:fp.name+"、"+fp.age, body:"マッチしました。トークを始めよう"+(fresh.length>1? "（他にも"+(fresh.length-1)+"件の新しいマッチ）":""), when:relDayLabel(state.chats[fresh[0]]? state.chats[fresh[0]].matchDay : null), act:"chat:"+fresh[0]}); }
   var pend=LIKED_YOU.filter(function(id){ return !state.matches[id]; });
-  if(pend.length && !un && !fresh.length) items.push({app:"flatmatch", appName:"flatmatch", title:"いいねが届いています", body:"あなたに「いいね」が "+pend.length+" 件届いています", when:"1時間前", act:"fm"});
+  if(pend.length && !un && !fresh.length){ var kp=byId(pend[0]); items.push({app:"flatmatch", appName:"flatmatch", title:kp.name+"、"+kp.age, body:"あなたに「いいね」を送りました"+(pend.length>1? " 他にも"+(pend.length-1)+"件届いています":""), when:"1時間前", act:"fm"}); }
   if(!items.length) items.push({app:"weather", appName:"天気", title:"大阪市は晴れ", body:"このあとも晴れが続くよ。お出かけ日和", when:"今", act:"mini:weather"});
   return items.slice(0,5);
 }
@@ -4443,7 +4457,7 @@ function renderLockNotifs(){
     var top=lockNotifCard(g[0]).replace('data-ln="'+g[0].act+'"', 'data-lnexpand="'+app+'"');
     return '<div class="lock-stack"><div class="lock-stack-behind b2"></div><div class="lock-stack-behind b1"></div>'+top+'</div>';
   }).join("");
-  box.querySelectorAll("[data-ic36]").forEach(function(el){ el.appendChild(cloneIcon(el.getAttribute("data-ic36"),36)); });
+  box.querySelectorAll("[data-ic36]").forEach(function(el){ el.appendChild(cloneIcon(el.getAttribute("data-ic36"),38)); });
   box.querySelectorAll("[data-ln]").forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation(); unlockPhone(); routeLockAction(this.getAttribute("data-ln")); }); });
   box.querySelectorAll("[data-lnexpand]").forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation(); phone.lockExpanded[this.getAttribute("data-lnexpand")]=true; renderLockNotifs(); }); });
   box.querySelectorAll("[data-lnfold]").forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation(); phone.lockExpanded[this.getAttribute("data-lnfold")]=false; renderLockNotifs(); }); });
@@ -4464,7 +4478,7 @@ function phonePush(appKey, title, body, buzzId){
   var b=$("#pushBanner"); if(!b) return;
   $("#pushApp").textContent= appKey==="news"? "ニュース" : appKey==="x"? "X" : appKey==="line"? "LINE" : "flatmatch";
   $("#pushTitle").textContent=title; $("#pushBody").textContent=body;
-  var ic=$("#pushIc"); ic.innerHTML=""; ic.appendChild(cloneIcon(appKey==="news"?"news":appKey==="x"?"x":appKey==="line"?"messages":"flatmatch",34));
+  var ic=$("#pushIc"); ic.innerHTML=""; ic.appendChild(cloneIcon(appKey==="news"?"news":appKey==="x"?"x":appKey==="line"?"messages":"flatmatch",38));
   phone.pushTarget=buzzId||null; phone.pushApp=appKey;
   b.classList.add("in");
   clearTimeout(phone.pushTimer);
