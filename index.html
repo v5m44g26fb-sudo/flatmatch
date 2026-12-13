@@ -1277,7 +1277,8 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
 .iga-row .iga-fb.done{ background:#efefef; color:#111; }
 .iga-row .iga-tm{ color:#8e8e93; font-size:11px; }
 .igd-row{ display:flex; gap:11px; align-items:center; width:100%; padding:10px 14px; background:#fff; border:none; cursor:pointer; font-family:inherit; text-align:left; }
-.igd-row .iga-ava{ width:48px; height:48px; border-radius:50%; color:#fff; font-size:16px; font-weight:700; display:flex; align-items:center; justify-content:center; flex:none; }
+.igd-row .iga-ava{ width:48px; height:48px; border-radius:50%; color:#fff; font-size:16px; font-weight:700; display:flex; align-items:center; justify-content:center; flex:none; overflow:hidden; }
+.igd-row .iga-ava img{ width:100%; height:100%; object-fit:cover; }
 .igd-row .nm{ font-size:14.5px; font-weight:600; color:#111; display:flex; align-items:center; gap:6px; }
 .igd-row .pv{ font-size:13px; color:#8e8e93; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:230px; }
 .igd-row .unread-dot{ width:8px; height:8px; border-radius:50%; background:#0095f6; flex:none; margin-left:auto; }
@@ -1383,6 +1384,7 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
 .ncm{ border-top:1px solid #e5e5ea; padding:11px 0; }
 .ncm .yh{ display:flex; gap:8px; align-items:center; font-size:12.5px; color:#3a3a3c; }
 .ncm .yh .ncm-ava{ width:26px; height:26px; border-radius:50%; color:#fff; font-size:11px; display:flex; align-items:center; justify-content:center; flex:none; }
+.ncm .yh .ncm-ava img{ width:100%; height:100%; object-fit:cover; border-radius:50%; }
 .ncm .yt{ font-size:14px; line-height:1.7; margin-top:4px; }
 .ncm .yb{ font-size:12px; color:#536471; margin-top:5px; display:flex; gap:16px; }
 .ncm .yb .like-btn{ color:#0f6fd6; background:none; border:none; font:inherit; cursor:pointer; padding:0; }
@@ -3770,7 +3772,7 @@ function bzPostHTML(post, i, ctx){
   var badge=/速報|まとめ|目撃|情報/.test(post[0])? VERIFIED_SVG : "";
   var ava = (post[1]==="@nao_days")? '<div class="xava"><img src="'+NAO_ICON+'" alt=""></div>'
     : (typeof X_AVA!=="undefined" && X_AVA[post[1].slice(1)])? '<div class="xava"><img src="'+X_AVA[post[1].slice(1)]+'" alt=""></div>'
-    : '<div class="xava" style="background:'+col+'">'+esc(post[0].slice(0,1))+'</div>';
+    : '<div class="xava"><img src="'+avaGenFor(post[1])+'" alt=""></div>';
   var key = xKeyOf(post);
   var st = xStats(post, ctx);
   var tm;
@@ -5309,7 +5311,7 @@ function miniNewsView(i){
     +'<div class="newsart" style="border:1px solid #E7DFE5;border-radius:14px"><div class="n-cat">'+esc(a.tag)+'</div><h3>'+esc(a.title)+'</h3><div class="n-meta">'+esc(a.meta)+'</div>'+ a.body.split("\n\n").map(function(pp){ return '<p>'+esc(pp)+'</p>'; }).join("") +'</div>'
     +'<h3 class="ncm-head">コメント <span>'+cmts.length+'件</span></h3>'
     + cmts.map(function(cm, ci){ var key=i+":"+ci; var on=!!state.newsLike[key]; var n=cm[3]+(on? 1:0);
-      return '<div class="ncm"><div class="yh"><span class="ncm-ava" style="background:'+cm[1]+'">'+esc(cm[0].slice(0,1))+'</span> '+esc(cm[0])+'さん</div><div class="yt">'+esc(cm[2])+'</div><div class="yb"><button class="like-btn" data-nlike="'+ci+'">'+icoF('thumb',12)+' そう思う '+n+'</button><span>返信</span></div></div>'; }).join("");
+      return '<div class="ncm"><div class="yh"><span class="ncm-ava"><img src="'+avaGenFor(cm[0])+'" alt=""></span> '+esc(cm[0])+'さん</div><div class="yt">'+esc(cm[2])+'</div><div class="yb"><button class="like-btn" data-nlike="'+ci+'">'+icoF('thumb',12)+' そう思う '+n+'</button><span>返信</span></div></div>'; }).join("");
   body.scrollTop=0;
   $("#newsBack").addEventListener("click", function(){ renderMini("news"); });
   $("#newsBm").addEventListener("click", function(){
@@ -5350,7 +5352,7 @@ function miniNewsFlame(id){
     +'<button id="newsToBuzz" style="display:block;width:100%;margin-top:12px;padding:12px;border:1px solid #E7DFE5;border-radius:12px;background:#fff;font-size:13.5px;font-weight:700;color:#1d9bf0">SNSの反応を見る（Xで開く）</button>'
     +'<h3 class="ncm-head">コメント <span>'+cmts.length+'件</span></h3>'
     + cmts.map(function(cm, ci){ var key="fz:"+id+":"+ci; var on=!!state.newsLike[key]; var n=cm[3]+(on? 1:0);
-      return '<div class="ncm"><div class="yh"><span class="ncm-ava" style="background:'+cm[1]+'">'+esc(cm[0].slice(0,1))+'</span> '+esc(cm[0])+'さん</div><div class="yt">'+esc(cm[2])+'</div><div class="yb"><button class="like-btn" data-fnlike="'+ci+'">'+icoF('thumb',12)+' そう思う '+n+'</button><span>返信</span></div></div>'; }).join("");
+      return '<div class="ncm"><div class="yh"><span class="ncm-ava"><img src="'+avaGenFor(cm[0])+'" alt=""></span> '+esc(cm[0])+'さん</div><div class="yt">'+esc(cm[2])+'</div><div class="yb"><button class="like-btn" data-fnlike="'+ci+'">'+icoF('thumb',12)+' そう思う '+n+'</button><span>返信</span></div></div>'; }).join("");
   body.scrollTop=0;
   $("#newsBack").addEventListener("click", function(){ renderMini("news"); });
   var _ntb=$("#newsToBuzz"); if(_ntb) _ntb.addEventListener("click", function(){ openBuzz("x", id); });
@@ -6027,11 +6029,25 @@ function igxRegOwn(){
    used only as her avatar in the in-world SNS apps (user-approved
    2026-12-01, SNS-icon use only). Swap by replacing the file. */
 var NAO_ICON = "assets/nao-icon.webp";
+/* v45: single source of truth for an IG account's icon image */
+function igxAvaSrc(user){
+  if(user==="nao_days") return NAO_ICON;
+  if(IGX_AVA_PHOTO[user]) return IGX_AVA_PHOTO[user];
+  return avaGenFor(user);
+}
 function igxAvaHTML(user){
   if(user==="nao_days") return '<span class="igx-ava"><img src="'+NAO_ICON+'" alt="nao_days" style="object-position:50% 22%"></span>';
-  if(IGX_AVA_PHOTO[user]) return '<span class="igx-ava"><img src="'+IGX_AVA_PHOTO[user]+'" alt="'+esc(user)+'"></span>';
-  var a = igxAcc(user);
-  return '<span class="igx-ava" style="background:'+a.color+'">'+esc(a.letter)+'</span>';
+  /* v45: no initial-letter placeholders left — any account without a
+     mapped photo gets a deterministic generic mark icon instead */
+  return '<span class="igx-ava"><img src="'+igxAvaSrc(user)+'" alt="'+esc(user)+'"></span>';
+}
+/* v45: generic mark icons, picked deterministically per account so the
+   same account always shows the same mark */
+var AVA_GEN=["assets/ava/gen-0.webp","assets/ava/gen-1.webp","assets/ava/gen-2.webp","assets/ava/gen-3.webp","assets/ava/gen-4.webp","assets/ava/gen-5.webp"];
+function avaGenFor(key){
+  var s=String(key||""), h=0;
+  for(var i=0;i<s.length;i++){ h=((h*31)+s.charCodeAt(i))|0; }
+  return AVA_GEN[Math.abs(h)%AVA_GEN.length];
 }
 var IGX_ACC = {
  nao_days:{ name:"nao_days", color:"#F2994A", letter:"な" },
@@ -6065,7 +6081,26 @@ var IGX_ACC = {
  glowlab_beauty:{ name:"glowlab 公式", color:"#B26BFF", letter:"g" }
 };
 /* v37: face avatars for the men's IG accounts */
-var IGX_AVA_PHOTO={ hiroto_ikumi:"assets/hiroto-1.webp", sion_oh:"assets/sion-1.webp", yushi_tokuno:"assets/yushi-1.webp", jaehee_kim:"assets/jaehee-1.webp", riku_maeda:"assets/riku-1.webp", ryo_hirose:"assets/ryo-1.webp", sakuya_fujinaga:"assets/sakuya-1.webp" };
+/* v45: every account carries a real icon now — fictional cast get one
+   fixed generated face each (spec: assets/ava/FACES.md), officials and
+   brands get logo marks, fan accounts get crops of their oshi's photos,
+   sighting/topic accounts get scene crops. */
+var IGX_AVA_PHOTO={ hiroto_ikumi:"assets/hiroto-1.webp", sion_oh:"assets/sion-1.webp", yushi_tokuno:"assets/yushi-1.webp", jaehee_kim:"assets/jaehee-1.webp", riku_maeda:"assets/riku-1.webp", ryo_hirose:"assets/ryo-1.webp", sakuya_fujinaga:"assets/sakuya-1.webp",
+ yuna_dalme:"assets/ava/face-yuna.webp", sea_dalme:"assets/ava/face-sea.webp", mio_dalme:"assets/ava/face-mio.webp",
+ jun_kairo:"assets/ava/face-jun.webp", choreo_mika:"assets/ava/face-mika.webp", stylist_rin:"assets/ava/face-rin.webp",
+ dalme_official:"assets/ava/logo-dalme.webp", lumen_ent:"assets/ava/logo-lumen.webp", kairo_official:"assets/ava/logo-kairo.webp",
+ mag_onair:"assets/ava/logo-onair.webp", glowlab_beauty:"assets/ava/logo-glowlab.webp",
+ wish_daily:"assets/ava/fan-wish.webp", wish_kr_gram:"assets/ava/fan-wish2.webp", wish_global_fan:"assets/ava/fan-wish3.webp",
+ fan_account_h:"assets/ava/fan-hiroto.webp", fan_account_s:"assets/ava/fan-sion.webp", fan_account_y:"assets/ava/fan-yushi.webp",
+ fan_account_j:"assets/ava/fan-jaehee.webp", fan_account_r:"assets/ava/fan-riku.webp", fan_account_ry:"assets/ava/fan-ryo.webp", fan_account_sa:"assets/ava/fan-sakuya.webp",
+ news_hunter_jp:"assets/ava/logo-news.webp", osaka_local:"assets/ava/ava-night.webp",
+ urayamashii_honten:"assets/ava/gen-2.webp", karakuchi_observer:"assets/ava/gen-3.webp",
+ cafe_lover22:"assets/ava/ava-cafe.webp", book_lover_88:"assets/ava/ava-library.webp", uta_lover_31:"assets/ava/ava-karaoke.webp",
+ furugi_lover9:"assets/ava/ava-furugi.webp", eiga_lover_7:"assets/ava/ava-cinema.webp", pan_lover_3:"assets/ava/ava-bakery.webp",
+ osaka_gourmet_walk:"assets/ava/ava-night.webp", night_walk_osaka:"assets/ava/ava-night.webp", cafe_meguri_tokyo:"assets/ava/ava-cafe.webp",
+ tokyo_night_snap:"assets/ava/ava-night.webp", library_cat_tokyo:"assets/ava/ava-library.webp", karaoke_life_jp:"assets/ava/ava-karaoke.webp",
+ night_walk_tokyo2:"assets/ava/ava-night.webp", furugiya_meguri:"assets/ava/ava-furugi.webp", night_walk_tokyo3:"assets/ava/ava-night.webp",
+ cinema_days_jp:"assets/ava/ava-cinema.webp", morning_bakery_jp:"assets/ava/ava-bakery.webp", quiet_cafe_tokyo:"assets/ava/ava-cafe.webp" };
 function igxAcc(user){ return IGX_ACC[user] || { name:user, color:"#8A7680", letter:String(user).slice(0,1) }; }
 function igxFmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
 var IGX_POSTS = [
@@ -6563,7 +6598,38 @@ function openBuzzStory(id){
 }
 var X_FEED=[["大阪グルメ速報","@osaka_gourmet","大阪の海鮮カウンターで食べたカンジャンセウが忘れられない…。醤油漬けのエビ、優勝です","128","342","2,418"],["パン屋の店主","@bakery_morning","明日の朝焼きクロワッサン、いつもより多めに焼きます。焼きたての匂いで起きてほしい","46","210","1,873"],["DALMÉ 公式","@dalme_official","DALMÉの次回カムバック、準備が進んでいます。続報は近日。応援ありがとうございます","212","1,480","12,305"],["映画好きのつぶやき","@movie_diary","昨日の映画、席が2つ空いてたのが気になって仕方ない。次は誰かと行きたい","12","38","296"]];
 /* v37: photo avatars for the men's X accounts (handle without @) */
-var X_AVA={ hiroto_ikumi:"assets/hiroto-1.webp", sion_oh:"assets/sion-1.webp", yushi_tokuno:"assets/yushi-1.webp", jaehee_kim:"assets/jaehee-1.webp", riku_maeda:"assets/riku-1.webp", ryo_hirose:"assets/ryo-1.webp", sakuya_fujinaga:"assets/sakuya-1.webp" };
+/* v45: every other account gets an icon too — fictional cast faces
+   (fixed per person, see assets/ava/FACES.md), logo marks for official
+   and matome accounts, oshi-photo crops for fan accounts, scene crops
+   for sighting/topic accounts. */
+var X_AVA={ hiroto_ikumi:"assets/hiroto-1.webp", sion_oh:"assets/sion-1.webp", yushi_tokuno:"assets/yushi-1.webp", jaehee_kim:"assets/jaehee-1.webp", riku_maeda:"assets/riku-1.webp", ryo_hirose:"assets/ryo-1.webp", sakuya_fujinaga:"assets/sakuya-1.webp",
+ dalme_official:"assets/ava/logo-dalme.webp", yuna_dalme:"assets/ava/face-yuna.webp",
+ osaka_gourmet:"assets/ava/icon-gourmet.webp", bakery_morning:"assets/ava/ava-bakery.webp", movie_diary:"assets/ava/icon-movie.webp",
+ osaka_dekake:"assets/ava/icon-pin.webp", net_matome:"assets/ava/logo-matome.webp", matome_soku:"assets/ava/logo-sokuho.webp",
+ wish_live_repo:"assets/ava/fan-wish.webp", wish_fancam_kr:"assets/ava/fan-wish2.webp", stage_cam_jp:"assets/ava/fan-stage.webp",
+ gachi_love_h:"assets/ava/fan-hiroto.webp", gachi_love_s:"assets/ava/fan-sion.webp", gachi_love_y:"assets/ava/fan-yushi.webp",
+ gachi_love_j:"assets/ava/fan-jaehee.webp", gachi_love_r:"assets/ava/fan-riku.webp", gachi_love_ry:"assets/ava/fan-ryo.webp", gachi_love_sa:"assets/ava/fan-sakuya.webp",
+ sion_smile_jp:"assets/ava/fan-sion.webp", wish_ouen:"assets/ava/fan-wish3.webp", wish_hako2:"assets/ava/fan-wish.webp", wish_new2026:"assets/ava/fan-wish2.webp", wish_mom_jp:"assets/ava/fan-wish.webp", wish_mother:"assets/ava/fan-wish3.webp",
+ gekikara_bucho:"assets/ava/fan-yushi.webp", gekikara_bu:"assets/ava/fan-yushi.webp", gekikara_ch:"assets/ava/fan-yushi.webp", ase_kan:"assets/ava/fan-yushi.webp", curry_do_jp:"assets/ava/fan-yushi.webp", yushi_hand:"assets/ava/fan-yushi.webp",
+ jaehee_zero:"assets/ava/fan-jaehee.webp", jaehee_numa:"assets/ava/fan-jaehee.webp", daegu_pride_kr:"assets/ava/fan-jaehee.webp", kimchi_ya_t:"assets/ava/fan-jaehee.webp",
+ riku_rap_line:"assets/ava/fan-riku.webp", fukui_star_jp:"assets/ava/fan-riku.webp", wagashi_club:"assets/ava/fan-riku.webp", wish_genba:"assets/ava/fan-stage.webp",
+ ryo_eigabu:"assets/ava/fan-ryo.webp", mango_club_en:"assets/ava/fan-ryo.webp",
+ kotoba_hiroi:"assets/ava/fan-sakuya.webp", pan_joren:"assets/ava/fan-sakuya.webp", sakuya_low:"assets/ava/fan-sakuya.webp", pan_love_wish:"assets/ava/fan-sakuya.webp", pan_shufu:"assets/ava/ava-bakery.webp", panya_joren:"assets/ava/ava-bakery.webp", asa_mokugeki:"assets/ava/ava-bakery.webp",
+ dance_junin:"assets/ava/fan-hiroto.webp", bin_cola_ha:"assets/ava/fan-hiroto.webp", osaka_dance_tan:"assets/ava/fan-hiroto.webp", dance_matome:"assets/ava/fan-hiroto.webp", shonbori_h:"assets/ava/fan-hiroto.webp",
+ nao_ouen_jp:"assets/ava/fan-nao.webp", nao_rap_ouen:"assets/ava/fan-nao.webp", busan_nao_fan:"assets/ava/fan-nao.webp",
+ genba_kuuki:"assets/ava/fan-stage.webp", sogankyo_oku:"assets/ava/fan-stage.webp",
+ renshu_junin:"assets/ava/fan-practice.webp", doryoku_moku:"assets/ava/fan-practice.webp",
+ wishini_2:"assets/ava/fan-wish.webp", wish_newcomer:"assets/ava/fan-wish2.webp", wishzen_global:"assets/ava/fan-wish3.webp", wish_kosama:"assets/ava/fan-wish.webp",
+ shinpai_fan:"assets/ava/fan-wish2.webp", yougo_shitai:"assets/ava/fan-wish3.webp", sinpai_gumi:"assets/ava/fan-wish.webp", reisei_kosama:"assets/ava/fan-wish.webp", wishzen_kr_home:"assets/ava/fan-wish2.webp",
+ kaizen_love:"assets/ava/icon-gourmet.webp", gourmet_fan_jp:"assets/ava/icon-gourmet.webp",
+ cafe_hopping:"assets/ava/ava-cafe.webp", cafe_musume:"assets/ava/ava-cafe.webp", cafe_mokugeki:"assets/ava/ava-cafe.webp", nekocafe_j:"assets/ava/ava-cafe.webp", joren_san:"assets/ava/ava-cafe.webp", sashiire_lab:"assets/ava/ava-cafe.webp",
+ eigakan_s:"assets/ava/ava-cinema.webp", eigakan_info:"assets/ava/ava-cinema.webp", late_show:"assets/ava/ava-cinema.webp",
+ karaoke_t:"assets/ava/ava-karaoke.webp", karaoke_soku:"assets/ava/ava-karaoke.webp",
+ furugi_tencho:"assets/ava/ava-furugi.webp",
+ yakei_cam:"assets/ava/ava-night.webp", lobby_m:"assets/ava/ava-night.webp", yoru_joren:"assets/ava/ava-night.webp", yofukashi_m:"assets/ava/ava-night.webp",
+ kaerimichi_m:"assets/ava/ava-night.webp", kaisatsu_m:"assets/ava/ava-night.webp", shuden_w:"assets/ava/ava-night.webp", ekimae_w:"assets/ava/ava-night.webp",
+ shizuka_info:"assets/ava/ava-library.webp",
+ okusoku_watch:"assets/ava/gen-0.webp", kosatsu_oj:"assets/ava/gen-0.webp", karakuchi_c:"assets/ava/gen-3.webp", osaka_daily:"assets/ava/gen-3.webp", moto_kano:"assets/ava/gen-4.webp" };
 /* v37: the idol layer of the X timeline. The old feed was four fixed
    general-account posts in a fixed order; these posts are gated on the
    story day (and, for a couple, on progress) so the timeline grows and
@@ -6620,11 +6686,11 @@ function xIdolArray(p){
 }
 var XPROFILES={
  nao_days:{ name:"なお", bio:"K-POPアイドル（DALMÉのラップ担当）。拠点は韓国、大阪出身。撮影と収録の合間の記録。エビとからあげとサウナ、韓国旅行（釜山）が好き。写真はインスタに多め", loc:"ソウル", since:"2023年5月", following:42, followers:"28.4万", color:"#F2994A", banner:"linear-gradient(120deg,#ffd9a0,#f2994a)", verified:true, pinned:"週末の記録はインスタに。こちらは日常のつぶやき置き場です", extra:[["なお","@nao_days","釜山の下調べ、だいたい終わった。あとは食べるだけ", "3","11","58"]] },
- osaka_gourmet:{ name:"大阪グルメ速報", bio:"大阪のうまいものを毎日追いかけるアカウント。海鮮とパンが主戦場です", loc:"大阪", since:"2021年4月", following:312, followers:"4.8万", color:"#E8871E", banner:"linear-gradient(120deg,#f2994a,#eb5757)", verified:true, pinned:"今月の一皿： 海鮮カウンターのカンジャンセウ。醤油漬けのエビは優勝でした", extra:[["大阪グルメ速報","@osaka_gourmet","週末のパン特集、まとめました。焼きたて情報はインスタのストーリーでも流しています","64","188","1,204"]] },
- bakery_morning:{ name:"パン屋の店主", bio:"小さなパン屋の店主。朝4時起き。焼きたての匂いで人を起こすのが仕事だと思っています", loc:"大阪・天満", since:"2022年9月", following:158, followers:"3,214", color:"#B26BFF", banner:"linear-gradient(120deg,#f7c948,#f2994a)", verified:false, pinned:"明日の朝焼きはクロワッサン多め。数に限りがあるのでお早めにどうぞ", extra:[["パン屋の店主","@bakery_morning","今日の層、特にきれいに焼けました。写真はインスタに上げています","23","97","842"]] },
- osaka_dekake:{ name:"大阪おでかけ情報", bio:"大阪のイベント・イルミネーション・週末のおでかけ情報をまとめます", loc:"大阪", since:"2020年11月", following:421, followers:"6.2万", color:"#43A673", banner:"linear-gradient(120deg,#219653,#56ccf2)", verified:true, pinned:"御堂筋イルミネーション完全ガイド。混雑回避ルートつきです", extra:[["大阪おでかけ情報","@osaka_dekake","今週末は広く晴れ予報。おでかけ計画は今のうちに","31","156","968"]] },
- movie_diary:{ name:"映画好きのつぶやき", bio:"年間100本観る映画好き。感想はネタバレなしで。レイトショー派です", loc:"映画館", since:"2023年2月", following:96, followers:"512", color:"#5B8DEF", banner:"linear-gradient(120deg,#2f80ed,#56ccf2)", verified:false, pinned:"今年のベスト3はメディア欄に。感想の言い合いはいつでも歓迎です", extra:[["映画好きのつぶやき","@movie_diary","昨日のレイトショー、客席の静けさまで含めて良かった","4","11","73"]] },
- net_matome:{ name:"ネットまとめ", bio:"ネットの目撃情報と話題を淡々とまとめます。真偽不明のものはその旨を書きます", loc:"ネット", since:"2024年6月", following:54, followers:"1.1万", color:"#5B6B7C", banner:"linear-gradient(120deg,#3a4a5c,#5b6b7c)", verified:false, pinned:"目撃情報は随時更新。続報が出たらここに足します", extra:[["ネットまとめ","@net_matome","目撃情報のまとめ方は固定ポストに。憶測は憶測と書きます","18","52","301"]] },
+ osaka_gourmet:{ name:"大阪グルメ速報", bio:"大阪のうまいものを毎日追いかけるアカウント。海鮮とパンが主戦場です", loc:"大阪", since:"2021年4月", following:312, followers:"4.8万", color:"#E8871E", img:"assets/ava/icon-gourmet.webp", banner:"linear-gradient(120deg,#f2994a,#eb5757)", verified:true, pinned:"今月の一皿： 海鮮カウンターのカンジャンセウ。醤油漬けのエビは優勝でした", extra:[["大阪グルメ速報","@osaka_gourmet","週末のパン特集、まとめました。焼きたて情報はインスタのストーリーでも流しています","64","188","1,204"]] },
+ bakery_morning:{ name:"パン屋の店主", bio:"小さなパン屋の店主。朝4時起き。焼きたての匂いで人を起こすのが仕事だと思っています", loc:"大阪・天満", since:"2022年9月", following:158, followers:"3,214", color:"#B26BFF", img:"assets/ava/ava-bakery.webp", banner:"linear-gradient(120deg,#f7c948,#f2994a)", verified:false, pinned:"明日の朝焼きはクロワッサン多め。数に限りがあるのでお早めにどうぞ", extra:[["パン屋の店主","@bakery_morning","今日の層、特にきれいに焼けました。写真はインスタに上げています","23","97","842"]] },
+ osaka_dekake:{ name:"大阪おでかけ情報", bio:"大阪のイベント・イルミネーション・週末のおでかけ情報をまとめます", loc:"大阪", since:"2020年11月", following:421, followers:"6.2万", color:"#43A673", img:"assets/ava/icon-pin.webp", banner:"linear-gradient(120deg,#219653,#56ccf2)", verified:true, pinned:"御堂筋イルミネーション完全ガイド。混雑回避ルートつきです", extra:[["大阪おでかけ情報","@osaka_dekake","今週末は広く晴れ予報。おでかけ計画は今のうちに","31","156","968"]] },
+ movie_diary:{ name:"映画好きのつぶやき", bio:"年間100本観る映画好き。感想はネタバレなしで。レイトショー派です", loc:"映画館", since:"2023年2月", following:96, followers:"512", color:"#5B8DEF", img:"assets/ava/icon-movie.webp", banner:"linear-gradient(120deg,#2f80ed,#56ccf2)", verified:false, pinned:"今年のベスト3はメディア欄に。感想の言い合いはいつでも歓迎です", extra:[["映画好きのつぶやき","@movie_diary","昨日のレイトショー、客席の静けさまで含めて良かった","4","11","73"]] },
+ net_matome:{ name:"ネットまとめ", bio:"ネットの目撃情報と話題を淡々とまとめます。真偽不明のものはその旨を書きます", loc:"ネット", since:"2024年6月", following:54, followers:"1.1万", color:"#5B6B7C", img:"assets/ava/logo-matome.webp", banner:"linear-gradient(120deg,#3a4a5c,#5b6b7c)", verified:false, pinned:"目撃情報は随時更新。続報が出たらここに足します", extra:[["ネットまとめ","@net_matome","目撃情報のまとめ方は固定ポストに。憶測は憶測と書きます","18","52","301"]] },
  hiroto_ikumi:{ name:"ヒロト", bio:"ソロでダンスと歌をやっています。大阪出身。コーラとコーヒーと、よく食べること。愛犬マロン", loc:"大阪 / ソウル", since:"2022年8月", following:96, followers:"18.6万", color:"#E8552F", banner:"linear-gradient(120deg,#ff9a56,#e8552f)", verified:true, img:"assets/hiroto-1.webp", pinned:"ダンス動画は不定期で上げます。ステージで会いましょう", extra:[["ヒロト","@hiroto_ikumi","朝のコーヒー、2杯目。今日もレッスンから","21","96","1,842"]] },
  sion_oh:{ name:"シオン", bio:"NCT WISHのリーダーです。よろしくお願いします", loc:"ソウル", since:"2024年2月", following:41, followers:"92.4万", color:"#2E6B4F", banner:"linear-gradient(120deg,#2e6b4f,#7fb069)", verified:true, img:"assets/sion-1.webp", pinned:"항상 응원해 주셔서 감사합니다. 무대에서 보답할 수 있도록 노력하겠습니다", pinnedJa:"いつも応援ありがとうございます。ステージで返せるように頑張ります", extra:[["シオン","@sion_oh","ミントチョコ、今日も正解でした","88","412","6,930"]] },
  yushi_tokuno:{ name:"ユウシ", bio:"NCT WISHのユウシです。激辛とカレーとラーメン", loc:"ソウル", since:"2024年2月", following:38, followers:"78.1万", color:"#3B5BDB", banner:"linear-gradient(120deg,#3b5bdb,#74c0fc)", verified:true, img:"assets/yushi-1.webp", pinned:"静かに、でも確実に。練習の記録もたまに上げます", extra:[["ユウシ","@yushi_tokuno","今日のカレー、辛さは上から2番目","45","198","3,842"]] },
@@ -6633,8 +6699,8 @@ var XPROFILES={
  ryo_hirose:{ name:"リョウ", bio:"NCT WISHのリョウです。映画とマンゴーとマカロン", loc:"ソウル", since:"2024年2月", following:63, followers:"69.8万", color:"#E56B9F", banner:"linear-gradient(120deg,#e56b9f,#ffa8c5)", verified:true, img:"assets/ryo-1.webp", pinned:"気になったことは、とりあえずやってみる派です", extra:[["リョウ","@ryo_hirose","マカロン、新作の味が出てた。即買いでした","39","154","2,967"]] },
  sakuya_fujinaga:{ name:"サクヤ", bio:"NCT WISHのサクヤです。パンとチーズ。言葉を集めています", loc:"ソウル", since:"2024年2月", following:35, followers:"74.2万", color:"#B26BFF", banner:"linear-gradient(120deg,#b26bff,#e599f7)", verified:true, img:"assets/sakuya-1.webp", pinned:"今日の言葉は、投稿の端っこに置いておきます", extra:[["サクヤ","@sakuya_fujinaga","クロワッサンは朝の挨拶。今日もいい挨拶でした","47","189","3,540"]] },
  /* v44: her group on X as well - official notice account + leader */
- dalme_official:{ name:"DALMÉ 公式", bio:"ガールズグループDALMÉ（ダルメ）の公式アカウント。お知らせと記録", loc:"ソウル", since:"2023年2月", following:12, followers:"31.2万", color:"#C2255C", banner:"linear-gradient(120deg,#c2255c,#f06595)", verified:true, pinned:"DALMÉの活動情報はここでお知らせします", extra:[["DALMÉ 公式","@dalme_official","次のカムバックに向けて準備中です。続報をお待ちください","156","1,204","9,842"]] },
- yuna_dalme:{ name:"ユナ", bio:"DALMÉのリーダー、ユナです。メインボーカル。よろしくお願いします", loc:"ソウル", since:"2023年5月", following:38, followers:"19.7万", color:"#5B8DEF", banner:"linear-gradient(120deg,#5b8def,#74c0fc)", verified:true, pinned:"声で覚えてもらえるように、一曲ずつ大切に歌います", extra:[["ユナ","@yuna_dalme","リハ終わり。今日のハモリ、自分でも好きな感じでした","64","388","4,208"]] }
+ dalme_official:{ name:"DALMÉ 公式", bio:"ガールズグループDALMÉ（ダルメ）の公式アカウント。お知らせと記録", loc:"ソウル", since:"2023年2月", following:12, followers:"31.2万", color:"#C2255C", img:"assets/ava/logo-dalme.webp", banner:"linear-gradient(120deg,#c2255c,#f06595)", verified:true, pinned:"DALMÉの活動情報はここでお知らせします", extra:[["DALMÉ 公式","@dalme_official","次のカムバックに向けて準備中です。続報をお待ちください","156","1,204","9,842"]] },
+ yuna_dalme:{ name:"ユナ", bio:"DALMÉのリーダー、ユナです。メインボーカル。よろしくお願いします", loc:"ソウル", since:"2023年5月", following:38, followers:"19.7万", color:"#5B8DEF", img:"assets/ava/face-yuna.webp", banner:"linear-gradient(120deg,#5b8def,#74c0fc)", verified:true, pinned:"声で覚えてもらえるように、一曲ずつ大切に歌います", extra:[["ユナ","@yuna_dalme","リハ終わり。今日のハモリ、自分でも好きな感じでした","64","388","4,208"]] }
 };
 function renderXProfile(handle){
   var pr=XPROFILES[String(handle).replace("@","")]; if(!pr) return;
@@ -7007,7 +7073,7 @@ function renderIgxAct(body){
       var acc=igxAcc(r.u);
       var right= r.follow? '<button class="iga-fb'+(state.ig.fback && state.ig.fback[r.u]? " done":"")+'" data-igfb="'+r.u+'">'+(state.ig.fback && state.ig.fback[r.u]? "フォロー中":"フォローバック")+'</button>'
         : '<img class="iga-thumb" src="'+scs[r.thumb%scs.length].src+'" alt="">';
-      return '<div class="iga-row"><span class="iga-ava" style="background:'+acc.color+'">'+esc(acc.letter)+'</span><span style="flex:1;min-width:0"><b>'+esc(r.u)+'</b>'+esc(r.txt)+' <span class="iga-tm">'+esc(r.time)+'</span></span>'+right+'</div>';
+      return '<div class="iga-row"><span class="iga-ava"><img src="'+igxAvaSrc(r.u)+'" alt=""></span><span style="flex:1;min-width:0"><b>'+esc(r.u)+'</b>'+esc(r.txt)+' <span class="iga-tm">'+esc(r.time)+'</span></span>'+right+'</div>';
     }).join("") + '</div>';
   body.innerHTML=html; body.scrollTop=0;
   $("#igxActBack").addEventListener("click", function(){ igxView.tab="home"; renderIgxTab(); });
@@ -7024,7 +7090,7 @@ function renderIgxDmList(body){
       var acc=igxAcc(u); var d=igDmOf(u); var T=IGX_DM[u];
       var lastM= d.msgs.length? d.msgs[d.msgs.length-1] : null;
       var pv= lastM? (lastM.img? "写真を送信しました" : lastM.t) : T.steps[0].them[0];
-      return '<button class="igd-row" data-igdm="'+u+'"><span class="iga-ava" style="background:'+acc.color+'">'+esc(acc.letter)+'</span><span style="flex:1;min-width:0"><span class="nm">'+esc(u)+'</span><div class="pv">'+esc(pv)+'</div></span>'+(d.unread? '<span class="unread-dot"></span>':"")+'</button>';
+      return '<button class="igd-row" data-igdm="'+u+'"><span class="iga-ava"><img src="'+igxAvaSrc(u)+'" alt=""></span><span style="flex:1;min-width:0"><span class="nm">'+esc(u)+'</span><div class="pv">'+esc(pv)+'</div></span>'+(d.unread? '<span class="unread-dot"></span>':"")+'</button>';
     }).join("") + '</div>';
   body.innerHTML=html; body.scrollTop=0;
   $("#igxDmBack").addEventListener("click", function(){ igxView.tab="home"; renderIgxTab(); });
@@ -7134,7 +7200,7 @@ function renderIgxReels(){
       + '<button data-xrshare="'+i+'">'+IGX_SVG.share+'<span>共有</span></button>'
       + '<button data-xrsave="'+i+'">'+(sv? IGX_SVG.saveFill : IGX_SVG.save)+'<span>保存</span></button>'
       + '<span class="igxr-disc"><i></i></span></div>'
-      + '<div class="rmeta"><div class="who"><span class="igx-ava" style="background:'+acc.color+';width:28px;height:28px;font-size:11px">'+esc(acc.letter)+'</span>'+esc(r.user)
+      + '<div class="rmeta"><div class="who"><span class="igx-ava" style="width:28px;height:28px"><img src="'+igxAvaSrc(r.user)+'" alt=""></span>'+esc(r.user)
       + '<button class="fol'+(fol? " on":"")+'" data-xrfol="'+i+'">'+(fol? "フォロー中":"フォロー")+'</button></div>'
       + '<p>'+esc(r.cap)+'</p>'
       + '<div class="igxr-song">'+IGX_SVG.music+'<span class="mq"><span>'+song+' ・ '+song+' ・&nbsp;</span></span></div></div>'
