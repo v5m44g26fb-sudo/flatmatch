@@ -1137,6 +1137,12 @@ button.igx-story:active,.match-circle:active{ transform:scale(.96); }
 .mu-lyr{ margin-top:6px; }
 .mu-lyr .ln{ font-size:16.5px; font-weight:700; color:#c9c9ce; line-height:1.5; padding:5px 0; transition:color .3s, font-size .3s; }
 .mu-lyr .ln.on{ color:#1c1c1e; font-size:18.5px; }
+.mu-nolyr{ margin-top:8px; }
+.mu-nolyr .nl-note{ font-size:15px; font-weight:700; color:#8e8e93; padding:8px 0 12px; }
+.mu-nolyr .nl-row{ display:flex; gap:14px; padding:9px 0; border-top:1px solid #f0f0f3; font-size:13.5px; }
+.mu-nolyr .nl-row span{ width:64px; flex:none; color:#8e8e93; font-weight:600; }
+.mu-nolyr .nl-row b{ font-weight:600; color:#1c1c1e; line-height:1.55; }
+.mu-nolyr .nl-p{ margin-top:14px; font-size:12px; color:#aeaeb2; }
 .mu-qhead{ font-size:12px; font-weight:800; letter-spacing:.07em; color:#8e8e93; margin:14px 0 4px; }
 .mu-qrow{ display:flex; align-items:center; gap:10px; padding:7px 0; border-bottom:1px solid #f5f5f7; width:100%; text-align:left; }
 .mu-qrow .tt{ flex:1; min-width:0; }
@@ -5143,21 +5149,82 @@ function sceneSrcs(){ var out=[]; PEOPLE.forEach(function(p){ [30,60,90].forEach
   out.push({src:"assets/sns/sns-nao-selfie.webp", cap:"楽屋でのオフショット"});
   out.push({src:"assets/sns/sns-collab-trio.webp", cap:"控室での集合写真"});
   return out; }
-/* ---- v40 music catalog: fictional in-world songs (original titles
-   and lyrics written for this app — no real tracks are used). Albums
-   group the songs; playlists are curated per person so each member's
-   taste (food, temperament, job) shows in the track list. ---- */
+/* ---- music catalog. v45: the NCT WISH entries are the group's real
+   discography — album titles, track order, durations and songwriting
+   credits are factual (checked against the real releases), but their
+   lyrics are NOT reproduced: real tracks carry no lyr field and the
+   player shows an info / credits view instead. DALME, Hiroto and the
+   chill acts stay fictional in-world artists with original lyrics
+   written for this app. Playlists are curated per person so each
+   member's taste (food, temperament, job) shows in the track list. ---- */
 var MU_SONGS=[
- {id:"sig", t:"シグナル・ラブ", a:"NCT WISH", al:"STAR SIGNAL", dur:192, g:"linear-gradient(140deg,#3b5bdb,#9775fa)", lyr:["放課後のチャイムが遠くなる","君の視線がアンテナに触れた","雑踏の中でも分かる合図","心拍数が上がっていく","ねえ、このシグナル受け取って","恋の周波数 合わせていこう"]},
- {id:"aoko", t:"青い放課後", a:"NCT WISH", al:"STAR SIGNAL", dur:185, g:"linear-gradient(140deg,#4dabf7,#3b5bdb)", lyr:["教室の窓に映る夕日","帰り道は少し遠回り","制服のポケットにしまった言葉","明日こそ言える気がした","青いままの放課後が好きだ","季節が変わっても覚えていたい"]},
- {id:"pop", t:"ポップコーン・ハート", a:"NCT WISH", al:"STAR SIGNAL", dur:178, g:"linear-gradient(140deg,#ffa94d,#fa5252)", lyr:["映画館の暗がりで","弾ける音に紛れて笑う","塩味の指先が触れた瞬間","スクリーンより君を見てた","ポップコーンみたいに弾ける心","上映中も止まらない"]},
- {id:"hoshi", t:"星降る交差点", a:"NCT WISH", al:"STAR SIGNAL", dur:204, g:"linear-gradient(140deg,#364fc7,#748ffc)", lyr:["信号待ちの交差点","見上げた空に星が降る","君の横顔に願いをかけた","流れ星は三つ数えた","この街のどこかでまた会える","そんな気がした夜だった"]},
- {id:"dash", t:"ダッシュ!", a:"NCT WISH", al:"STAR SIGNAL", dur:167, g:"linear-gradient(140deg,#f03e3e,#ff8787)", lyr:["スタートの合図は要らない","今すぐ走り出せるから","追い風が背中を押した","ゴールは君のいる場所","ダッシュで駆け抜ける放課後","息が切れるくらいがちょうどいい"]},
- {id:"natsu", t:"夏の輪郭", a:"NCT WISH", al:"なつの輪郭", dur:198, g:"linear-gradient(140deg,#22b8cf,#66d9e8)", lyr:["Tシャツの袖から覗く日焼け","夏の輪郭が眩しくて","自転車の荷台に揺れる笑い声","入道雲が空を占領した","短い季節を焼き付けたくて","シャッターを切るふりをした"]},
- {id:"kakigori", t:"かき氷シンドローム", a:"NCT WISH", al:"なつの輪郭", dur:182, g:"linear-gradient(140deg,#ff8787,#ffa8a8)", lyr:["屋台の前で迷う二人","いちごかメロンか決まらない","頭がキーンとなるたび笑う","夏の病は君のせい","かき氷みたいに溶けていく","午後の時間がもったいない"]},
- {id:"umibe", t:"海辺の留守電", a:"NCT WISH", al:"なつの輪郭", dur:221, g:"linear-gradient(140deg,#1c7ed6,#74c0fc)", lyr:["波の音だけが残る留守電","言いそびれた言葉を預けた","潮風がページをめくる","返事はまだ来ないけれど","海辺の夕日に背を向けて","もう一度だけ電話をかけた"]},
- {id:"yudachi", t:"夕立ダイアリー", a:"NCT WISH", al:"なつの輪郭", dur:189, g:"linear-gradient(140deg,#5f3dc4,#b197fc)", lyr:["突然の夕立に走る","軒下で肩が触れ合った","濡れた日記は開かない","今日のページは秘密のまま","雨上がりの虹が見えたら","続きは明日書くことにする"]},
- {id:"ren", t:"真夜中の練習室", a:"NCT WISH", al:"シングル", dur:187, g:"linear-gradient(140deg,#343a40,#868e96)", lyr:["真夜中の練習室","鏡の中の自分と勝負","汗の数だけ音が冴える","誰も見ていない努力が","いつか光になると信じて","もう一回だけ最初から"]},
+
+ {id:"ispy", t:"I SPY", a:"NCT WISH", al:"I SPY", yr:2026, dur:185, g:"linear-gradient(140deg,#16233f,#3d5a80)", w:"January 8th", c:"David Wilson・Alna Hofmeyr・Louise Lindberg", p:"℗ 2026 SM Entertainment"},
+ {id:"weown", t:"We Own This Street", a:"NCT WISH", al:"I SPY", yr:2026, dur:190, g:"linear-gradient(140deg,#1d3557,#457b9d)", w:"3!", c:"Benjamin 55・Duii・Stary 55・dress・Samson・Jeffrey Paul Allen", p:"℗ 2026 SM Entertainment"},
+ {id:"upgrade", t:"UPGRADE", a:"NCT WISH", al:"I SPY", yr:2026, dur:169, g:"linear-gradient(140deg,#0f4c5c,#2a9d8f)", w:"Cho Yun Jeong", c:"Rouno・HYUN・Grayson DeWolfe", p:"℗ 2026 SM Entertainment"},
+ {id:"supermajor", t:"Super Major", a:"NCT WISH", al:"I SPY", yr:2026, dur:160, g:"linear-gradient(140deg,#3a506b,#5bc0be)", w:"Ellie Suh", c:"Click・Kyle Wong・Henrik Heaven", p:"℗ 2026 SM Entertainment"},
+ {id:"hubble", t:"Hubble Time", a:"NCT WISH", al:"I SPY", yr:2026, dur:165, g:"linear-gradient(140deg,#231942,#5e548e)", w:"KENZIE", c:"KENZIE・August Rigo・Dwayne Abernathy Jr.", p:"℗ 2026 SM Entertainment"},
+ {id:"likeadream", t:"Like A Dream", a:"NCT WISH", al:"I SPY", yr:2026, dur:194, g:"linear-gradient(140deg,#5e548e,#9f86c0)", w:"Sweden Laundry", c:"HARING・Corbin・ChaMane・Danni Carra・Hal David・Burt Bacharach", p:"℗ 2026 SM Entertainment"},
+ {id:"two0", t:"2.0 (TWO POINT O)", a:"NCT WISH", al:"Ode to Love", yr:2026, dur:170, g:"linear-gradient(140deg,#9d0208,#e5383b)", w:"PAPRIKAA", c:"PAPRIKAA・Su Hyuk・Strawberrybananaclub・Joh!・Samson", p:"℗ 2026 SM Entertainment"},
+ {id:"ode", t:"Ode to Love", a:"NCT WISH", al:"Ode to Love", yr:2026, dur:191, g:"linear-gradient(140deg,#c9184a,#ff758f)", w:"danke・Cho Yu Ri", c:"JINBYJIN・Noerio・SOULKIDD・KiD RAiN・Noel Hogan・Dolores O'Riordan", p:"℗ 2026 SM Entertainment"},
+ {id:"sticky", t:"Sticky", a:"NCT WISH", al:"Ode to Love", yr:2026, dur:175, g:"linear-gradient(140deg,#ff5d8f,#ff97b7)", w:"Shin Sa Gang", c:"Pontus 'Oneye' Kalm・Anton Nessvi・Tommy Brown", p:"℗ 2026 SM Entertainment"},
+ {id:"feelbeat", t:"Feel The Beat", a:"NCT WISH", al:"Ode to Love", yr:2026, dur:176, g:"linear-gradient(140deg,#d90429,#ef476f)", w:"Cho Yun Kyoung", c:"Somdef・Sojeso・Cimo Fränkel・JT Roach", p:"℗ 2026 SM Entertainment"},
+ {id:"crush", t:"Crush", a:"NCT WISH", al:"Ode to Love", yr:2026, dur:201, g:"linear-gradient(140deg,#b5838d,#e5989b)", w:"danke", c:"Cyrus Villanueva・Neil Ormandy・Louis Schoorl・Tim Tan", p:"℗ 2026 SM Entertainment"},
+ {id:"street2am", t:"Street (2AM)", a:"NCT WISH", al:"Ode to Love", yr:2026, dur:185, g:"linear-gradient(140deg,#370617,#9d0208)", w:"Cha Yubin", c:"XINSAYNE・No Identity・Eun Hee Young", p:"℗ 2026 SM Entertainment"},
+ {id:"glowup", t:"Glow Up", a:"NCT WISH", al:"Ode to Love", yr:2026, dur:167, g:"linear-gradient(140deg,#ff8500,#ffb703)", w:"Kang Eun Jeong", c:"Strong Dragon・Jolly・BB Elliot・Chris Meyer", p:"℗ 2026 SM Entertainment"},
+ {id:"everglow", t:"Everglow", a:"NCT WISH", al:"Ode to Love", yr:2026, dur:178, g:"linear-gradient(140deg,#ff758f,#ffb3c1)", w:"3!", c:"HONEY NOISE・Noerio・Frankie Day", p:"℗ 2026 SM Entertainment"},
+ {id:"dontsay", t:"Don't Say You Love Me", a:"NCT WISH", al:"Ode to Love", yr:2026, dur:168, g:"linear-gradient(140deg,#6a040f,#ba1826)", w:"Kim Woo Dam", c:"Rachel West・Drew Love・Evan Gartner・Tido", p:"℗ 2026 SM Entertainment"},
+ {id:"voyage", t:"Voyage", a:"NCT WISH", al:"Ode to Love", yr:2026, dur:206, g:"linear-gradient(140deg,#ff8fa3,#ffc2d1)", w:"Lee Hye Yum", c:"JayJay・Perklee・Young Chance・Etham Basden・Hautboi Rich", p:"℗ 2026 SM Entertainment"},
+ {id:"hellomellow", t:"Hello Mellow", a:"NCT WISH", al:"WISHLIST", yr:2026, dur:182, g:"linear-gradient(140deg,#f4a261,#e9c46a)", w:"Mahiro", c:"Joohyoung (MonoTree)・Ned Houston・Willa May", p:"℗ 2026 Avex / SM Entertainment"},
+ {id:"zone", t:"ZONE", a:"NCT WISH", al:"WISHLIST", yr:2026, dur:161, g:"linear-gradient(140deg,#e76f51,#f4a261)", w:"HASEGAWA", c:"Somdef・flexindoor・Edwin Honoret", p:"℗ 2026 Avex / SM Entertainment"},
+ {id:"bubblegum", t:"BUBBLE GUM", a:"NCT WISH", al:"WISHLIST", yr:2026, dur:154, g:"linear-gradient(140deg,#ef476f,#f78c6b)", w:"Takahashi Shiho", c:"Ninos Hanna・Stress・Justin Starling", p:"℗ 2026 Avex / SM Entertainment"},
+ {id:"dreamcatcher", t:"Dreamcatcher", a:"NCT WISH", al:"WISHLIST", yr:2026, dur:178, g:"linear-gradient(140deg,#7209b7,#b5179e)", w:"Irodori Kaoru", c:"AFTRSHOK・Bluar・Frankie Day・Natalie Sawicki", p:"℗ 2026 Avex / SM Entertainment"},
+ {id:"someday", t:"SOMEDAY", a:"NCT WISH", al:"WISHLIST", yr:2026, dur:158, g:"linear-gradient(140deg,#ffd6a5,#ffb4a2)", w:"木村友威", c:"Hayden Chapman・Greg Bonnick・Jordan Shaw・Colin Magalong", p:"℗ 2026 Avex / SM Entertainment"},
+ {id:"goodmorning", t:"Good Morning", a:"NCT WISH", al:"WISHLIST", yr:2026, dur:183, g:"linear-gradient(140deg,#ffb703,#ffd60a)", w:"ELVYN", c:"Hyun・Raz Palm・BB Elliot・Che Pope", p:"℗ 2026 Avex / SM Entertainment"},
+ {id:"poppopjp", t:"poppop (Japanese Ver.)", a:"NCT WISH", al:"WISHLIST", yr:2026, dur:182, g:"linear-gradient(140deg,#f15bb5,#f9a8d4)", w:"KENZIE", c:"Jackson Morgan・JBACH・Amelia Moore・Kyle Buckley・Charles Nelson・MZMC", p:"℗ 2026 Avex / SM Entertainment"},
+ {id:"color", t:"COLOR", a:"NCT WISH", al:"COLOR", yr:2025, dur:180, g:"linear-gradient(140deg,#e63946,#f77f00)", w:"KENZIE", c:"KENZIE・Andrew Choi・JSONG・Rouno", p:"℗ 2025 SM Entertainment"},
+ {id:"babyblue", t:"Baby Blue", a:"NCT WISH", al:"COLOR", yr:2025, dur:151, g:"linear-gradient(140deg,#48cae4,#90e0ef)", w:"Jeon Gan Dhi", c:"JOOHYOUNG・Cyrus Villanueva", p:"℗ 2025 SM Entertainment"},
+ {id:"surf", t:"Surf", a:"NCT WISH", al:"COLOR", yr:2025, dur:184, g:"linear-gradient(140deg,#00b4d8,#48cae4)", w:"ちゃん・Shirt・Jeon Gan Dhi", c:"PARKMOONCHI・ちゃん・Shirt", p:"℗ 2025 SM Entertainment"},
+ {id:"cheatcode", t:"Cheat Code", a:"NCT WISH", al:"COLOR", yr:2025, dur:181, g:"linear-gradient(140deg,#06d6a0,#118ab2)", w:"KENZIE", c:"KENZIE・Andrew Choi・JSONG・Rouno", p:"℗ 2025 SM Entertainment"},
+ {id:"videohood", t:"Videohood", a:"NCT WISH", al:"COLOR", yr:2025, dur:181, g:"linear-gradient(140deg,#8338ec,#3a86ff)", w:"Hash Swan・pyunny", c:"AFTRSHOK・Deadbear・Sam SZND・Rachel West", p:"℗ 2025 SM Entertainment"},
+ {id:"wichu", t:"WICHU", a:"NCT WISH", al:"COLOR", yr:2025, dur:208, g:"linear-gradient(140deg,#ffbe0b,#fb5607)", w:"Kim Su Min", c:"KiD RAiN・Evalina Wheddon・Joe Cleere・Aston Merrygold・Johnta Austin ほか", p:"℗ 2025 SM Entertainment"},
+ {id:"reelationship", t:"Reel-ationship", a:"NCT WISH", al:"COLOR", yr:2025, dur:189, g:"linear-gradient(140deg,#ff006e,#ff5d8f)", w:"PAPRIKAA", c:"PAPRIKAA・GEMma・龗", p:"℗ 2025 SM Entertainment"},
+ {id:"poppop", t:"poppop", a:"NCT WISH", al:"poppop", yr:2025, dur:182, g:"linear-gradient(140deg,#ff70a6,#ff9770)", w:"KENZIE", c:"Jackson Morgan・JBACH・Amelia Moore・Kyle Buckley・Charles Nelson・MZMC", p:"℗ 2025 SM Entertainment"},
+ {id:"melt", t:"Melt Inside My Pocket", a:"NCT WISH", al:"poppop", yr:2025, dur:191, g:"linear-gradient(140deg,#ffd670,#ff70a6)", w:"KENZIE", c:"KENZIE・Andrew Choi・JSONG・Rouno", p:"℗ 2025 SM Entertainment"},
+ {id:"design", t:"Design", a:"NCT WISH", al:"poppop", yr:2025, dur:179, g:"linear-gradient(140deg,#70d6ff,#e9ff70)", w:"Somdef", c:"Somdef・Edwin Honoret・Geoffro", p:"℗ 2025 SM Entertainment"},
+ {id:"s1000", t:"1000", a:"NCT WISH", al:"poppop", yr:2025, dur:171, g:"linear-gradient(140deg,#ff9770,#ffd670)", w:"PAPRIKAA・Lim Jung Woo・DANA", c:"PAPRIKAA・Lim Jung Woo・DANA", p:"℗ 2025 SM Entertainment"},
+ {id:"sillydance", t:"Silly Dance", a:"NCT WISH", al:"poppop", yr:2025, dur:182, g:"linear-gradient(140deg,#e9ff70,#70d6ff)", w:"Jeon Gan Dhi", c:"Lee Joo-hyoung・Kyle Wong・Lilja Scarfi・Jonathan B-T", p:"℗ 2025 SM Entertainment"},
+ {id:"still3pm", t:"Still 3PM", a:"NCT WISH", al:"poppop", yr:2025, dur:165, g:"linear-gradient(140deg,#f4a261,#e76f51)", w:"Angdoo Lee", c:"Sean Kim・Haedo・Jword", p:"℗ 2025 SM Entertainment"},
+ {id:"wishfulwinter", t:"Wishful Winter", a:"NCT WISH", al:"WISHFUL", yr:2024, dur:188, g:"linear-gradient(140deg,#457b9d,#a8dadc)", w:"D&H (PURPLE NIGHT)・Soorin", c:"Lee Joo-hyoung (MonoTree)・Kyle Wong・Mayu Wakisaka", p:"℗ 2024 Avex / SM Entertainment"},
+ {id:"faraway", t:"FAR AWAY", a:"NCT WISH", al:"WISHFUL", yr:2024, dur:184, g:"linear-gradient(140deg,#1d3557,#457b9d)", w:"藤原優樹 (SUPA LOVE)", c:"Tim Tan・Daniel Roughley・William Segerdahl・153/Joombas", p:"℗ 2024 Avex / SM Entertainment"},
+ {id:"wego", t:"We Go!", a:"NCT WISH", al:"WISHFUL", yr:2024, dur:181, g:"linear-gradient(140deg,#2a9d8f,#a8dadc)", w:"MEG.ME", c:"Simon Janlöv・Daniel Caesar", p:"℗ 2024 Avex / SM Entertainment"},
+ {id:"touchdown", t:"Touchdown", a:"NCT WISH", al:"WISHFUL", yr:2024, dur:192, g:"linear-gradient(140deg,#3a506b,#5bc0be)", w:"KENZIE・Adrian McKinnon・Jop Pangemanan", c:"KENZIE・Jonatan Gusmark・Moonshine・Adrian McKinnon・Jop Pangemanan", p:"℗ 2024 Avex / SM Entertainment"},
+ {id:"handsup", t:"Hands Up", a:"NCT WISH", al:"WISHFUL", yr:2024, dur:195, g:"linear-gradient(140deg,#4361ee,#4cc9f0)", w:"KENZIE", c:"KENZIE・Moonshine・Jonatan Gusmark・Adrian McKinnon", p:"℗ 2024 Avex / SM Entertainment"},
+ {id:"choochoo", t:"CHOO CHOO", a:"NCT WISH", al:"WISHFUL", yr:2024, dur:214, g:"linear-gradient(140deg,#7209b7,#4361ee)", w:"Takahashi Shiho", c:"Alexander Karlsson・Alexej Viktorovitch・John Mars", p:"℗ 2024 Avex / SM Entertainment"},
+ {id:"nasa", t:"NASA", a:"NCT WISH", al:"WISHFUL", yr:2024, dur:183, g:"linear-gradient(140deg,#03045e,#0077b6)", w:"D&H (PURPLE NIGHT)", c:"Greg Bonnick・Hayden Chapman・Jeremy 'Tay' Jasper・Justin Starling・Young Chance・Shorelle", p:"℗ 2024 Avex / SM Entertainment"},
+ {id:"pov", t:"P.O.V", a:"NCT WISH", al:"WISHFUL", yr:2024, dur:181, g:"linear-gradient(140deg,#0096c7,#48cae4)", w:"MEG.ME", c:"Jake K (ARTiffect)・Hyun", p:"℗ 2024 Avex / SM Entertainment"},
+ {id:"ouradventures", t:"Our Adventures", a:"NCT WISH", al:"WISHFUL", yr:2024, dur:172, g:"linear-gradient(140deg,#48cae4,#90e0ef)", w:"Mahiro", c:"SQVARE・AVENUE 52・NILD (MonoTree)", p:"℗ 2024 Avex / SM Entertainment"},
+ {id:"steady", t:"Steady", a:"NCT WISH", al:"Steady", yr:2024, dur:179, g:"linear-gradient(140deg,#2a9d8f,#57cc99)", w:"KENZIE", c:"KENZIE・Karen Poole・Georgia Ku・Lewis Jankel", p:"℗ 2024 SM Entertainment"},
+ {id:"min3", t:"3 Minutes", a:"NCT WISH", al:"Steady", yr:2024, dur:166, g:"linear-gradient(140deg,#38b000,#70e000)", w:"PAPRIKAA・BrotherSu", c:"PAPRIKAA・BrotherSu・Strawberrybananaclub", p:"℗ 2024 SM Entertainment"},
+ {id:"dunkshot", t:"Dunk Shot", a:"NCT WISH", al:"Steady", yr:2024, dur:179, g:"linear-gradient(140deg,#fb8500,#ffb703)", w:"Kim In Hyeong", c:"Avin・SLAY・536・Opro", p:"℗ 2024 SM Entertainment"},
+ {id:"onandon", t:"On & On", a:"NCT WISH", al:"Steady", yr:2024, dur:183, g:"linear-gradient(140deg,#06d6a0,#48cae4)", w:"Somdef・August Rigo", c:"Somdef・August Rigo・flexindoor", p:"℗ 2024 SM Entertainment"},
+ {id:"supercute", t:"Supercute", a:"NCT WISH", al:"Steady", yr:2024, dur:171, g:"linear-gradient(140deg,#ff8fab,#ffc2d1)", w:"3!", c:"Cleo Tighe・Roland Spreckley・Finlay Dow Smith", p:"℗ 2024 SM Entertainment"},
+ {id:"skate", t:"Skate", a:"NCT WISH", al:"Steady", yr:2024, dur:199, g:"linear-gradient(140deg,#00b4d8,#90e0ef)", w:"Eun Hee Young・John OFA Rhee", c:"Eun Hee Young・John OFA Rhee・No Identity・oiaisle・Stella Jang", p:"℗ 2024 SM Entertainment"},
+ {id:"handsupkr", t:"Hands Up (Korean Ver.)", a:"NCT WISH", al:"Steady", yr:2024, dur:194, g:"linear-gradient(140deg,#4361ee,#7209b7)", w:"KENZIE", c:"KENZIE・Moonshine・Jonatan Gusmark・Adrian McKinnon", p:"℗ 2024 SM Entertainment"},
+ {id:"songbirdkr", t:"Songbird (Korean Ver.)", a:"NCT WISH", al:"Songbird", yr:2024, dur:181, g:"linear-gradient(140deg,#4cc9f0,#4361ee)", c:"HONEY NOISE・Brown Panda・Jacob Aaron・Frankie Day", p:"℗ 2024 SM Entertainment"},
+ {id:"songbirdjp", t:"Songbird (Japanese Ver.)", a:"NCT WISH", al:"Songbird", yr:2024, dur:181, g:"linear-gradient(140deg,#48cae4,#4361ee)", w:"H.Toyosaki", c:"HONEY NOISE・Brown Panda・Jacob Aaron・Frankie Day", p:"℗ 2024 SM Entertainment"},
+ {id:"tearskr", t:"Tears Are Falling (Korean Ver.)", a:"NCT WISH", al:"Songbird", yr:2024, dur:185, g:"linear-gradient(140deg,#577590,#90be6d)", c:"Christopher Lund Nissen・Nicklas Sahl・Jeppe London Bilsby・Rick Bridges", p:"℗ 2024 SM Entertainment"},
+ {id:"tearsjp", t:"Tears Are Falling (Japanese Ver.)", a:"NCT WISH", al:"Songbird", yr:2024, dur:185, g:"linear-gradient(140deg,#43aa8b,#90be6d)", w:"Irodori Kaoru", c:"Christopher Lund Nissen・Nicklas Sahl・Jeppe London Bilsby・Rick Bridges", p:"℗ 2024 SM Entertainment"},
+ {id:"wishkr", t:"WISH (Korean Ver.)", a:"NCT WISH", al:"WISH", yr:2024, dur:185, g:"linear-gradient(140deg,#5e60ce,#7400b8)", w:"KENZIE", c:"dress・KENZIE・Heon Seo・George Gershwin・Ira Gershwin", p:"℗ 2024 SM Entertainment"},
+ {id:"wishjp", t:"WISH (Japanese Ver.)", a:"NCT WISH", al:"WISH", yr:2024, dur:185, g:"linear-gradient(140deg,#6930c3,#5e60ce)", w:"KENZIE・jeanjinn jane", c:"dress・KENZIE・Heon Seo・George Gershwin・Ira Gershwin", p:"℗ 2024 SM Entertainment"},
+ {id:"sailkr", t:"Sail Away (Korean Ver.)", a:"NCT WISH", al:"WISH", yr:2024, dur:205, g:"linear-gradient(140deg,#0096c7,#5e60ce)", c:"Moa 'Cazzi Opeia' Carlebecker・Emily Kim・Sonny J Mason", p:"℗ 2024 SM Entertainment"},
+ {id:"sailjp", t:"Sail Away (Japanese Ver.)", a:"NCT WISH", al:"WISH", yr:2024, dur:205, g:"linear-gradient(140deg,#00b4d8,#6930c3)", w:"MEG.ME", c:"Moa 'Cazzi Opeia' Carlebecker・Emily Kim・Sonny J Mason", p:"℗ 2024 SM Entertainment"},
+ {id:"yoidon", t:"YO-I-DON!", a:"NCT WISH", al:"YO-I-DON! / BOY MEETS GIRL", yr:2026, dur:164, g:"linear-gradient(140deg,#d00000,#ffba08)", w:"komo・Heon Seo・Chan・SHIRT", c:"PARKMOONCHI・Heon Seo・Chan・SHIRT", p:"℗ 2026 Avex / SM Entertainment"},
+ {id:"boymeetsgirl", t:"BOY MEETS GIRL", a:"NCT WISH", al:"YO-I-DON! / BOY MEETS GIRL", yr:2026, dur:200, g:"linear-gradient(140deg,#ff006e,#ff8fa3)", w:"小室哲哉", c:"小室哲哉", p:"℗ 2026 Avex / SM Entertainment"},
+ {id:"miracle", t:"Miracle", a:"NCT WISH", al:"2025 SMTOWN : THE CULTURE, THE FUTURE", yr:2025, dur:204, g:"linear-gradient(140deg,#4361ee,#4cc9f0)", p:"℗ 2025 SM Entertainment"},
+ {id:"makeyoushine", t:"Make You Shine", a:"NCT WISH", al:"Make You Shine", yr:2025, dur:199, g:"linear-gradient(140deg,#ffb703,#fb8500)", w:"JADE.J・Andrew Choi", c:"BreadBeat・B.O.・YOUNG2BEAT・SHITOKO", p:"℗ 2025 Pokémon"},
+ {id:"samesky", t:"Same Sky", a:"NCT WISH", al:"Same Sky", yr:2026, dur:184, g:"linear-gradient(140deg,#90e0ef,#caf0f8)", w:"ELVYN", c:"PAPRIKAA・SEUNGHOO・Gemma", p:"℗ 2026 Avex / SM Entertainment"},
+ {id:"ifyoulove", t:"If You Love Me Let Me Know", a:"NCT WISH", al:"Would You Marry Me?, Pt. 3 (Original Soundtrack)", yr:2025, dur:180, g:"linear-gradient(140deg,#c9184a,#ff758f)", w:"DBLV", c:"DBLV・San Yoon・yukon (0wave)・Click・Stally", p:"℗ 2025 Studio S / Genie Music"},
  {id:"cola", t:"コーラと月", a:"ヒロト", al:"大阪ナイト", dur:188, g:"linear-gradient(140deg,#e8590c,#fd7e35)", lyr:["自販機の明かりが滲む","コーラの泡がはじける夜","月がグラスに映り込んだ","一口ごとに元気になる","大阪の夜風は甘くて","帰り道が遠回りになる"]},
  {id:"step", t:"ステップ・バイ・ミー", a:"ヒロト", al:"大阪ナイト", dur:176, g:"linear-gradient(140deg,#d9480f,#ffa94d)", lyr:["鏡の前で数えるカウント","1、2、つまずいて笑う","完璧じゃなくていいから","隣でステップ踏んでほしい","失敗の数だけ近づける","このリズムは二人だけのもの"]},
  {id:"inu", t:"実家の犬", a:"ヒロト", al:"大阪ナイト", dur:213, g:"linear-gradient(140deg,#f08c00,#ffd43b)", lyr:["玄関を開けたら全力ダッシュ","しっぽの振り幅が答えだ","散歩の道は決まってる","でも毎日が初めまして","小さな相棒に教わる","ただいまの言い方を"]},
@@ -5180,26 +5247,35 @@ var MU_SONGS=[
  {id:"kimchi", t:"キムチチムのうた", a:"ソウル食堂", al:"シングル", dur:177, g:"linear-gradient(140deg,#d6336c,#faa2c1)", lyr:["じっくり煮込んだキムチチム","ご飯が何杯でも進む","辛さと旨さの黄金比","これが元気の源だ","分け合えばもっと美味しい","君の分は取り分けてある"]}
 ];
 var MU_ALBUMS=[
- {id:"al1", t:"STAR SIGNAL", a:"NCT WISH", yr:"2025", g:"linear-gradient(140deg,#3b5bdb,#9775fa)", songs:["sig","aoko","pop","hoshi","dash"]},
- {id:"al2", t:"なつの輪郭", a:"NCT WISH", yr:"2025", g:"linear-gradient(140deg,#22b8cf,#66d9e8)", songs:["natsu","kakigori","umibe","yudachi"]},
+
+ {id:"al-ispy", t:"I SPY", a:"NCT WISH", yr:"2026", g:"linear-gradient(140deg,#16233f,#3d5a80)", songs:["ispy","weown","upgrade","supermajor","hubble","likeadream"]},
+ {id:"al-ode", t:"Ode to Love", a:"NCT WISH", yr:"2026", g:"linear-gradient(140deg,#c9184a,#ff758f)", songs:["two0","ode","sticky","feelbeat","crush","street2am","glowup","everglow","dontsay","voyage"]},
+ {id:"al-wishlist", t:"WISHLIST", a:"NCT WISH", yr:"2026", g:"linear-gradient(140deg,#f4a261,#e9c46a)", songs:["hellomellow","zone","bubblegum","dreamcatcher","someday","goodmorning","poppopjp"]},
+ {id:"al-color", t:"COLOR", a:"NCT WISH", yr:"2025", g:"linear-gradient(140deg,#e63946,#f77f00)", songs:["color","babyblue","surf","cheatcode","videohood","wichu","reelationship"]},
+ {id:"al-poppop", t:"poppop", a:"NCT WISH", yr:"2025", g:"linear-gradient(140deg,#ff70a6,#ff9770)", songs:["poppop","melt","design","s1000","sillydance","still3pm"]},
+ {id:"al-wishful", t:"WISHFUL", a:"NCT WISH", yr:"2024", g:"linear-gradient(140deg,#457b9d,#a8dadc)", songs:["wishfulwinter","wishjp","songbirdjp","faraway","wego","touchdown","handsup","sailjp","choochoo","nasa","pov","tearsjp","ouradventures"]},
+ {id:"al-steady", t:"Steady", a:"NCT WISH", yr:"2024", g:"linear-gradient(140deg,#2a9d8f,#57cc99)", songs:["steady","min3","dunkshot","onandon","supercute","skate","handsupkr"]},
+ {id:"al-bird", t:"Songbird", a:"NCT WISH", yr:"2024", g:"linear-gradient(140deg,#4cc9f0,#4361ee)", songs:["songbirdkr","songbirdjp","tearskr","tearsjp"]},
+ {id:"al-wish", t:"WISH", a:"NCT WISH", yr:"2024", g:"linear-gradient(140deg,#5e60ce,#7400b8)", songs:["wishkr","wishjp","sailkr","sailjp"]},
+ {id:"al-yoidon", t:"YO-I-DON! / BOY MEETS GIRL", a:"NCT WISH", yr:"2026", g:"linear-gradient(140deg,#d00000,#ffba08)", songs:["yoidon","boymeetsgirl"]},
  {id:"al3", t:"大阪ナイト", a:"ヒロト", yr:"2024", g:"linear-gradient(140deg,#e8590c,#fd7e35)", songs:["cola","step","inu","yofukashi"]},
  {id:"al4", t:"ラップノート", a:"DALMÉ", yr:"2025", g:"linear-gradient(140deg,#c2255c,#f06595)", songs:["mic","free","note"]},
  {id:"al5", t:"深夜カフェ", a:"Various Artists", yr:"2024", g:"linear-gradient(140deg,#5b6b7c,#2f3b4c)", songs:["syrup","madobe","ameagari","rusu","neon"]}
 ];
 var MU_PLAYLISTS=[
- {id:"pl-set", t:"NCT WISH ライブ・セットリスト", by:"NCT WISH", desc:"音楽番組とライブのセットリスト。そのままの順番でどうぞ", img:"assets/sns/sns-wish-group-stage.webp", songs:["sig","dash","pop","aoko","ren","natsu","kakigori","hoshi","umibe"]},
- {id:"pl-hiroto", t:"レッスン前アップ", by:"ヒロト", desc:"スタジオ入る前に聴くやつ。テンション上げていくで", img:"assets/hiroto-3.webp", songs:["step","dash","yofukashi","sig","cola","ren"]},
- {id:"pl-sion", t:"夜ドライブとコーヒー", by:"シオン", desc:"海沿いを走る夜に。甘いコーヒーと一緒に、落ち着く曲だけ", img:"assets/sion-3.webp", songs:["syrup","madobe","umibe","hoshi","ameagari","rusu"]},
- {id:"pl-yushi", t:"激辛チャージ", by:"ユウシ", desc:"…辛いもの食べる前と、気合い入れたい時に聴きます", img:"assets/yushi-1.webp", songs:["spice","dash","mic","ren","sig"]},
- {id:"pl-jaehee", t:"カラオケ十八番", by:"ジェヒ", desc:"歌ってると元気出る曲ばっかりです！キムチチムのうたは外せません", img:"assets/jaehee-2.webp", songs:["kimchi","pop","cider","natsu","aoko","wagashi"]},
- {id:"pl-riku", t:"スタジオ籠り", by:"リク", desc:"制作の合間に回すやつ。和菓子ブレイクはマジで休憩用", img:"assets/riku-3.webp", songs:["neon","mic","wagashi","free","ren","step"]},
- {id:"pl-ryo", t:"映画のあとで", by:"リョウ", desc:"映画の帰り道に聴きたい曲です。余韻が残る感じの", img:"assets/ryo-2.webp", songs:["cinema","mango","umibe","yudachi","inu"]},
- {id:"pl-sakuya", t:"パン屋までの道", by:"サクヤ", desc:"朝、パン屋さんまで歩く時に聴くプレイリストです", img:"assets/sakuya-1.webp", songs:["panya","waltz","pop","kakigori","hoshi"]},
- {id:"pl-nao", t:"なおの本番前", by:"なお", desc:"ステージ前に気持ちを作るための一枚。自分の曲も入れてる", img:"assets/sns/sns-nao-stage.webp", songs:["mic","free","sig","dash","note","cola"]},
- {id:"pl-mix1", t:"朝のコーヒー", by:"ミックス", desc:"通勤ミックス ・ 朝の始まりに", g:"linear-gradient(140deg,#fc5c7d,#fa2d48)", songs:["madobe","syrup","panya","aoko"]},
- {id:"pl-mix2", t:"夜のドライブ", by:"ミックス", desc:"チル系まとめ ・ 夜道のお供に", g:"linear-gradient(140deg,#5b6b7c,#2f3b4c)", songs:["cola","neon","hoshi","ameagari"]},
- {id:"pl-mix3", t:"帰り道のプレイリスト", by:"ミックス", desc:"ゆっくりしたい夜に", g:"linear-gradient(140deg,#f2994a,#eb5757)", songs:["free","yudachi","rusu","umibe"]},
- {id:"pl-mix4", t:"サウナ帰り", by:"ミックス", desc:"整ったあとの一曲", g:"linear-gradient(140deg,#56ccf2,#2f80ed)", songs:["ameagari","natsu","waltz","madobe"]}
+ {id:"pl-set", t:"NCT WISH ライブ・セットリスト", by:"NCT WISH", desc:"音楽番組とライブのセットリスト。そのままの順番でどうぞ", img:"assets/sns/sns-wish-group-stage.webp", songs:["handsup","dunkshot","poppop","wishkr","steady","cheatcode","color","ispy","songbirdkr","surf","ode","voyage"]},
+ {id:"pl-hiroto", t:"レッスン前アップ", by:"ヒロト", desc:"スタジオ入る前に聴くやつ。テンション上げていくで", img:"assets/hiroto-3.webp", songs:["step","dunkshot","yofukashi","upgrade","cola","choochoo"]},
+ {id:"pl-sion", t:"夜ドライブとコーヒー", by:"シオン", desc:"海沿いを走る夜に。甘いコーヒーと一緒に、落ち着く曲だけ", img:"assets/sion-3.webp", songs:["syrup","madobe","voyage","likeadream","still3pm","rusu"]},
+ {id:"pl-yushi", t:"激辛チャージ", by:"ユウシ", desc:"…辛いもの食べる前と、気合い入れたい時に聴きます", img:"assets/yushi-1.webp", songs:["spice","dunkshot","mic","cheatcode","ispy"]},
+ {id:"pl-jaehee", t:"カラオケ十八番", by:"ジェヒ", desc:"歌ってると元気出る曲ばっかりです！キムチチムのうたは外せません", img:"assets/jaehee-2.webp", songs:["kimchi","songbirdkr","cider","hellomellow","poppop","wagashi"]},
+ {id:"pl-riku", t:"スタジオ籠り", by:"リク", desc:"制作の合間に回すやつ。和菓子ブレイクはマジで休憩用", img:"assets/riku-3.webp", songs:["neon","mic","wagashi","free","videohood","step"]},
+ {id:"pl-ryo", t:"映画のあとで", by:"リョウ", desc:"映画の帰り道に聴きたい曲です。余韻が残る感じの", img:"assets/ryo-2.webp", songs:["cinema","mango","voyage","faraway","inu"]},
+ {id:"pl-sakuya", t:"パン屋までの道", by:"サクヤ", desc:"朝、パン屋さんまで歩く時に聴くプレイリストです", img:"assets/sakuya-1.webp", songs:["panya","waltz","goodmorning","supercute","wishfulwinter"]},
+ {id:"pl-nao", t:"なおの本番前", by:"なお", desc:"ステージ前に気持ちを作るための一枚。自分の曲も入れてる", img:"assets/sns/sns-nao-stage.webp", songs:["mic","free","poppop","steady","note","cola"]},
+ {id:"pl-mix1", t:"朝のコーヒー", by:"ミックス", desc:"通勤ミックス ・ 朝の始まりに", g:"linear-gradient(140deg,#fc5c7d,#fa2d48)", songs:["madobe","syrup","panya","goodmorning"]},
+ {id:"pl-mix2", t:"夜のドライブ", by:"ミックス", desc:"チル系まとめ ・ 夜道のお供に", g:"linear-gradient(140deg,#5b6b7c,#2f3b4c)", songs:["cola","neon","voyage","ameagari"]},
+ {id:"pl-mix3", t:"帰り道のプレイリスト", by:"ミックス", desc:"ゆっくりしたい夜に", g:"linear-gradient(140deg,#f2994a,#eb5757)", songs:["free","still3pm","rusu","likeadream"]},
+ {id:"pl-mix4", t:"サウナ帰り", by:"ミックス", desc:"整ったあとの一曲", g:"linear-gradient(140deg,#56ccf2,#2f80ed)", songs:["ameagari","surf","waltz","madobe"]}
 ];
 function muSong(id){ for(var i=0;i<MU_SONGS.length;i++) if(MU_SONGS[i].id===id) return MU_SONGS[i]; return null; }
 function muPl(id){ for(var i=0;i<MU_PLAYLISTS.length;i++) if(MU_PLAYLISTS[i].id===id) return MU_PLAYLISTS[i]; return null; }
@@ -5314,7 +5390,7 @@ var MU_SVG={
  disc:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/></svg>'
 };
 var MU_ARTIST_IMG={ "NCT WISH":"assets/sns/sns-wish-group-stage.webp", "ヒロト":"assets/hiroto-1.webp", "DALMÉ":"assets/nao-icon.webp" };
-phone.music={ queue:MU_PLAYLISTS[0].songs.slice(), qi:0, pos:0, playing:false, timer:null, shuffle:false, repeat:0, vol:.75, mode:"art", recent:["sig","cola","syrup"], _lyr:-1 };
+phone.music={ queue:MU_PLAYLISTS[0].songs.slice(), qi:0, pos:0, playing:false, timer:null, shuffle:false, repeat:0, vol:.75, mode:"art", recent:["poppop","cola","syrup"], _lyr:-1 };
 phone.mu={ tab:"home", scr:{k:"root"}, hist:[] };
 function muFmt(s){ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+":"+(s%60<10?"0":"")+(s%60); }
 function muCurSong(){ var id=phone.music.queue[phone.music.qi]; return id? muSong(id): null; }
@@ -5497,6 +5573,7 @@ function muListHTML(kind){
 }
 /* ---------- now playing ---------- */
 function muLyrIdx(s, pos){
+  if(!s.lyr) return 0;
   var n=s.lyr.length, idx=0;
   for(var i=0;i<n;i++){ if(pos >= s.dur*i/(n+0.6)) idx=i; }
   return idx;
@@ -5506,7 +5583,17 @@ function muNowHTML(){
   var fav=muIsFav(s.id);
   var h='<div class="mu-now"><button data-muback="1" aria-label="閉じる" style="display:block;margin:0 auto;padding:2px 26px 4px"><span class="mu-grab" style="display:block"></span></button>';
   if(m.mode==="lyr"){
-    h+='<div class="mu-lyr" id="muLyr">'+ s.lyr.map(function(line,i){ return '<div class="ln" data-lyrln="'+i+'">'+esc(line)+'</div>'; }).join("") +'</div>';
+    if(s.lyr){
+      h+='<div class="mu-lyr" id="muLyr">'+ s.lyr.map(function(line,i){ return '<div class="ln" data-lyrln="'+i+'">'+esc(line)+'</div>'; }).join("") +'</div>';
+    } else {
+      h+='<div class="mu-nolyr"><div class="nl-note">この曲の歌詞は表示されません</div>'
+        + '<div class="nl-row"><span>アルバム</span><b>'+esc(s.al)+'</b></div>'
+        + (s.yr? '<div class="nl-row"><span>リリース</span><b>'+s.yr+'年</b></div>':"")
+        + (s.w? '<div class="nl-row"><span>作詞</span><b>'+esc(s.w)+'</b></div>':"")
+        + (s.c? '<div class="nl-row"><span>作曲</span><b>'+esc(s.c)+'</b></div>':"")
+        + (s.p? '<div class="nl-p">'+esc(s.p)+'</div>':"")
+        + '</div>';
+    }
   } else if(m.mode==="que"){
     h+='<div class="mu-qhead">再生中</div>'
       + '<div class="mu-qrow cur">'+muArtHTML(s)+'<span class="tt"><b>'+esc(s.t)+'</b><span>'+esc(s.a)+'</span></span>'+muEqHTML(s.id)+'</div>'
@@ -5581,7 +5668,7 @@ function muDrawLive(){
   var ba=$("#muBigArt"); if(ba) ba.classList.toggle("paused", !m.playing);
   document.querySelectorAll("[data-murow]").forEach(function(r){ r.classList.toggle("on", r.getAttribute("data-murow")===s.id); });
   document.querySelectorAll("[data-mueq]").forEach(function(e){ e.style.display= e.getAttribute("data-mueq")===s.id && m.playing? "":"none"; });
-  if(m.mode==="lyr" && phone.mu.scr.k==="now"){
+  if(m.mode==="lyr" && s.lyr && phone.mu.scr.k==="now"){
     var idx=muLyrIdx(s, m.pos);
     if(idx!==m._lyr){
       m._lyr=idx;
