@@ -232,7 +232,7 @@ img{ -webkit-user-drag:none; }
 .choice-wait{ margin:0; font-size:12px; color:var(--ink3); padding:10px 2px; }
 
 /* match modal */
-.modal-bg{ position:fixed; top:var(--app-t); left:var(--app-l); width:var(--app-w); height:var(--app-h); background:rgba(20,6,10,.78); z-index:80; display:none; place-items:center; padding:20px;}
+.modal-bg{ position:fixed; top:var(--app-t); left:var(--app-l); width:var(--app-w); height:var(--app-h); background:rgba(20,6,10,.9); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); z-index:80; display:none; place-items:center; padding:20px;}
 .modal-bg.open{ display:grid;}
 .match-modal{ text-align:center; color:#fff; max-width:340px; width:100%; animation:pop .3s ease; position:relative;}
 .match-modal h2{ font-family:"M PLUS Rounded 1c"; font-size:38px; margin:8px 0 2px;}
@@ -341,6 +341,29 @@ img{ -webkit-user-drag:none; }
 .xtrend b{ display:block; font-size:16px; margin-top:2px; }
 .xtrend span{ font-size:12px; opacity:.8; }
 .bz-note{ font-size:11.5px; color:#8A7680; font-weight:700; text-align:center; padding:2px 0; }
+/* ---- v37: X post photos + tappable like/repost (counts move, colours
+   follow the real app), uniform press feedback, match-pair entrance,
+   and the Face ID beat on unlock ---- */
+.xpost .ximg{ width:100%; border-radius:12px; margin-top:8px; display:block; object-fit:cover; max-height:320px; }
+.xpost .xmeta .xm{ display:inline-flex; align-items:center; gap:4px; }
+.xpost .xmeta [data-xact]{ cursor:pointer; }
+.xpost .xmeta .xm-l.on{ color:#F91880; } .xpost .xmeta .xm-l.on svg{ fill:#F91880; stroke:#F91880; }
+.xpost .xmeta .xm-r.on{ color:#00BA7C; }
+.act:active{ transform:scale(.9); }
+.btn-primary:active,.btn-ghost:active{ transform:scale(.97); }
+.choice-btn:active,.ep-choice:active{ transform:scale(.98); }
+.nav-btn:active{ transform:scale(.93); }
+.p-icon:active{ transform:scale(.88); }
+.chat-row:active,.ln-row:active{ background:var(--accent-soft); }
+.match-circle:active{ transform:scale(.93); }
+.modal-bg.open .pair img.me{ animation:pairL .5s cubic-bezier(.22,.9,.28,1) both; }
+.modal-bg.open .pair #mmAva{ animation:pairR .5s cubic-bezier(.22,.9,.28,1) .07s both; }
+.modal-bg.open .pair .heart-c{ animation:pairC .45s cubic-bezier(.34,1.56,.64,1) .18s both; }
+@keyframes pairL{ from{ opacity:0; transform:translateX(-30px) scale(.82) rotate(-6deg);} to{opacity:1; transform:none;} }
+@keyframes pairR{ from{ opacity:0; transform:translateX(30px) scale(.82) rotate(6deg);} to{opacity:1; transform:none;} }
+@keyframes pairC{ from{ opacity:0; transform:scale(.3);} to{opacity:1; transform:scale(1);} }
+#lockScreen.fid .lock-pad{ animation:fidPop .32s ease-out; }
+@keyframes fidPop{ 0%{ transform:scale(1);} 40%{ transform:scale(1.3);} 100%{ transform:scale(1);} }
 /* ---- IG v24: real-Instagram rebuild (shared by the IG mini app and
    the BUZZ Instagram tab). Full-bleed posts on white, hairline
    separators, SVG action row, measured against the real app and the
@@ -3480,12 +3503,44 @@ function openBuzz(tab, id){
   $("#buzz").classList.add("open");
 }
 var BZ_TIMES=["・2分","・9分","・21分","・47分","・1時間","・2時間","・4時間","・6時間"];
+/* v37: X counts parse/format (plain, comma and 万 notations) and the
+   like/repost toggles. A post array may now carry [6]=photo path and
+   [7]=explicit time label; BUZZ posts carry neither and render as
+   before. Toggles persist in state.xAct and are wired only inside the
+   X app (xWireActs) — BUZZ stays a read-only surface. */
+function xParseNum(s){ s=String(s==null?"0":s); if(s.indexOf("万")>=0) return Math.round(parseFloat(s)*10000)||0; return parseInt(s.replace(/,/g,""),10)||0; }
+function xFmtNum(n, orig){ if(orig && String(orig).indexOf("万")>=0){ var v=n/10000; return (Math.round(v*10)/10).toString().replace(/\.0$/,"")+"万"; } return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function xKeyOf(post){ return post[1]+"|"+String(post[2]).slice(0,28); }
 function bzPostHTML(post, i){
   var colors=["#5B8DEF","#E56B9F","#43A673","#B26BFF","#E8871E","#5B6B7C"];
   var col=colors[(post[0].charCodeAt(0)+post[1].length)%colors.length];
   var badge=/速報|まとめ|目撃|情報/.test(post[0])? VERIFIED_SVG : "";
-  var ava = (post[1]==="@nao_days")? '<div class="xava"><img src="'+NAO_ICON+'" alt=""></div>' : '<div class="xava" style="background:'+col+'">'+esc(post[0].slice(0,1))+'</div>';
-  return '<div class="xpost">'+ava+'<div class="xmain"><div class="xname"><b>'+esc(post[0])+'</b>'+badge+' <span>'+esc(post[1])+' '+BZ_TIMES[Math.min(i||0, BZ_TIMES.length-1)]+'</span></div><div class="xtext">'+esc(post[2])+'</div><div class="xmeta"><span>'+ico('chat',14)+' '+esc(post[3]||"0")+'</span><span>'+ico('repeat',14)+' '+esc(post[4]||"0")+'</span><span>'+ico('heart',14)+' '+esc(post[5]||"0")+'</span></div></div></div>';
+  var ava = (post[1]==="@nao_days")? '<div class="xava"><img src="'+NAO_ICON+'" alt=""></div>'
+    : (typeof X_AVA!=="undefined" && X_AVA[post[1].slice(1)])? '<div class="xava"><img src="'+X_AVA[post[1].slice(1)]+'" alt=""></div>'
+    : '<div class="xava" style="background:'+col+'">'+esc(post[0].slice(0,1))+'</div>';
+  var tm = post[7] || BZ_TIMES[Math.min(i||0, BZ_TIMES.length-1)];
+  var key = xKeyOf(post);
+  var xa = (typeof state!=="undefined" && state && state.xAct && state.xAct[key]) || {};
+  var rpN = xParseNum(post[4]) + (xa.r?1:0), lkN = xParseNum(post[5]) + (xa.l?1:0);
+  var img = post[6]? '<img class="ximg" loading="lazy" src="'+post[6]+'" alt="">' : "";
+  return '<div class="xpost">'+ava+'<div class="xmain"><div class="xname"><b>'+esc(post[0])+'</b>'+badge+' <span>'+esc(post[1])+' '+esc(tm)+'</span></div><div class="xtext">'+esc(post[2])+'</div>'+img+'<div class="xmeta"><span class="xm">'+ico('chat',14)+' '+esc(post[3]||"0")+'</span><span class="xm xm-r'+(xa.r?" on":"")+'" data-xact="r" data-xkey="'+esc(key).replace(/"/g,"&quot;")+'" data-xbase="'+esc(post[4]||"0")+'">'+ico('repeat',14)+' <span class="xnum">'+xFmtNum(rpN, post[4])+'</span></span><span class="xm xm-l'+(xa.l?" on":"")+'" data-xact="l" data-xkey="'+esc(key).replace(/"/g,"&quot;")+'" data-xbase="'+esc(post[5]||"0")+'">'+ico('heart',14)+' <span class="xnum">'+xFmtNum(lkN, post[5])+'</span></span></div></div></div>';
+}
+function xWireActs(root){
+  if(!root) return;
+  root.querySelectorAll("[data-xact]").forEach(function(el){
+    el.addEventListener("click", function(e){
+      e.stopPropagation();
+      var act=this.getAttribute("data-xact"), key=this.getAttribute("data-xkey");
+      if(!state.xAct) state.xAct={};
+      var cur=state.xAct[key]||{}; var on=!cur[act];
+      if(on) cur[act]=1; else delete cur[act];
+      if(cur.r||cur.l) state.xAct[key]=cur; else delete state.xAct[key];
+      this.classList.toggle("on", on);
+      var num=this.querySelector(".xnum");
+      if(num) num.textContent=xFmtNum(xParseNum(this.getAttribute("data-xbase"))+(on?1:0), this.getAttribute("data-xbase"));
+      if(act==="l" && on) sfx("like");
+    });
+  });
 }
 function renderBuzz(){
   var id=state.buzzId||state.currentChat; if(!id) return;
@@ -3551,9 +3606,9 @@ function chooseEpisode(i){
   var p=byId(st.id); var c=state.chats[st.id]; var ep=st.ep;
   var ch=ep.choices[i]; if(!ch) return;
   c.msgs.push({from:"sys", text: st.after? "その後「"+ep.title.replace("その後：","")+"」を読み終えたよ" : "エピソード「"+ep.title.replace("エピソード：","")+"」を読み終えたよ"});
-  c.msgs.push({from:"me", text:ch.me, time:nowTime(), read:true});
+  c.msgs.push({from:"me", text:ch.me, time:nowTime(), read:true, d:(state.day||0)});
   sfx("send");
-  c.msgs.push({from:"them", text:ch.reply, time:nowTime()});
+  c.msgs.push({from:"them", text:ch.reply, time:nowTime(), d:(state.day||0)});
   c.heart=Math.min(100, c.heart+(ch.heart||4));
   c.lastTime="今"; touchC(c);
   if(st.after){ finishAfter(st, p, c, ch); }
@@ -3575,7 +3630,7 @@ function chooseEpisode(i){
 }
 
 /* ============ STATE ============ */
-var state = { deck:[], filteredOut:[], history:[], matches:{}, chats:{}, currentChat:null, totalLikes:0, totalPass:0, likedOnce:{}, passedOnce:{}, superLeft:3, rewindLeft:3, boostLeft:1, boostUntil:0, matchTab:"all", matchQuery:"", detailId:null, detailPhoto:0, viewerId:null, viewerIdx:0, photoIdx:{}, ep:null, storySeen:{}, favs:{}, sound:true, day:0, day0:null, seq:0, introSeen:false, xOwn:[], newsLike:{}, newsSaved:[], ig:{ liked:{}, saved:{}, added:{}, clikes:{}, fback:{}, dm:{} } };
+var state = { deck:[], filteredOut:[], history:[], matches:{}, chats:{}, currentChat:null, totalLikes:0, totalPass:0, likedOnce:{}, passedOnce:{}, superLeft:3, rewindLeft:3, boostLeft:1, boostUntil:0, matchTab:"all", matchQuery:"", detailId:null, detailPhoto:0, viewerId:null, viewerIdx:0, photoIdx:{}, ep:null, storySeen:{}, favs:{}, sound:true, day:0, day0:null, seq:0, introSeen:false, xOwn:[], xAct:{}, newsLike:{}, newsSaved:[], ig:{ liked:{}, saved:{}, added:{}, clikes:{}, fback:{}, dm:{} } };
 PEOPLE.forEach(function(p){ state.deck.push(p.id); state.photoIdx[p.id]=0; });
 for(var i=state.deck.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=state.deck[i]; state.deck[i]=state.deck[j]; state.deck[j]=t; }
 function byId(id){ for(var k=0;k<PEOPLE.length;k++) if(PEOPLE[k].id===id) return PEOPLE[k]; return null; }
@@ -3598,6 +3653,8 @@ var DOW_JA=["日","月","火","水","木","金","土"];
 function storyDateLabel(){ var d=storyToday(); return (d.getMonth()+1)+"月"+d.getDate()+"日（"+DOW_JA[d.getDay()]+"）"; }
 function relDayLabel(dayIdx){ if(dayIdx==null) return "今"; var diff=(state.day||0)-dayIdx; if(diff<=0) return "今"; if(diff===1) return "昨日"; if(diff<=6) return diff+"日前"; var d=storyDateOf(dayIdx); return (d.getMonth()+1)+"/"+d.getDate(); }
 function chatWhen(c){ if(!c) return "今"; if(c.lastDay==null || c.lastDay>=(state.day||0)) return c.lastTime||"今"; return relDayLabel(c.lastDay); }
+/* v37: full date label for any story day (chat / LINE day separators) */
+function storyDateLabelOf(dayIdx){ var d=storyDateOf(dayIdx); return (d.getMonth()+1)+"月"+d.getDate()+"日（"+DOW_JA[d.getDay()]+"）"; }
 function lineWhen(L){ if(!L || !L.msgs || !L.msgs.length) return ""; if(L.lastDay==null || L.lastDay>=(state.day||0)) return L.lastTime||""; return relDayLabel(L.lastDay); }
 function touchC(c){ if(!c) return; state.seq=(state.seq||0)+1; c.seq=state.seq; c.lastDay=state.day||0; }
 function touchL(L){ if(!L) return; state.seq=(state.seq||0)+1; L.seq=state.seq; L.lastDay=state.day||0; }
@@ -3858,14 +3915,16 @@ function swipe(dir, isSuper){
     state.deck.shift();
     if(card){
       if(isSuper){ var st=card.querySelector(".super-tag"); if(st) st.style.display="block"; var lk=card.querySelector(".stamp.like"); if(lk){ lk.textContent="SUPER LIKE"; lk.style.color="#38B6FF"; lk.style.borderColor="#38B6FF"; lk.style.opacity="1"; } }
-      card.style.transition="transform .45s ease, opacity .45s"; card.style.transform="translateX(130%) rotate(13deg)"; card.style.opacity="0";
+      /* v37: fly off at full opacity on a fast ease-out, like the real
+         apps — the old fade made the card feel like it dissolved */
+      card.style.transition="transform .38s cubic-bezier(.3,.7,.3,1)"; card.style.transform="translateX(150%) rotate(15deg)";
     }
-    setTimeout(function(){ entry.matchedNew=doMatch(p, isSuper); renderStack(); renderMatches(); }, 380);
+    setTimeout(function(){ entry.matchedNew=doMatch(p, isSuper); renderStack(); renderMatches(); }, 350);
   } else {
     if(!state.passedOnce[id]){ state.passedOnce[id]=1; state.totalPass++; entry.counted=true; }
     state.deck.shift();
-    if(card){ card.style.transition="transform .45s ease, opacity .45s"; card.style.transform="translateX(-130%) rotate(-13deg)"; card.style.opacity="0"; }
-    setTimeout(function(){ renderStack(); }, 380);
+    if(card){ card.style.transition="transform .38s cubic-bezier(.3,.7,.3,1)"; card.style.transform="translateX(-150%) rotate(-15deg)"; }
+    setTimeout(function(){ renderStack(); }, 350);
   }
   updateCounts();
 }
@@ -3886,7 +3945,7 @@ function doMatch(p, isSuper){
     var c=state.chats[p.id]; if(!c) return;
     var op=p.openers[Math.floor(Math.random()*p.openers.length)];
     var ago=5+Math.floor(Math.random()*35);
-    c.msgs.push({from:"them", text:op, time:timeAt(-ago)}); if(state.currentChat!==p.id) c.unread++; c.lastTime=ago+"分前"; touchC(c);
+    c.msgs.push({from:"them", text:op, time:timeAt(-ago), d:(state.day||0)}); if(state.currentChat!==p.id) c.unread++; c.lastTime=ago+"分前"; touchC(c);
     updateNavBadge(); renderMatches();
     if(state.currentChat===p.id){ renderChatBody(); sfx("recv"); }
   }, 1600);
@@ -4045,9 +4104,16 @@ var chatSeen={};
 function renderChatBody(){
   var id=state.currentChat; var c=state.chats[id]; var body=$("#crBody"); var p=byId(id);
   var seen=chatSeen[id]||0;
-  var html='<div class="day-chip">'+storyDateLabel()+'</div>';
-  if(c.msgs.length===0) html+='<div class="msg sys">マッチおめでとうございます。相手からの挨拶を待っています…</div>';
+  /* v37: a date chip goes wherever the story day actually changes
+     (new messages carry a day stamp; older saves inherit the running
+     day, starting from the match day) instead of one chip claiming
+     everything happened today */
+  var html='';
+  if(c.msgs.length===0) html+='<div class="day-chip">'+storyDateLabel()+'</div><div class="msg sys">マッチおめでとうございます。相手からの挨拶を待っています…</div>';
+  var lastD=null;
   c.msgs.forEach(function(m, mi){
+    var md = (m.d!=null)? m.d : (lastD!=null? lastD : (c.matchDay||0));
+    if(md!==lastD){ html+='<div class="day-chip">'+storyDateLabelOf(md)+'</div>'; lastD=md; }
     var nw = mi>=seen ? " new" : "";
     if(m.from==="sys"){ html+='<div class="msg sys'+nw+'">'+esc(m.text)+'</div>'; return; }
     html+='<div class="msg-wrap '+m.from+nw+'"><div class="msg '+m.from+'">'+esc(m.text)+'</div><div class="msg-meta">'+(m.from==="me"&&m.read?'<span class="read">既読</span>':"")+'<span>'+esc(m.time||"")+'</span></div></div>';
@@ -4106,10 +4172,10 @@ function chooseReply(i){
   }
   if(answeredTopic<(PTOPICS[p.style]||[]).length){ c.picks=c.picks||{}; c.picks[answeredTopic]=i; }
   c.waiting=true;
-  c.msgs.push({from:"me", text:ch.t, time:nowTime(), read:false}); c.lastTime="今"; touchC(c);
+  c.msgs.push({from:"me", text:ch.t, time:nowTime(), read:false, d:(state.day||0)}); c.lastTime="今"; touchC(c);
   sfx("send");
   c.heart=Math.min(100, c.heart + ch.h);
-  [30,60,90].forEach(function(t){ if(c.heart>=t && !c["ms"+t]){ c["ms"+t]=true; c.msgs.push({from:"sys", text:"仲良し度が"+t+"%になったよ — "+p.name+"さんとの距離が縮まってきたみたい"}); } });
+  [30,60,90].forEach(function(t){ if(c.heart>=t && !c["ms"+t]){ c["ms"+t]=true; c.msgs.push({from:"sys", text:"仲良し度が"+t+"%になったよ — "+p.name+"さんとの距離が縮まってきたみたい", d:(state.day||0)}); } });
   if((c.topic||0)<(PTOPICS[p.style]||[]).length) c.topic=(c.topic||0)+1; else c.loopAt=(c.loopAt||0)+1;
   updateHeartUI(); renderChatBody(); renderChoices();
   /* read receipt lands a beat after choosing, like a real app */
@@ -4124,7 +4190,7 @@ function chooseReply(i){
   var delay = p.online? (1500+Math.random()*1200) : (2800+Math.random()*1500);
   setTimeout(function(){
     c.msgs.forEach(function(m){ if(m.from==="me") m.read=true; });
-    c.msgs.push({from:"them", text:ch.r, time:nowTime()}); c.lastTime="今"; touchC(c);
+    c.msgs.push({from:"them", text:ch.r, time:nowTime(), d:(state.day||0)}); c.lastTime="今"; touchC(c);
     if(state.currentChat===id) sfx("recv");
     c.waiting=false;
     if(state.currentChat===id){ updateHeartUI(); renderChatBody(); renderChoices(); setCrStatus(false); }
@@ -4135,7 +4201,7 @@ function chooseReply(i){
       c.dateSent=true; c.dateDay=state.day||0; c.heart=Math.min(100,c.heart+6);
       setTimeout(function(){
         c.msgs.push({from:"sys", text:daySepText(2)}); advanceStory(2);
-        c.msgs.push({from:"them", text:REPLIES[p.style].date, time:nowTime()}); c.lastTime="今"; touchC(c);
+        c.msgs.push({from:"them", text:REPLIES[p.style].date, time:nowTime(), d:(state.day||0)}); c.lastTime="今"; touchC(c);
         if(state.currentChat===id){ updateHeartUI(); renderChatBody(); sfx("recv"); toast(p.name+"さんからお誘いが届いたよ"); }
         else { c.unread++; updateNavBadge(); }
         renderMatches();
@@ -4152,7 +4218,7 @@ function chooseReply(i){
           c.stageIdx[st]=si+1; var ftext=pool[si];
           setTimeout(function(){
             var cc=state.chats[id]; if(!cc) return;
-            cc.msgs.push({from:"them", text:ftext, time:nowTime()}); cc.lastTime="今"; touchC(cc);
+            cc.msgs.push({from:"them", text:ftext, time:nowTime(), d:(state.day||0)}); cc.lastTime="今"; touchC(cc);
             if(state.currentChat===id){ renderChatBody(); sfx("recv"); } else { cc.unread++; updateNavBadge(); }
             renderMatches();
           }, 3200+Math.random()*2000);
@@ -4169,7 +4235,7 @@ function chooseReply(i){
       (function(line, gain){
         setTimeout(function(){
           var cc=state.chats[id]; if(!cc) return;
-          cc.msgs.push({from:"them", text:line, time:nowTime()}); cc.lastTime="今"; touchC(cc);
+          cc.msgs.push({from:"them", text:line, time:nowTime(), d:(state.day||0)}); cc.lastTime="今"; touchC(cc);
           cc.heart=Math.min(100, cc.heart+gain);
           if(state.currentChat===id){ updateHeartUI(); renderChatBody(); sfx("recv"); } else { cc.unread++; updateNavBadge(); }
           renderMatches();
@@ -4288,7 +4354,7 @@ function resetFilters(){
 
 /* ============ SAVE CODE ============ */
 function buildSaveCode(){
-  var d={ v:1, deck:state.deck, filteredOut:state.filteredOut, history:state.history, matches:state.matches, chats:state.chats, totalLikes:state.totalLikes, totalPass:state.totalPass, likedOnce:state.likedOnce, passedOnce:state.passedOnce, superLeft:state.superLeft, rewindLeft:state.rewindLeft, boostLeft:state.boostLeft, photoIdx:state.photoIdx, storySeen:state.storySeen, favs:state.favs, sound:state.sound, day:state.day, day0:state.day0, seq:state.seq, introSeen:!!state.introSeen, xOwn:state.xOwn, newsLike:state.newsLike, newsSaved:state.newsSaved, ig:state.ig };
+  var d={ v:1, deck:state.deck, filteredOut:state.filteredOut, history:state.history, matches:state.matches, chats:state.chats, totalLikes:state.totalLikes, totalPass:state.totalPass, likedOnce:state.likedOnce, passedOnce:state.passedOnce, superLeft:state.superLeft, rewindLeft:state.rewindLeft, boostLeft:state.boostLeft, photoIdx:state.photoIdx, storySeen:state.storySeen, favs:state.favs, sound:state.sound, day:state.day, day0:state.day0, seq:state.seq, introSeen:!!state.introSeen, xOwn:state.xOwn, xAct:state.xAct||{}, newsLike:state.newsLike, newsSaved:state.newsSaved, ig:state.ig };
   return btoa(unescape(encodeURIComponent(JSON.stringify(d))));
 }
 function applySaveCode(code){
@@ -4305,7 +4371,7 @@ function applySaveCode(code){
   state.favs=d.favs||{};
   state.sound = d.sound!==false;
   state.day = d.day||0; state.day0 = d.day0||isoOf(new Date()); state.seq = d.seq||0; state.introSeen = !!d.introSeen;
-  state.xOwn=d.xOwn||[]; state.newsLike=d.newsLike||{}; state.newsSaved=d.newsSaved||[];
+  state.xOwn=d.xOwn||[]; state.xAct=d.xAct||{}; state.newsLike=d.newsLike||{}; state.newsSaved=d.newsSaved||[];
   state.ig=d.ig||{ liked:{}, saved:{}, added:{}, clikes:{}, fback:{}, dm:{}, replies:{}, own:[], bio:null };
   if(!state.ig.liked) state.ig.liked={}; if(!state.ig.saved) state.ig.saved={}; if(!state.ig.added) state.ig.added={}; if(!state.ig.clikes) state.ig.clikes={}; if(!state.ig.fback) state.ig.fback={}; if(!state.ig.dm) state.ig.dm={};
   if(!state.ig.replies) state.ig.replies={}; if(!state.ig.own) state.ig.own=[]; if(state.ig.bio===undefined) state.ig.bio=null;
@@ -4483,7 +4549,10 @@ function cloneIcon(key,size){
    full-screen layers all size from the same variables; the
    variables' consumers are unchanged, only their producer is. */
 function fitViewport(){
-  var vv=window.visualViewport, rs=document.documentElement.style;
+  var vv=window.visualViewport, rs=document.documentElement.style, body=document.body;
+  /* v38: drop the previous pass's force-fit first, so every
+     measurement below is the shell's natural, unscaled geometry. */
+  if(body && forceFit.on){ body.style.transform=""; body.style.height=""; body.style.minHeight=""; forceFit.on=false; forceFit.s=1; }
   var h=(vv&&vv.height)? vv.height : window.innerHeight;
   if(!(h>0)) h=document.documentElement.clientHeight||window.innerHeight;
   var w=document.documentElement.clientWidth||window.innerWidth;
@@ -4492,6 +4561,60 @@ function fitViewport(){
   rs.setProperty("--app-b", "0px");
   rs.setProperty("--app-w", w+"px");
   rs.setProperty("--app-l", "0px");
+  applyForceFit(h);
+}
+/* ---- v38: force-fit, the last line of defence ----
+   A full sweep of both files (v38) found the one structural
+   difference left from the Tinder version: its screens live INSIDE
+   an in-flow frame (position:absolute; inset:0) and its JS touches
+   only that frame's height, while every flatmatch screen is a
+   top-level position:fixed layer sized from the --app-* variables.
+   If a host web view hands this page a layout viewport narrower
+   than the phone's physical screen (the user's in-app browser
+   reports exactly that: a 364pt-wide shell, centred with 19pt
+   margins, on a 402pt phone, at page scale 1.0), every layer
+   shrinks together and no in-page width source can disagree.
+   So as a final resort the finished shell is MEASURED: if its
+   rendered width is meaningfully smaller than the physical screen
+   (screen.width, orientation-aware), the whole body is scaled up
+   by the shortfall, anchored at the top-left. The scale is applied
+   to body (not to the shell) so the in-flow .app and every fixed
+   layer — which a transformed ancestor re-anchors to that
+   ancestor — grow together and stay registered; hit-testing
+   follows CSS transforms natively, so taps stay where they look.
+   Guards, so this can only ever fire in the failure it targets:
+   phone-class screens only (screenW <= 520: a desktop monitor
+   reports screen.width >= 1024 however narrow its window is, and
+   the designed 440px centred shell there must never be touched),
+   and the natural shell must already be in the screen's ballpark
+   (>= 60% of it). Height is pre-compensated — the CSS height is
+   divided by the scale, so the SCALED shell ends up exactly the
+   visible height tall and its bottom (choices, dock) stays on
+   screen; the body is pinned to the same CSS height because, once
+   transformed, it is the containing block the fixed layers anchor
+   their bottoms to. window.__forceFit records what happened. */
+var forceFit={on:false,s:1};
+function applyForceFit(visH){
+  var body=document.body; if(!body||!window.screen) return;
+  var app=document.querySelector(".app"); if(!app) return;
+  void body.offsetWidth; /* settle the un-transformed layout before measuring */
+  var r=app.getBoundingClientRect();
+  if(!(r.width>0)) return;
+  var portrait=window.innerHeight>=window.innerWidth;
+  var screenW=portrait? Math.min(screen.width,screen.height) : Math.max(screen.width,screen.height);
+  if(!(screenW>0)||screenW>520) return;
+  if(r.width>=screenW-8) return;
+  if(r.width<screenW*0.6) return;
+  var s=screenW/r.width;
+  if(!(s>1.005&&s<1.6)) return;
+  var cssH=Math.max(280, Math.round(visH/s));
+  document.documentElement.style.setProperty("--app-h", cssH+"px");
+  body.style.height=cssH+"px";
+  body.style.minHeight=cssH+"px";
+  body.style.transformOrigin="0 0";
+  body.style.transform="scale("+s+")";
+  forceFit.on=true; forceFit.s=s;
+  window.__forceFit={scale:s, screenW:screenW, naturalW:Math.round(r.width), cssH:cssH};
 }
 fitViewport();
 if(window.visualViewport){ visualViewport.addEventListener("resize", fitViewport); visualViewport.addEventListener("scroll", fitViewport); }
@@ -4628,7 +4751,17 @@ function hidePush(){ var b=$("#pushBanner"); if(b) b.classList.remove("in"); cle
 /* ---- layer moves ---- */
 function showHome(){ var h=$("#homeScreen"); h.classList.remove("gone","launching","enter"); void h.offsetWidth; h.classList.add("enter"); phone.layer="home"; updatePhoneUI(); }
 function launchApp(){ var h=$("#homeScreen"); h.classList.add("launching"); phone.layer="app"; if(!state.introSeen){ setTimeout(function(){ if(phone.layer==="app") openSheet($("#introSheet")); }, 650); } var ap=document.querySelector(".app"); if(ap){ ap.classList.remove("app-enter"); void ap.offsetWidth; ap.classList.add("app-enter"); } setTimeout(function(){ h.classList.add("gone"); h.classList.remove("launching"); },300); }
-function unlockPhone(){ var l=$("#lockScreen"); if(!l || l.classList.contains("gone")) return; phone.lockExpanded={}; l.classList.add("away"); phone.layer="home"; var h=$("#homeScreen"); h.classList.remove("enter"); void h.offsetWidth; h.classList.add("enter"); setTimeout(function(){ l.classList.add("gone"); },360); updatePhoneUI(); }
+function unlockPhone(){ var l=$("#lockScreen"); if(!l || l.classList.contains("gone") || l.classList.contains("fid")) return;
+  /* v37: a Face ID beat first — the padlock pops open, then the screen
+     lifts. Tapping straight through to the home screen read as a
+     button, not as unlocking a phone. */
+  l.classList.add("fid");
+  var pad=l.querySelector(".lock-pad");
+  if(pad) pad.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5" fill="#fff" stroke="none"/><path d="M8.2 10.5V7.6a3.8 3.8 0 0 1 7.5-.8"/></svg>';
+  phone.lockExpanded={}; phone.layer="home";
+  var h=$("#homeScreen"); h.classList.remove("enter"); void h.offsetWidth; h.classList.add("enter");
+  setTimeout(function(){ l.classList.add("away"); setTimeout(function(){ l.classList.add("gone"); },360); },300);
+  updatePhoneUI(); }
 function goHome(){
   closeSheets();
   if($("#viewer").classList.contains("open")) closeViewer();
@@ -4660,7 +4793,13 @@ function openMini(key){
   $("#miniApp").classList.add("open");
 }
 function closeMini(){ closeStory(); muStopTimer(); phone.xprof=null; $("#miniApp").classList.remove("open"); var _ro=$("#igxReels"); if(_ro) _ro.classList.remove("open"); var _rc=$("#igxCreate"); if(_rc) _rc.classList.remove("open"); phone.mini=null; if(phone.layer==="mini") phone.layer= $("#homeScreen").classList.contains("gone")? "app":"home"; }
-function sceneSrcs(){ var out=[]; PEOPLE.forEach(function(p){ [30,60,90].forEach(function(k){ out.push({src:"assets/scenes/scene-"+p.style+k+".webp", cap:p.name+"とのエピソード（"+k+"%）の場面"}); }); }); return out; }
+function sceneSrcs(){ var out=[]; PEOPLE.forEach(function(p){ [30,60,90].forEach(function(k){ out.push({src:"assets/scenes/scene-"+p.style+k+".webp", cap:p.name+"とのエピソード（"+k+"%）の場面"}); }); });
+  /* v37: the SNS photo layer joins the explore/profile pools */
+  out.push({src:"assets/sns/sns-wish-group-stage.webp", cap:"音楽番組のステージ"});
+  out.push({src:"assets/sns/sns-nao-stage.webp", cap:"収録の日のステージ"});
+  out.push({src:"assets/sns/sns-nao-selfie.webp", cap:"楽屋でのオフショット"});
+  out.push({src:"assets/sns/sns-collab-trio.webp", cap:"控室での集合写真"});
+  return out; }
 /* ---- v23 mini data: 7-day weather, music tracks, news articles ---- */
 var WX7=[
  { d:"今日", ic:"sun", cond:"晴れ", hi:21, lo:12, note:"夕方まで晴れ。夜は少し冷えるから、上着があると安心。週末もおおむね晴れで、お出かけ日和が続きそう" },
@@ -5011,6 +5150,7 @@ function igxRegOwn(){
 var NAO_ICON = "assets/nao-icon.webp";
 function igxAvaHTML(user){
   if(user==="nao_days") return '<span class="igx-ava"><img src="'+NAO_ICON+'" alt="nao_days" style="object-position:50% 22%"></span>';
+  if(IGX_AVA_PHOTO[user]) return '<span class="igx-ava"><img src="'+IGX_AVA_PHOTO[user]+'" alt="'+esc(user)+'"></span>';
   var a = igxAcc(user);
   return '<span class="igx-ava" style="background:'+a.color+'">'+esc(a.letter)+'</span>';
 }
@@ -5020,8 +5160,20 @@ var IGX_ACC = {
  osaka_gourmet:{ name:"osaka_gourmet", color:"#43A673", letter:"グ" },
  cafe_hopping:{ name:"cafe_hopping", color:"#5B8DEF", letter:"カ" },
  osaka_night:{ name:"osaka_night", color:"#5B6B7C", letter:"夜" },
- movie_diary:{ name:"movie_diary", color:"#B26BFF", letter:"映" }
+ movie_diary:{ name:"movie_diary", color:"#B26BFF", letter:"映" },
+ /* v37: the men's own accounts — the feed used to carry only general
+    Osaka accounts, which read as set dressing next to the premise */
+ hiroto_ikumi:{ name:"hiroto_ikumi", color:"#E8552F", letter:"ひ" },
+ sion_oh:{ name:"sion_oh", color:"#2E6B4F", letter:"シ" },
+ yushi_tokuno:{ name:"yushi_tokuno", color:"#3B5BDB", letter:"ゆ" },
+ jaehee_kim:{ name:"jaehee_kim", color:"#E8A100", letter:"ジ" },
+ riku_maeda:{ name:"riku_maeda", color:"#7048B6", letter:"リ" },
+ ryo_hirose:{ name:"ryo_hirose", color:"#E56B9F", letter:"遼" },
+ sakuya_fujinaga:{ name:"sakuya_fujinaga", color:"#B26BFF", letter:"咲" },
+ wish_daily:{ name:"wish_daily", color:"#5B8DEF", letter:"W" }
 };
+/* v37: face avatars for the men's IG accounts */
+var IGX_AVA_PHOTO={ hiroto_ikumi:"assets/hiroto-1.webp", sion_oh:"assets/sion-1.webp", yushi_tokuno:"assets/yushi-1.webp", jaehee_kim:"assets/jaehee-1.webp", riku_maeda:"assets/riku-1.webp", ryo_hirose:"assets/ryo-1.webp", sakuya_fujinaga:"assets/sakuya-1.webp" };
 function igxAcc(user){ return IGX_ACC[user] || { name:user, color:"#8A7680", letter:String(user).slice(0,1) }; }
 function igxFmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
 var IGX_POSTS = [
@@ -5042,13 +5194,114 @@ var IGX_POSTS = [
  { id:"igp-night", user:"osaka_night", loc:"梅田スカイビル 空中庭園", img:"assets/scenes/scene-ryo90.webp", likes:1531, time:"12時間前",
    cap:"窓辺からの夜景。仕事帰りに寄り道。こういう時間の使い方、悪くない",
    comments:[["osaka_gourmet","梅田の夜景は裏切らない",21],["cafe_hopping","一人の時間も大事ですよね",6]],
-   choices:[ {me:"夜景の写真、きれいです", reply:["osaka_night","ありがとうございます。実物はもっと静かで綺麗です"]}, {me:"寄り道、上手ですね", reply:["osaka_night","まっすぐ帰る日ばかりだと、息が詰まるので"]} ] }
+   choices:[ {me:"夜景の写真、きれいです", reply:["osaka_night","ありがとうございます。実物はもっと静かで綺麗です"]}, {me:"寄り道、上手ですね", reply:["osaka_night","まっすぐ帰る日ばかりだと、息が詰まるので"]} ] },
+ /* v37: the men's posts. day = first story day they appear; ago =
+    their time label while they are current-day, after that the feed
+    stamps them with the relative day. Likes are idol-scale, and the
+    members talk to each other in the comments. */
+ { id:"igp-sion-selfie", user:"sion_oh", loc:"音楽番組の控え室", img:"assets/sns/sns-sion-selfie.webp", likes:48213, time:"2時間前", day:0, ago:"2時間前",
+   cap:"収録前の控え室。差し入れのケーキをいただきました。本番、行ってきます",
+   comments:[["jaehee_kim","ケーキ、僕の分はありますか…？",842],["sakuya_fujinaga","リーダー、今日もよろしくお願いします",517],["wish_daily","朝からお疲れさまです！",203]],
+   choices:[ {me:"ケーキ、美味しそうですね", reply:["sion_oh","甘いものは本番前の燃料です"]}, {me:"今日のステージ、楽しみにしています", reply:["sion_oh","ありがとうございます。見ていてください"]} ] },
+ { id:"igp-jaehee-selfie", user:"jaehee_kim", loc:"待機室", img:"assets/sns/sns-jaehee-selfie.webp", likes:39864, time:"3時間前", day:0, ago:"3時間前",
+   cap:"収録の合間！ からあげとゼロコーラで充電完了です。午後も笑顔でいきます",
+   comments:[["ryo_hirose","僕の分は…聞くだけ無駄でしたね",623],["riku_maeda","その組み合わせ、最強やな",388]],
+   choices:[ {me:"充電の仕方が豪快ですね", reply:["jaehee_kim","食べたら動けるタイプなんです"]}, {me:"ゼロコーラ、私も好きです", reply:["jaehee_kim","仲間ですね！ これは譲れない組み合わせです"]} ] },
+ { id:"igp-riku-stage", user:"riku_maeda", loc:"音楽番組ステージ", img:"assets/sns/sns-riku-stage.webp", likes:52147, time:"7時間前", day:0, ago:"7時間前",
+   cap:"今日のラップ、自分でも手応えあった。ステージの熱は嘘つかへん",
+   comments:[["sion_oh","入り、完璧でした",764],["wish_daily","紫の照明と相性良すぎました",291]],
+   choices:[ {me:"ラップ、痺れました", reply:["riku_maeda","ほんま？ その言葉で明日も頑張れるわ"]}, {me:"ステージの写真、迫力あります", reply:["riku_maeda","撮ってくれた人に感謝やね"]} ] },
+ { id:"igp-group-fan", user:"wish_daily", loc:"音楽番組 会場", img:"assets/sns/sns-wish-group-stage.webp", likes:31208, time:"4時間前", day:0, ago:"4時間前",
+   cap:"今日のWISHのステージ、フォーメーションが美しすぎて息を止めて見ていました。現地レポです",
+   comments:[["osaka_night","現地の熱、伝わります",156],["cafe_hopping","写真の臨場感がすごい",98]],
+   choices:[ {me:"現地うらやましいです", reply:["wish_daily","次はぜひ会場で！"]}, {me:"フォーメーション、私も見入りました", reply:["wish_daily","ですよね、あの揃い方は芸術です"]} ] },
+ { id:"igp-yushi-ramen", user:"yushi_tokuno", loc:"収録の合間", img:"assets/sns/sns-yushi-selfie.webp", likes:27653, time:"4時間前", day:1, ago:"4時間前",
+   cap:"激辛ラーメン、完食。汗はかいたけど、負けてない",
+   comments:[["jaehee_kim","僕は一口で無理なやつです…",402],["riku_maeda","辛いもの強いのは知ってたけど、これは別格",265]],
+   choices:[ {me:"完食、すごいです", reply:["yushi_tokuno","…ありがとうございます。辛いのは、得意なんです"]}, {me:"汗の量が想像できます", reply:["yushi_tokuno","見ないふりしてください…"]} ] },
+ { id:"igp-yushi-practice", user:"yushi_tokuno", loc:"練習室", img:"assets/sns/sns-yushi-practice.webp", likes:24318, time:"32分前", day:1, ago:"32分前",
+   cap:"深夜練、終わり。鏡の中の自分にだけは負けたくなくて、もう少しだけ残りました",
+   comments:[["sion_oh","無理はしないでください。でも、その姿勢は尊敬します",511]],
+   choices:[ {me:"お疲れさまです。ゆっくり休んでください", reply:["yushi_tokuno","ありがとうございます。…その言葉で、今日は終われます"]}, {me:"鏡越しの写真、いいですね", reply:["yushi_tokuno","練習終わりの顔なので、恥ずかしいです"]} ] },
+ { id:"igp-sakuya-bakery", user:"sakuya_fujinaga", loc:"朝のパン屋さん", img:"assets/sns/sns-sakuya-selfie.webp", likes:33972, time:"5時間前", day:1, ago:"5時間前",
+   cap:"クロワッサンは「層の本」。チーズケーキは「静かなケーキ」。今日の言葉と、朝の収穫です",
+   comments:[["ryo_hirose","層の本、読んでみたいです",356],["bakery_morning","表現が素敵で、焼き手として嬉しいです",187]],
+   choices:[ {me:"「層の本」、好きな表現です", reply:["sakuya_fujinaga","伝わりましたか。…嬉しいです"]}, {me:"チーズケーキも正解でしたか", reply:["sakuya_fujinaga","静かに、でも確実に美味しいケーキでした"]} ] },
+ { id:"igp-hiroto-stage", user:"hiroto_ikumi", loc:"音楽番組ステージ", img:"assets/sns/sns-hiroto-stage.webp", likes:29486, time:"6時間前", day:1, ago:"6時間前",
+   cap:"本番終わり。足の裏の熱が、今日も正直でした",
+   comments:[["sakuya_fujinaga","ダンスブレイク、鳥肌でした",428],["wish_daily","ソロの存在感、すごかったです",176]],
+   choices:[ {me:"ダンス、圧巻でした", reply:["hiroto_ikumi","…ありがとう。見ててくれたんやな"]}, {me:"足の裏が熱い、って表現いいですね", reply:["hiroto_ikumi","ほんまに熱いねん。嘘ちゃうで"]} ] },
+ { id:"igp-sion-stage", user:"sion_oh", loc:"音楽番組ステージ", img:"assets/sns/sns-sion-stage.webp", likes:61420, time:"5時間前", day:2, ago:"5時間前",
+   cap:"今日のステージ。反省点は自分の中にしまって、次に繋げます。応援ありがとうございました",
+   comments:[["riku_maeda","リーダー、お疲れさまです。今日の締め、完璧でした",693],["yushi_tokuno","お疲れさまでした。…かっこよかったです",402]],
+   choices:[ {me:"お疲れさまでした", reply:["sion_oh","ありがとうございます。その一言で十分です"]}, {me:"締めのポーズ、決まってました", reply:["sion_oh","見ていてくれて、ありがとうございます"]} ] },
+ { id:"igp-jaehee-backstage", user:"jaehee_kim", loc:"楽屋", img:"assets/sns/sns-jaehee-backstage.webp", likes:35741, time:"6時間前", day:2, ago:"6時間前",
+   cap:"本番直前、イヤモニ調整中。この静かな時間が、けっこう好きです",
+   comments:[["sakuya_fujinaga","その顔、もう本番モードですね",318]],
+   choices:[ {me:"本番前の顔、違いますね", reply:["jaehee_kim","スイッチ入ると変わるって、よく言われます"]}, {me:"楽屋の空気、伝わります", reply:["jaehee_kim","静かなのに熱い、不思議な場所です"]} ] },
+ { id:"igp-ryo-practice", user:"ryo_hirose", loc:"練習室", img:"assets/sns/sns-ryo-practice.webp", likes:28935, time:"3時間前", day:2, ago:"3時間前",
+   cap:"間違えた瞬間、笑ってしまった。悔しいより先に楽しいが来る日もある",
+   comments:[["jaehee_kim","笑ってる写真、いいですね！",445],["sion_oh","次は間違えないように。…でも、楽しそうで何よりです",297]],
+   choices:[ {me:"楽しそうな練習室ですね", reply:["ryo_hirose","笑いながら覚えるのが一番早いんです"]}, {me:"間違えたとこ、気になります", reply:["ryo_hirose","内緒です。次は完璧にします"]} ] },
+ { id:"igp-trio", user:"sion_oh", loc:"控え室", img:"assets/sns/sns-collab-trio.webp", likes:83754, time:"1時間前", day:2, ago:"1時間前",
+   cap:"控え室にて。リクとジェヒと。本番前の、いつもの景色です",
+   comments:[["jaehee_kim","ゼロコーラは僕の相方です",921],["riku_maeda","ピース、決まってるやろ",655],["wish_daily","3人の空気感、最高です",384]],
+   choices:[ {me:"3人の空気、いいですね", reply:["sion_oh","いつもこんな感じです。うるさいくらいに"]}, {me:"本番前とは思えないリラックス感", reply:["sion_oh","この時間が、本番の力になっています"]} ] },
+ { id:"igp-riku-night", user:"riku_maeda", loc:"帰り道", img:"assets/sns/sns-riku-selfie.webp", likes:26409, time:"1時間前", day:3, ago:"1時間前",
+   cap:"練習帰りの寄り道。おにぎりと和菓子、今日の締めはこれで決まり",
+   comments:[["yushi_tokuno","和菓子、僕の分は…",289]],
+   choices:[ {me:"夜のコンビニ、わかります", reply:["riku_maeda","この時間のコンビニは、ご褒美やねん"]}, {me:"和菓子までがセットなんですね", reply:["riku_maeda","セットやないと一日が終わらへん"]} ] },
+ { id:"igp-hiroto-car", user:"hiroto_ikumi", loc:"移動中の車内", img:"assets/sns/sns-hiroto-selfie.webp", likes:21873, time:"48分前", day:3, ago:"48分前",
+   cap:"移動中。コーラは瓶派やねん",
+   comments:[["jaehee_kim","僕はゼロコーラ派です！",356],["sakuya_fujinaga","車内の写真、雰囲気あります",204]],
+   choices:[ {me:"瓶コーラ、わかります", reply:["hiroto_ikumi","お、仲間やな。瓶は格別やねん"]}, {me:"移動お疲れさまです", reply:["hiroto_ikumi","ありがとう。…もう少しで着くわ"]} ] },
+ { id:"igp-jaehee-ryo", user:"jaehee_kim", loc:"楽屋", img:"assets/sns/sns-collab-jaehee-ryo.webp", likes:49386, time:"2時間前", day:4, ago:"2時間前",
+   cap:"楽屋にて、リョウとポップコーン。映画館の味がしたのは内緒にできない",
+   comments:[["ryo_hirose","半分以上、僕が食べました",587],["sion_oh","二人とも、本番前ですよ",342]],
+   choices:[ {me:"仲の良さが伝わります", reply:["jaehee_kim","リョウは弟みたいな存在です"]}, {me:"ポップコーン、楽屋にあるんですね", reply:["jaehee_kim","リョウのおやつです。つまみ食いしました"]} ] },
+ { id:"igp-sakuya-stage", user:"sakuya_fujinaga", loc:"音楽番組ステージ", img:"assets/sns/sns-sakuya-stage.webp", likes:37620, time:"3時間前", day:4, ago:"3時間前",
+   cap:"本番終わり。今日置いてきた言葉が、誰かのところに届いていますように",
+   comments:[["hiroto_ikumi","低音、効いてたで",463],["riku_maeda","ラップ組、今日は特に良かった",371]],
+   choices:[ {me:"言葉の置き方、素敵です", reply:["sakuya_fujinaga","…届いたなら、それで十分です"]}, {me:"ラップ、低く響いてました", reply:["sakuya_fujinaga","床まで届いたなら、本望です"]} ] },
+ { id:"igp-ryo-movie", user:"ryo_hirose", loc:"映画館", img:"assets/sns/sns-ryo-selfie.webp", likes:23164, time:"4時間前", day:5, ago:"4時間前",
+   cap:"ポップコーンとマンゴースムージー。予告編の時点で、今日は当たりの日です",
+   comments:[["movie_diary","予告編で当たりがわかる感覚、あります",245],["jaehee_kim","マンゴー、僕も好きです",198]],
+   choices:[ {me:"映画館の組み合わせ、完璧ですね", reply:["ryo_hirose","この2つがないと始まらないんです"]}, {me:"当たりの日でよかったですね", reply:["ryo_hirose","本編も当たりでした！ ネタバレはしません"]} ] },
+ { id:"igp-collab-dance", user:"hiroto_ikumi", loc:"ダンススタジオ", img:"assets/sns/sns-collab-hiroto-sakuya.webp", likes:44927, time:"2時間前", day:5, ago:"2時間前",
+   cap:"咲哉との合わせ練。鏡の中で息が揃う瞬間が増えてきた",
+   comments:[["sakuya_fujinaga","合わせ、ありがとうございました。息が合ってきました",502],["wish_daily","このコラボ、待ってました",267]],
+   choices:[ {me:"息の合ったダンス、見たいです", reply:["hiroto_ikumi","…見せられる日が来たら、最初に言うわ"]}, {me:"鏡の前の2人、絵になります", reply:["hiroto_ikumi","練習中は、だいたいこんな感じやで"]} ] }
 ];
 var IGX_REELS = [
+ { user:"riku_maeda", img:"assets/sns/sns-riku-stage.webp", likes:"18.2万", cmts:"1,204", cap:"ラップパート、本番の一発。紫の照明の日", song:"Purple Line ・ Riku Maeda" },
+ { user:"hiroto_ikumi", img:"assets/sns/sns-hiroto-stage.webp", likes:"24.6万", cmts:"1,893", cap:"ダンスブレイク。足の裏が熱い日", song:"Heat Step ・ Hiroto Ikumi" },
+ { user:"yushi_tokuno", img:"assets/sns/sns-yushi-practice.webp", likes:"9.8万", cmts:"642", cap:"深夜練の鏡撮り。もう少しだけ、の記録", song:"Mirror Practice ・ Yushi Tokuno" },
+ { user:"sakuya_fujinaga", img:"assets/sns/sns-sakuya-stage.webp", likes:"12.4万", cmts:"758", cap:"ラップパート。言葉は届くところに", song:"Low Word ・ Sakuya Fujinaga" },
  { user:"osaka_gourmet", img:"assets/scenes/scene-jaehee60.webp", likes:"1.2万", cmts:"214", cap:"カラオケのからあげ盛り、破壊力。衣サクサク、歌う前から勝ち", song:"からあげロック ・ Karaage Band" },
  { user:"osaka_night", img:"assets/scenes/scene-hiroto90.webp", likes:"8,431", cmts:"96", cap:"ライブ後の会場。余韻まで含めて音楽だった", song:"Midnight Drive ・ Neon Waves" },
  { user:"movie_diary", img:"assets/scenes/scene-yushi90.webp", likes:"5,214", cmts:"61", cap:"レイトショーの帰り道。エンドロールの余韻と、この静けさが好き", song:"Cinema Rain ・ slow film" }
 ];
+/* v37: the feed is no longer the same four posts in the same order —
+   posts with a `day` appear when the story reaches that day (sorted
+   newest-day first) and their time label ages from "◯時間前" into a
+   relative day label. Ungated posts (no day) are the permanent layer. */
+function igxVisiblePosts(){
+  var day=state.day||0;
+  var anyMatch=matchedIds().length>0;
+  var anyRoute=anyMatch && matchedIds().some(function(id){ var c=state.chats[id]; return c && c.route; });
+  var vis=IGX_POSTS.filter(function(p){
+    if(p.day!=null && p.day>day) return false;
+    if(p.gate==="match" && !anyMatch) return false;
+    if(p.gate==="route" && !anyRoute) return false;
+    return true;
+  });
+  vis=vis.map(function(p){
+    if(p.day==null || p.day>=day) return p;
+    var c={}; for(var k in p) c[k]=p[k]; c.time=relDayLabel(p.day); return c;
+  });
+  vis.sort(function(a,b){ return (b.day==null?-1:b.day)-(a.day==null?-1:a.day); });
+  return vis;
+}
 var igxView = { tab:"home", single:null };
 function igxReelLikesOf(r, i){
   var n = typeof r.likes==="number"? r.likes
@@ -5280,6 +5533,16 @@ function igxRefreshPostCards(post){
 var STORIES = {
  nao_days:{ name:"nao_days", frames:[
    {src:"assets/scenes/scene-sakuya30.webp", cap:"今日のおでかけ。いい日だった", time:"1時間前"} ]},
+ /* v37: member stories (stage / waiting room), unlocked by story day */
+ sion_oh:{ name:"sion_oh", frames:[
+   {src:"assets/sns/sns-sion-stage.webp", cap:"本番前。行ってきます", time:"2時間前"},
+   {src:"assets/sns/sns-collab-trio.webp", cap:"控え室の、いつもの景色", time:"1時間前"} ]},
+ jaehee_kim:{ name:"jaehee_kim", frames:[
+   {src:"assets/sns/sns-jaehee-selfie.webp", cap:"合間のからあげ補給！", time:"3時間前"},
+   {src:"assets/sns/sns-collab-jaehee-ryo.webp", cap:"リョウと楽屋で", time:"2時間前"} ]},
+ hiroto_ikumi:{ name:"hiroto_ikumi", frames:[
+   {src:"assets/sns/sns-hiroto-stage.webp", cap:"今日のステージ", time:"5時間前"},
+   {src:"assets/sns/sns-hiroto-selfie.webp", cap:"移動中。コーラは瓶派", time:"1時間前"} ]},
  osaka_gourmet:{ name:"osaka_gourmet", frames:[
    {src:"assets/scenes/scene-hiroto60.webp", cap:"今日のカンジャンセウ。並んだ甲斐があった", time:"2時間前"},
    {src:"assets/scenes/scene-sion60.webp", cap:"食後は静かなカフェでラテ", time:"1時間前"} ]},
@@ -5302,7 +5565,13 @@ var STORIES = {
  hl_tabiji:{ name:"nao_days", frames:[
    {src:"assets/scenes/scene-sakuya30.webp", cap:"おでかけの記録", time:"ハイライト"} ]}
 };
-function storyList(){ return ["osaka_gourmet","bakery_morning","cafe_hopping","osaka_night"]; }
+function storyList(){
+  var day=(typeof state!=="undefined" && state)? (state.day||0) : 0;
+  var mem=["sion_oh"];
+  if(day>=1) mem.push("jaehee_kim");
+  if(day>=3) mem.push("hiroto_ikumi");
+  return mem.concat(["osaka_gourmet","bakery_morning","cafe_hopping","osaka_night"]);
+}
 var sv={ key:null, idx:0, timer:null, t0:0, elapsed:0, hold:false };
 var SV_DUR = 5000;
 function openStory(key){ if(!STORIES[key]) return; sv.key=key; sv.idx=0; $("#storyView").classList.add("open"); showStoryFrame(); }
@@ -5378,22 +5647,79 @@ function openBuzzStory(id){
   openStory("bz:"+id);
 }
 var X_FEED=[["大阪グルメ速報","@osaka_gourmet","大阪の海鮮カウンターで食べたカンジャンセウが忘れられない…。醤油漬けのエビ、優勝です","128","342","2,418"],["パン屋の店主","@bakery_morning","明日の朝焼きクロワッサン、いつもより多めに焼きます。焼きたての匂いで起きてほしい","46","210","1,873"],["大阪おでかけ情報","@osaka_dekake","御堂筋のイルミネーション、今年も点灯しました。週末は早めの時間がおすすめ","89","402","3,105"],["映画好きのつぶやき","@movie_diary","昨日の映画、席が2つ空いてたのが気になって仕方ない。次は誰かと行きたい","12","38","296"]];
+/* v37: photo avatars for the men's X accounts (handle without @) */
+var X_AVA={ hiroto_ikumi:"assets/hiroto-1.webp", sion_oh:"assets/sion-1.webp", yushi_tokuno:"assets/yushi-1.webp", jaehee_kim:"assets/jaehee-1.webp", riku_maeda:"assets/riku-1.webp", ryo_hirose:"assets/ryo-1.webp", sakuya_fujinaga:"assets/sakuya-1.webp" };
+/* v37: the idol layer of the X timeline. The old feed was four fixed
+   general-account posts in a fixed order; these posts are gated on the
+   story day (and, for a couple, on progress) so the timeline grows and
+   reshuffles as the story advances. Times are told two ways — "ago"
+   while the post is from the current story day, a relative day label
+   after that — so a late-night practice post never shows up stamped
+   as this morning. Counts are idol-scale. */
+var X_IDOL=[
+ {day:0, ago:"2時間", n:"オ・シオン", h:"@sion_oh", t:"収録前の控え室。差し入れのケーキ、ありがたくいただきました。今日もよろしくお願いします", img:"assets/sns/sns-sion-selfie.webp", rp:"312", rt:"4,208", lk:"38,540"},
+ {day:2, ago:"5時間", n:"オ・シオン", h:"@sion_oh", t:"今日のステージ、反省点は自分の中にしまっておきます。応援ありがとうございました", img:"assets/sns/sns-sion-stage.webp", rp:"486", rt:"6,930", lk:"52,117"},
+ {day:2, ago:"1時間", n:"オ・シオン", h:"@sion_oh", t:"控え室にて。リクとジェヒと", img:"assets/sns/sns-collab-trio.webp", rp:"529", rt:"9,412", lk:"71,208"},
+ {day:1, ago:"4時間", n:"得能勇志", h:"@yushi_tokuno", t:"激辛ラーメン、完食しました。…汗は、かきました", img:"assets/sns/sns-yushi-selfie.webp", rp:"203", rt:"2,845", lk:"24,930"},
+ {day:1, ago:"32分", n:"得能勇志", h:"@yushi_tokuno", t:"練習終わり。鏡の中の自分にだけは負けたくないので、もう少しだけ", img:"assets/sns/sns-yushi-practice.webp", rp:"178", rt:"2,102", lk:"21,447"},
+ {day:0, ago:"3時間", n:"ジェヒ", h:"@jaehee_kim", t:"収録の合間のからあげと、相方のゼロコーラ。今日も頑張れます", img:"assets/sns/sns-jaehee-selfie.webp", rp:"264", rt:"3,517", lk:"31,286"},
+ {day:2, ago:"6時間", n:"ジェヒ", h:"@jaehee_kim", t:"本番直前、イヤモニ調整中。この静かな時間がけっこう好きです", img:"assets/sns/sns-jaehee-backstage.webp", rp:"231", rt:"3,208", lk:"28,764"},
+ {day:4, ago:"2時間", n:"ジェヒ", h:"@jaehee_kim", t:"リョウと楽屋で。ポップコーンは映画館の味がしました", img:"assets/sns/sns-collab-jaehee-ryo.webp", rp:"342", rt:"5,026", lk:"44,318"},
+ {day:0, ago:"7時間", n:"前田陸", h:"@riku_maeda", t:"今日のステージ、ラップの入りは完璧やったと思う。自画自賛", img:"assets/sns/sns-riku-stage.webp", rp:"289", rt:"3,964", lk:"35,672"},
+ {day:3, ago:"1時間", n:"前田陸", h:"@riku_maeda", t:"帰り道のコンビニ。白いご飯のおにぎりと和菓子は外されへん", img:"assets/sns/sns-riku-selfie.webp", rp:"197", rt:"2,433", lk:"22,851"},
+ {day:2, ago:"3時間", n:"広瀬遼", h:"@ryo_hirose", t:"練習で間違えて笑ってしまった日。でも、こういう日の方がよく覚えています", img:"assets/sns/sns-ryo-practice.webp", rp:"186", rt:"2,690", lk:"26,540"},
+ {day:5, ago:"4時間", n:"広瀬遼", h:"@ryo_hirose", t:"映画館のポップコーンとマンゴースムージー。予告編の時点で今日は当たりの日です", img:"assets/sns/sns-ryo-selfie.webp", rp:"154", rt:"1,987", lk:"19,873"},
+ {day:1, ago:"5時間", n:"藤永咲哉", h:"@sakuya_fujinaga", t:"朝のパン屋さん。クロワッサンは「層の本」、チーズケーキは「静かなケーキ」でした。どっちも正解", img:"assets/sns/sns-sakuya-selfie.webp", rp:"228", rt:"3,104", lk:"29,466"},
+ {day:4, ago:"3時間", n:"藤永咲哉", h:"@sakuya_fujinaga", t:"今日のラップ、床に低く響いた気がします。言葉は、届くところに置いてきました", img:"assets/sns/sns-sakuya-stage.webp", rp:"257", rt:"3,772", lk:"33,905"},
+ {day:1, ago:"6時間", n:"井汲大翔", h:"@hiroto_ikumi", t:"今日のステージ、足の裏がまだ熱い。ダンスは嘘つかへん", img:"assets/sns/sns-hiroto-stage.webp", rp:"176", rt:"2,238", lk:"21,390"},
+ {day:3, ago:"48分", n:"井汲大翔", h:"@hiroto_ikumi", t:"移動中の車内。コーラは瓶派やねん", img:"assets/sns/sns-hiroto-selfie.webp", rp:"143", rt:"1,764", lk:"17,928"},
+ {day:5, ago:"2時間", n:"井汲大翔", h:"@hiroto_ikumi", t:"咲哉とダンスコラボの合わせ。合わすたびに楽しくなってくる", img:"assets/sns/sns-collab-hiroto-sakuya.webp", rp:"264", rt:"3,890", lk:"30,214"},
+ {day:5, ago:"3時間", n:"なお", h:"@nao_days", t:"今日の収録終わり。ラップの入り、自分でも鳥肌立った日。おつかれさまでした", img:"assets/sns/sns-nao-stage.webp", rp:"98", rt:"1,204", lk:"12,642"},
+ {day:0, ago:"4時間", n:"WISHレポ垢", h:"@wish_live_repo", t:"今日の音楽番組、WISHのステージが鳥肌ものだった…。フォーメーションの美しさ、会場の全員が見入ってた", img:"assets/sns/sns-wish-group-stage.webp", rp:"412", rt:"8,930", lk:"19,540"},
+ {day:0, ago:"8時間", n:"ステージカメラ", h:"@stage_cam_jp", t:"今日の音楽番組まとめ。各グループのダンスブレイクだけ集めたら、一本の映画になった", rp:"167", rt:"2,940", lk:"11,208"},
+ {day:6, ago:"2時間", n:"WISHレポ垢", h:"@wish_live_repo", t:"空港でWISHを見かけた方々のレポが流れてくる。マスクでもオーラが隠れてないらしい", rp:"238", rt:"3,410", lk:"8,214"},
+ {day:2, ago:"1時間", gate:"route", n:"ネットまとめ", h:"@net_matome", t:"最近、音楽番組の楽屋まわりがざわついているという話。真偽はまだ不明", rp:"96", rt:"1,120", lk:"2,340"}
+];
+function xDaySeed(n){ var x=(n*2654435761)>>>0; if(!x) x=97; return function(){ x^=x<<13; x>>>=0; x^=x>>17; x^=x<<5; x>>>=0; return x/4294967296; }; }
+function xIdolVisible(){
+  var day=state.day||0;
+  var anyMatch=matchedIds().length>0;
+  var anyRoute=anyMatch && matchedIds().some(function(id){ var c=state.chats[id]; return c && c.route; });
+  return X_IDOL.filter(function(p){
+    if(p.day>day) return false;
+    if(p.gate==="match" && !anyMatch) return false;
+    if(p.gate==="route" && !anyRoute) return false;
+    return true;
+  });
+}
+function xIdolArray(p){
+  var day=state.day||0;
+  var tm = p.day>=day? "・"+p.ago : "・"+relDayLabel(p.day);
+  return [p.n, p.h, p.t, p.rp, p.rt, p.lk, p.img||"", tm];
+}
 var XPROFILES={
  nao_days:{ name:"なお", bio:"K-POPアイドル（グループのラップ担当）。拠点は韓国、大阪出身。撮影と収録の合間の記録。エビとからあげとサウナ、韓国旅行（釜山）が好き。写真はインスタに多め", loc:"ソウル", since:"2023年5月", following:186, followers:"342", color:"#F2994A", banner:"linear-gradient(120deg,#ffd9a0,#f2994a)", verified:true, pinned:"週末の記録はインスタに。こちらは日常のつぶやき置き場です", extra:[["なお","@nao_days","釜山の下調べ、だいたい終わった。あとは食べるだけ", "3","11","58"]] },
  osaka_gourmet:{ name:"大阪グルメ速報", bio:"大阪のうまいものを毎日追いかけるアカウント。海鮮とパンが主戦場です", loc:"大阪", since:"2021年4月", following:312, followers:"4.8万", color:"#E8871E", banner:"linear-gradient(120deg,#f2994a,#eb5757)", verified:true, pinned:"今月の一皿： 海鮮カウンターのカンジャンセウ。醤油漬けのエビは優勝でした", extra:[["大阪グルメ速報","@osaka_gourmet","週末のパン特集、まとめました。焼きたて情報はインスタのストーリーでも流しています","64","188","1,204"]] },
  bakery_morning:{ name:"パン屋の店主", bio:"小さなパン屋の店主。朝4時起き。焼きたての匂いで人を起こすのが仕事だと思っています", loc:"大阪・天満", since:"2022年9月", following:158, followers:"3,214", color:"#B26BFF", banner:"linear-gradient(120deg,#f7c948,#f2994a)", verified:false, pinned:"明日の朝焼きはクロワッサン多め。数に限りがあるのでお早めにどうぞ", extra:[["パン屋の店主","@bakery_morning","今日の層、特にきれいに焼けました。写真はインスタに上げています","23","97","842"]] },
  osaka_dekake:{ name:"大阪おでかけ情報", bio:"大阪のイベント・イルミネーション・週末のおでかけ情報をまとめます", loc:"大阪", since:"2020年11月", following:421, followers:"6.2万", color:"#43A673", banner:"linear-gradient(120deg,#219653,#56ccf2)", verified:true, pinned:"御堂筋イルミネーション完全ガイド。混雑回避ルートつきです", extra:[["大阪おでかけ情報","@osaka_dekake","今週末は広く晴れ予報。おでかけ計画は今のうちに","31","156","968"]] },
  movie_diary:{ name:"映画好きのつぶやき", bio:"年間100本観る映画好き。感想はネタバレなしで。レイトショー派です", loc:"映画館", since:"2023年2月", following:96, followers:"512", color:"#5B8DEF", banner:"linear-gradient(120deg,#2f80ed,#56ccf2)", verified:false, pinned:"今年のベスト3はメディア欄に。感想の言い合いはいつでも歓迎です", extra:[["映画好きのつぶやき","@movie_diary","昨日のレイトショー、客席の静けさまで含めて良かった","4","11","73"]] },
- net_matome:{ name:"ネットまとめ", bio:"ネットの目撃情報と話題を淡々とまとめます。真偽不明のものはその旨を書きます", loc:"ネット", since:"2024年6月", following:54, followers:"1.1万", color:"#5B6B7C", banner:"linear-gradient(120deg,#3a4a5c,#5b6b7c)", verified:false, pinned:"目撃情報は随時更新。続報が出たらここに足します", extra:[["ネットまとめ","@net_matome","目撃情報のまとめ方は固定ポストに。憶測は憶測と書きます","18","52","301"]] }
+ net_matome:{ name:"ネットまとめ", bio:"ネットの目撃情報と話題を淡々とまとめます。真偽不明のものはその旨を書きます", loc:"ネット", since:"2024年6月", following:54, followers:"1.1万", color:"#5B6B7C", banner:"linear-gradient(120deg,#3a4a5c,#5b6b7c)", verified:false, pinned:"目撃情報は随時更新。続報が出たらここに足します", extra:[["ネットまとめ","@net_matome","目撃情報のまとめ方は固定ポストに。憶測は憶測と書きます","18","52","301"]] },
+ hiroto_ikumi:{ name:"井汲大翔", bio:"ソロでダンスと歌をやっています。大阪出身。コーラとコーヒーと、よく食べること。愛犬マロン", loc:"大阪 / ソウル", since:"2022年8月", following:96, followers:"18.6万", color:"#E8552F", banner:"linear-gradient(120deg,#ff9a56,#e8552f)", verified:true, img:"assets/hiroto-1.webp", pinned:"ダンス動画は不定期で上げます。ステージで会いましょう", extra:[["井汲大翔","@hiroto_ikumi","朝のコーヒー、2杯目。今日もレッスンから","21","96","1,842"]] },
+ sion_oh:{ name:"オ・シオン", bio:"NCT WISHのリーダーです。よろしくお願いします", loc:"ソウル", since:"2024年2月", following:41, followers:"92.4万", color:"#2E6B4F", banner:"linear-gradient(120deg,#2e6b4f,#7fb069)", verified:true, img:"assets/sion-1.webp", pinned:"いつも応援ありがとうございます。ステージで返せるように頑張ります", extra:[["オ・シオン","@sion_oh","ミントチョコ、今日も正解でした","88","412","6,930"]] },
+ yushi_tokuno:{ name:"得能勇志", bio:"NCT WISHのユウシです。激辛とカレーとラーメン", loc:"ソウル", since:"2024年2月", following:38, followers:"78.1万", color:"#3B5BDB", banner:"linear-gradient(120deg,#3b5bdb,#74c0fc)", verified:true, img:"assets/yushi-1.webp", pinned:"静かに、でも確実に。練習の記録もたまに上げます", extra:[["得能勇志","@yushi_tokuno","今日のカレー、辛さは上から2番目","45","198","3,842"]] },
+ jaehee_kim:{ name:"ジェヒ", bio:"NCT WISHのジェヒです！ キムチチムとからあげとゼロコーラ", loc:"ソウル", since:"2024年2月", following:57, followers:"81.3万", color:"#E8A100", banner:"linear-gradient(120deg,#e8a100,#ffd43b)", verified:true, img:"assets/jaehee-1.webp", pinned:"みんなの笑顔が僕のエネルギーです", extra:[["ジェヒ","@jaehee_kim","キムチチムの日は、ご飯が止まりません","64","230","4,512"]] },
+ riku_maeda:{ name:"前田陸", bio:"NCT WISHのリクです。福井出身。白いご飯と和菓子", loc:"ソウル", since:"2024年2月", following:44, followers:"77.5万", color:"#7048B6", banner:"linear-gradient(120deg,#7048b6,#b197fc)", verified:true, img:"assets/riku-1.webp", pinned:"ステージの上では誰にも負けません", extra:[["前田陸","@riku_maeda","今日のどら焼き、皮がふわふわやった","52","176","3,208"]] },
+ ryo_hirose:{ name:"広瀬遼", bio:"NCT WISHのリョウです。映画とマンゴーとマカロン", loc:"ソウル", since:"2024年2月", following:63, followers:"69.8万", color:"#E56B9F", banner:"linear-gradient(120deg,#e56b9f,#ffa8c5)", verified:true, img:"assets/ryo-1.webp", pinned:"気になったことは、とりあえずやってみる派です", extra:[["広瀬遼","@ryo_hirose","マカロン、新作の味が出てた。即買いでした","39","154","2,967"]] },
+ sakuya_fujinaga:{ name:"藤永咲哉", bio:"NCT WISHのサクヤです。パンとチーズ。言葉を集めています", loc:"ソウル", since:"2024年2月", following:35, followers:"74.2万", color:"#B26BFF", banner:"linear-gradient(120deg,#b26bff,#e599f7)", verified:true, img:"assets/sakuya-1.webp", pinned:"今日の言葉は、投稿の端っこに置いておきます", extra:[["藤永咲哉","@sakuya_fujinaga","クロワッサンは朝の挨拶。今日もいい挨拶でした","47","189","3,540"]] }
 };
 function renderXProfile(handle){
   var pr=XPROFILES[String(handle).replace("@","")]; if(!pr) return;
   phone.xprof=handle;
   var body=$("#miniBody"); if(!body) return;
-  var mine=X_FEED.filter(function(pt){ return pt[1]===handle; });
+  var mine=xFeedAll().filter(function(pt){ return pt[1]===handle; });
   var html='<div class="xprof">'
     +'<div class="xp-banner" style="background:'+pr.banner+'"></div>'
-    +'<div class="xp-head">'+(String(handle).replace("@","")==="nao_days"? '<span class="xp-ava" style="overflow:hidden"><img src="'+NAO_ICON+'" alt="なおのアイコン"></span><button class="xp-follow">プロフィールを編集</button>' : '<span class="xp-ava" style="background:'+pr.color+'">'+esc(pr.name.slice(0,1))+'</span><button class="xp-follow">フォロー中</button>')+'</div>'
+    +'<div class="xp-head">'+(String(handle).replace("@","")==="nao_days"? '<span class="xp-ava" style="overflow:hidden"><img src="'+NAO_ICON+'" alt="なおのアイコン"></span><button class="xp-follow">プロフィールを編集</button>' : pr.img? '<span class="xp-ava" style="overflow:hidden"><img src="'+pr.img+'" alt=""></span><button class="xp-follow">フォロー中</button>' : '<span class="xp-ava" style="background:'+pr.color+'">'+esc(pr.name.slice(0,1))+'</span><button class="xp-follow">フォロー中</button>')+'</div>'
     +'<div class="xp-name">'+esc(pr.name)+(pr.verified? VERIFIED_SVG : "")+'</div>'
     +'<div class="xp-handle">'+esc(handle)+'</div>'
     +'<div class="xp-bio">'+esc(pr.bio)+'</div>'
@@ -5406,6 +5732,7 @@ function renderXProfile(handle){
     + mine.map(function(pt,i){ return bzPostHTML(pt, i+2); }).join("")
     +'</div>';
   body.innerHTML=html; body.scrollTop=0;
+  xWireActs(body);
 }
 
 /* ============ v32: the X mini app — ported from the Tinder version's
@@ -5427,10 +5754,26 @@ var X_REPLIES={
  "@osaka_gourmet":[["海鮮好きの常連","@kaizen_love","殻を剥く時間も含めて美味しい派です","4","12","86"],["大阪グルメ速報","@osaka_gourmet","たくさんの反応ありがとうございます。週末は予約が確実です","1","3","42"]],
  "@bakery_morning":[["カフェ巡り記録","@cafe_hopping","朝の匂いだけで起きられるやつ…","2","5","64"],["パン好きの近所の人","@pan_shufu","明日の分、取り置きできますか？","0","1","18"]],
  "@osaka_dekake":[["夜景カメラ部","@yakei_cam","手持ちでもこの明るさ、すごい","1","4","52"],["大阪おでかけ情報","@osaka_dekake","点灯は17時半から。早めの時間がおすすめです","0","2","31"]],
- "@movie_diary":[["映画好きのつぶやき","@movie_diary","空席の理由、勝手に想像してしまうんですよね","3","1","47"],["レイトショー派","@late_show","次は誰かと、が一番の感想でした","0","0","12"]] };
+ "@movie_diary":[["映画好きのつぶやき","@movie_diary","空席の理由、勝手に想像してしまうんですよね","3","1","47"],["レイトショー派","@late_show","次は誰かと、が一番の感想でした","0","0","12"]],
+ "@sion_oh":[["WISH応援垢","@wish_ouen","リーダー、今日もお疲れさまでした","24","86","1,204"],["ジェヒ","@jaehee_kim","ケーキ、僕の分もありました？","31","102","1,587"]],
+ "@jaehee_kim":[["WISHファン","@wish_mom_jp","からあげとゼロコーラ、最強の組み合わせ","12","44","986"],["広瀬遼","@ryo_hirose","僕の分は…ないんですか","18","63","1,102"]],
+ "@yushi_tokuno":[["激辛部","@gekikara_bu","完食すごい。次は一番辛いやつで","7","19","456"]],
+ "@riku_maeda":[["和菓子部","@wagashi_club","どら焼きもおすすめです","4","15","388"]],
+ "@ryo_hirose":[["映画好きのつぶやき","@movie_diary","予告編で当たりがわかる感覚、あります","3","11","298"]],
+ "@sakuya_fujinaga":[["パン好きファン","@pan_love_wish","「層の本」って表現、好きです","9","37","764"]],
+ "@hiroto_ikumi":[["ダンス動画まとめ","@dance_matome","足の裏が熱い、の感覚わかります","6","21","402"]],
+ "@nao_days":[["なお応援垢","@nao_ouen_jp","今日のラップ、最高でした","15","48","1,032"]] };
 var X_REPLIES_FALLBACK=[["大阪の日常","@osaka_daily","わかります、その感じ","0","1","9"]];
 function xFeedAll(){
-  var feed=(state.xOwn||[]).concat(X_FEED.slice());
+  /* v37: own posts, then the idol layer (newest story day first; the
+     order within a day is shuffled with a day-seeded RNG so the
+     timeline visibly reshuffles as days pass but stays put within a
+     day), then the everyday general posts */
+  var rnd=xDaySeed((state.day||0)*7+11);
+  var keyed=xIdolVisible().map(function(p){ return { p:p, k:rnd() }; });
+  keyed.sort(function(a,b){ if(b.p.day!==a.p.day) return b.p.day-a.p.day; return a.k-b.k; });
+  var pool=keyed.map(function(o){ return xIdolArray(o.p); });
+  var feed=(state.xOwn||[]).concat(pool).concat(X_FEED.slice());
   if(!flameTargetId() && matchedIds().some(function(id){ var c=state.chats[id]; return c && c.route; }))
     feed.unshift(["ネットまとめ","@net_matome","最近、若い男性の目撃情報が増えているらしい。詳細はまだ出ていない","3","9","41"]);
   return feed;
@@ -5452,7 +5795,7 @@ function renderXMini(){
       + rp.map(function(r,i){ return bzPostHTML(r, i+1); }).join("");
     body.innerHTML=html; body.scrollTop=0;
     $("#xThBack").addEventListener("click", function(){ xThreadPost=null; renderXMini(); });
-    xWireHead(body);
+    xWireHead(body); xWireActs(body);
     xComposeBtn(false);
     return;
   }
@@ -5481,7 +5824,7 @@ function renderXMini(){
       xThreadPost=pt; renderXMini();
     }); });
   }
-  xWireHead(body);
+  xWireHead(body); xWireActs(body);
   xComposeBtn(xTab==="tl");
 }
 function xWireHead(body){
@@ -5889,7 +6232,7 @@ function renderIgxTab(){
       + storyList().map(function(k){ var st=STORIES[k]; var seen=state.storySeen && state.storySeen[k]; return '<button class="igx-story" data-story="'+k+'"><div class="igx-ring'+(seen? " seen":"")+'"><img src="'+st.frames[0].src+'" alt=""></div><p>'+esc(st.name)+'</p></button>'; }).join("")
       + '</div>'
       + (igEnsure().own||[]).map(function(o, i){ var op=igxFindPost(o.id); return op? igxPostHTML(op, i) : ""; }).join("")
-      + IGX_POSTS.map(function(p, i){ return igxPostHTML(p, i+2); }).join("")
+      + igxVisiblePosts().map(function(p, i){ return igxPostHTML(p, i+2); }).join("")
       + '</div>' + igxTabbarHTML();
   }
   else if(igxView.tab==="search"){
@@ -6018,7 +6361,7 @@ function maybeLineEvents(id){
   var c=state.chats[id]; if(!c || !lineUnlocked(c)) return;
   var L=lineOf(c); var p=byId(id); var T=LINETALK[p.style]; if(!T) return;
   function deliver(lines){
-    lines.forEach(function(t){ L.msgs.push({from:"them", text:t, time:nowTime()}); });
+    lines.forEach(function(t){ L.msgs.push({from:"them", text:t, time:nowTime(), d:(state.day||0)}); });
     L.last=lines[lines.length-1]; L.lastTime="今"; touchL(L);
     if(lnCurrent!==id){ L.unread+=lines.length; if(phone.layer==="home") phonePush("line", p.name, lines[lines.length-1], null); }
     else renderLineRoom();
@@ -6079,7 +6422,15 @@ function renderLineRoom(){
   var ra=$("#lnRoomAva"); if(ra) ra.src=p.photos[0].src;
   var rs=$("#lnRoomSub"); if(rs) rs.textContent=p.online? "オンライン中" : (p.lastLogin||"");
   var seen=lnSeen[id]||0;
-  var html='<div class="ln-day">'+storyDateLabel()+'</div>' + L.msgs.map(function(m, mi){ return lnMsgHTML(m, p, mi>=seen); }).join("");
+  /* v37: day chips follow the messages' own day stamps, like the
+     flatmatch chat — not one permanent "today" header */
+  var parts=[], lastD=null;
+  L.msgs.forEach(function(m, mi){
+    var md=(m.d!=null)? m.d : (lastD!=null? lastD : 0);
+    if(md!==lastD){ parts.push('<div class="ln-day">'+storyDateLabelOf(md)+'</div>'); lastD=md; }
+    parts.push(lnMsgHTML(m, p, mi>=seen));
+  });
+  var html= parts.length? parts.join("") : '<div class="ln-day">'+storyDateLabel()+'</div>';
   lnSeen[id]=L.msgs.length;
   var sc=$("#lnScroll"); sc.innerHTML=html; sc.scrollTop=sc.scrollHeight;
 }
@@ -6100,14 +6451,14 @@ function lnDeliver(lines, done){
   function next(){
     if(i>=lines.length){ lnBusy=false; $("#lnTyping").classList.remove("on"); if(done) done(); return; }
     if(lnCurrent!==id){ /* room closed mid-delivery: keep the rest in state, as unread */
-      var rest=0; for(; i<lines.length; i++){ L.msgs.push({from:"them", text:lines[i], time:nowTime()}); rest++; }
+      var rest=0; for(; i<lines.length; i++){ L.msgs.push({from:"them", text:lines[i], time:nowTime(), d:(state.day||0)}); rest++; }
       L.last=lines[lines.length-1]; L.lastTime="今"; touchL(L); L.unread+=rest; lnBusy=false; $("#lnTyping").classList.remove("on"); renderLineList(); updatePhoneUI(); if(done) done(); return;
     }
     $("#lnTyping").classList.add("on"); var sc=$("#lnScroll"); sc.scrollTop=sc.scrollHeight;
     var t=lines[i]; i++;
     setTimeout(function(){
       $("#lnTyping").classList.remove("on");
-      L.msgs.push({from:"them", text:t, time:nowTime()}); L.last=t; L.lastTime="今"; touchL(L);
+      L.msgs.push({from:"them", text:t, time:nowTime(), d:(state.day||0)}); L.last=t; L.lastTime="今"; touchL(L);
       if(lnCurrent===id){ renderLineRoom(); sfx("recv"); }
       setTimeout(next, 260);
     }, 650+Math.min(900, t.length*22));
@@ -6125,7 +6476,7 @@ function openLineRoom(id){
   renderLineRoom(); updatePhoneUI();
   if(!L.started){
     L.started=true;
-    L.msgs.push({from:"sys", text:"連絡先を交換しました"});
+    L.msgs.push({from:"sys", text:"連絡先を交換しました", d:(state.day||0)});
     renderLineRoom();
     lnDeliver(T.steps[0].them, lnShowChoices);
   } else if(!lnBusy) lnShowChoices();
@@ -6144,7 +6495,7 @@ function chooseLineChoice(i){
   var ch = inSteps? T.steps[L.step].choices[i] : (function(){ var pool=T.loop; var off=(L.loopAt*2)%pool.length; return [pool[off%pool.length], pool[(off+1)%pool.length]][i]; })();
   if(!ch) return;
   $("#lnChoices").classList.remove("on");
-  L.msgs.push({from:"me", text:ch.me, time:nowTime(), read:false}); L.last=ch.me; L.lastTime="今"; touchL(L);
+  L.msgs.push({from:"me", text:ch.me, time:nowTime(), read:false, d:(state.day||0)}); L.last=ch.me; L.lastTime="今"; touchL(L);
   sfx("send");
   renderLineRoom();
   if(inSteps) L.step++; else L.loopAt++;
@@ -6306,7 +6657,7 @@ function lnSendMedia(kind, val){
   var id=lnCurrent; if(!id || lnBusy) return;
   var p=byId(id); var c=state.chats[id]; var L=lineOf(c); var M=LINE_MEDIA[p.style]; if(!M) return;
   lnPanels(null); $("#lnChoices").classList.remove("on");
-  var msg={from:"me", time:nowTime(), read:false}, lastTxt="";
+  var msg={from:"me", time:nowTime(), read:false, d:(state.day||0)}, lastTxt="";
   if(kind==="photo"){ msg.img=val; lastTxt="写真"; }
   else if(kind==="stamp"){ msg.stamp=val; lastTxt="スタンプ"; }
   else if(kind==="loc"){ msg.loc=val; lastTxt="位置情報"; }
