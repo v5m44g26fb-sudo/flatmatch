@@ -666,7 +666,7 @@ input[type=range]{ cursor:pointer; }
    kept there as prev-lock-hiroto-rooftop.webp. */
 .p-wall{ position:absolute; inset:0; background:#1a2340 url("assets/wallpaper-lock.webp") 50% 50%/cover no-repeat; }
 .p-wall::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,8,24,.26),rgba(10,8,24,0) 26%,rgba(10,8,24,0) 62%,rgba(10,8,24,.30)); }
-#homeScreen .p-wall{ background-size:auto 110%; background-position:50% 92%; }
+#homeScreen .p-wall{ background-size:111% auto; background-position:50% 92%; }
 #homeScreen .p-wall::after{ background:linear-gradient(180deg,rgba(10,8,24,.36),rgba(10,8,24,.12) 30%,rgba(10,8,24,.18) 62%,rgba(10,8,24,.44)); }
 /* ---- lock screen ---- */
 #lockScreen{ z-index:130; display:flex; flex-direction:column; color:#fff; transition:transform .34s cubic-bezier(.22,.9,.28,1), opacity .34s cubic-bezier(.22,.9,.28,1); cursor:pointer; }
@@ -1669,7 +1669,7 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
    jaehee 2005-06-21 → 21 / riku 2003-06-28 → 23 / ryo 2007-08-04 → 19 / sakuya 2007-11-18 → 19 */
 var MY_TAGS = ["サウナ","韓国旅行","エビ好き","カフェオレ","パン"];
 var PEOPLE = [
-{ id:"hiroto", name:"ひろ", full:"ひろと hiroto", realName:"井汲大翔", group:"ソロ", age:24, color:"#E8552F",
+{ id:"hiroto", name:"ひろ", full:"ひろと hiroto", realName:"ヒロト", group:"ソロ", age:24, color:"#E8552F",
   job:"ダンサー・歌手（ソロ）", dist:2, distLabel:"2 km", height:"175cm", body:"普通", from:"大阪府", live:"大阪市", mbti:"ISFP", drink:"たまに飲む", smoke:"吸わない",
   holiday:"不定休（レッスン・ライブ次第）", marry:"良い人がいれば", meet:"メッセージを重ねてから", online:true, lastLogin:"オンライン中", compat:92, likes:128, updated:"3時間前に更新",
   photos:[
@@ -1682,7 +1682,7 @@ var PEOPLE = [
   tags:["ダンス","歌","ライブ","犬好き","コーラ","コーヒー"],
   openers:["マッチありがとう！ひろです。プロフィール見て、なんか話してみたいなって思って","やっとマッチしたな。俺、結構待ってたで？","はじめまして！なおって呼んでええ？俺のことは「ひろ」でいいよ","レッスンの合間に開いてるから、返信ゆっくりでも気にせんでな"],
   style:"hiroto" },
-{ id:"sion", name:"ㅇㅅㅇ", full:"シオン sion 오시온", realName:"オ・シオン", group:"NCT WISH", age:24, color:"#2E6B4F",
+{ id:"sion", name:"ㅇㅅㅇ", full:"シオン sion 오시온", realName:"シオン", group:"NCT WISH", age:24, color:"#2E6B4F",
   job:"歌手（NCT WISH）", dist:4, distLabel:"4 km", height:"179cm", body:"普通", from:"韓国・木浦", live:"大阪市", mbti:"INTJ", drink:"付き合い程度", smoke:"吸わない",
   holiday:"不定休（レッスン・収録次第）", marry:"良い人がいれば", meet:"メッセージを重ねてから", online:true, lastLogin:"オンライン中", compat:88, likes:96, updated:"1時間前に更新",
   photos:[
@@ -1695,7 +1695,7 @@ var PEOPLE = [
   tags:["落ち着いてる","聞き上手","まとめ役","ドライブ","海","誠実"],
   openers:["マッチありがとうございます、ㅇㅅㅇです。無理のないペースで話せたら嬉しいです","こんばんは。プロフィール見ました。サウナ好きなんですね、僕も気になってました","はじめまして。よかったら、好きな飲み物の話からでもどうですか？","仕事の合間での返信になりますが、ちゃんと読みますね"],
   style:"sion" },
-{ id:"yushi", name:"ゆう", full:"ゆうし yushi", realName:"得能勇志", group:"NCT WISH", age:22, color:"#3B5BDB",
+{ id:"yushi", name:"ゆう", full:"ゆうし yushi", realName:"ユウシ", group:"NCT WISH", age:22, color:"#3B5BDB",
   job:"歌手・ダンサー（NCT WISH）", dist:1, distLabel:"1 km", height:"175cm", body:"細め", from:"東京都", live:"大阪市", mbti:"ESFJ", drink:"飲まない", smoke:"吸わない",
   holiday:"不定休（レッスン・収録次第）", marry:"まだ分からない", meet:"メッセージを重ねてから", online:false, lastLogin:"2時間前", compat:84, likes:57, updated:"昨日更新",
   photos:[
@@ -1708,7 +1708,7 @@ var PEOPLE = [
   tags:["人見知り","ダンス","猫好き","ゲーム","静か","激辛好き"],
   openers:["…マッチありがとう。ゆうです","はじめまして。…何から話せばいいか分からないけど、よろしく","あ、近いですね。1kmって出てます","…レッスンの帰りです。今なら返せます"],
   style:"yushi" },
-{ id:"jaehee", name:"ㅈㅎ", full:"ジェヒ jaehee 재희", realName:"キム・デヨン", group:"NCT WISH", age:21, color:"#E8A100",
+{ id:"jaehee", name:"ㅈㅎ", full:"ジェヒ jaehee 재희", realName:"ジェヒ", group:"NCT WISH", age:21, color:"#E8A100",
   job:"歌手（NCT WISH）", dist:6, distLabel:"6 km", height:"185cm", body:"普通", from:"韓国・大邱", live:"大阪市", mbti:"ENFP", drink:"たまに飲む", smoke:"吸わない",
   holiday:"不定休（レッスン・収録次第）", marry:"良い人がいれば", meet:"まずは会って話したい", online:true, lastLogin:"オンライン中", compat:90, likes:143, updated:"30分前に更新",
   photos:[
@@ -1721,7 +1721,7 @@ var PEOPLE = [
   tags:["明るい","歌が上手い","ステージ","カラオケ","ごはん好き","キムチチム"],
   openers:["マッチありがとうございます！！ㅈㅎです、よろしくお願いします！","やった、マッチした！なおさん、はじめまして。テンション高くてすみません笑","こんにちは！プロフィール見て、話しやすそうだなと思ってました","今日はレッスンの日でした！音楽の話もしたいです"],
   style:"jaehee" },
-{ id:"riku", name:"ㄹㅋ", full:"りく riku 리쿠", realName:"前田陸", group:"NCT WISH", age:23, color:"#7048B6",
+{ id:"riku", name:"ㄹㅋ", full:"りく riku 리쿠", realName:"リク", group:"NCT WISH", age:23, color:"#7048B6",
   job:"ラッパー・歌手（NCT WISH）", dist:3, distLabel:"3 km", height:"176cm", body:"普通", from:"福井県", live:"大阪市", mbti:"ISFP", drink:"飲む", smoke:"吸わない",
   holiday:"不定休（レッスン・収録次第）", marry:"まだ分からない", meet:"まずは会って話したい", online:false, lastLogin:"5時間前", compat:81, likes:88, updated:"昨日更新",
   photos:[
@@ -1734,7 +1734,7 @@ var PEOPLE = [
   tags:["ストレート","ラップ","ステージ","和菓子好き","古着","フッ軽"],
   openers:["マッチあざす、ㄹㅋです。早速やけど、休みの日って何してることが多い？","はじめまして。プロフィール、結構タイプでした。まず話そ","よろしく。俺、文章より会って話す方が得意やねんけど、まずはここで","今スタジオ帰り。返信は早い方やと思う"],
   style:"riku" },
-{ id:"ryo", name:"りょ", full:"りょう ryo", realName:"廣瀬遼", group:"NCT WISH", age:19, color:"#0CA678",
+{ id:"ryo", name:"りょ", full:"りょう ryo", realName:"リョウ", group:"NCT WISH", age:19, color:"#0CA678",
   job:"歌手（NCT WISH）", dist:5, distLabel:"5 km", height:"165cm", body:"細め", from:"京都府", live:"大阪市", mbti:"ENTP", drink:"飲まない", smoke:"吸わない",
   holiday:"不定休（レッスン・収録次第）", marry:"まだ分からない", meet:"メッセージを重ねてから", online:true, lastLogin:"オンライン中", compat:86, likes:64, updated:"2時間前に更新",
   photos:[
@@ -1747,7 +1747,7 @@ var PEOPLE = [
   tags:["年下","明るい","歌","映画","お絵描き","マンゴー好き"],
   openers:["マッチありがとうございます！りょです。年下ですけど、よろしくお願いします！","はじめまして。緊張してます…でも嬉しいです","プロフィール見ました。韓国、仕事では行くんですけど、プライベートの話も聞きたいです"],
   style:"ryo" },
-{ id:"sakuya", name:"さく", full:"さくや sakuya", realName:"藤永咲哉", group:"NCT WISH", age:19, color:"#D6336C",
+{ id:"sakuya", name:"さく", full:"さくや sakuya", realName:"サクヤ", group:"NCT WISH", age:19, color:"#D6336C",
   job:"歌手・ラッパー（NCT WISH）", dist:2, distLabel:"2 km", height:"176cm", body:"細め", from:"埼玉県", live:"大阪市", mbti:"ENFP", drink:"飲まない（ジュース派）", smoke:"吸わない",
   holiday:"不定休（レッスン・収録次第）", marry:"まだ分からない", meet:"メッセージを重ねてから", online:false, lastLogin:"1時間前", compat:94, likes:112, updated:"1時間前に更新",
   photos:[
@@ -3094,9 +3094,9 @@ x:[["目撃まとめ速報","@matome_soku","大阪の海鮮の店、あの彼が
 igUser:"osaka_gourmet_walk", igLikes:"4,208",
 igCap:"駅前の海鮮の名店で目撃。あの彼、彼女らしき人の皿にカンジャンセウ剥いて置いてて、店員さんも「彼女さん連れてきたの初めて」って。帰りは腰に手添えて人混みから守ってたって…これは本気のやつでは。",
 ig:[["fan_account_h","嘘…あの笑顔、私たちにだけ向けてると思ってた"],["osaka_local","行きつけに連れて行くのは大阪の男の本気サインやで"],["news_hunter_jp","真剣交際なら応援したい。仕事に支障ない範囲で幸せに"],["urayamashii_honten","エビ剥いてもらえる人生どこに売ってますか"]],
-newsHead:"井汲大翔に「真剣交際」報道 — 行きつけの店でK-POPアイドルと食事、店員も「初めて見た」",
+newsHead:"ヒロトに「真剣交際」報道 — 行きつけの店でK-POPアイドルと食事、店員も「初めて見た」",
 newsMeta:"配信：目撃投稿から約6時間後",
-newsBody:["大阪市内の海鮮の名店で、ダンスと歌で人気の若手タレント・井汲大翔が、K-POPアイドルと食事する姿が目撃され、SNSで拡散している。居合わせた客によると、彼は女性の皿に自ら殻を剥いて料理を置くなど、終始「彼女を大事にしている様子」だったという。",
+newsBody:["大阪市内の海鮮の名店で、ダンスと歌で人気の若手タレント・ヒロトが、K-POPアイドルと食事する姿が目撃され、SNSで拡散している。居合わせた客によると、彼は女性の皿に自ら殻を剥いて料理を置くなど、終始「彼女を大事にしている様子」だったという。",
 "帰り際には人混みの中で女性の腰に手を添えて歩く姿も目撃されており、ファンの間では「これは真剣交際では」との見方が強まっている。一方で、プライベートの詮索を戒める声も多い。",
 "関係者は取材に対し「プライベートは本人に任せている」とコメント。否定も肯定もしない姿勢が、かえって憶測を呼んでいる。"],
 newsRel:["目撃された海鮮の名店はどこ？ 聖地巡礼が早くも話題に","「エビを剥く男は本気」持論がトレンド入りした理由","過去の配信発言から読み解く、彼の恋愛観"]},
@@ -3110,9 +3110,9 @@ x:[["夜更かし目撃班","@yofukashi_m","夜の繁華街、あの彼が女性
 igUser:"night_walk_osaka", igLikes:"3,512",
 igCap:"夜の繁華街で目撃。あの彼、女性と肩が触れる距離で歩いてて、終電のアナウンスが流れた後も帰す素振りなし。そのまま静かな店の方へ。…これ、どういう関係だと思う？",
 ig:[["fan_account_h","終電逃させてる時点で言い訳できないやつ"],["karakuchi_observer","相手の子の気持ち考えたら複雑すぎる"],["osaka_local","楽しそうやったなら、それが答えちゃうの"],["urayamashii_honten","距離ゼロの横顔、写真でも破壊力あるの反則"]],
-newsHead:"井汲大翔、夜の繁華街でK-POPアイドルと密着目撃 — 「形のない関係」か、火遊びの代償は",
+newsHead:"ヒロト、夜の繁華街でK-POPアイドルと密着目撃 — 「形のない関係」か、火遊びの代償は",
 newsMeta:"配信：目撃投稿から約5時間後",
-newsBody:["夜の繁華街で、人気タレントの井汲大翔が、K-POPアイドルと寄り添って歩く姿が撮影され、SNSで拡散している。終電間際の時間帯だったこともあり、「真剣交際というより、形のない関係では」との憶測が飛び交っている。",
+newsBody:["夜の繁華街で、人気タレントのヒロトが、K-POPアイドルと寄り添って歩く姿が撮影され、SNSで拡散している。終電間際の時間帯だったこともあり、「真剣交際というより、形のない関係では」との憶測が飛び交っている。",
 "過去にも目撃情報が何度かあったことから「またか」という声が上がる一方、「写真の彼は遊びの顔をしていない」という擁護も少なくない。",
 "関係者は「プライベートは本人に任せている」とし、肯定も否定もしていない。お相手のK-POPアイドルへの誹謗中傷には、ファン有志から自制を呼びかける動きも出ている。"],
 newsRel:["「終電後も帰さない」は本気のサイン？ 恋愛心理で読み解く","目撃が相次ぐ人気者、火遊びと本気の境界線","お相手への中傷に歯止めはかかるか"]}},
@@ -5168,8 +5168,8 @@ var IGX_ACC = {
  yushi_tokuno:{ name:"yushi_tokuno", color:"#3B5BDB", letter:"ゆ" },
  jaehee_kim:{ name:"jaehee_kim", color:"#E8A100", letter:"ジ" },
  riku_maeda:{ name:"riku_maeda", color:"#7048B6", letter:"リ" },
- ryo_hirose:{ name:"ryo_hirose", color:"#E56B9F", letter:"遼" },
- sakuya_fujinaga:{ name:"sakuya_fujinaga", color:"#B26BFF", letter:"咲" },
+ ryo_hirose:{ name:"ryo_hirose", color:"#E56B9F", letter:"リョ" },
+ sakuya_fujinaga:{ name:"sakuya_fujinaga", color:"#B26BFF", letter:"サ" },
  wish_daily:{ name:"wish_daily", color:"#5B8DEF", letter:"W" }
 };
 /* v37: face avatars for the men's IG accounts */
@@ -5268,7 +5268,7 @@ var IGX_POSTS = [
    comments:[["movie_diary","予告編で当たりがわかる感覚、あります",245],["jaehee_kim","マンゴー、僕も好きです",198]],
    choices:[ {me:"映画館の組み合わせ、完璧ですね", reply:["ryo_hirose","この2つがないと始まらないんです"]}, {me:"当たりの日でよかったですね", reply:["ryo_hirose","本編も当たりでした！ ネタバレはしません"]} ] },
  { id:"igp-collab-dance", user:"hiroto_ikumi", loc:"ダンススタジオ", img:"assets/sns/sns-collab-hiroto-sakuya.webp", likes:44927, time:"2時間前", day:5, ago:"2時間前",
-   cap:"咲哉との合わせ練。鏡の中で息が揃う瞬間が増えてきた",
+   cap:"サクヤとの合わせ練。鏡の中で息が揃う瞬間が増えてきた",
    comments:[["sakuya_fujinaga","合わせ、ありがとうございました。息が合ってきました",502],["wish_daily","このコラボ、待ってました",267]],
    choices:[ {me:"息の合ったダンス、見たいです", reply:["hiroto_ikumi","…見せられる日が来たら、最初に言うわ"]}, {me:"鏡の前の2人、絵になります", reply:["hiroto_ikumi","練習中は、だいたいこんな感じやで"]} ] }
 ];
@@ -5657,23 +5657,23 @@ var X_AVA={ hiroto_ikumi:"assets/hiroto-1.webp", sion_oh:"assets/sion-1.webp", y
    after that — so a late-night practice post never shows up stamped
    as this morning. Counts are idol-scale. */
 var X_IDOL=[
- {day:0, ago:"2時間", n:"オ・シオン", h:"@sion_oh", t:"収録前の控え室。差し入れのケーキ、ありがたくいただきました。今日もよろしくお願いします", img:"assets/sns/sns-sion-selfie.webp", rp:"312", rt:"4,208", lk:"38,540"},
- {day:2, ago:"5時間", n:"オ・シオン", h:"@sion_oh", t:"今日のステージ、反省点は自分の中にしまっておきます。応援ありがとうございました", img:"assets/sns/sns-sion-stage.webp", rp:"486", rt:"6,930", lk:"52,117"},
- {day:2, ago:"1時間", n:"オ・シオン", h:"@sion_oh", t:"控え室にて。リクとジェヒと", img:"assets/sns/sns-collab-trio.webp", rp:"529", rt:"9,412", lk:"71,208"},
- {day:1, ago:"4時間", n:"得能勇志", h:"@yushi_tokuno", t:"激辛ラーメン、完食しました。…汗は、かきました", img:"assets/sns/sns-yushi-selfie.webp", rp:"203", rt:"2,845", lk:"24,930"},
- {day:1, ago:"32分", n:"得能勇志", h:"@yushi_tokuno", t:"練習終わり。鏡の中の自分にだけは負けたくないので、もう少しだけ", img:"assets/sns/sns-yushi-practice.webp", rp:"178", rt:"2,102", lk:"21,447"},
+ {day:0, ago:"2時間", n:"シオン", h:"@sion_oh", t:"収録前の控え室。差し入れのケーキ、ありがたくいただきました。今日もよろしくお願いします", img:"assets/sns/sns-sion-selfie.webp", rp:"312", rt:"4,208", lk:"38,540"},
+ {day:2, ago:"5時間", n:"シオン", h:"@sion_oh", t:"今日のステージ、反省点は自分の中にしまっておきます。応援ありがとうございました", img:"assets/sns/sns-sion-stage.webp", rp:"486", rt:"6,930", lk:"52,117"},
+ {day:2, ago:"1時間", n:"シオン", h:"@sion_oh", t:"控え室にて。リクとジェヒと", img:"assets/sns/sns-collab-trio.webp", rp:"529", rt:"9,412", lk:"71,208"},
+ {day:1, ago:"4時間", n:"ユウシ", h:"@yushi_tokuno", t:"激辛ラーメン、完食しました。…汗は、かきました", img:"assets/sns/sns-yushi-selfie.webp", rp:"203", rt:"2,845", lk:"24,930"},
+ {day:1, ago:"32分", n:"ユウシ", h:"@yushi_tokuno", t:"練習終わり。鏡の中の自分にだけは負けたくないので、もう少しだけ", img:"assets/sns/sns-yushi-practice.webp", rp:"178", rt:"2,102", lk:"21,447"},
  {day:0, ago:"3時間", n:"ジェヒ", h:"@jaehee_kim", t:"収録の合間のからあげと、相方のゼロコーラ。今日も頑張れます", img:"assets/sns/sns-jaehee-selfie.webp", rp:"264", rt:"3,517", lk:"31,286"},
  {day:2, ago:"6時間", n:"ジェヒ", h:"@jaehee_kim", t:"本番直前、イヤモニ調整中。この静かな時間がけっこう好きです", img:"assets/sns/sns-jaehee-backstage.webp", rp:"231", rt:"3,208", lk:"28,764"},
  {day:4, ago:"2時間", n:"ジェヒ", h:"@jaehee_kim", t:"リョウと楽屋で。ポップコーンは映画館の味がしました", img:"assets/sns/sns-collab-jaehee-ryo.webp", rp:"342", rt:"5,026", lk:"44,318"},
- {day:0, ago:"7時間", n:"前田陸", h:"@riku_maeda", t:"今日のステージ、ラップの入りは完璧やったと思う。自画自賛", img:"assets/sns/sns-riku-stage.webp", rp:"289", rt:"3,964", lk:"35,672"},
- {day:3, ago:"1時間", n:"前田陸", h:"@riku_maeda", t:"帰り道のコンビニ。白いご飯のおにぎりと和菓子は外されへん", img:"assets/sns/sns-riku-selfie.webp", rp:"197", rt:"2,433", lk:"22,851"},
- {day:2, ago:"3時間", n:"広瀬遼", h:"@ryo_hirose", t:"練習で間違えて笑ってしまった日。でも、こういう日の方がよく覚えています", img:"assets/sns/sns-ryo-practice.webp", rp:"186", rt:"2,690", lk:"26,540"},
- {day:5, ago:"4時間", n:"広瀬遼", h:"@ryo_hirose", t:"映画館のポップコーンとマンゴースムージー。予告編の時点で今日は当たりの日です", img:"assets/sns/sns-ryo-selfie.webp", rp:"154", rt:"1,987", lk:"19,873"},
- {day:1, ago:"5時間", n:"藤永咲哉", h:"@sakuya_fujinaga", t:"朝のパン屋さん。クロワッサンは「層の本」、チーズケーキは「静かなケーキ」でした。どっちも正解", img:"assets/sns/sns-sakuya-selfie.webp", rp:"228", rt:"3,104", lk:"29,466"},
- {day:4, ago:"3時間", n:"藤永咲哉", h:"@sakuya_fujinaga", t:"今日のラップ、床に低く響いた気がします。言葉は、届くところに置いてきました", img:"assets/sns/sns-sakuya-stage.webp", rp:"257", rt:"3,772", lk:"33,905"},
- {day:1, ago:"6時間", n:"井汲大翔", h:"@hiroto_ikumi", t:"今日のステージ、足の裏がまだ熱い。ダンスは嘘つかへん", img:"assets/sns/sns-hiroto-stage.webp", rp:"176", rt:"2,238", lk:"21,390"},
- {day:3, ago:"48分", n:"井汲大翔", h:"@hiroto_ikumi", t:"移動中の車内。コーラは瓶派やねん", img:"assets/sns/sns-hiroto-selfie.webp", rp:"143", rt:"1,764", lk:"17,928"},
- {day:5, ago:"2時間", n:"井汲大翔", h:"@hiroto_ikumi", t:"咲哉とダンスコラボの合わせ。合わすたびに楽しくなってくる", img:"assets/sns/sns-collab-hiroto-sakuya.webp", rp:"264", rt:"3,890", lk:"30,214"},
+ {day:0, ago:"7時間", n:"リク", h:"@riku_maeda", t:"今日のステージ、ラップの入りは完璧やったと思う。自画自賛", img:"assets/sns/sns-riku-stage.webp", rp:"289", rt:"3,964", lk:"35,672"},
+ {day:3, ago:"1時間", n:"リク", h:"@riku_maeda", t:"帰り道のコンビニ。白いご飯のおにぎりと和菓子は外されへん", img:"assets/sns/sns-riku-selfie.webp", rp:"197", rt:"2,433", lk:"22,851"},
+ {day:2, ago:"3時間", n:"リョウ", h:"@ryo_hirose", t:"練習で間違えて笑ってしまった日。でも、こういう日の方がよく覚えています", img:"assets/sns/sns-ryo-practice.webp", rp:"186", rt:"2,690", lk:"26,540"},
+ {day:5, ago:"4時間", n:"リョウ", h:"@ryo_hirose", t:"映画館のポップコーンとマンゴースムージー。予告編の時点で今日は当たりの日です", img:"assets/sns/sns-ryo-selfie.webp", rp:"154", rt:"1,987", lk:"19,873"},
+ {day:1, ago:"5時間", n:"サクヤ", h:"@sakuya_fujinaga", t:"朝のパン屋さん。クロワッサンは「層の本」、チーズケーキは「静かなケーキ」でした。どっちも正解", img:"assets/sns/sns-sakuya-selfie.webp", rp:"228", rt:"3,104", lk:"29,466"},
+ {day:4, ago:"3時間", n:"サクヤ", h:"@sakuya_fujinaga", t:"今日のラップ、床に低く響いた気がします。言葉は、届くところに置いてきました", img:"assets/sns/sns-sakuya-stage.webp", rp:"257", rt:"3,772", lk:"33,905"},
+ {day:1, ago:"6時間", n:"ヒロト", h:"@hiroto_ikumi", t:"今日のステージ、足の裏がまだ熱い。ダンスは嘘つかへん", img:"assets/sns/sns-hiroto-stage.webp", rp:"176", rt:"2,238", lk:"21,390"},
+ {day:3, ago:"48分", n:"ヒロト", h:"@hiroto_ikumi", t:"移動中の車内。コーラは瓶派やねん", img:"assets/sns/sns-hiroto-selfie.webp", rp:"143", rt:"1,764", lk:"17,928"},
+ {day:5, ago:"2時間", n:"ヒロト", h:"@hiroto_ikumi", t:"サクヤとダンスコラボの合わせ。合わすたびに楽しくなってくる", img:"assets/sns/sns-collab-hiroto-sakuya.webp", rp:"264", rt:"3,890", lk:"30,214"},
  {day:5, ago:"3時間", n:"なお", h:"@nao_days", t:"今日の収録終わり。ラップの入り、自分でも鳥肌立った日。おつかれさまでした", img:"assets/sns/sns-nao-stage.webp", rp:"98", rt:"1,204", lk:"12,642"},
  {day:0, ago:"4時間", n:"WISHレポ垢", h:"@wish_live_repo", t:"今日の音楽番組、WISHのステージが鳥肌ものだった…。フォーメーションの美しさ、会場の全員が見入ってた", img:"assets/sns/sns-wish-group-stage.webp", rp:"412", rt:"8,930", lk:"19,540"},
  {day:0, ago:"8時間", n:"ステージカメラ", h:"@stage_cam_jp", t:"今日の音楽番組まとめ。各グループのダンスブレイクだけ集めたら、一本の映画になった", rp:"167", rt:"2,940", lk:"11,208"},
@@ -5704,13 +5704,13 @@ var XPROFILES={
  osaka_dekake:{ name:"大阪おでかけ情報", bio:"大阪のイベント・イルミネーション・週末のおでかけ情報をまとめます", loc:"大阪", since:"2020年11月", following:421, followers:"6.2万", color:"#43A673", banner:"linear-gradient(120deg,#219653,#56ccf2)", verified:true, pinned:"御堂筋イルミネーション完全ガイド。混雑回避ルートつきです", extra:[["大阪おでかけ情報","@osaka_dekake","今週末は広く晴れ予報。おでかけ計画は今のうちに","31","156","968"]] },
  movie_diary:{ name:"映画好きのつぶやき", bio:"年間100本観る映画好き。感想はネタバレなしで。レイトショー派です", loc:"映画館", since:"2023年2月", following:96, followers:"512", color:"#5B8DEF", banner:"linear-gradient(120deg,#2f80ed,#56ccf2)", verified:false, pinned:"今年のベスト3はメディア欄に。感想の言い合いはいつでも歓迎です", extra:[["映画好きのつぶやき","@movie_diary","昨日のレイトショー、客席の静けさまで含めて良かった","4","11","73"]] },
  net_matome:{ name:"ネットまとめ", bio:"ネットの目撃情報と話題を淡々とまとめます。真偽不明のものはその旨を書きます", loc:"ネット", since:"2024年6月", following:54, followers:"1.1万", color:"#5B6B7C", banner:"linear-gradient(120deg,#3a4a5c,#5b6b7c)", verified:false, pinned:"目撃情報は随時更新。続報が出たらここに足します", extra:[["ネットまとめ","@net_matome","目撃情報のまとめ方は固定ポストに。憶測は憶測と書きます","18","52","301"]] },
- hiroto_ikumi:{ name:"井汲大翔", bio:"ソロでダンスと歌をやっています。大阪出身。コーラとコーヒーと、よく食べること。愛犬マロン", loc:"大阪 / ソウル", since:"2022年8月", following:96, followers:"18.6万", color:"#E8552F", banner:"linear-gradient(120deg,#ff9a56,#e8552f)", verified:true, img:"assets/hiroto-1.webp", pinned:"ダンス動画は不定期で上げます。ステージで会いましょう", extra:[["井汲大翔","@hiroto_ikumi","朝のコーヒー、2杯目。今日もレッスンから","21","96","1,842"]] },
- sion_oh:{ name:"オ・シオン", bio:"NCT WISHのリーダーです。よろしくお願いします", loc:"ソウル", since:"2024年2月", following:41, followers:"92.4万", color:"#2E6B4F", banner:"linear-gradient(120deg,#2e6b4f,#7fb069)", verified:true, img:"assets/sion-1.webp", pinned:"いつも応援ありがとうございます。ステージで返せるように頑張ります", extra:[["オ・シオン","@sion_oh","ミントチョコ、今日も正解でした","88","412","6,930"]] },
- yushi_tokuno:{ name:"得能勇志", bio:"NCT WISHのユウシです。激辛とカレーとラーメン", loc:"ソウル", since:"2024年2月", following:38, followers:"78.1万", color:"#3B5BDB", banner:"linear-gradient(120deg,#3b5bdb,#74c0fc)", verified:true, img:"assets/yushi-1.webp", pinned:"静かに、でも確実に。練習の記録もたまに上げます", extra:[["得能勇志","@yushi_tokuno","今日のカレー、辛さは上から2番目","45","198","3,842"]] },
+ hiroto_ikumi:{ name:"ヒロト", bio:"ソロでダンスと歌をやっています。大阪出身。コーラとコーヒーと、よく食べること。愛犬マロン", loc:"大阪 / ソウル", since:"2022年8月", following:96, followers:"18.6万", color:"#E8552F", banner:"linear-gradient(120deg,#ff9a56,#e8552f)", verified:true, img:"assets/hiroto-1.webp", pinned:"ダンス動画は不定期で上げます。ステージで会いましょう", extra:[["ヒロト","@hiroto_ikumi","朝のコーヒー、2杯目。今日もレッスンから","21","96","1,842"]] },
+ sion_oh:{ name:"シオン", bio:"NCT WISHのリーダーです。よろしくお願いします", loc:"ソウル", since:"2024年2月", following:41, followers:"92.4万", color:"#2E6B4F", banner:"linear-gradient(120deg,#2e6b4f,#7fb069)", verified:true, img:"assets/sion-1.webp", pinned:"いつも応援ありがとうございます。ステージで返せるように頑張ります", extra:[["シオン","@sion_oh","ミントチョコ、今日も正解でした","88","412","6,930"]] },
+ yushi_tokuno:{ name:"ユウシ", bio:"NCT WISHのユウシです。激辛とカレーとラーメン", loc:"ソウル", since:"2024年2月", following:38, followers:"78.1万", color:"#3B5BDB", banner:"linear-gradient(120deg,#3b5bdb,#74c0fc)", verified:true, img:"assets/yushi-1.webp", pinned:"静かに、でも確実に。練習の記録もたまに上げます", extra:[["ユウシ","@yushi_tokuno","今日のカレー、辛さは上から2番目","45","198","3,842"]] },
  jaehee_kim:{ name:"ジェヒ", bio:"NCT WISHのジェヒです！ キムチチムとからあげとゼロコーラ", loc:"ソウル", since:"2024年2月", following:57, followers:"81.3万", color:"#E8A100", banner:"linear-gradient(120deg,#e8a100,#ffd43b)", verified:true, img:"assets/jaehee-1.webp", pinned:"みんなの笑顔が僕のエネルギーです", extra:[["ジェヒ","@jaehee_kim","キムチチムの日は、ご飯が止まりません","64","230","4,512"]] },
- riku_maeda:{ name:"前田陸", bio:"NCT WISHのリクです。福井出身。白いご飯と和菓子", loc:"ソウル", since:"2024年2月", following:44, followers:"77.5万", color:"#7048B6", banner:"linear-gradient(120deg,#7048b6,#b197fc)", verified:true, img:"assets/riku-1.webp", pinned:"ステージの上では誰にも負けません", extra:[["前田陸","@riku_maeda","今日のどら焼き、皮がふわふわやった","52","176","3,208"]] },
- ryo_hirose:{ name:"広瀬遼", bio:"NCT WISHのリョウです。映画とマンゴーとマカロン", loc:"ソウル", since:"2024年2月", following:63, followers:"69.8万", color:"#E56B9F", banner:"linear-gradient(120deg,#e56b9f,#ffa8c5)", verified:true, img:"assets/ryo-1.webp", pinned:"気になったことは、とりあえずやってみる派です", extra:[["広瀬遼","@ryo_hirose","マカロン、新作の味が出てた。即買いでした","39","154","2,967"]] },
- sakuya_fujinaga:{ name:"藤永咲哉", bio:"NCT WISHのサクヤです。パンとチーズ。言葉を集めています", loc:"ソウル", since:"2024年2月", following:35, followers:"74.2万", color:"#B26BFF", banner:"linear-gradient(120deg,#b26bff,#e599f7)", verified:true, img:"assets/sakuya-1.webp", pinned:"今日の言葉は、投稿の端っこに置いておきます", extra:[["藤永咲哉","@sakuya_fujinaga","クロワッサンは朝の挨拶。今日もいい挨拶でした","47","189","3,540"]] }
+ riku_maeda:{ name:"リク", bio:"NCT WISHのリクです。福井出身。白いご飯と和菓子", loc:"ソウル", since:"2024年2月", following:44, followers:"77.5万", color:"#7048B6", banner:"linear-gradient(120deg,#7048b6,#b197fc)", verified:true, img:"assets/riku-1.webp", pinned:"ステージの上では誰にも負けません", extra:[["リク","@riku_maeda","今日のどら焼き、皮がふわふわやった","52","176","3,208"]] },
+ ryo_hirose:{ name:"リョウ", bio:"NCT WISHのリョウです。映画とマンゴーとマカロン", loc:"ソウル", since:"2024年2月", following:63, followers:"69.8万", color:"#E56B9F", banner:"linear-gradient(120deg,#e56b9f,#ffa8c5)", verified:true, img:"assets/ryo-1.webp", pinned:"気になったことは、とりあえずやってみる派です", extra:[["リョウ","@ryo_hirose","マカロン、新作の味が出てた。即買いでした","39","154","2,967"]] },
+ sakuya_fujinaga:{ name:"サクヤ", bio:"NCT WISHのサクヤです。パンとチーズ。言葉を集めています", loc:"ソウル", since:"2024年2月", following:35, followers:"74.2万", color:"#B26BFF", banner:"linear-gradient(120deg,#b26bff,#e599f7)", verified:true, img:"assets/sakuya-1.webp", pinned:"今日の言葉は、投稿の端っこに置いておきます", extra:[["サクヤ","@sakuya_fujinaga","クロワッサンは朝の挨拶。今日もいい挨拶でした","47","189","3,540"]] }
 };
 function renderXProfile(handle){
   var pr=XPROFILES[String(handle).replace("@","")]; if(!pr) return;
@@ -5756,7 +5756,7 @@ var X_REPLIES={
  "@osaka_dekake":[["夜景カメラ部","@yakei_cam","手持ちでもこの明るさ、すごい","1","4","52"],["大阪おでかけ情報","@osaka_dekake","点灯は17時半から。早めの時間がおすすめです","0","2","31"]],
  "@movie_diary":[["映画好きのつぶやき","@movie_diary","空席の理由、勝手に想像してしまうんですよね","3","1","47"],["レイトショー派","@late_show","次は誰かと、が一番の感想でした","0","0","12"]],
  "@sion_oh":[["WISH応援垢","@wish_ouen","リーダー、今日もお疲れさまでした","24","86","1,204"],["ジェヒ","@jaehee_kim","ケーキ、僕の分もありました？","31","102","1,587"]],
- "@jaehee_kim":[["WISHファン","@wish_mom_jp","からあげとゼロコーラ、最強の組み合わせ","12","44","986"],["広瀬遼","@ryo_hirose","僕の分は…ないんですか","18","63","1,102"]],
+ "@jaehee_kim":[["WISHファン","@wish_mom_jp","からあげとゼロコーラ、最強の組み合わせ","12","44","986"],["リョウ","@ryo_hirose","僕の分は…ないんですか","18","63","1,102"]],
  "@yushi_tokuno":[["激辛部","@gekikara_bu","完食すごい。次は一番辛いやつで","7","19","456"]],
  "@riku_maeda":[["和菓子部","@wagashi_club","どら焼きもおすすめです","4","15","388"]],
  "@ryo_hirose":[["映画好きのつぶやき","@movie_diary","予告編で当たりがわかる感覚、あります","3","11","298"]],
