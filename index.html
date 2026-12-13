@@ -335,7 +335,9 @@ img{ -webkit-user-drag:none; }
 .xpost .xmain{ flex:1; min-width:0; }
 .xpost .xname{ font-size:13px; } .xpost .xname span{ color:#8A7680; font-weight:600; font-size:12px; }
 .xpost .xtext{ font-size:13.5px; line-height:1.65; margin-top:2px; white-space:pre-wrap; }
-.xpost .xmeta{ display:flex; gap:18px; margin-top:7px; font-size:11.5px; color:#8A7680; font-weight:700; }
+.xpost .xmeta{ display:flex; justify-content:space-between; max-width:440px; gap:4px; padding-right:2px; margin-top:7px; font-size:11.5px; color:#8A7680; font-weight:700; }
+.xpost .xmeta .xm-v{ cursor:default; }
+.xpost .xmeta .xm-b.on{ color:#1D9BF0; } .xpost .xmeta .xm-b.on svg{ fill:#1D9BF0; stroke:#1D9BF0; }
 .xtrend{ background:#241A20; color:#FFF4F0; border-radius:14px; padding:12px 14px; }
 .xtrend small{ opacity:.65; font-weight:700; font-size:11px; }
 .xtrend b{ display:block; font-size:16px; margin-top:2px; }
@@ -1151,6 +1153,10 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
 .xth-head{ position:sticky; top:0; background:#fff; padding:8px 4px; font-weight:800; font-size:15px; border-bottom:1px solid #eff3f4; z-index:2; display:flex; align-items:center; gap:6px; color:#0f1419; }
 .xth-head button{ background:none; border:none; font-size:17px; cursor:pointer; font-family:inherit; padding:2px 6px; }
 .xth-rlabel{ padding:9px 14px; font-weight:800; font-size:13.5px; border-bottom:1px solid #eff3f4; color:#0f1419; }
+.xth-parent .xpost .xtext{ font-size:15px; line-height:1.6; }
+.xth-wrap .xpost{ position:relative; }
+.xth-wrap .xpost .xava{ position:relative; z-index:1; }
+.xth-wrap .xth-parent .xpost::after,.xth-wrap .xth-list .xpost:not(:last-child)::after{ content:""; position:absolute; left:30px; top:54px; bottom:-18px; width:2px; background:#E7DFE5; border-radius:2px; z-index:0; }
 .xcompose{ position:absolute; right:16px; bottom:26px; width:54px; height:54px; border-radius:50%; background:#1d9bf0; color:#fff; border:none; box-shadow:0 6px 18px rgba(29,155,240,.45); cursor:pointer; z-index:60; display:flex; align-items:center; justify-content:center; }
 .xcompose:active{ transform:scale(.96); }
 .xcomp-ov{ position:absolute; inset:0; background:rgba(0,0,0,.4); z-index:70; display:none; align-items:flex-end; }
@@ -3511,19 +3517,89 @@ var BZ_TIMES=["・2分","・9分","・21分","・47分","・1時間","・2時間
 function xParseNum(s){ s=String(s==null?"0":s); if(s.indexOf("万")>=0) return Math.round(parseFloat(s)*10000)||0; return parseInt(s.replace(/,/g,""),10)||0; }
 function xFmtNum(n, orig){ if(orig && String(orig).indexOf("万")>=0){ var v=n/10000; return (Math.round(v*10)/10).toString().replace(/\.0$/,"")+"万"; } return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
 function xKeyOf(post){ return post[1]+"|"+String(post[2]).slice(0,28); }
-function bzPostHTML(post, i){
+/* v39: real-X number formatting (JP locale: comma under 10k, x.x万
+   under 1000万, integer 万 under 1億, x.x億 above) and a deterministic
+   stats engine. A post array may carry [8]=story day it was posted and
+   [9]=kind ("idol"|"own"|"gen"|"buzz"|"prof"|"reply"). Displayed
+   counts are derived from the base counts + story day + a per-post
+   hash, so nothing extra rides the save code: impressions (views)
+   always lead, then likes, reposts, replies; idol posts ramp up from
+   a partial count on their first day and keep growing slowly; her own
+   posts start near zero and climb like a mid-size idol account's;
+   scandal-adjacent posts (matome accounts, the flame target) spike
+   while a firestorm is live. */
+function xFmtX(n){ n=Math.round(Number(n)||0); if(n<0) n=0;
+  if(n<10000) return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",");
+  if(n<100000){ var v=Math.round(n/1000)/10; return String(v).replace(/\.0$/,"")+"万"; }
+  if(n<100000000) return String(Math.round(n/10000))+"万";
+  var e=Math.round(n/10000000)/10; return String(e).replace(/\.0$/,"")+"億"; }
+function xHashStr(str){ var h=5381; str=String(str); for(var i=0;i<str.length;i++){ h=((h<<5)+h+str.charCodeAt(i))|0; } return h>>>0; }
+var X_HANDLE_OF={ hiroto:"@hiroto_ikumi", sion:"@sion_oh", yushi:"@yushi_tokuno", jaehee:"@jaehee_kim", riku:"@riku_maeda", ryo:"@ryo_hirose", sakuya:"@sakuya_fujinaga" };
+function xFlameBoost(post){
+  var one={lk:1,rt:1,vw:1};
+  if(typeof state==="undefined" || !state || !state.chats) return one;
+  var ids=[]; try{ ids=flameIds(); }catch(e){ return one; }
+  if(!ids.length) return one;
+  if(post[1]==="@net_matome") return {lk:2.2, rt:2.6, vw:6};
+  for(var i=0;i<ids.length;i++){ var p=byId(ids[i]); if(p && X_HANDLE_OF[p.id]===post[1]) return {lk:1.6, rt:1.8, vw:3}; }
+  return one;
+}
+function xStats(post, ctx){
+  var key=xKeyOf(post), h=xHashStr(key);
+  var rp0=xParseNum(post[3]), rt0=xParseNum(post[4]), lk0=xParseNum(post[5]);
+  var kind=post[9] || (ctx==="buzz"? "buzz" : "gen");
+  var day=(typeof state!=="undefined" && state)? (state.day||0) : 0;
+  var baseDay=(typeof post[8]==="number")? post[8] : 0;
+  var age=Math.max(0, day-baseDay);
+  var rp=rp0, rt=rt0, lk=lk0, vw=0;
+  if(kind==="own"){
+    var lkS=25+(h%70);
+    lk=Math.round(lkS*Math.pow(2.1, Math.min(age,4.5))*(age<=0? 0.55:1));
+    rt=Math.round(lk*(0.10+(h%5)/100)); if(age<=0) rt=Math.min(rt, 3+(h%9));
+    rp=Math.max(age<=0? (h%3):1, Math.round(lk*0.028));
+    vw=Math.round(lk*(30+(h%25)+age*3));
+  } else if(kind==="idol"){
+    var ramp=0.45+0.55*Math.min(age/1.5,1), past=Math.max(age-1.5,0);
+    lk=Math.round(lk0*ramp*(1+0.10*Math.min(past,8)));
+    rt=Math.round(rt0*ramp*(1+0.08*Math.min(past,8)));
+    rp=Math.round(rp0*ramp*(1+0.05*Math.min(past,8)));
+    vw=Math.round(lk0*(9+(h%18))*ramp*(1+0.24*Math.min(past,10)));
+  } else if(kind==="buzz"){
+    var done=false;
+    if(typeof state!=="undefined" && state && state.chats){ try{ done=flameIds().some(function(id){ var c=state.chats[id]; return c && c.flameDone; }); }catch(e){} }
+    vw=Math.round(lk0*(16+(h%36))*(done? 1.35:1));
+  } else if(kind==="reply"){
+    vw=Math.round(lk0*(4+(h%7))+(h%240));
+  } else {
+    var gg=1+0.03*Math.min(age,10);
+    lk=Math.round(lk0*gg); rt=Math.round(rt0*gg); rp=Math.round(rp0*gg);
+    vw=Math.round(lk0*(kind==="prof"? (8+(h%10)) : (5+(h%9)))*gg);
+  }
+  if(ctx!=="buzz"){
+    var fb=xFlameBoost(post);
+    if(fb.lk>1){ lk=Math.round(lk*fb.lk); rt=Math.round(rt*fb.rt); vw=Math.round(vw*fb.vw); rp=Math.round(rp*1.7); }
+  }
+  return { rp:rp, rt:rt, lk:lk, vw:vw };
+}
+function bzPostHTML(post, i, ctx){
   var colors=["#5B8DEF","#E56B9F","#43A673","#B26BFF","#E8871E","#5B6B7C"];
   var col=colors[(post[0].charCodeAt(0)+post[1].length)%colors.length];
   var badge=/速報|まとめ|目撃|情報/.test(post[0])? VERIFIED_SVG : "";
   var ava = (post[1]==="@nao_days")? '<div class="xava"><img src="'+NAO_ICON+'" alt=""></div>'
     : (typeof X_AVA!=="undefined" && X_AVA[post[1].slice(1)])? '<div class="xava"><img src="'+X_AVA[post[1].slice(1)]+'" alt=""></div>'
     : '<div class="xava" style="background:'+col+'">'+esc(post[0].slice(0,1))+'</div>';
-  var tm = post[7] || BZ_TIMES[Math.min(i||0, BZ_TIMES.length-1)];
   var key = xKeyOf(post);
+  var st = xStats(post, ctx);
+  var tm;
+  if(ctx==="buzz") tm = post[7] || BZ_TIMES[Math.min(i||0, BZ_TIMES.length-1)];
+  else if(post[7]) tm = post[7];
+  else if((post[9]||"")==="gen"){ var hh=xHashStr(key); tm = (hh%3===0)? "・"+(1+(hh%5))+"時間" : "・"+(8+(hh%50))+"分"; }
+  else tm = "";
   var xa = (typeof state!=="undefined" && state && state.xAct && state.xAct[key]) || {};
-  var rpN = xParseNum(post[4]) + (xa.r?1:0), lkN = xParseNum(post[5]) + (xa.l?1:0);
+  var rpN = st.rp, rtN = st.rt + (xa.r?1:0), lkN = st.lk + (xa.l?1:0);
   var img = post[6]? '<img class="ximg" loading="lazy" src="'+post[6]+'" alt="">' : "";
-  return '<div class="xpost">'+ava+'<div class="xmain"><div class="xname"><b>'+esc(post[0])+'</b>'+badge+' <span>'+esc(post[1])+' '+esc(tm)+'</span></div><div class="xtext">'+esc(post[2])+'</div>'+img+'<div class="xmeta"><span class="xm">'+ico('chat',14)+' '+esc(post[3]||"0")+'</span><span class="xm xm-r'+(xa.r?" on":"")+'" data-xact="r" data-xkey="'+esc(key).replace(/"/g,"&quot;")+'" data-xbase="'+esc(post[4]||"0")+'">'+ico('repeat',14)+' <span class="xnum">'+xFmtNum(rpN, post[4])+'</span></span><span class="xm xm-l'+(xa.l?" on":"")+'" data-xact="l" data-xkey="'+esc(key).replace(/"/g,"&quot;")+'" data-xbase="'+esc(post[5]||"0")+'">'+ico('heart',14)+' <span class="xnum">'+xFmtNum(lkN, post[5])+'</span></span></div></div></div>';
+  var kq = esc(key).replace(/"/g,"&quot;");
+  return '<div class="xpost">'+ava+'<div class="xmain"><div class="xname"><b>'+esc(post[0])+'</b>'+badge+' <span>'+esc(post[1])+' '+esc(tm)+'</span></div><div class="xtext">'+esc(post[2])+'</div>'+img+'<div class="xmeta"><span class="xm xm-c">'+ico('chat',14)+' <span class="xnum">'+xFmtX(rpN)+'</span></span><span class="xm xm-r'+(xa.r?" on":"")+'" data-xact="r" data-xkey="'+kq+'" data-xbase="'+st.rt+'">'+ico('repeat',14)+' <span class="xnum">'+xFmtX(rtN)+'</span></span><span class="xm xm-l'+(xa.l?" on":"")+'" data-xact="l" data-xkey="'+kq+'" data-xbase="'+st.lk+'">'+ico('heart',14)+' <span class="xnum">'+xFmtX(lkN)+'</span></span><span class="xm xm-v">'+icoF('views',14)+' <span class="xnum">'+xFmtX(st.vw)+'</span></span><span class="xm xm-b'+(xa.b?" on":"")+'" data-xact="b" data-xkey="'+kq+'">'+ico('bookmark',14)+'</span></div></div></div>';
 }
 function xWireActs(root){
   if(!root) return;
@@ -3534,10 +3610,10 @@ function xWireActs(root){
       if(!state.xAct) state.xAct={};
       var cur=state.xAct[key]||{}; var on=!cur[act];
       if(on) cur[act]=1; else delete cur[act];
-      if(cur.r||cur.l) state.xAct[key]=cur; else delete state.xAct[key];
+      if(cur.r||cur.l||cur.b) state.xAct[key]=cur; else delete state.xAct[key];
       this.classList.toggle("on", on);
       var num=this.querySelector(".xnum");
-      if(num) num.textContent=xFmtNum(xParseNum(this.getAttribute("data-xbase"))+(on?1:0), this.getAttribute("data-xbase"));
+      if(num && act!=="b") num.textContent=xFmtX(xParseNum(this.getAttribute("data-xbase"))+(on?1:0));
       if(act==="l" && on) sfx("like");
     });
   });
@@ -3554,8 +3630,8 @@ function renderBuzz(){
   if(buzzTab==="x"){
     html+='<div class="x-search"><div class="xs-pill">'+ico('search',13)+' '+esc(B.trend)+'</div><div class="xs-btn">検索</div></div>';
     html+='<div class="xtrend"><small>トレンド入り</small><b>'+esc(B.trend)+'</b><span>'+esc(B.trendSub)+'</span></div>';
-    if(aft){ html+='<div class="bz-note">— その後の投稿 —</div>' + aft.x.map(bzPostHTML).join(""); }
-    html+= B.x.map(bzPostHTML).join("");
+    if(aft){ html+='<div class="bz-note">— その後の投稿 —</div>' + aft.x.map(function(p,i){ return bzPostHTML(p,i,"buzz"); }).join(""); }
+    html+= B.x.map(function(p,i){ return bzPostHTML(p,i,"buzz"); }).join("");
   } else if(buzzTab==="ig"){
     var fep = c.route==="love"? AFTER[p.style].flameLove : AFTER[p.style].flamePlay;
     var img = fep.imgSrc || p.photos[fep.img||0].src;
@@ -3741,6 +3817,7 @@ wifi:'<path d="M2.5 10a15 15 0 0 1 19 0"/><path d="M5.6 13.6a10.2 10.2 0 0 1 12.
 var ICOF={
 heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
 flame:'<path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>',
+views:'<path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"/>',
 send:'<path d="M3.4 20.4 21.85 12.6a.9.9 0 0 0 0-1.66L3.4 3.6a.9.9 0 0 0-1.4.9L2 9.1c0 .5.37.93.87 1L17 12 2.87 13.9c-.5.07-.87.5-.87 1l.01 4.6c0 .72.73 1.2 1.39.9z"/>',
 plane:'<path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>',
 signal:'<rect x="2" y="14" width="3.4" height="7" rx="1"/><rect x="7.5" y="10.5" width="3.4" height="10.5" rx="1"/><rect x="13" y="7" width="3.4" height="14" rx="1"/><rect x="18.5" y="3.5" width="3.4" height="17.5" rx="1"/>',
@@ -5695,7 +5772,9 @@ function xIdolVisible(){
 function xIdolArray(p){
   var day=state.day||0;
   var tm = p.day>=day? "・"+p.ago : "・"+relDayLabel(p.day);
-  return [p.n, p.h, p.t, p.rp, p.rt, p.lk, p.img||"", tm];
+  var a=[p.n, p.h, p.t, p.rp, p.rt, p.lk, p.img||"", tm];
+  a[8]=p.day; a[9]="idol";
+  return a;
 }
 var XPROFILES={
  nao_days:{ name:"なお", bio:"K-POPアイドル（グループのラップ担当）。拠点は韓国、大阪出身。撮影と収録の合間の記録。エビとからあげとサウナ、韓国旅行（釜山）が好き。写真はインスタに多め", loc:"ソウル", since:"2023年5月", following:186, followers:"342", color:"#F2994A", banner:"linear-gradient(120deg,#ffd9a0,#f2994a)", verified:true, pinned:"週末の記録はインスタに。こちらは日常のつぶやき置き場です", extra:[["なお","@nao_days","釜山の下調べ、だいたい終わった。あとは食べるだけ", "3","11","58"]] },
@@ -5714,9 +5793,38 @@ var XPROFILES={
 };
 function renderXProfile(handle){
   var pr=XPROFILES[String(handle).replace("@","")]; if(!pr) return;
-  phone.xprof=handle;
+  if(phone.xprof!==handle){ phone.xprof=handle; phone.xprofTab="post"; }
+  var tab=phone.xprofTab||"post";
   var body=$("#miniBody"); if(!body) return;
   var mine=xFeedAll().filter(function(pt){ return pt[1]===handle; });
+  var pinned=xClonePost([pr.name, handle, pr.pinned, "12","48","320"], -30, "prof");
+  var extras=(pr.extra||[]).map(function(pt,i){ return xClonePost(pt, -(2+((xHashStr(pt[1]+pt[2].slice(0,10)))%4)), "prof"); });
+  var tabBody="";
+  if(tab==="media"){
+    var media=extras.concat(mine).filter(function(pt){ return pt[6]; });
+    tabBody = media.length? media.map(function(pt,i){ return bzPostHTML(pt, i, "x"); }).join("")
+      : '<div style="padding:26px 18px;color:#536471;font-size:13.5px">メディアはまだありません。</div>';
+  } else if(tab==="reply"){
+    var reps=[];
+    Object.keys(X_REPLIES).forEach(function(k){ X_REPLIES[k].forEach(function(r){ if(r[1]===handle) reps.push(xClonePost(r, -1, "reply")); }); });
+    tabBody = reps.length? reps.map(function(pt,i){ return bzPostHTML(pt, i, "x"); }).join("")
+      : '<div style="padding:26px 18px;color:#536471;font-size:13.5px">返信はまだありません。</div>';
+  } else if(tab==="likes"){
+    if(handle==="@nao_days"){
+      var liked=[];
+      var seenK={};
+      xFeedAll().concat(extras).forEach(function(pt){ var k=xKeyOf(pt); if(state.xAct && state.xAct[k] && state.xAct[k].l && !seenK[k]){ seenK[k]=1; liked.push(pt); } });
+      tabBody = liked.length? liked.map(function(pt,i){ return bzPostHTML(pt, i, "x"); }).join("")
+        : '<div style="padding:26px 18px;color:#536471;font-size:13.5px">いいねしたポストはまだありません。</div>';
+    } else {
+      tabBody='<div style="padding:26px 18px;color:#536471;font-size:13.5px">このアカウントのいいねは非公開です。</div>';
+    }
+  } else {
+    tabBody = '<div class="xp-pin">'+icoF('pin',12)+' 固定済みポスト</div>'
+      + bzPostHTML(pinned, 0, "x")
+      + extras.map(function(pt,i){ return bzPostHTML(pt, i+1, "x"); }).join("")
+      + mine.map(function(pt,i){ return bzPostHTML(pt, i+2, "x"); }).join("");
+  }
   var html='<div class="xprof">'
     +'<div class="xp-banner" style="background:'+pr.banner+'"></div>'
     +'<div class="xp-head">'+(String(handle).replace("@","")==="nao_days"? '<span class="xp-ava" style="overflow:hidden"><img src="'+NAO_ICON+'" alt="なおのアイコン"></span><button class="xp-follow">プロフィールを編集</button>' : pr.img? '<span class="xp-ava" style="overflow:hidden"><img src="'+pr.img+'" alt=""></span><button class="xp-follow">フォロー中</button>' : '<span class="xp-ava" style="background:'+pr.color+'">'+esc(pr.name.slice(0,1))+'</span><button class="xp-follow">フォロー中</button>')+'</div>'
@@ -5725,13 +5833,11 @@ function renderXProfile(handle){
     +'<div class="xp-bio">'+esc(pr.bio)+'</div>'
     +'<div class="xp-meta">'+ico('pin',13)+' '+esc(pr.loc)+' ・ '+esc(pr.since)+'から利用しています</div>'
     +'<div class="xp-counts"><span><b>'+pr.following+'</b> フォロー中</span><span><b>'+pr.followers+'</b> フォロワー</span></div>'
-    +'<div class="m-xtabs"><b class="on">ポスト</b><b>返信</b><b>メディア</b><b>いいね</b></div>'
-    +'<div class="xp-pin">'+icoF('pin',12)+' 固定済みポスト</div>'
-    + bzPostHTML([pr.name, handle, pr.pinned, "12","48","320"], 0)
-    + (pr.extra||[]).map(function(pt,i){ return bzPostHTML(pt, i+1); }).join("")
-    + mine.map(function(pt,i){ return bzPostHTML(pt, i+2); }).join("")
+    +'<div class="m-xtabs"><b data-xptab="post" class="'+(tab==="post"? "on":"")+'">ポスト</b><b data-xptab="reply" class="'+(tab==="reply"? "on":"")+'">返信</b><b data-xptab="media" class="'+(tab==="media"? "on":"")+'">メディア</b><b data-xptab="likes" class="'+(tab==="likes"? "on":"")+'">いいね</b></div>'
+    + tabBody
     +'</div>';
   body.innerHTML=html; body.scrollTop=0;
+  body.querySelectorAll("[data-xptab]").forEach(function(b){ b.addEventListener("click", function(){ phone.xprofTab=this.getAttribute("data-xptab"); renderXProfile(handle); }); });
   xWireActs(body);
 }
 
@@ -5741,7 +5847,19 @@ function renderXProfile(handle){
    .sug, .trend, .thread-head, compose button 54px); the posts, trends
    and replies are flatmatch's own everyday data. Own posts ride the
    save code in state.xOwn. ============ */
-var xTab="tl", xHist=[], xThreadPost=null;
+var xTab="tl", xHist=[], xThreadPost=null, xTlMode="osusume", xCurFeed=null, xCurTrends=null;
+function xTrendList(){
+  var day=(typeof state!=="undefined"&&state)? (state.day||0):0;
+  var list=X_TRENDS.map(function(t,i){ var n=xParseNum(t[2]); var g=1+0.07*((day+i)%3); return [t[0], t[1], xFmtX(n*g)+" 件のポスト"]; });
+  var fid=null; try{ fid=flameTargetId(); }catch(e){}
+  if(fid){
+    var p=byId(fid), c=state.chats[fid];
+    var B=p && BUZZ[p.style] && BUZZ[p.style][c.route||"love"];
+    if(B){ var cnt=92000+(xHashStr(fid+(c.route||""))%110000)+(c.flameDone? 60000:0)+(day%4)*9000;
+      list.unshift(["エンタメ・トレンド", B.trend, xFmtX(cnt)+" 件のポスト"]); }
+  }
+  return list;
+}
 var X_TRENDS=[
  ["大阪・グルメ","#大阪グルメ","2.4万 件のポスト"],
  ["大阪・グルメ","カンジャンセウ","1.8万 件のポスト"],
@@ -5764,6 +5882,78 @@ var X_REPLIES={
  "@hiroto_ikumi":[["ダンス動画まとめ","@dance_matome","足の裏が熱い、の感覚わかります","6","21","402"]],
  "@nao_days":[["なお応援垢","@nao_ouen_jp","今日のラップ、最高でした","15","48","1,032"]] };
 var X_REPLIES_FALLBACK=[["大阪の日常","@osaka_daily","わかります、その感じ","0","1","9"]];
+/* v39: fan-reply pools for thread view. Replies on idol posts are
+   built per post: the account's scripted replies (X_REPLIES, incl.
+   member cross-talk) come first, then fan replies drawn
+   deterministically from the per-person pool + a topic pool matched
+   to the post's text + a general K-POP fandom pool (JP/KR/EN mixed,
+   old-hand and new-fan temperatures). How many show up grows with the
+   post's age and reach; while a firestorm is live, sighting/matome
+   and target threads turn anxious (worry / speculation / defense).
+   Reply counts scale with the parent post's reach. Nothing is
+   stored — everything derives from the post key + story day. */
+var X_FAN_BY_HANDLE={
+ "@sion_oh":[["シオンの笑顔担当","@sion_smile_jp","リーダー今日もお疲れさまです。ケーキの差し入れ、メンバーの分もあったのか気になります","3","18","412"],["WISH箱推し歴2年","@wish_hako2","데뷔 때부터 봤는데 리더로서 점점 단단해지는 게 보여서 눈물남 ㅠㅠ","5","41","968"],["新規のウィシズニ","@wish_new2026","最近好きになったんですけど、この人の穏やかさに毎日救われてます","2","9","287"]],
+ "@yushi_tokuno":[["激辛部 部長","@gekikara_bucho","完食報告待ってました。汗かくユウシも含めて最高です","4","22","503"],["ユウシの手元担","@yushi_hand","연습 끝나고도 저렇게까지 하는 거 진짜 존경…","1","14","366"],["カレー同好会","@curry_do_jp","次は一番辛いの行くって言ってましたよね？ 期待してます","0","6","198"]],
+ "@jaehee_kim":[["ジェヒのゼロコーラ","@jaehee_zero","からあげ＋ゼロコーラは公式の燃料ですよね。今日も一日お疲れさま","6","28","621"],["大邱の誇り","@daegu_pride_kr","우리 재희 오늘도 밝네 ㅎㅎ 그 에너지가 팀을 살린다","3","19","445"],["ジェヒ沼の住人","@jaehee_numa","イヤモニ調整中の静かなジェヒ、ギャップで毎回やられます","2","11","354"]],
+ "@riku_maeda":[["リクのラップ担","@riku_rap_line","ラップの入り、自画自賛していいやつでした。現場で鳥肌立った","7","35","812"],["福井の星を応援","@fukui_star_jp","地元から応援してます。和菓子差し入れしたい…","1","8","243"],["WISH現場レポ","@wish_genba","오늘 무대 랩 파트에서 소리 질렀어요 ㅋㅋ 최고","4","26","590"]],
+ "@ryo_hirose":[["リョウの映画部","@ryo_eigabu","予告編で当たりがわかるの分かりすぎます。ポップコーンは塩派ですか","2","13","389"],["年下組の母心","@wish_mother","間違えて笑っちゃうリョウ、可愛いがすぎる。でも覚えてるって言えるのが偉い","3","17","471"],["mango club","@mango_club_en","mango smoothie + movie day = perfect ryo day","0","5","176"]],
+ "@sakuya_fujinaga":[["言葉集めの人","@kotoba_hiroi","「層の本」今日もいただきました。サクヤの言葉は保存版","5","24","655"],["パン屋の常連（自称）","@pan_joren","크로와상 비유 매번 신선해요 ㅋㅋ 다음 표현도 기대 중","2","12","298"],["サクヤの低音担","@sakuya_low","ラップの低さ、床に響くの現地で体感しました。語彙力も含めて唯一無二","4","21","527"]],
+ "@hiroto_ikumi":[["ダンス動画の住人","@dance_junin","足の裏が熱いって表現、踊る人にしか分からないやつ。ステージ最高でした","3","16","438"],["瓶コーラ派","@bin_cola_ha","瓶派の人見つけて嬉しい。車内セルカの空気感すき","1","9","264"],["大阪のダンス担","@osaka_dance_tan","地元出身として誇らしい。ソロでもこの存在感","2","12","341"]],
+ "@nao_days":[["なお応援垢","@nao_ouen_jp","今日のラップ、入りから鳥肌でした。本当にお疲れさま","8","36","924"],["ラップパート担","@nao_rap_ouen","なおさんのラップは言葉が立つんですよね。現場の空気変わるの分かる","4","19","587"],["釜山で会いたい","@busan_nao_fan","수고했어요 ㅠㅠ 다음 무대도 기대할게요","2","11","402"]]
+};
+var X_FAN_SPICY=[["激辛チャレンジ部","@gekikara_ch","辛さの向こう側の感想も待ってます","1","7","203"],["汗だく観察日記","@ase_kan","汗かいてる報告まで含めて推せる","0","4","156"]];
+var X_FAN_STAGE=[["現場の空気レポ","@genba_kuuki","今日のステージ、現地の歓声すごかったです。映像でも伝わる熱量","6","29","743"],["双眼鏡の奥","@sogankyo_oku","フォーメーションの美しさ、双眼鏡越しでも完璧でした","3","15","402"]];
+var X_FAN_PRACTICE=[["練習室の住人","@renshu_junin","鏡の前の一人反省会、そういう積み重ねがステージに出るんですよね","2","10","311"],["努力の目撃者","@doryoku_moku","誰も見てない時間の努力が一番尊い","1","8","267"]];
+var X_FAN_FOOD=[["差し入れ研究会","@sashiire_lab","食べ物の話してる時が一番楽しそうで、こっちまで幸せになります","2","12","356"],["グルメなファン","@gourmet_fan_jp","その組み合わせ、今度真似します","0","5","148"]];
+var X_FAN_GENERIC=[["ウィシズニ2年生","@wishini_2","毎日投稿ありがとうございます。それだけで頑張れる","3","14","389"],["新規参入組","@wish_newcomer","最近沼に入りました。過去の投稿遡ってます、全部いい","1","6","203"],["global wishzen","@wishzen_global","your stage today was insane. thank you for always giving 100%","5","23","618"],["古参の余裕","@wish_kosama","古参です。新規さんが増えてて嬉しい、現場で会いましょう","2","9","276"]];
+var X_FLAME_REPLIES=[["心配なファン","@shinpai_fan","本人たちから何か出るまでは、憶測で叩かないでほしい","12","48","1,204"],["擁護したい人","@yougo_shitai","目撃だけで全部決めつけるのは違うと思う。幸せならそれでいい","9","37","986"],["憶測まとめ観察","@okusoku_watch","写真の時系列、前に出てた話と合わない気がするんだけど","21","86","1,587"],["しんぱい組","@sinpai_gumi","お相手の子への攻撃だけはやめて…どっちのファンも冷静に","15","52","1,342"],["冷静な古参","@reisei_kosama","事務所のコメント出るまで待ちましょう。今までも誠実だった人たちです","18","64","1,468"]];
+function xTopicPool(text){
+  text=String(text||"");
+  if(/激辛|辛い|辛さ|カレー/.test(text)) return X_FAN_SPICY;
+  if(/ステージ|本番|収録|音楽番組/.test(text)) return X_FAN_STAGE;
+  if(/練習|レッスン|鏡/.test(text)) return X_FAN_PRACTICE;
+  if(/からあげ|ケーキ|パン|クロワッサン|コーラ|ラーメン|ご飯|和菓子|マンゴー|マカロン|ポップコーン|映画/.test(text)) return X_FAN_FOOD;
+  return null;
+}
+function xClonePost(r, day, kind){ var c=r.slice(); c[8]=(typeof day==="number")? day : ((typeof state!=="undefined"&&state)? (state.day||0):0); c[9]=kind; return c; }
+function xThreadReplies(post){
+  var baseDay=(typeof post[8]==="number")? post[8] : ((typeof state!=="undefined"&&state)? (state.day||0):0);
+  var base=(X_REPLIES[post[1]]||X_REPLIES_FALLBACK).map(function(r){ return xClonePost(r, baseDay, "reply"); });
+  var kind=post[9]||"gen";
+  var day=(typeof state!=="undefined"&&state)? (state.day||0):0;
+  var age=Math.max(0, day-baseDay);
+  var st=xStats(post, "x");
+  var fids=[]; try{ fids=flameIds(); }catch(e){}
+  var hot = fids.length>0 && (post[1]==="@net_matome" || fids.some(function(id){ var p=byId(id); return p && X_HANDLE_OF[p.id]===post[1]; }));
+  var slots=0;
+  if(hot) slots=4+Math.min(2, age);
+  else if(kind==="idol") slots=2+Math.min(3, Math.floor(age*0.9))+(st.lk>=30000? 1:0);
+  else if(kind==="own") slots=1+Math.min(3, Math.floor(age));
+  if(slots<=0) return base;
+  var pools=[];
+  if(hot) pools=pools.concat(X_FLAME_REPLIES);
+  if(X_FAN_BY_HANDLE[post[1]]) pools=pools.concat(X_FAN_BY_HANDLE[post[1]]);
+  var tp=xTopicPool(post[2]); if(tp) pools=pools.concat(tp);
+  pools=pools.concat(X_FAN_GENERIC);
+  var seen={};
+  base.forEach(function(r){ seen[r[1]+"|"+String(r[2]).slice(0,20)]=1; });
+  pools=pools.filter(function(r){ var k=r[1]+"|"+String(r[2]).slice(0,20); if(seen[k]) return false; seen[k]=1; return true; });
+  var rnd=xDaySeed((xHashStr(xKeyOf(post))%100000)+7);
+  var keyed=pools.map(function(r){ return { r:r, k:rnd() }; });
+  keyed.sort(function(a,b){ return a.k-b.k; });
+  var factor=Math.max(0.25, Math.min(5, st.lk/9000));
+  var fan=keyed.slice(0, slots).map(function(o){
+    var r=o.r.slice(); var hh=xHashStr(r[1]+String(r[2]).slice(0,16));
+    r[3]=String(Math.max(0, Math.round(xParseNum(r[3])*factor*0.7)));
+    r[4]=String(Math.max(0, Math.round(xParseNum(r[4])*factor*0.8)));
+    r[5]=String(Math.max(1, Math.round(xParseNum(r[5])*factor*(0.7+(hh%60)/100))));
+    r[7]= age<=0? "・"+(3+(hh%52))+"分" : "・"+(1+(hh%8))+"時間";
+    r[8]=baseDay; r[9]="reply";
+    return r;
+  });
+  return base.concat(fan);
+}
 function xFeedAll(){
   /* v37: own posts, then the idol layer (newest story day first; the
      order within a day is shuffled with a day-seeded RNG so the
@@ -5773,9 +5963,13 @@ function xFeedAll(){
   var keyed=xIdolVisible().map(function(p){ return { p:p, k:rnd() }; });
   keyed.sort(function(a,b){ if(b.p.day!==a.p.day) return b.p.day-a.p.day; return a.k-b.k; });
   var pool=keyed.map(function(o){ return xIdolArray(o.p); });
-  var feed=(state.xOwn||[]).concat(pool).concat(X_FEED.slice());
-  if(!flameTargetId() && matchedIds().some(function(id){ var c=state.chats[id]; return c && c.route; }))
-    feed.unshift(["ネットまとめ","@net_matome","最近、若い男性の目撃情報が増えているらしい。詳細はまだ出ていない","3","9","41"]);
+  (state.xOwn||[]).forEach(function(pt){ if(typeof pt[8]!=="number") pt[8]=state.day||0; if(!pt[9]) pt[9]="own"; });
+  var gen=X_FEED.map(function(pt){ var c=pt.slice(); var hh=xHashStr(c[1]+c[2].slice(0,12)); c[8]=-(1+(hh%3)); c[9]="gen"; return c; });
+  var feed=(state.xOwn||[]).concat(pool).concat(gen);
+  if(!flameTargetId() && matchedIds().some(function(id){ var c=state.chats[id]; return c && c.route; })){
+    var np=["ネットまとめ","@net_matome","最近、若い男性の目撃情報が増えているらしい。詳細はまだ出ていない","3","9","41"];
+    np[8]=state.day||0; np[9]="gen"; feed.unshift(np);
+  }
   return feed;
 }
 function renderXMini(){
@@ -5788,11 +5982,11 @@ function renderXMini(){
     +'<b data-xtab="mention" class="'+(xTab==="mention"? "on":"")+'">メンション</b>'
     +'<b data-xtab="me">自分</b></div>';
   if(xThreadPost){
-    var rp=X_REPLIES[xThreadPost[1]]||X_REPLIES_FALLBACK;
+    var rp=xThreadReplies(xThreadPost);
     html+='<div class="xth-head"><button id="xThBack" aria-label="戻る">‹</button> ポスト</div>'
-      + bzPostHTML(xThreadPost, 0)
+      + '<div class="xth-wrap"><div class="xth-parent">' + bzPostHTML(xThreadPost, 0, "x") + '</div>'
       + '<div class="xth-rlabel">返信</div>'
-      + rp.map(function(r,i){ return bzPostHTML(r, i+1); }).join("");
+      + '<div class="xth-list">' + rp.map(function(r,i){ return bzPostHTML(r, i+1, "x"); }).join("") + '</div></div>';
     body.innerHTML=html; body.scrollTop=0;
     $("#xThBack").addEventListener("click", function(){ xThreadPost=null; renderXMini(); });
     xWireHead(body); xWireActs(body);
@@ -5800,11 +5994,20 @@ function renderXMini(){
     return;
   }
   if(xTab==="trend"){
-    html+= X_TRENDS.map(function(t,i){ return '<button class="xtr" data-xtrend="'+i+'"><div class="cat">'+(i+1)+' ・ '+esc(t[0])+'</div><div class="kw">'+esc(t[1])+'</div><div class="cnt">'+esc(t[2])+'</div></button>'; }).join("");
+    xCurTrends=xTrendList();
+    html+= xCurTrends.map(function(t,i){ return '<button class="xtr" data-xtrend="'+i+'"><div class="cat">'+(i+1)+' ・ '+esc(t[0])+'</div><div class="kw">'+esc(t[1])+'</div><div class="cnt">'+esc(t[2])+'</div></button>'; }).join("");
     body.innerHTML=html; body.scrollTop=0;
-    body.querySelectorAll("[data-xtrend]").forEach(function(b){ b.addEventListener("click", function(){ var t=X_TRENDS[parseInt(this.getAttribute("data-xtrend"),10)]; xDoSearch(t[1].replace("#","")); }); });
+    body.querySelectorAll("[data-xtrend]").forEach(function(b){ b.addEventListener("click", function(){ var t=xCurTrends[parseInt(this.getAttribute("data-xtrend"),10)]; if(t) xDoSearch(t[1].replace("#","")); }); });
   } else if(xTab==="mention"){
-    html+='<div style="padding:26px 18px;color:#536471;font-size:13.5px">まだメンションはない。…今のところは。</div>';
+    var mfid=null; try{ mfid=flameTargetId(); }catch(e){}
+    if(mfid){
+      var mday=state.day||0;
+      var mp1=["ネットまとめ","@net_matome","例の件、お相手はK-POPアイドルとの見方が強まっている。@nao_days の名前も上がり始めている","214","863","4,208"]; mp1[7]="・1時間"; mp1[8]=mday; mp1[9]="idol";
+      var mp2=["なお応援垢","@nao_ouen_jp","@nao_days を叩いてる人、まず本人のステージを見てから言ってほしい。あのラップは本物","96","312","2,140"]; mp2[7]="・2時間"; mp2[8]=mday; mp2[9]="idol";
+      html+='<div class="xth-list">'+bzPostHTML(mp1,0,"x")+bzPostHTML(mp2,1,"x")+'</div>';
+    } else {
+      html+='<div style="padding:26px 18px;color:#536471;font-size:13.5px">まだメンションはない。…今のところは。</div>';
+    }
     body.innerHTML=html; body.scrollTop=0;
   } else if(xTab==="search"){
     html+='<div style="padding:10px 14px 0;font-weight:800;font-size:13.5px;color:#536471">おすすめワード</div>'
@@ -5815,11 +6018,18 @@ function renderXMini(){
     body.querySelectorAll("[data-xsug]").forEach(function(b){ b.addEventListener("click", function(){ xDoSearch(this.getAttribute("data-xsug")); }); });
     xRenderResults();
   } else {
+    html+='<div class="m-xtabs"><b data-xtl="osusume" class="'+(xTlMode==="osusume"? "on":"")+'">おすすめ</b><b data-xtl="follow" class="'+(xTlMode==="follow"? "on":"")+'">フォロー中</b></div>';
     var feed=xFeedAll();
-    html+= feed.map(function(pt,i){ return '<div data-xpost="'+i+'" style="cursor:pointer">'+bzPostHTML(pt, i)+'</div>'; }).join("");
+    if(xTlMode==="follow"){
+      var skipH={"@wish_live_repo":1,"@stage_cam_jp":1,"@net_matome":1};
+      feed=feed.filter(function(pt){ return !skipH[pt[1]]; });
+    }
+    xCurFeed=feed;
+    html+= feed.map(function(pt,i){ return '<div data-xpost="'+i+'" style="cursor:pointer">'+bzPostHTML(pt, i, "x")+'</div>'; }).join("");
     body.innerHTML=html; body.scrollTop=0;
+    body.querySelectorAll("[data-xtl]").forEach(function(b){ b.addEventListener("click", function(){ xTlMode=this.getAttribute("data-xtl"); renderXMini(); }); });
     body.querySelectorAll("[data-xpost]").forEach(function(w){ w.addEventListener("click", function(e){
-      var pt=xFeedAll()[parseInt(this.getAttribute("data-xpost"),10)]; if(!pt) return;
+      var pt=(xCurFeed||xFeedAll())[parseInt(this.getAttribute("data-xpost"),10)]; if(!pt) return;
       if(e.target.closest && e.target.closest(".xava")){ renderXProfile(pt[1]); return; }
       xThreadPost=pt; renderXMini();
     }); });
@@ -5847,7 +6057,7 @@ function xRenderResults(){
   var box=$("#xResults"); if(!box) return;
   var q=xLastQuery;
   var hits=xFeedAll().filter(function(pt){ return (pt[0]+" "+pt[1]+" "+pt[2]).indexOf(q)>=0; });
-  box.innerHTML= hits.length? hits.map(function(pt,i){ return '<div data-xhit="'+i+'" style="cursor:pointer">'+bzPostHTML(pt, i)+'</div>'; }).join("")
+  box.innerHTML= hits.length? hits.map(function(pt,i){ return '<div data-xhit="'+i+'" style="cursor:pointer">'+bzPostHTML(pt, i, "x")+'</div>'; }).join("")
     : '<div style="padding:26px 18px;color:#536471;font-size:13.5px">「'+esc(q)+'」のポストは見つからなかった。</div>';
   box.querySelectorAll("[data-xhit]").forEach(function(w){ w.addEventListener("click", function(){ var pt=hits[parseInt(this.getAttribute("data-xhit"),10)]; if(pt){ xThreadPost=pt; renderXMini(); } }); });
 }
@@ -5867,7 +6077,8 @@ function xComposeBtn(show){
       var t=$("#xCompText"); var txt=t? t.value.trim() : "";
       if(!txt) return;
       if(!state.xOwn) state.xOwn=[];
-      state.xOwn.unshift(["なお","@nao_days",txt,"0","0","0"]);
+      var npost=["なお","@nao_days",txt,"0","0","0"]; npost[8]=state.day||0; npost[9]="own";
+      state.xOwn.unshift(npost);
       ov.classList.remove("open"); xTab="tl"; xThreadPost=null; renderXMini();
     });
   }
