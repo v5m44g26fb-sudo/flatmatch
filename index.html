@@ -4285,7 +4285,7 @@ function renderBuzz(){
       comments: cmts.map(function(cm,i){ return [cm[0], cm[1], Math.max(1, 14-i*3)]; }),
       choices:[ {me:"…見守るしかできない", reply:["fan_account_h","同じ気持ちの人、多いと思います"]}, {me:"二人が幸せなら、それでいい", reply:["news_hunter_jp","そういう声、増えてきています"]} ] };
     window.__igxDyn[bzPost.id]=bzPost;
-    html+='<div class="bz-storyrow"><div class="igx-stories" style="padding-bottom:8px"><button class="igx-story" data-bzstory="1"><div class="igx-ring'+(state.storySeen && state.storySeen["bz:"+id]? " seen":"")+'"><img src="'+img+'" alt=""></div><p>'+esc(B.igUser)+'</p></button></div></div>';
+    html+='<div class="bz-storyrow"><div class="igx-stories" style="padding-bottom:8px"><button class="igx-story" data-bzstory="1"><div class="igx-ring'+(state.storySeen && state.storySeen["bz:"+id]? " seen":"")+'"><img src="'+igxAvaSrc(B.igUser)+'" alt=""></div><p>'+esc(B.igUser)+'</p></button></div></div>';
     html+= igxPostHTML(bzPost, 1);
     if(aft) html+='<div class="bz-note">コメント欄には、その後の書き込みも混ざっています</div>';
   } else {
@@ -6524,6 +6524,15 @@ function igxAvaSrc(user){
   if(IGX_AVA_PHOTO[user]) return IGX_AVA_PHOTO[user];
   return avaGenFor(user);
 }
+/* v47: story surfaces (tray ring, viewer header, BUZZ story row) must
+   resolve the ACCOUNT icon through this same single source — never the
+   story frame image. STORIES[key].name carries the account handle
+   (highlights carry nao_days; "bz:" stories carry the witness account),
+   so one resolver covers every story surface. */
+function storyAvaSrc(key){
+  var st=(typeof STORIES!=="undefined")? STORIES[key] : null;
+  return igxAvaSrc(st? st.name : key);
+}
 function igxAvaHTML(user){
   if(user==="nao_days") return '<span class="igx-ava"><img src="'+NAO_ICON+'" alt="nao_days" style="object-position:50% 22%"></span>';
   /* v45: no initial-letter placeholders left — any account without a
@@ -7258,7 +7267,7 @@ function showStoryFrame(){
   var st=STORIES[sv.key]; if(!st){ closeStory(); return; }
   var f=st.frames[sv.idx]; if(!f){ closeStory(); return; }
   $("#svSegs").innerHTML= st.frames.map(function(_,i){ return '<span class="'+(i<sv.idx?"done":i===sv.idx?"now":"")+'"><i></i></span>'; }).join("");
-  $("#svAva").src= (sv.key==="nao_days" || sv.key.indexOf("hl_")===0)? NAO_ICON : f.src; $("#svName").textContent=st.name; $("#svTime").textContent=f.time;
+  $("#svAva").src= storyAvaSrc(sv.key); $("#svName").textContent=st.name; $("#svTime").textContent=f.time;
   var _svi=$("#svImg"); _svi.src=f.src; $("#svCap").textContent=f.cap; _svi.classList.remove("sv-in"); void _svi.offsetWidth; _svi.classList.add("sv-in");
   /* v35: the reply bar belongs to other people's stories; on her own
      stories / highlights it hides, like the real app */
@@ -8097,7 +8106,7 @@ function renderIgxTab(){
       + '<button class="igx-icobtn" data-igx="dm" aria-label="メッセージ">'+IGX_SVG.share+(igDmUnread()? '<span class="cnt">'+igDmUnread()+'</span>' : "")+'</button></div>'
       + '<div class="igx-stories">'
       + '<button class="igx-story" data-story="nao_days"><div class="igx-ring plain"><img src="'+NAO_ICON+'" alt="" style="object-position:50% 22%"><span class="plus">+</span></div><p>nao_days</p></button>'
-      + storyList().map(function(k){ var st=STORIES[k]; var seen=state.storySeen && state.storySeen[k]; return '<button class="igx-story" data-story="'+k+'"><div class="igx-ring'+(seen? " seen":"")+'"><img src="'+st.frames[0].src+'" alt=""></div><p>'+esc(st.name)+'</p></button>'; }).join("")
+      + storyList().map(function(k){ var st=STORIES[k]; var seen=state.storySeen && state.storySeen[k]; return '<button class="igx-story" data-story="'+k+'"><div class="igx-ring'+(seen? " seen":"")+'"><img src="'+storyAvaSrc(k)+'" alt=""></div><p>'+esc(st.name)+'</p></button>'; }).join("")
       + '</div>'
       + (igEnsure().own||[]).map(function(o, i){ var op=igxFindPost(o.id); return op? igxPostHTML(op, i) : ""; }).join("")
       + igxVisiblePosts().map(function(p, i){ return igxPostHTML(p, i+2); }).join("")
