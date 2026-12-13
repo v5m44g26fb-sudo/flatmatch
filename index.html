@@ -1050,6 +1050,119 @@ button.igx-story:active,.match-circle:active{ transform:scale(.96); }
 .mu-btn .mu-ic.off{ opacity:0; scale:.25; filter:blur(4px); }
 .mu-times{ display:flex; justify-content:space-between; font-size:11px; color:#8e8e93; font-variant-numeric:tabular-nums; margin-top:5px; }
 .mu-row.on{ background:#fff5f6; }
+/* ===== v40: Music rebuilt Apple-Music style — catalog + queue engine,
+   home/library tabs, persistent mini player, full now-playing screen
+   with seek, shuffle/repeat, synced lyrics and an editable queue.
+   Artwork is gradient/SVG (no emoji); member playlists use the cast
+   photos as covers. Playback stays the timer-driven engine. ===== */
+.mu-app{ display:flex; flex-direction:column; height:100%; background:#fff; }
+.mu-scroll{ flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:14px 16px 18px; overscroll-behavior:contain; }
+.mu-scroll::-webkit-scrollbar{ width:0 }
+.mu-h1{ font-size:25px; font-weight:800; letter-spacing:.01em; margin:2px 0 2px; }
+.mu-h1sub{ font-size:12.5px; color:#8e8e93; margin-bottom:6px; }
+.mu-sec{ display:flex; align-items:baseline; justify-content:space-between; margin:20px 0 9px; }
+.mu-sec b{ font-size:18.5px; font-weight:800; }
+.mu-sec span{ font-size:12px; color:#fa2d48; font-weight:600; }
+.mu-hrow{ display:flex; gap:13px; overflow-x:auto; padding:2px 2px 6px; margin:0 -2px; -webkit-overflow-scrolling:touch; }
+.mu-hrow::-webkit-scrollbar{ width:0 }
+.mu-card2{ width:128px; flex:none; text-align:left; }
+.mu-card2 .mu-art{ width:128px; height:128px; }
+.mu-card2 b{ display:block; font-size:12.5px; font-weight:600; margin-top:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mu-card2 span{ display:block; font-size:11.5px; color:#8e8e93; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mu-card2.wide{ width:158px; } .mu-card2.wide .mu-art{ width:158px; height:158px; }
+.mu-art{ border-radius:9px; display:grid; place-items:center; color:rgba(255,255,255,.92); overflow:hidden; position:relative; flex:none; box-shadow:0 1px 4px rgba(0,0,0,.16); background-size:cover; background-position:center; }
+.mu-art svg{ display:block; opacity:.92; }
+.mu-art img{ width:100%; height:100%; object-fit:cover; display:block; }
+.mu-plrow{ display:flex; align-items:center; gap:12px; width:100%; text-align:left; padding:8px 0; border-bottom:1px solid #f0f0f3; }
+.mu-plrow .mu-art{ width:56px; height:56px; border-radius:8px; }
+.mu-plrow b{ display:block; font-size:14.5px; font-weight:600; }
+.mu-plrow span{ display:block; font-size:12px; color:#8e8e93; margin-top:1px; }
+.mu-plrow .chev{ margin-left:auto; color:#c7c7cc; font-size:17px; flex:none; }
+.mu-librow{ display:flex; align-items:center; gap:12px; width:100%; text-align:left; padding:12px 0; border-bottom:1px solid #f0f0f3; }
+.mu-librow .li{ color:#fa2d48; display:grid; place-items:center; width:26px; flex:none; }
+.mu-librow b{ font-size:15.5px; font-weight:500; flex:1; }
+.mu-librow .n{ font-size:13px; color:#8e8e93; }
+.mu-librow .chev{ color:#c7c7cc; font-size:17px; flex:none; }
+.mu-songrow{ display:flex; align-items:center; gap:11px; width:100%; text-align:left; padding:7px 0; border-bottom:1px solid #f5f5f7; }
+.mu-songrow .mu-art{ width:44px; height:44px; border-radius:6px; }
+.mu-songrow .tt{ flex:1; min-width:0; }
+.mu-songrow .tt b{ display:block; font-size:14.5px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mu-songrow .tt span{ display:block; font-size:12px; color:#8e8e93; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mu-songrow.on .tt b{ color:#fa2d48; }
+.mu-songrow .dur{ font-size:12.5px; color:#8e8e93; font-variant-numeric:tabular-nums; flex:none; }
+.mu-favbtn{ flex:none; width:32px; height:32px; display:grid; place-items:center; color:#d9d9de; }
+.mu-favbtn.on{ color:#fa2d48; }
+.mu-eq2{ color:#fa2d48; flex:none; display:grid; place-items:center; width:20px; }
+.mu-detail-head{ text-align:center; padding:8px 0 4px; }
+.mu-detail-head .mu-art{ width:172px; height:172px; border-radius:10px; margin:0 auto; box-shadow:0 10px 24px rgba(0,0,0,.20); }
+.mu-detail-head h3{ font-size:19px; font-weight:800; margin:13px 0 2px; }
+.mu-detail-head .by{ font-size:13.5px; color:#fa2d48; font-weight:600; }
+.mu-detail-head .ds{ font-size:12.5px; color:#8e8e93; line-height:1.55; margin-top:6px; }
+.mu-playbtns{ display:flex; gap:11px; margin:15px 0 7px; }
+.mu-playbtns button{ flex:1; height:44px; border-radius:11px; font-size:14.5px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:7px; transition:transform .15s ease-out; }
+.mu-playbtns button:active{ transform:scale(.96); }
+.mu-playbtns .pl{ background:#fa2d48; color:#fff; }
+.mu-playbtns .sh{ background:#fdeef0; color:#fa2d48; }
+.mu-meta{ text-align:center; font-size:11.5px; color:#aeaeb2; padding:9px 0 2px; }
+.mu-backrow{ display:flex; align-items:center; gap:2px; margin:-2px 0 4px; }
+.mu-backrow button{ color:#fa2d48; font-size:15px; font-weight:600; padding:4px 8px 4px 0; display:flex; align-items:center; gap:1px; }
+.mu-ava{ width:92px; height:92px; border-radius:50%; margin:0 auto; display:grid; place-items:center; color:#fff; font-size:30px; font-weight:800; box-shadow:0 8px 20px rgba(0,0,0,.18); overflow:hidden; }
+.mu-ava img{ width:100%; height:100%; object-fit:cover; }
+.mu-foot{ flex:none; background:rgba(252,252,253,.94); backdrop-filter:blur(18px); border-top:1px solid #e7e7ea; }
+.mu-mini{ position:relative; display:flex; align-items:center; gap:10px; width:100%; text-align:left; padding:8px 12px 7px; }
+.mu-mini .mu-art{ width:41px; height:41px; border-radius:6px; }
+.mu-mini .tt{ flex:1; min-width:0; }
+.mu-mini .tt b{ display:block; font-size:13.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mu-mini .tt span{ display:block; font-size:11.5px; color:#8e8e93; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mu-mini .mb{ width:38px; height:38px; display:grid; place-items:center; color:#1c1c1e; flex:none; }
+.mu-mini-prog{ position:absolute; top:-1px; left:0; height:2px; background:#fa2d48; width:0%; transition:width .25s linear; }
+.mu-tabs{ display:flex; border-top:1px solid #eeeef0; }
+.mu-tabs button{ flex:1; padding:6px 0 calc(7px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; align-items:center; gap:1px; color:#aeaeb2; font-size:10px; font-weight:600; transition:transform .15s ease-out; }
+.mu-tabs button:active{ transform:scale(.92); }
+.mu-tabs button.on{ color:#fa2d48; }
+.mu-now{ animation:muUp .38s cubic-bezier(.22,.9,.28,1); padding:2px 22px 10px; }
+@keyframes muUp{ from{ transform:translateY(28px); opacity:.35; } to{ transform:none; opacity:1; } }
+.mu-grab{ width:38px; height:5px; border-radius:99px; background:#d9d9de; margin:2px auto 8px; }
+.mu-bigart{ width:min(76vw,296px); aspect-ratio:1; margin:8px auto 0; border-radius:14px; box-shadow:0 18px 36px rgba(0,0,0,.30); display:grid; place-items:center; color:rgba(255,255,255,.94); overflow:hidden; background-size:cover; background-position:center; transition:transform .45s cubic-bezier(.22,.9,.28,1); }
+.mu-bigart img{ width:100%; height:100%; object-fit:cover; }
+.mu-bigart.paused{ transform:scale(.84); }
+.mu-ttrow{ display:flex; align-items:flex-end; gap:10px; margin-top:20px; }
+.mu-ttrow .tt{ flex:1; min-width:0; }
+.mu-ttrow .tt b{ display:block; font-size:19.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mu-ttrow .tt span{ display:block; font-size:17px; color:#8e8e93; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:1px; }
+.mu-seek{ position:relative; height:28px; margin-top:10px; touch-action:none; }
+.mu-seek .tr{ position:absolute; left:0; right:0; top:11px; height:5px; border-radius:99px; background:#e4e4e8; }
+.mu-seek .fl{ position:absolute; left:0; top:11px; height:5px; border-radius:99px; background:#8e8e93; width:0%; }
+.mu-seek .kb{ position:absolute; top:13.5px; width:13px; height:13px; border-radius:50%; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.3); transform:translate(-50%,-50%); opacity:0; transition:opacity .15s; }
+.mu-seek:active .kb{ opacity:1; }
+.mu-times2{ display:flex; justify-content:space-between; font-size:11.5px; color:#aeaeb2; font-variant-numeric:tabular-nums; margin-top:-3px; }
+.mu-ctrls{ display:flex; align-items:center; justify-content:space-between; margin-top:12px; padding:0 2px; }
+.mu-ctrls .cb{ color:#1c1c1e; display:grid; place-items:center; transition:transform .15s ease-out; }
+.mu-ctrls .cb:active{ transform:scale(.9); }
+.mu-ctrls .side{ color:#aeaeb2; position:relative; width:40px; height:40px; }
+.mu-ctrls .side.on{ color:#fa2d48; }
+.mu-ctrls .side .bdg{ position:absolute; top:1px; right:2px; background:#fa2d48; color:#fff; font-size:8.5px; font-weight:800; width:13px; height:13px; border-radius:50%; display:grid; place-items:center; }
+.mu-vol{ display:flex; align-items:center; gap:9px; margin-top:16px; color:#aeaeb2; }
+.mu-vol .tr{ position:relative; flex:1; height:5px; border-radius:99px; background:#e4e4e8; }
+.mu-vol .fl{ position:absolute; left:0; top:0; height:5px; border-radius:99px; background:#8e8e93; }
+.mu-botrow{ display:flex; justify-content:space-between; align-items:center; margin-top:18px; padding:0 8px; }
+.mu-botrow button{ width:44px; height:32px; border-radius:9px; display:grid; place-items:center; color:#aeaeb2; transition:transform .15s ease-out; }
+.mu-botrow button:active{ transform:scale(.92); }
+.mu-botrow button.on{ color:#fa2d48; background:#fdeef0; }
+.mu-lyr{ margin-top:6px; }
+.mu-lyr .ln{ font-size:16.5px; font-weight:700; color:#c9c9ce; line-height:1.5; padding:5px 0; transition:color .3s, font-size .3s; }
+.mu-lyr .ln.on{ color:#1c1c1e; font-size:18.5px; }
+.mu-qhead{ font-size:12px; font-weight:800; letter-spacing:.07em; color:#8e8e93; margin:14px 0 4px; }
+.mu-qrow{ display:flex; align-items:center; gap:10px; padding:7px 0; border-bottom:1px solid #f5f5f7; width:100%; text-align:left; }
+.mu-qrow .tt{ flex:1; min-width:0; }
+.mu-qrow .tt b{ display:block; font-size:14px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mu-qrow .tt span{ display:block; font-size:11.5px; color:#8e8e93; }
+.mu-qrow.cur .tt b{ color:#fa2d48; }
+.mu-qrow .mv{ display:flex; flex-direction:column; gap:1px; flex:none; }
+.mu-qrow .mv button{ width:26px; height:17px; display:grid; place-items:center; color:#aeaeb2; font-size:10px; }
+.mu-qrow .mv button:disabled{ opacity:.25; }
+.mu-empty{ text-align:center; color:#aeaeb2; font-size:13px; padding:30px 10px; line-height:1.7; }
+
 .mu-eq{ color:#fa2d48; font-weight:800; flex:none; }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
@@ -4479,7 +4592,7 @@ function resetFilters(){
 
 /* ============ SAVE CODE ============ */
 function buildSaveCode(){
-  var d={ v:1, deck:state.deck, filteredOut:state.filteredOut, history:state.history, matches:state.matches, chats:state.chats, totalLikes:state.totalLikes, totalPass:state.totalPass, likedOnce:state.likedOnce, passedOnce:state.passedOnce, superLeft:state.superLeft, rewindLeft:state.rewindLeft, boostLeft:state.boostLeft, photoIdx:state.photoIdx, storySeen:state.storySeen, favs:state.favs, sound:state.sound, day:state.day, day0:state.day0, seq:state.seq, introSeen:!!state.introSeen, xOwn:state.xOwn, xAct:state.xAct||{}, newsLike:state.newsLike, newsSaved:state.newsSaved, ig:state.ig };
+  var d={ v:1, deck:state.deck, filteredOut:state.filteredOut, history:state.history, matches:state.matches, chats:state.chats, totalLikes:state.totalLikes, totalPass:state.totalPass, likedOnce:state.likedOnce, passedOnce:state.passedOnce, superLeft:state.superLeft, rewindLeft:state.rewindLeft, boostLeft:state.boostLeft, photoIdx:state.photoIdx, storySeen:state.storySeen, favs:state.favs, sound:state.sound, day:state.day, day0:state.day0, seq:state.seq, introSeen:!!state.introSeen, xOwn:state.xOwn, xAct:state.xAct||{}, newsLike:state.newsLike, newsSaved:state.newsSaved, ig:state.ig, muFav:state.muFav||{} };
   return btoa(unescape(encodeURIComponent(JSON.stringify(d))));
 }
 function applySaveCode(code){
@@ -4500,6 +4613,7 @@ function applySaveCode(code){
   state.ig=d.ig||{ liked:{}, saved:{}, added:{}, clikes:{}, fback:{}, dm:{}, replies:{}, own:[], bio:null };
   if(!state.ig.liked) state.ig.liked={}; if(!state.ig.saved) state.ig.saved={}; if(!state.ig.added) state.ig.added={}; if(!state.ig.clikes) state.ig.clikes={}; if(!state.ig.fback) state.ig.fback={}; if(!state.ig.dm) state.ig.dm={};
   if(!state.ig.replies) state.ig.replies={}; if(!state.ig.own) state.ig.own=[]; if(state.ig.bio===undefined) state.ig.bio=null;
+  state.muFav=d.muFav||{};
   if(typeof igxRegOwn==="function") igxRegOwn();
   updateCounts(); updateNavBadge(); renderStack(); renderMatches(); renderStats();
 }
@@ -4937,12 +5051,69 @@ var WX7=[
  { d:"5日後", ic:"sun", cond:"晴れ", hi:22, lo:13, note:"この先一週間で一番暖かい日。日中は薄着でもいけるかも" },
  { d:"6日後", ic:"suncloud", cond:"晴れのちくもり", hi:19, lo:12, note:"夕方から雲が増える。夜のお出かけは上着を忘れずに" }
 ];
-var MU_TRACKS=[
- { t:"朝のコーヒー", s:"通勤ミックス ・ プレイリスト", dur:204, c:"linear-gradient(140deg,#fc5c7d,#fa2d48)" },
- { t:"夜のドライブ", s:"チル系まとめ", dur:187, c:"linear-gradient(140deg,#5b6b7c,#2f3b4c)" },
- { t:"帰り道のプレイリスト", s:"ゆっくりしたい夜に", dur:223, c:"linear-gradient(140deg,#f2994a,#eb5757)" },
- { t:"サウナ帰り", s:"整ったあとの一曲", dur:156, c:"linear-gradient(140deg,#56ccf2,#2f80ed)" }
+/* ---- v40 music catalog: fictional in-world songs (original titles
+   and lyrics written for this app — no real tracks are used). Albums
+   group the songs; playlists are curated per person so each member's
+   taste (food, temperament, job) shows in the track list. ---- */
+var MU_SONGS=[
+ {id:"sig", t:"シグナル・ラブ", a:"NCT WISH", al:"STAR SIGNAL", dur:192, g:"linear-gradient(140deg,#3b5bdb,#9775fa)", lyr:["放課後のチャイムが遠くなる","君の視線がアンテナに触れた","雑踏の中でも分かる合図","心拍数が上がっていく","ねえ、このシグナル受け取って","恋の周波数 合わせていこう"]},
+ {id:"aoko", t:"青い放課後", a:"NCT WISH", al:"STAR SIGNAL", dur:185, g:"linear-gradient(140deg,#4dabf7,#3b5bdb)", lyr:["教室の窓に映る夕日","帰り道は少し遠回り","制服のポケットにしまった言葉","明日こそ言える気がした","青いままの放課後が好きだ","季節が変わっても覚えていたい"]},
+ {id:"pop", t:"ポップコーン・ハート", a:"NCT WISH", al:"STAR SIGNAL", dur:178, g:"linear-gradient(140deg,#ffa94d,#fa5252)", lyr:["映画館の暗がりで","弾ける音に紛れて笑う","塩味の指先が触れた瞬間","スクリーンより君を見てた","ポップコーンみたいに弾ける心","上映中も止まらない"]},
+ {id:"hoshi", t:"星降る交差点", a:"NCT WISH", al:"STAR SIGNAL", dur:204, g:"linear-gradient(140deg,#364fc7,#748ffc)", lyr:["信号待ちの交差点","見上げた空に星が降る","君の横顔に願いをかけた","流れ星は三つ数えた","この街のどこかでまた会える","そんな気がした夜だった"]},
+ {id:"dash", t:"ダッシュ!", a:"NCT WISH", al:"STAR SIGNAL", dur:167, g:"linear-gradient(140deg,#f03e3e,#ff8787)", lyr:["スタートの合図は要らない","今すぐ走り出せるから","追い風が背中を押した","ゴールは君のいる場所","ダッシュで駆け抜ける放課後","息が切れるくらいがちょうどいい"]},
+ {id:"natsu", t:"夏の輪郭", a:"NCT WISH", al:"なつの輪郭", dur:198, g:"linear-gradient(140deg,#22b8cf,#66d9e8)", lyr:["Tシャツの袖から覗く日焼け","夏の輪郭が眩しくて","自転車の荷台に揺れる笑い声","入道雲が空を占領した","短い季節を焼き付けたくて","シャッターを切るふりをした"]},
+ {id:"kakigori", t:"かき氷シンドローム", a:"NCT WISH", al:"なつの輪郭", dur:182, g:"linear-gradient(140deg,#ff8787,#ffa8a8)", lyr:["屋台の前で迷う二人","いちごかメロンか決まらない","頭がキーンとなるたび笑う","夏の病は君のせい","かき氷みたいに溶けていく","午後の時間がもったいない"]},
+ {id:"umibe", t:"海辺の留守電", a:"NCT WISH", al:"なつの輪郭", dur:221, g:"linear-gradient(140deg,#1c7ed6,#74c0fc)", lyr:["波の音だけが残る留守電","言いそびれた言葉を預けた","潮風がページをめくる","返事はまだ来ないけれど","海辺の夕日に背を向けて","もう一度だけ電話をかけた"]},
+ {id:"yudachi", t:"夕立ダイアリー", a:"NCT WISH", al:"なつの輪郭", dur:189, g:"linear-gradient(140deg,#5f3dc4,#b197fc)", lyr:["突然の夕立に走る","軒下で肩が触れ合った","濡れた日記は開かない","今日のページは秘密のまま","雨上がりの虹が見えたら","続きは明日書くことにする"]},
+ {id:"ren", t:"真夜中の練習室", a:"NCT WISH", al:"シングル", dur:187, g:"linear-gradient(140deg,#343a40,#868e96)", lyr:["真夜中の練習室","鏡の中の自分と勝負","汗の数だけ音が冴える","誰も見ていない努力が","いつか光になると信じて","もう一回だけ最初から"]},
+ {id:"cola", t:"コーラと月", a:"ヒロト", al:"大阪ナイト", dur:188, g:"linear-gradient(140deg,#e8590c,#fd7e35)", lyr:["自販機の明かりが滲む","コーラの泡がはじける夜","月がグラスに映り込んだ","一口ごとに元気になる","大阪の夜風は甘くて","帰り道が遠回りになる"]},
+ {id:"step", t:"ステップ・バイ・ミー", a:"ヒロト", al:"大阪ナイト", dur:176, g:"linear-gradient(140deg,#d9480f,#ffa94d)", lyr:["鏡の前で数えるカウント","1、2、つまずいて笑う","完璧じゃなくていいから","隣でステップ踏んでほしい","失敗の数だけ近づける","このリズムは二人だけのもの"]},
+ {id:"inu", t:"実家の犬", a:"ヒロト", al:"大阪ナイト", dur:213, g:"linear-gradient(140deg,#f08c00,#ffd43b)", lyr:["玄関を開けたら全力ダッシュ","しっぽの振り幅が答えだ","散歩の道は決まってる","でも毎日が初めまして","小さな相棒に教わる","ただいまの言い方を"]},
+ {id:"yofukashi", t:"夜更かしダンス", a:"ヒロト", al:"大阪ナイト", dur:195, g:"linear-gradient(140deg,#862e9c,#cc5de8)", lyr:["深夜0時のリビングで","音量小さめステップ大きめ","眠気なんて置いてきた","フローリングがステージになる","夜更かしの理由は単純で","踊り足りないだけなんだ"]},
+ {id:"mic", t:"マイクチェック、大阪", a:"なお", al:"ラップノート", dur:169, g:"linear-gradient(140deg,#c2255c,#f06595)", lyr:["ワン、ツー、聞こえてる？","大阪の空からマイクチェック","言葉は速く心は熱く","一言ごとに場が沸く","私の声で始まる合図","今日もステージは満員だ"]},
+ {id:"free", t:"帰り道フリースタイル", a:"なお", al:"ラップノート", dur:201, g:"linear-gradient(140deg,#a61e4d,#e64980)", lyr:["イヤホン外して歩く帰り道","街の音がビートになる","思いついた言葉を繋いで","誰にも聞かれないフリースタイル","信号のリズムに乗せて","明日への予行演習"]},
+ {id:"note", t:"秘密のノート", a:"なお", al:"ラップノート", dur:194, g:"linear-gradient(140deg,#881337,#fb7185)", lyr:["ノートの隅に書いた本音","誰にも見せない行がある","ラップにしたら言えるのに","普段は笑ってごまかす","秘密のページをめくるのは","もう少し勇気がいる"]},
+ {id:"syrup", t:"甘いシロップ", a:"ミッドナイトカフェ", al:"深夜カフェ", dur:207, g:"linear-gradient(140deg,#5b6b7c,#2f3b4c)", lyr:["コーヒーには甘いシロップ","二つ分けて注ぐ朝","苦いだけじゃ終われない","君の分まで甘くする","カフェの窓に映る二人","休日の予定は未定のまま"]},
+ {id:"madobe", t:"窓辺のコーヒー", a:"ミッドナイトカフェ", al:"深夜カフェ", dur:224, g:"linear-gradient(140deg,#868e96,#495057)", lyr:["窓辺の席が空いていた","湯気の向こうに街が見える","読みかけの本は進まない","コーヒーが冷めるまでの時間","何もしない贅沢を","今日は許してほしい"]},
+ {id:"ameagari", t:"雨上がりアスファルト", a:"aoi", al:"深夜カフェ", dur:199, g:"linear-gradient(140deg,#1971c2,#a5d8ff)", lyr:["雨上がりのアスファルト","水たまりに映る信号","傘を閉じるタイミングで","空が急に明るくなった","濡れた靴のまま歩く","虹の根元を探しにいく"]},
+ {id:"rusu", t:"留守番電話のうた", a:"aoi", al:"深夜カフェ", dur:216, g:"linear-gradient(140deg,#2b8a3e,#69db7c)", lyr:["録音された小さな声","何度も再生してしまう","用件はただ一つだけ","「元気？」の三文字だった","返事の代わりに歌う","この曲が届くといいな"]},
+ {id:"spice", t:"スパイス・チャージ", a:"Red Pepper Club", al:"シングル", dur:174, g:"linear-gradient(140deg,#c92a2a,#ff6b6b)", lyr:["一口目から汗が吹き出す","水を飲んでも止まらない","辛さの向こうに旨さがある","チャージ完了の合図だ","真っ赤なスープに誓う","明日も戦える気がする"]},
+ {id:"cinema", t:"紙飛行機シネマ", a:"フィルムズ", al:"シングル", dur:218, g:"linear-gradient(140deg,#6741d9,#9775fa)", lyr:["紙飛行機に乗せた手紙","風の気まぐれに預けた","映画みたいな結末は","まだ上映されていない","スクリーンの光の中で","君の席は隣のまま"]},
+ {id:"mango", t:"マンゴー・サンセット", a:"トロピカル商会", al:"シングル", dur:191, g:"linear-gradient(140deg,#e67700,#fab005)", lyr:["南の島の夕日色","マンゴーみたいに甘い時間","波音がエンドロールを流す","帰りの船はまだ来ない","もう少しだけここにいたい","そんな我儘を飲み込む"]},
+ {id:"panya", t:"パン屋の朝", a:"ベーカリー・ボーイズ", al:"シングル", dur:179, g:"linear-gradient(140deg,#d9480f,#ffc078)", lyr:["焼きたての匂いで起きる","パン屋の朝は早い","クロワッサンの層の数だけ","幸せを数えてみる","紙袋を抱えて歩く","休日の始まりの合図"]},
+ {id:"waltz", t:"クロワッサン・ワルツ", a:"パリの窓辺", al:"シングル", dur:202, g:"linear-gradient(140deg,#e599f7,#f783ac)", lyr:["三拍子で焼き上がる","バターの香りのワルツ","粉雪みたいな粉砂糖","踊るみたいに頬張れば","朝の光がスポットライト","小さな舞台が始まる"]},
+ {id:"wagashi", t:"和菓子ブレイク", a:"京都スイーツ部", al:"シングル", dur:184, g:"linear-gradient(140deg,#2f9e44,#8ce99a)", lyr:["団子の甘さで一息つく","抹茶の苦さが背筋を伸ばす","休憩は短くていい","次のテイクに集中する","和菓子の包みを開ける音","スタジオの小さな幸せ"]},
+ {id:"neon", t:"ネオンと古着", a:"ミッドナイトカフェ", al:"深夜カフェ", dur:209, g:"linear-gradient(140deg,#0b7285,#3bc9db)", lyr:["ネオンに光る古着のタグ","掘り出し物は運命だと言う","試着室の前で悩む時間","街の色を着て歩く","誰かの思い出を引き継いで","今夜の主役は自分だ"]},
+ {id:"cider", t:"サイダー・スカイ", a:"ポップコーン倶楽部", al:"シングル", dur:186, g:"linear-gradient(140deg,#1098ad,#99e9f2)", lyr:["サイダーの泡が空に届く","夏の雲を突き抜ける勢い","笑い声が炭酸みたいに","弾けては消えていく","青い空に乾杯しよう","理由なんて後でいい"]},
+ {id:"kimchi", t:"キムチチムのうた", a:"ソウル食堂", al:"シングル", dur:177, g:"linear-gradient(140deg,#d6336c,#faa2c1)", lyr:["じっくり煮込んだキムチチム","ご飯が何杯でも進む","辛さと旨さの黄金比","これが元気の源だ","分け合えばもっと美味しい","君の分は取り分けてある"]}
 ];
+var MU_ALBUMS=[
+ {id:"al1", t:"STAR SIGNAL", a:"NCT WISH", yr:"2025", g:"linear-gradient(140deg,#3b5bdb,#9775fa)", songs:["sig","aoko","pop","hoshi","dash"]},
+ {id:"al2", t:"なつの輪郭", a:"NCT WISH", yr:"2025", g:"linear-gradient(140deg,#22b8cf,#66d9e8)", songs:["natsu","kakigori","umibe","yudachi"]},
+ {id:"al3", t:"大阪ナイト", a:"ヒロト", yr:"2024", g:"linear-gradient(140deg,#e8590c,#fd7e35)", songs:["cola","step","inu","yofukashi"]},
+ {id:"al4", t:"ラップノート", a:"なお", yr:"2025", g:"linear-gradient(140deg,#c2255c,#f06595)", songs:["mic","free","note"]},
+ {id:"al5", t:"深夜カフェ", a:"Various Artists", yr:"2024", g:"linear-gradient(140deg,#5b6b7c,#2f3b4c)", songs:["syrup","madobe","ameagari","rusu","neon"]}
+];
+var MU_PLAYLISTS=[
+ {id:"pl-set", t:"NCT WISH ライブ・セットリスト", by:"NCT WISH", desc:"音楽番組とライブのセットリスト。そのままの順番でどうぞ", img:"assets/sns/sns-wish-group-stage.webp", songs:["sig","dash","pop","aoko","ren","natsu","kakigori","hoshi","umibe"]},
+ {id:"pl-hiroto", t:"レッスン前アップ", by:"ヒロト", desc:"スタジオ入る前に聴くやつ。テンション上げていくで", img:"assets/hiroto-3.webp", songs:["step","dash","yofukashi","sig","cola","ren"]},
+ {id:"pl-sion", t:"夜ドライブとコーヒー", by:"シオン", desc:"海沿いを走る夜に。甘いコーヒーと一緒に、落ち着く曲だけ", img:"assets/sion-3.webp", songs:["syrup","madobe","umibe","hoshi","ameagari","rusu"]},
+ {id:"pl-yushi", t:"激辛チャージ", by:"ユウシ", desc:"…辛いもの食べる前と、気合い入れたい時に聴きます", img:"assets/yushi-1.webp", songs:["spice","dash","mic","ren","sig"]},
+ {id:"pl-jaehee", t:"カラオケ十八番", by:"ジェヒ", desc:"歌ってると元気出る曲ばっかりです！キムチチムのうたは外せません", img:"assets/jaehee-2.webp", songs:["kimchi","pop","cider","natsu","aoko","wagashi"]},
+ {id:"pl-riku", t:"スタジオ籠り", by:"リク", desc:"制作の合間に回すやつ。和菓子ブレイクはマジで休憩用", img:"assets/riku-3.webp", songs:["neon","mic","wagashi","free","ren","step"]},
+ {id:"pl-ryo", t:"映画のあとで", by:"リョウ", desc:"映画の帰り道に聴きたい曲です。余韻が残る感じの", img:"assets/ryo-2.webp", songs:["cinema","mango","umibe","yudachi","inu"]},
+ {id:"pl-sakuya", t:"パン屋までの道", by:"サクヤ", desc:"朝、パン屋さんまで歩く時に聴くプレイリストです", img:"assets/sakuya-1.webp", songs:["panya","waltz","pop","kakigori","hoshi"]},
+ {id:"pl-nao", t:"なおの本番前", by:"なお", desc:"ステージ前に気持ちを作るための一枚。自分の曲も入れてる", img:"assets/sns/sns-nao-stage.webp", songs:["mic","free","sig","dash","note","cola"]},
+ {id:"pl-mix1", t:"朝のコーヒー", by:"ミックス", desc:"通勤ミックス ・ 朝の始まりに", g:"linear-gradient(140deg,#fc5c7d,#fa2d48)", songs:["madobe","syrup","panya","aoko"]},
+ {id:"pl-mix2", t:"夜のドライブ", by:"ミックス", desc:"チル系まとめ ・ 夜道のお供に", g:"linear-gradient(140deg,#5b6b7c,#2f3b4c)", songs:["cola","neon","hoshi","ameagari"]},
+ {id:"pl-mix3", t:"帰り道のプレイリスト", by:"ミックス", desc:"ゆっくりしたい夜に", g:"linear-gradient(140deg,#f2994a,#eb5757)", songs:["free","yudachi","rusu","umibe"]},
+ {id:"pl-mix4", t:"サウナ帰り", by:"ミックス", desc:"整ったあとの一曲", g:"linear-gradient(140deg,#56ccf2,#2f80ed)", songs:["ameagari","natsu","waltz","madobe"]}
+];
+function muSong(id){ for(var i=0;i<MU_SONGS.length;i++) if(MU_SONGS[i].id===id) return MU_SONGS[i]; return null; }
+function muPl(id){ for(var i=0;i<MU_PLAYLISTS.length;i++) if(MU_PLAYLISTS[i].id===id) return MU_PLAYLISTS[i]; return null; }
+function muAl(id){ for(var i=0;i<MU_ALBUMS.length;i++) if(MU_ALBUMS[i].id===id) return MU_ALBUMS[i]; return null; }
+function muArtists(){ var seen={}, out=[]; MU_SONGS.forEach(function(s){ if(!seen[s.a]){ seen[s.a]=1; out.push(s.a); } }); return out; }
+
 var NEWS_ARTS=[
  { tag:"地域", title:"大阪の海鮮カウンターが人気　週末は予約で満席", meta:"本日配信 · 地域ニュース", img:1, body:"醤油漬けの海鮮を求めて、開店前から行列ができる店も。店主いわく「週末は予約でほぼ満席」。特にエビの醤油漬けが人気で、遠方から訪れる客も増えているという。カウンター越しに職人の手さばきが見えるのも魅力だ。" },
  { tag:"天気・交通", title:"週末は広く晴れ　行楽日和に", meta:"本日配信 · 地域ニュース", img:null, body:"高気圧に覆われ、週末は広い範囲で晴れる見込み。日中は上着いらずの陽気になりそうだ。鉄道各社は行楽地方面の混雑を予想し、早めの移動を呼びかけている。" },
@@ -4984,67 +5155,416 @@ function miniNewsView(i){
     miniNewsView(i);
   }); });
 }
-/* ---- v23 music: real playback state — the progress bar is driven by
-   a timer (the old CSS-animation progress is removed), tracks switch
-   from the playlist, and the play/pause glyphs cross-fade with the
-   better-motion icon recipe (scale .25 -> 1, blur 4px -> 0, 300ms). */
-phone.music={ track:0, pos:0, playing:false, timer:null };
+/* ---- v40 music: queue-based playback engine + Apple-Music-style UI.
+   The progress is timer-driven like before (the v23 engine), but the
+   unit is now a song from MU_SONGS played through a queue, with
+   shuffle / repeat (all / one), seek, a synced-lyrics view and an
+   editable up-next queue. Favourites live in state.muFav and ride
+   the save code; everything else is session state. ---- */
+var MU_SVG={
+ play:'<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.3v13.4c0 .8.9 1.3 1.6.9l10.2-6.7c.6-.4.6-1.4 0-1.8L9.6 4.4c-.7-.4-1.6.1-1.6.9z"/></svg>',
+ pause:'<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.8" width="4.2" height="14.4" rx="1.6"/><rect x="13.8" y="4.8" width="4.2" height="14.4" rx="1.6"/></svg>',
+ playS:'<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.3v13.4c0 .8.9 1.3 1.6.9l10.2-6.7c.6-.4.6-1.4 0-1.8L9.6 4.4c-.7-.4-1.6.1-1.6.9z"/></svg>',
+ pauseS:'<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.8" width="4.2" height="14.4" rx="1.6"/><rect x="13.8" y="4.8" width="4.2" height="14.4" rx="1.6"/></svg>',
+ next:'<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6.4v11.2c0 .8.9 1.3 1.6.9l8-5.6c.6-.4.6-1.3 0-1.7l-8-5.7c-.7-.4-1.6.1-1.6.9z"/><rect x="16.4" y="5" width="2.4" height="14" rx="1.1"/></svg>',
+ prev:'<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M18 6.4v11.2c0 .8-.9 1.3-1.6.9l-8-5.6c-.6-.4-.6-1.3 0-1.7l8-5.7c.7-.4 1.6.1 1.6.9z"/><rect x="5.2" y="5" width="2.4" height="14" rx="1.1"/></svg>',
+ nextS:'<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6.4v11.2c0 .8.9 1.3 1.6.9l8-5.6c.6-.4.6-1.3 0-1.7l-8-5.7c-.7-.4-1.6.1-1.6.9z"/><rect x="16.4" y="5" width="2.4" height="14" rx="1.1"/></svg>',
+ shuffle:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7h4l10 10h5"/><path d="m18.6 14.6 2.9 2.4-2.9 2.4"/><path d="M2.5 17h4l2.5-2.5M13.5 9.5l3-2.5h5"/><path d="m18.6 4.6 2.9 2.4-2.9 2.4"/></svg>',
+ repeat:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2.5 3.5 3.5L17 9.5"/><path d="M3.5 11.5v-1A2.5 2.5 0 0 1 6 8h14.5"/><path d="m7 21.5-3.5-3.5L7 14.5"/><path d="M20.5 12.5v1A2.5 2.5 0 0 1 18 16H3.5"/></svg>',
+ heart:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+ heartF:'<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+ list:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.4" fill="currentColor" stroke="none"/></svg>',
+ quote:'<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M10.7 7.2C8 8.4 6.2 10.9 6.2 14v3.4h5.2V12H8.6c.2-1.7 1.2-3 2.7-3.8zM20 7.2c-2.7 1.2-4.5 3.7-4.5 6.8v3.4h5.2V12h-2.8c.2-1.7 1.2-3 2.7-3.8z" transform="translate(-1.5 -1)"/></svg>',
+ airplay:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 15.5H3a1 1 0 0 1-1-1V5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v9a1 1 0 0 1-1 1h-1.5"/><path d="m12 14.5 4.8 5.5H7.2z" fill="currentColor" stroke="none"/></svg>',
+ volLo:'<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4z"/></svg>',
+ volHi:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4z" fill="currentColor" stroke="none"/><path d="M16 9a4.4 4.4 0 0 1 0 6M18.4 6.5a8 8 0 0 1 0 11"/></svg>',
+ note:'<svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M9 18.6A2.6 2.6 0 1 1 6.4 16c.55 0 1.07.17 1.5.47V5.2L19 3v11.6a2.6 2.6 0 1 1-2-2.5V6.6L9 8.4v10.2z"/></svg>',
+ home:'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 3.5"/></svg>',
+ lib:'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="13" height="13" rx="2.5"/><path d="M15.5 8.5v-2A2.5 2.5 0 0 0 13 4H5.5A2.5 2.5 0 0 0 3 6.5v8A2.5 2.5 0 0 0 5.5 17h3"/></svg>',
+ mic:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.8 11.5a6.2 6.2 0 0 0 12.4 0"/><path d="M12 17.7V21"/></svg>',
+ disc:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/></svg>'
+};
+var MU_ARTIST_IMG={ "NCT WISH":"assets/sns/sns-wish-group-stage.webp", "ヒロト":"assets/hiroto-1.webp", "なお":"assets/nao-icon.webp" };
+phone.music={ queue:MU_PLAYLISTS[0].songs.slice(), qi:0, pos:0, playing:false, timer:null, shuffle:false, repeat:0, vol:.75, mode:"art", recent:["sig","cola","syrup"], _lyr:-1 };
+phone.mu={ tab:"home", scr:{k:"root"}, hist:[] };
 function muFmt(s){ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+":"+(s%60<10?"0":"")+(s%60); }
+function muCurSong(){ var id=phone.music.queue[phone.music.qi]; return id? muSong(id): null; }
+function muFavMap(){ if(!state.muFav) state.muFav={}; return state.muFav; }
+function muIsFav(id){ return !!muFavMap()[id]; }
 function muStopTimer(){ if(phone.music && phone.music.timer){ clearInterval(phone.music.timer); phone.music.timer=null; } }
 function muStartTimer(){
   muStopTimer();
   phone.music.timer=setInterval(function(){
     if(!phone.music.playing) return;
-    phone.music.pos+=0.25;
-    var tr=MU_TRACKS[phone.music.track];
-    if(phone.music.pos>=tr.dur){ phone.music.track=(phone.music.track+1)%MU_TRACKS.length; phone.music.pos=0; drawMu(); return; }
-    drawMuProg();
+    var m=phone.music, s=muCurSong(); if(!s) return;
+    m.pos+=0.25;
+    if(m.pos>=s.dur){ muOnTrackEnd(); return; }
+    muDrawLive();
   },250);
 }
-function drawMuProg(){
-  var bar=$("#muBar"); if(!bar) return;
-  var tr=MU_TRACKS[phone.music.track];
-  bar.style.width=(phone.music.pos/tr.dur*100)+"%";
-  var cur=$("#muCur"), tot=$("#muTot");
-  if(cur) cur.textContent=muFmt(phone.music.pos);
-  if(tot) tot.textContent=muFmt(tr.dur);
+function muOnTrackEnd(){
+  var m=phone.music;
+  if(m.repeat===2){ m.pos=0; muDrawLive(); return; }
+  if(!muAdvance(1)){
+    m.playing=false; phone.playing=false; m.pos=0; muStopTimer(); muDrawLive();
+    if(phone.mu.scr.k==="now") muRender();
+  }
 }
-function drawMuIcons(){
-  var pl=$("#muIcPlay"), pa=$("#muIcPause"); if(!pl || !pa) return;
-  pl.classList.toggle("off", phone.music.playing);
-  pa.classList.toggle("off", !phone.music.playing);
+function muAdvance(dir){
+  var m=phone.music, n=m.queue.length; if(!n) return false;
+  var nq=m.qi;
+  if(m.shuffle && dir>0 && n>1){ do{ nq=Math.floor(Math.random()*n); }while(nq===m.qi); }
+  else nq=m.qi+dir;
+  if(nq>=n){ if(m.repeat===1 && dir>0) nq=0; else return false; }
+  if(nq<0) nq=0;
+  m.qi=nq; m.pos=0; m._lyr=-1;
+  muPushRecent();
+  muDrawLive();
+  if(phone.mu.scr.k==="now") muRender();
+  return true;
 }
-function drawMu(){
-  var tr=MU_TRACKS[phone.music.track];
-  var art=$("#muArt"); if(art) art.style.background=tr.c;
-  var ti=$("#muTitle"); if(ti) ti.textContent=tr.t;
-  var su=$("#muSub"); if(su) su.textContent=tr.s;
-  document.querySelectorAll("[data-mutrack]").forEach(function(r){ r.classList.toggle("on", parseInt(r.getAttribute("data-mutrack"),10)===phone.music.track); });
-  document.querySelectorAll("[data-mueq]").forEach(function(e){ e.style.display= parseInt(e.getAttribute("data-mueq"),10)===phone.music.track? "":"none"; });
-  drawMuIcons(); drawMuProg();
+function muPushRecent(){
+  var id=phone.music.queue[phone.music.qi]; if(!id) return;
+  var r=phone.music.recent.filter(function(x){ return x!==id; });
+  r.unshift(id); phone.music.recent=r.slice(0,12);
 }
+function muPlayQueue(ids, idx){
+  if(!ids || !ids.length) return;
+  var m=phone.music;
+  m.queue=ids.slice(); m.qi=Math.max(0,Math.min(idx||0, ids.length-1)); m.pos=0; m._lyr=-1;
+  m.playing=true; phone.playing=true;
+  muPushRecent(); muStartTimer(); muDrawLive();
+  if(phone.mu.scr.k==="now") muRender();
+}
+function muPlayShuffled(ids){
+  var a=(ids||[]).slice();
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  muPlayQueue(a,0);
+}
+function muTogglePlay(){
+  var m=phone.music; if(!muCurSong()) return;
+  m.playing=!m.playing; phone.playing=m.playing;
+  if(m.playing) muStartTimer(); else muStopTimer();
+  muDrawLive();
+}
+/* ---------- shared HTML builders ---------- */
+function muArtHTML(o, cls){
+  if(o.img) return '<div class="mu-art '+(cls||"")+'"><img src="'+o.img+'" alt=""></div>';
+  return '<div class="mu-art '+(cls||"")+'" style="background:'+(o.g||"linear-gradient(140deg,#868e96,#495057)")+'">'+MU_SVG.note+'</div>';
+}
+function muEqHTML(id){
+  return '<span class="mu-eq mu-eq2" data-mueq="'+id+'" style="display:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect class="eqb" x="4" y="11" width="3.6" height="9" rx="1.5"/><rect class="eqb" x="10.2" y="5" width="3.6" height="15" rx="1.5"/><rect class="eqb" x="16.4" y="8.5" width="3.6" height="11.5" rx="1.5"/></svg></span>';
+}
+function muSongRowHTML(s, ids, idx){
+  var cur=muCurSong();
+  return '<div class="mu-songrow'+(cur && cur.id===s.id? " on":"")+'" data-muplay="'+ids.join(",")+'" data-muqi="'+idx+'" data-murow="'+s.id+'">'
+    + muArtHTML(s)
+    + '<span class="tt"><b>'+esc(s.t)+'</b><span>'+esc(s.a)+'</span></span>'
+    + muEqHTML(s.id)
+    + '<button class="mu-favbtn'+(muIsFav(s.id)? " on":"")+'" data-mufav="'+s.id+'" aria-label="お気に入り">'+(muIsFav(s.id)? MU_SVG.heartF:MU_SVG.heart)+'</button>'
+    + '<span class="dur">'+muFmt(s.dur)+'</span></div>';
+}
+function muSongListHTML(ids){
+  return ids.map(function(id,i){ var s=muSong(id); return s? muSongRowHTML(s, ids, i):""; }).join("");
+}
+function muPlRowHTML(pl){
+  return '<button class="mu-plrow" data-mupl="'+pl.id+'">'+muArtHTML(pl)
+    + '<span style="flex:1;min-width:0"><b>'+esc(pl.t)+'</b><span>'+esc(pl.by)+' ・ '+pl.songs.length+'曲</span></span><span class="chev">›</span></button>';
+}
+function muCardHTML(o, kind, id, sub){
+  return '<button class="mu-card2" data-mu'+kind+'="'+id+'">'+muArtHTML(o)
+    + '<b>'+esc(o.t)+'</b><span>'+esc(sub||o.a||o.by||"")+'</span></button>';
+}
+/* ---------- screens ---------- */
+function muHomeHTML(){
+  var h='<div class="mu-h1">今すぐ聴く</div><div class="mu-h1sub">おかえり、なお。今日の一枚を選んで</div>';
+  var rec=phone.music.recent.map(muSong).filter(Boolean);
+  if(rec.length){
+    h+='<div class="mu-sec"><b>最近再生した項目</b></div><div class="mu-hrow">'
+      + rec.map(function(s){ return muCardHTML(s,"play1",s.id, s.a); }).join("") + '</div>';
+  }
+  var memberPls=MU_PLAYLISTS.filter(function(p){ return ["pl-hiroto","pl-sion","pl-yushi","pl-jaehee","pl-riku","pl-ryo","pl-sakuya"].indexOf(p.id)>=0; });
+  h+='<div class="mu-sec"><b>メンバーのプレイリスト</b></div><div class="mu-hrow">'
+    + memberPls.map(function(p){ return '<button class="mu-card2 wide" data-mupl="'+p.id+'">'+muArtHTML(p)+'<b>'+esc(p.t)+'</b><span>'+esc(p.by)+'</span></button>'; }).join("") + '</div>';
+  h+='<div class="mu-sec"><b>あなたへのおすすめ</b></div>'
+    + [muPl("pl-set"), muPl("pl-nao"), muPl("pl-mix1"), muPl("pl-mix2")].map(muPlRowHTML).join("");
+  h+='<div class="mu-sec"><b>アルバム</b><span data-mulib="albums">すべて見る</span></div><div class="mu-hrow">'
+    + MU_ALBUMS.map(function(a){ return muCardHTML(a,"al",a.id, a.a+" ・ "+a.yr); }).join("") + '</div>';
+  return h;
+}
+function muLibHTML(){
+  var favN=Object.keys(muFavMap()).length;
+  function row(ic, label, key, n){ return '<button class="mu-librow" data-mulib="'+key+'"><span class="li">'+ic+'</span><b>'+label+'</b>'+(n!=null? '<span class="n">'+n+'</span>':"")+'<span class="chev">›</span></button>'; }
+  var h='<div class="mu-h1">ライブラリ</div>';
+  h+= row(MU_SVG.list,"プレイリスト","playlists", MU_PLAYLISTS.length);
+  h+= row(MU_SVG.mic,"アーティスト","artists", muArtists().length);
+  h+= row(MU_SVG.disc,"アルバム","albums", MU_ALBUMS.length);
+  h+= row(ico("music",21),"曲","songs", MU_SONGS.length);
+  h+= row(MU_SVG.heart,"お気に入り","favs", favN);
+  h+='<div class="mu-sec"><b>最近追加した項目</b></div>'
+    + muSongListHTML(MU_SONGS.slice(0,6).map(function(s){ return s.id; }));
+  return h;
+}
+function muBackRow(label){
+  return '<div class="mu-backrow"><button data-muback="1">‹ '+esc(label||"戻る")+'</button></div>';
+}
+function muPlayBtnsHTML(ids){
+  return '<div class="mu-playbtns"><button class="pl" data-muplay="'+ids.join(",")+'" data-muqi="0">'+MU_SVG.playS+' 再生</button>'
+    + '<button class="sh" data-mushuffleplay="'+ids.join(",")+'">'+MU_SVG.shuffle+' シャッフル</button></div>';
+}
+function muPlHTML(pl){
+  var total=pl.songs.reduce(function(a,id){ var s=muSong(id); return a+(s? s.dur:0); },0);
+  return muBackRow(pl.by+"のプレイリスト")
+    + '<div class="mu-detail-head">'+muArtHTML(pl)+'<h3>'+esc(pl.t)+'</h3><div class="by">'+esc(pl.by)+'</div><div class="ds">'+esc(pl.desc)+'</div></div>'
+    + muPlayBtnsHTML(pl.songs)
+    + muSongListHTML(pl.songs)
+    + '<div class="mu-meta">'+pl.songs.length+'曲、'+muFmt(total)+' ・ flatmatch ミュージック</div>';
+}
+function muAlHTML(al){
+  var total=al.songs.reduce(function(a,id){ var s=muSong(id); return a+(s? s.dur:0); },0);
+  return muBackRow("アルバム")
+    + '<div class="mu-detail-head">'+muArtHTML(al)+'<h3>'+esc(al.t)+'</h3><div class="by">'+esc(al.a)+'</div><div class="ds">'+al.yr+'年 ・ '+al.songs.length+'曲</div></div>'
+    + muPlayBtnsHTML(al.songs)
+    + muSongListHTML(al.songs)
+    + '<div class="mu-meta">'+al.yr+' ・ '+esc(al.a)+' ・ 合計 '+muFmt(total)+'</div>';
+}
+function muArHTML(name){
+  var songs=MU_SONGS.filter(function(s){ return s.a===name; });
+  var als=MU_ALBUMS.filter(function(a){ return a.a===name; });
+  var img=MU_ARTIST_IMG[name];
+  var first=songs[0];
+  var ava= img? '<div class="mu-ava"><img src="'+img+'" alt=""></div>'
+    : '<div class="mu-ava" style="background:'+(first? first.g:"linear-gradient(140deg,#868e96,#495057)")+'">'+esc(name.slice(0,1))+'</div>';
+  var h=muBackRow("アーティスト")
+    + '<div class="mu-detail-head">'+ava+'<h3>'+esc(name)+'</h3><div class="ds">'+songs.length+'曲</div></div>'
+    + muPlayBtnsHTML(songs.map(function(s){ return s.id; }))
+    + '<div class="mu-sec"><b>トップソング</b></div>' + muSongListHTML(songs.map(function(s){ return s.id; }));
+  if(als.length) h+='<div class="mu-sec"><b>アルバム</b></div>' + als.map(muPlRowHTML_AL).join("");
+  return h;
+}
+function muPlRowHTML_AL(a){
+  return '<button class="mu-plrow" data-mual="'+a.id+'">'+muArtHTML(a)
+    + '<span style="flex:1;min-width:0"><b>'+esc(a.t)+'</b><span>'+a.yr+' ・ '+a.songs.length+'曲</span></span><span class="chev">›</span></button>';
+}
+function muListHTML(kind){
+  if(kind==="playlists") return muBackRow("ライブラリ")+'<div class="mu-h1">プレイリスト</div>'+MU_PLAYLISTS.map(muPlRowHTML).join("");
+  if(kind==="albums") return muBackRow("ライブラリ")+'<div class="mu-h1">アルバム</div>'+MU_ALBUMS.map(muPlRowHTML_AL).join("");
+  if(kind==="artists"){
+    return muBackRow("ライブラリ")+'<div class="mu-h1">アーティスト</div>'+muArtists().map(function(name){
+      var n=MU_SONGS.filter(function(s){ return s.a===name; }).length;
+      var img=MU_ARTIST_IMG[name]; var f=muSong(MU_SONGS.filter(function(s){ return s.a===name; })[0].id);
+      var ava= img? '<span class="mu-art" style="width:46px;height:46px;border-radius:50%"><img src="'+img+'" alt=""></span>'
+        : '<span class="mu-art" style="width:46px;height:46px;border-radius:50%;background:'+(f? f.g:"")+'"><b style="font-size:16px">'+esc(name.slice(0,1))+'</b></span>';
+      return '<button class="mu-plrow" data-muar="'+esc(name)+'">'+ava+'<span style="flex:1;min-width:0"><b>'+esc(name)+'</b><span>'+n+'曲</span></span><span class="chev">›</span></button>';
+    }).join("");
+  }
+  if(kind==="songs") return muBackRow("ライブラリ")+'<div class="mu-h1">曲</div>'+muSongListHTML(MU_SONGS.map(function(s){ return s.id; }));
+  if(kind==="favs"){
+    var ids=MU_SONGS.filter(function(s){ return muIsFav(s.id); }).map(function(s){ return s.id; });
+    return muBackRow("ライブラリ")+'<div class="mu-h1">お気に入り</div>'
+      + (ids.length? muPlayBtnsHTML(ids)+muSongListHTML(ids) : '<div class="mu-empty">まだお気に入りがないよ。<br>曲のハートを押すと、ここに集まるよ。</div>');
+  }
+  return "";
+}
+/* ---------- now playing ---------- */
+function muLyrIdx(s, pos){
+  var n=s.lyr.length, idx=0;
+  for(var i=0;i<n;i++){ if(pos >= s.dur*i/(n+0.6)) idx=i; }
+  return idx;
+}
+function muNowHTML(){
+  var m=phone.music, s=muCurSong(); if(!s) return '<div class="mu-empty">再生中の曲がないよ。</div>';
+  var fav=muIsFav(s.id);
+  var h='<div class="mu-now"><button data-muback="1" aria-label="閉じる" style="display:block;margin:0 auto;padding:2px 26px 4px"><span class="mu-grab" style="display:block"></span></button>';
+  if(m.mode==="lyr"){
+    h+='<div class="mu-lyr" id="muLyr">'+ s.lyr.map(function(line,i){ return '<div class="ln" data-lyrln="'+i+'">'+esc(line)+'</div>'; }).join("") +'</div>';
+  } else if(m.mode==="que"){
+    h+='<div class="mu-qhead">再生中</div>'
+      + '<div class="mu-qrow cur">'+muArtHTML(s)+'<span class="tt"><b>'+esc(s.t)+'</b><span>'+esc(s.a)+'</span></span>'+muEqHTML(s.id)+'</div>'
+      + '<div class="mu-qhead">次に再生</div>';
+    if(m.queue.length<=1) h+='<div class="mu-empty">キューは空だよ。</div>';
+    for(var i=m.qi+1;i<m.queue.length;i++){
+      var qs=muSong(m.queue[i]); if(!qs) continue;
+      h+='<div class="mu-qrow" data-muq="'+i+'">'+muArtHTML(qs)+'<span class="tt"><b>'+esc(qs.t)+'</b><span>'+esc(qs.a)+'</span></span>'
+        + '<span class="mv"><button data-muqmv="'+i+':-1" '+(i===m.qi+1? "disabled":"")+' aria-label="上へ">▲</button><button data-muqmv="'+i+':1" '+(i===m.queue.length-1? "disabled":"")+' aria-label="下へ">▼</button></span></div>';
+    }
+  } else {
+    h+='<div class="mu-bigart'+(m.playing? "":" paused")+'" id="muBigArt" style="background:'+s.g+'">'+MU_SVG.note.replace('width="34" height="34"','width="86" height="86"')+'</div>';
+  }
+  h+='<div class="mu-ttrow"><span class="tt"><b>'+esc(s.t)+'</b><span>'+esc(s.a)+'</span></span>'
+    + '<button class="mu-favbtn'+(fav? " on":"")+'" data-mufav="'+s.id+'" aria-label="お気に入り" style="width:38px;height:38px">'+(fav? MU_SVG.heartF:MU_SVG.heart)+'</button></div>'
+    + '<div class="mu-seek" id="muSeek"><div class="tr"></div><div class="fl" id="muSeekFl"></div><div class="kb" id="muSeekKb"></div></div>'
+    + '<div class="mu-times2"><span id="muCur2">'+muFmt(m.pos)+'</span><span id="muRem">-'+muFmt(s.dur-m.pos)+'</span></div>'
+    + '<div class="mu-ctrls">'
+    +   '<button class="cb side'+(m.shuffle? " on":"")+'" data-mushuffle="1" aria-label="シャッフル">'+MU_SVG.shuffle+'</button>'
+    +   '<button class="cb" data-muprev="1" aria-label="前へ">'+MU_SVG.prev+'</button>'
+    +   '<button class="cb" data-mutoggle="1" aria-label="再生・停止" id="muBigPlay">'+(m.playing? MU_SVG.pause:MU_SVG.play)+'</button>'
+    +   '<button class="cb" data-munext="1" aria-label="次へ">'+MU_SVG.next+'</button>'
+    +   '<button class="cb side'+(m.repeat? " on":"")+'" data-murepeat="1" aria-label="リピート">'+MU_SVG.repeat+(m.repeat===2? '<span class="bdg">1</span>':"")+'</button>'
+    + '</div>'
+    + '<div class="mu-vol">'+MU_SVG.volLo+'<div class="tr" id="muVolTr"><div class="fl" id="muVolFl" style="width:'+Math.round(m.vol*100)+'%"></div></div>'+MU_SVG.volHi+'</div>'
+    + '<div class="mu-botrow">'
+    +   '<button data-mumode="lyr" class="'+(m.mode==="lyr"? "on":"")+'" aria-label="歌詞">'+MU_SVG.quote+'</button>'
+    +   '<button data-muairplay="1" aria-label="AirPlay">'+MU_SVG.airplay+'</button>'
+    +   '<button data-mumode="que" class="'+(m.mode==="que"? "on":"")+'" aria-label="次に再生">'+MU_SVG.list+'</button>'
+    + '</div></div>';
+  return h;
+}
+/* ---------- render ---------- */
+function muRender(){
+  var sc=$("#muScroll"); if(!sc) return;
+  var v=phone.mu.scr, html="";
+  if(v.k==="now") html=muNowHTML();
+  else if(v.k==="pl") html=muPlHTML(muPl(v.id));
+  else if(v.k==="al") html=muAlHTML(muAl(v.id));
+  else if(v.k==="ar") html=muArHTML(v.name);
+  else if(v.k==="list") html=muListHTML(v.id);
+  else html= phone.mu.tab==="lib"? muLibHTML() : muHomeHTML();
+  sc.innerHTML=html;
+  sc.scrollTop=0;
+  var foot=$("#muFoot"); if(foot) foot.style.display= v.k==="now"? "none":"";
+  document.querySelectorAll("[data-mutab]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-mutab")===phone.mu.tab); });
+  muWireNow();
+  muDrawLive();
+}
+function muGo(scr){
+  phone.mu.hist.push(phone.mu.scr);
+  phone.mu.scr=scr; muRender();
+}
+function muBack(){
+  var prev=phone.mu.hist.pop();
+  phone.mu.scr= prev||{k:"root"};
+  if(phone.mu.scr.k==="now") phone.mu.scr={k:"root"};
+  muRender();
+}
+function muDrawLive(){
+  var m=phone.music, s=muCurSong(); if(!s) return;
+  var mt=$("#muMiniT"); if(mt) mt.textContent=s.t;
+  var ma=$("#muMiniA"); if(ma) ma.textContent=s.a;
+  var mart=$("#muMiniArt"); if(mart){ mart.style.background=s.g; }
+  var mp=$("#muMiniProg"); if(mp) mp.style.width=(m.pos/s.dur*100)+"%";
+  var mpl=$("#muMiniPlay"); if(mpl) mpl.innerHTML= m.playing? MU_SVG.pauseS:MU_SVG.playS;
+  var fl=$("#muSeekFl"); if(fl) fl.style.width=(m.pos/s.dur*100)+"%";
+  var kb=$("#muSeekKb"); if(kb) kb.style.left=(m.pos/s.dur*100)+"%";
+  var c2=$("#muCur2"); if(c2) c2.textContent=muFmt(m.pos);
+  var rm=$("#muRem"); if(rm) rm.textContent="-"+muFmt(Math.max(0,s.dur-m.pos));
+  var bp=$("#muBigPlay"); if(bp) bp.innerHTML= m.playing? MU_SVG.pause:MU_SVG.play;
+  var ba=$("#muBigArt"); if(ba) ba.classList.toggle("paused", !m.playing);
+  document.querySelectorAll("[data-murow]").forEach(function(r){ r.classList.toggle("on", r.getAttribute("data-murow")===s.id); });
+  document.querySelectorAll("[data-mueq]").forEach(function(e){ e.style.display= e.getAttribute("data-mueq")===s.id && m.playing? "":"none"; });
+  if(m.mode==="lyr" && phone.mu.scr.k==="now"){
+    var idx=muLyrIdx(s, m.pos);
+    if(idx!==m._lyr){
+      m._lyr=idx;
+      document.querySelectorAll("[data-lyrln]").forEach(function(el){ el.classList.toggle("on", parseInt(el.getAttribute("data-lyrln"),10)===idx); });
+      var act=document.querySelector('[data-lyrln="'+idx+'"]');
+      if(act && act.scrollIntoView) act.scrollIntoView({block:"center", behavior:"smooth"});
+    }
+  }
+}
+function muWireNow(){
+  var seek=$("#muSeek");
+  if(seek){
+    var drag=false;
+    function setPos(e){
+      var r=seek.getBoundingClientRect(); if(!r.width) return;
+      var ratio=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
+      var s=muCurSong(); if(!s) return;
+      phone.music.pos=ratio*s.dur; phone.music._lyr=-1; muDrawLive();
+    }
+    seek.addEventListener("pointerdown", function(e){ drag=true; if(seek.setPointerCapture) seek.setPointerCapture(e.pointerId); setPos(e); });
+    seek.addEventListener("pointermove", function(e){ if(drag) setPos(e); });
+    seek.addEventListener("pointerup", function(){ drag=false; });
+    seek.addEventListener("pointercancel", function(){ drag=false; });
+  }
+  var vol=$("#muVolTr");
+  if(vol){
+    var vdrag=false;
+    function setVol(e){
+      var r=vol.getBoundingClientRect(); if(!r.width) return;
+      phone.music.vol=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
+      var f=$("#muVolFl"); if(f) f.style.width=Math.round(phone.music.vol*100)+"%";
+    }
+    vol.addEventListener("pointerdown", function(e){ vdrag=true; if(vol.setPointerCapture) vol.setPointerCapture(e.pointerId); setVol(e); });
+    vol.addEventListener("pointermove", function(e){ if(vdrag) setVol(e); });
+    vol.addEventListener("pointerup", function(){ vdrag=false; });
+    vol.addEventListener("pointercancel", function(){ vdrag=false; });
+  }
+}
+/* ---------- entry ---------- */
 function miniMusic(){
-  var body=$("#miniBody"); var tr=MU_TRACKS[phone.music.track];
-  body.innerHTML='<div class="m-card" style="text-align:center;padding:20px 14px"><div id="muArt" style="width:110px;height:110px;border-radius:16px;margin:0 auto;background:'+tr.c+';display:grid;place-items:center"><svg width="52" height="52" viewBox="0 0 24 24" fill="#fff"><path d="M9 18.6A2.6 2.6 0 1 1 6.4 16c.55 0 1.07.17 1.5.47V5.2L19 3v11.6a2.6 2.6 0 1 1-2-2.5V6.6L9 8.4v10.2z"/></svg></div>'
-    +'<div id="muTitle" style="font-weight:800;font-size:16.5px;margin-top:13px">'+tr.t+'</div><div id="muSub" style="color:#8e8e93;font-size:12.5px">'+tr.s+'</div>'
-    +'<div class="m-prog"><i id="muBar"></i></div><div class="mu-times"><span id="muCur">0:00</span><span id="muTot">'+muFmt(tr.dur)+'</span></div>'
-    +'<button class="mu-btn" id="muPlay" aria-label="再生・停止"><span class="mu-ic" id="muIcPlay"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="mu-ic off" id="muIcPause"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></span></button></div>'
-    +'<div class="sec-title">プレイリスト</div>'
-    + MU_TRACKS.map(function(r,i){ return '<button class="m-row mu-row" data-mutrack="'+i+'"><span class="mr-ic" style="background:'+(i%2? "#5b6b7c":"#fa2d48")+'"><b>'+(i+1)+'</b></span><span style="flex:1"><b>'+r.t+'</b><span>'+r.s+' ・ '+muFmt(r.dur)+'</span></span><span class="mu-eq" data-mueq="'+i+'" style="display:none"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect class="eqb" x="4" y="11" width="3.6" height="9" rx="1.5"/><rect class="eqb" x="10.2" y="5" width="3.6" height="15" rx="1.5"/><rect class="eqb" x="16.4" y="8.5" width="3.6" height="11.5" rx="1.5"/></svg></span></button>'; }).join("");
-  $("#muPlay").addEventListener("click", function(){
-    phone.music.playing=!phone.music.playing; phone.playing=phone.music.playing;
-    if(phone.music.playing) muStartTimer(); else muStopTimer();
-    drawMuIcons();
-  });
-  body.querySelectorAll("[data-mutrack]").forEach(function(r){ r.addEventListener("click", function(){
-    var i=parseInt(this.getAttribute("data-mutrack"),10);
-    if(i!==phone.music.track){ phone.music.track=i; phone.music.pos=0; }
-    if(!phone.music.playing){ phone.music.playing=true; phone.playing=true; muStartTimer(); }
-    drawMu();
+  var body=$("#miniBody");
+  body.style.padding="0"; body.style.overflow="hidden";
+  phone.mu={ tab:"home", scr:{k:"root"}, hist:[] };
+  phone.music.mode="art";
+  body.innerHTML='<div class="mu-app"><div class="mu-scroll" id="muScroll"></div>'
+    + '<div class="mu-foot" id="muFoot">'
+    +   '<div class="mu-mini" id="muMini"><span class="mu-mini-prog" id="muMiniProg"></span>'
+    +     '<span class="mu-art" id="muMiniArt" style="width:41px;height:41px;border-radius:6px"></span>'
+    +     '<span class="tt" id="muMiniTxt"><b id="muMiniT">—</b><span id="muMiniA">—</span></span>'
+    +     '<button class="mb" id="muMiniPlay" aria-label="再生・停止"></button>'
+    +     '<button class="mb" id="muMiniNext" aria-label="次へ">'+MU_SVG.nextS+'</button>'
+    +   '</div>'
+    +   '<div class="mu-tabs">'
+    +     '<button data-mutab="home">'+MU_SVG.home+'ホーム</button>'
+    +     '<button data-mutab="lib">'+MU_SVG.lib+'ライブラリ</button>'
+    +   '</div>'
+    + '</div></div>';
+  $("#muMiniPlay").addEventListener("click", function(e){ e.stopPropagation(); muTogglePlay(); });
+  $("#muMiniNext").addEventListener("click", function(e){ e.stopPropagation(); if(!muAdvance(1)){ phone.music.playing=false; phone.playing=false; muDrawLive(); } });
+  $("#muMini").addEventListener("click", function(){ muGo({k:"now"}); });
+  body.querySelectorAll("[data-mutab]").forEach(function(b){ b.addEventListener("click", function(){
+    phone.mu.tab=b.getAttribute("data-mutab"); phone.mu.scr={k:"root"}; phone.mu.hist=[]; muRender();
   }); });
-  drawMu();
+  if(!body._muDelegated){
+    body._muDelegated=true;
+    body.addEventListener("click", function(e){
+      if(phone.mini!=="music") return;
+      var fav=e.target.closest("[data-mufav]");
+      if(fav){
+        var fid=fav.getAttribute("data-mufav");
+        if(muIsFav(fid)) delete muFavMap()[fid]; else muFavMap()[fid]=1;
+        muRender(); return;
+      }
+      var mv=e.target.closest("[data-muqmv]");
+      if(mv){
+        var parts=mv.getAttribute("data-muqmv").split(":"), qi=parseInt(parts[0],10), d=parseInt(parts[1],10);
+        var q=phone.music.queue, tmp=q[qi]; q[qi]=q[qi+d]; q[qi+d]=tmp;
+        muRender(); return;
+      }
+      var qrow=e.target.closest("[data-muq]");
+      if(qrow){ phone.music.qi=parseInt(qrow.getAttribute("data-muq"),10); phone.music.pos=0; phone.music._lyr=-1; phone.music.mode="art"; if(!phone.music.playing){ phone.music.playing=true; phone.playing=true; muStartTimer(); } muPushRecent(); muRender(); return; }
+      var sp=e.target.closest("[data-mushuffleplay]");
+      if(sp){ muPlayShuffled(sp.getAttribute("data-mushuffleplay").split(",")); return; }
+      var pl=e.target.closest("[data-muplay]");
+      if(pl){ muPlayQueue(pl.getAttribute("data-muplay").split(","), parseInt(pl.getAttribute("data-muqi")||"0",10)); return; }
+      var p1=e.target.closest("[data-muplay1]");
+      if(p1){ muPlayQueue([p1.getAttribute("data-muplay1")],0); return; }
+      if(e.target.closest("[data-mutoggle]")){ muTogglePlay(); return; }
+      if(e.target.closest("[data-munext]")){ if(!muAdvance(1)){ phone.music.playing=false; phone.playing=false; muDrawLive(); if(phone.mu.scr.k==="now") muRender(); } return; }
+      if(e.target.closest("[data-muprev]")){ if(phone.music.pos>3){ phone.music.pos=0; muDrawLive(); } else muAdvance(-1); return; }
+      if(e.target.closest("[data-mushuffle]")){ phone.music.shuffle=!phone.music.shuffle; muRender(); return; }
+      if(e.target.closest("[data-murepeat]")){ phone.music.repeat=(phone.music.repeat+1)%3; muRender(); return; }
+      var md=e.target.closest("[data-mumode]");
+      if(md){ var nm=md.getAttribute("data-mumode"); phone.music.mode= phone.music.mode===nm? "art":nm; muRender(); return; }
+      if(e.target.closest("[data-muairplay]")){ toast("近くにAirPlay対応スピーカーがないよ"); return; }
+      if(e.target.closest("[data-muback]")){ muBack(); return; }
+      var tb=e.target.closest("[data-mutab]");
+      if(tb){ phone.mu.tab=tb.getAttribute("data-mutab"); phone.mu.scr={k:"root"}; phone.mu.hist=[]; muRender(); return; }
+      var lb=e.target.closest("[data-mulib]");
+      if(lb){ muGo({k:"list", id:lb.getAttribute("data-mulib")}); return; }
+      var pr=e.target.closest("[data-mupl]");
+      if(pr){ muGo({k:"pl", id:pr.getAttribute("data-mupl")}); return; }
+      var al=e.target.closest("[data-mual]");
+      if(al){ muGo({k:"al", id:al.getAttribute("data-mual")}); return; }
+      var ar=e.target.closest("[data-muar]");
+      if(ar){ muGo({k:"ar", name:ar.getAttribute("data-muar")}); return; }
+    });
+  }
+  muRender();
   if(phone.music.playing) muStartTimer();
 }
+
 var MINI_THEMES={ photos:"flush", x:"flush", ig:"flush", news:"flush", memo:"flush", maps:"flush", weather:"weather", music:"white" };
 var MINI_FLUSH={ photos:1, x:1, ig:1, news:1, memo:1, maps:1 };
 function renderMini(key){
@@ -5052,6 +5572,7 @@ function renderMini(key){
   if(key!=="x"){ var _xcb=$("#xCompose"); if(_xcb) _xcb.style.display="none"; var _xov=$("#xCompOv"); if(_xov) _xov.classList.remove("open"); }
   var body=$("#miniBody"); var html="";
   body.style.paddingBottom="";
+  body.style.padding=""; body.style.overflow="";
   var th=MINI_THEMES[key]||"grey";
   $("#miniApp").setAttribute("data-th", th);
   body.classList.toggle("flush", !!MINI_FLUSH[key]);
