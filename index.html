@@ -5350,10 +5350,25 @@ function miniMemoList(){
    behaviour (person photos jumped out to the main app's viewer and
    scene photos opened a static page); both old paths are gone.
    The sticky bar's For You tab lists the favourites. ============ */
+/* ============ v66: two-shots — one private photo with each of them,
+   taken around the first real date. They live only in Photos (never
+   posted: a public two-shot would be scandal fuel), and each unlocks
+   from the existing per-person progress flag (ep60done) — no new
+   save fields. ============================================== */
+var TWOSHOTS = {
+  hiroto:{ src:"assets/sns/ts-hiroto.webp", cap:"ヒロトと。収録の合間、楽屋で撮った初めてのツーショ" },
+  sion:{ src:"assets/sns/ts-sion.webp", cap:"シオンと。窓側の席で、ラテアート2つ" },
+  yushi:{ src:"assets/sns/ts-yushi.webp", cap:"ユウシと。猫カフェで、肩が触れるか触れないかの距離" },
+  jaehee:{ src:"assets/sns/ts-jaehee.webp", cap:"ジェヒと。カラオケでデュエットした日" },
+  riku:{ src:"assets/sns/ts-riku.webp", cap:"リクと。映画の半券と一緒に残ってる一枚" },
+  ryo:{ src:"assets/sns/ts-ryo.webp", cap:"リョウと。マンゴーパフェと、見せたいものがある顔" },
+  sakuya:{ src:"assets/sns/ts-sakuya.webp", cap:"サクヤと。朝のパン屋さんの前で" }
+};
 function photoList(){
   var out=[];
   PEOPLE.forEach(function(p){ p.photos.forEach(function(ph,i){ out.push({src:ph.src, cap:ph.cap||(p.name+"の写真"), key:"ph:"+p.id+":"+i}); }); });
   if(typeof ME!=="undefined" && ME.photos) ME.photos.forEach(function(ph,i){ out.push({src:ph.src, cap:ph.cap||"なおの写真", key:"ph:nao:"+i}); });
+  PEOPLE.forEach(function(p){ var T=TWOSHOTS[p.id]; var c=state.chats[p.id]; if(T && c && c.ep60done) out.push({src:T.src, cap:T.cap, key:"ts:"+p.id}); });
   sceneSrcs().forEach(function(sc,i){ out.push({src:sc.src, cap:sc.cap, key:"sc:"+i}); });
   return out;
 }
@@ -5366,6 +5381,7 @@ function miniPhotos(mode){
     var defs=[];
     PEOPLE.forEach(function(p){ defs.push({key:"p:"+p.id, title:p.name+"の写真", items:all.filter(function(x){ return x.key.indexOf("ph:"+p.id+":")===0; })}); });
     defs.push({key:"nao", title:"なおの写真", items:all.filter(function(x){ return x.key.indexOf("ph:nao:")===0; })});
+    defs.push({key:"ts", title:"ツーショット", items:all.filter(function(x){ return x.key.indexOf("ts:")===0; })});
     defs.push({key:"scenes", title:"エピソードの場面", items:all.filter(function(x){ return x.key.indexOf("sc:")===0; })});
     defs.push({key:"fav", title:"お気に入り", items:all.filter(function(x){ return favs[x.key]; })});
     return defs.filter(function(d){ return d.items.length; });
@@ -5838,6 +5854,58 @@ sakuya:{ user:"sakuya_fujinaga", img:"assets/sns/chal-sakuya.webp", song:"夏の
   var C=CHAL[st]; if(!C) return;
   IGX_REELS.push({ user:C.user, img:C.img, likes:C.likes, cmts:String(C.cmts), cap:C.cap, song:C.song, chal:st });
 });
+/* ============ v66: the pair versions — during the same promo period
+   they also filmed a second, pair-formation take of each challenge.
+   Appended AFTER the original chal reels so existing reel indices
+   (and old saves' like/save flags) never shift. Calm comments are
+   pair-specific; the flame / after comment pools are shared with the
+   original challenge (same video event, same digging-up), and the
+   numbers ride the same chalPhase machinery. ==================== */
+var CHAL2 = {
+hiroto:{ img:"assets/sns/chal2-hiroto.webp", likes:88400, cmts:745, cr:"ペアの方は、素が出てるって言われるわ",
+ cap:"ペアver.も撮ってた『ステップ・バイ・ミー』。背中合わせのとこ、何回も合わせた #ダンスチャレンジ",
+ calm:[["wish_daily","背中合わせの信頼感、エグい。振り返るタイミングまで一緒",745],["wish_kr_gram","등 맞대고 호흡 맞추는 거, 진짜 오래 본 사이 같아요",298,"背中合わせで呼吸を合わせるの、本当に長い付き合いみたいです"],["wish_global_fan","the over-the-shoulder look at the same time?? practiced or telepathy",231],["mio_dalme","お姉ちゃんとヒロトさん、背中合わせが様になってました！",176]] },
+sion:{ img:"assets/sns/chal2-sion.webp", likes:117200, cmts:958, cr:"…向かい合う分、目線の置き場に困りました",
+ cap:"나오 씨와 마주 보고 춘 『시그널 러브』 페어 ver. DALMÉなおと向かい合ったペアver.、指先まで揃えた一本 #ダンスチャレンジ",
+ calm:[["wish_daily","向かい合って指先まで揃うの、リーダー同士の意地と信頼",958],["wish_kr_gram","마주 보고 추는데 손끝 각도까지 똑같아요… 소름",402,"向かい合って踊るのに指先の角度まで同じ…鳥肌"],["wish_global_fan","face to face and still zero missed beats. leaders indeed",287],["yuna_dalme","なおの本気も、しっかり出てました",198]] },
+yushi:{ img:"assets/sns/chal2-yushi.webp", likes:74900, cmts:631, cr:"…笑ったとこ、使われてましたね",
+ cap:"『帰り道フリースタイル』ペアver.、なおさんと。笑っちゃったとこも、そのまま使われました #ダンスチャレンジ",
+ calm:[["wish_daily","笑っちゃったとこまで使われてるの、逆に素で良い",631],["wish_kr_gram","웃는 거 못 참는 유우시 너무 귀여워요 ㅠㅠ",276,"笑うのを堪えられないユウシ、可愛すぎます ㅠㅠ"],["wish_global_fan","he keeps glancing at her like he can't believe this is real",219],["sea_dalme","なおのフリースタイル、褒めてもらいました",154]] },
+jaehee:{ img:"assets/sns/chal2-jaehee.webp", likes:131500, cmts:1104, cr:"ジャンプ、揃ってましたか！",
+ cap:"『대쉬!』 페어 ver! 점프, 두 사람 다 진심이었습니다 ㅋㅋ ペアver.のジャンプ、二人とも本気でした #ダンスチャレンジ",
+ calm:[["wish_daily","ジャンプの滞空時間まで一緒なの何なの。元気の塊×2",1104],["wish_kr_gram","점프 높이까지 맞는 거 실화예요? 에너지 폭발",467,"ジャンプの高さまで合うの本当ですか？ エネルギー爆発"],["wish_global_fan","both fully airborne and still grinning. contagious",356],["mio_dalme","お姉ちゃんのジャンプ、負けてなかったです！",187]] },
+riku:{ img:"assets/sns/chal2-riku.webp", likes:98600, cmts:857, cr:"…本命の方、見てくれたんや",
+ cap:"『ポップコーン・ハート』ペアver. 最後のポーズは、こっちが本命やで #ダンスチャレンジ",
+ calm:[["wish_daily","向かい合ってのハート、距離が本編より近い件について",857],["wish_kr_gram","마지막 포즈 거리… 이건 진짜예요",389,"最後のポーズの距離…これは本物です"],["wish_global_fan","the pair version ending pose is even closer, sir",342],["mio_dalme","お姉ちゃん、ハート決まってました！",165]] },
+ryo:{ img:"assets/sns/chal2-ryo.webp", likes:67200, cmts:566, cr:"掛け合い、決まってましたか！",
+ cap:"『マイクチェック、大阪』ペアver.、なおさんと！ ラップの掛け合い、練習の成果です #ダンスチャレンジ",
+ calm:[["wish_daily","掛け合いの指さし、タイミング完璧。年下の本気はここでも出てる",566],["wish_kr_gram","랩 주고받는 거 연습 많이 한 티 나요 ㅋㅋ",243,"ラップの掛け合い、練習たくさんしたの分かります ㅋㅋ"],["wish_global_fan","he matched her rap energy line for line, respect",198],["sea_dalme","なおのラップに食らいつくリョウ、良かった",143]] },
+sakuya:{ img:"assets/sns/chal2-sakuya.webp", likes:81500, cmts:689, cr:"…静かな方も、見てくれたんですね",
+ cap:"『夏の輪郭』ペアver. 言葉のない振りを、二人で。呼吸だけが聞こえる一本 #ダンスチャレンジ",
+ calm:[["wish_daily","目を閉じたとこの呼吸の合い方、言葉みたいなダンスってこれか",689],["wish_kr_gram","조용한 안무인데 둘 호흡 소리까지 들리는 것 같아요",287,"静かな振りなのに二人の呼吸の音まで聞こえそうです"],["wish_global_fan","the quietest challenge and somehow the loudest chemistry",234],["mio_dalme","お姉ちゃんとサクヤくん、静かなのに目が離せなかったです",156]] }
+};
+["hiroto","sion","yushi","jaehee","riku","ryo","sakuya"].forEach(function(st){
+  var C=CHAL[st], C2=CHAL2[st]; if(!C || !C2) return;
+  IGX_REELS.push({ user:C.user, img:C2.img, likes:C2.likes, cmts:String(C2.cmts), cap:C2.cap, song:C.song, chal2:st });
+});
+function chal2ReelPost(style){
+  var C=CHAL[style], C2=CHAL2[style]; if(!C || !C2) return null;
+  var c=chalChat(style), ph=chalPhase(style);
+  var key="chal2-"+style+"-"+ph+(ph==="flame"? "-"+(c.route||"love") : ph==="after"? "-"+(c.ending||"solid") : "");
+  if(!window.__igxDyn) window.__igxDyn={};
+  if(!window.__igxDyn[key]){
+    var cmts = ph==="flame"? (c.route==="play"? C.flamePlay : C.flameLove)
+      : ph==="after"? (c.ending==="cool"? C.afterCool : c.ending==="secret"? C.afterSecret : C.afterSolid)
+      : C2.calm;
+    var choices = ph==="calm"
+      ? [ {me:"ペアver.も息ぴったりでしたね", reply:[C.user, C2.cr]}, {me:"何度も見返しています", reply:null} ]
+      : ph==="flame"
+      ? [ {me:"…見守っています", reply:null}, {me:"当時の二人も、今の二人も応援してます", reply:null} ]
+      : [ {me:"この動画、大事な記録ですね", reply:null}, {me:"何度も見返しています", reply:null} ];
+    window.__igxDyn[key]={ id:key, user:C.user, loc:"ダンススタジオ", img:C2.img, likes:Math.round(chalLikesOf(style)*0.82), time:"プロモ期", cap:C2.cap, comments:cmts, choices:choices };
+  }
+  return window.__igxDyn[key];
+}
 function chalChat(style){
   for(var k=0;k<PEOPLE.length;k++) if(PEOPLE[k].style===style){ return state.chats[PEOPLE[k].id] || null; }
   return null;
@@ -6205,6 +6273,7 @@ function igxVisiblePosts(){
 var igxView = { tab:"home", single:null };
 function igxReelLikesOf(r, i){
   if(r.chal){ var cn=chalLikesOf(r.chal); if(state.ig && state.ig.liked["reel"+i]) cn+=1; return cn; }
+  if(r.chal2){ var cn2=Math.round(chalLikesOf(r.chal2)*0.82); if(state.ig && state.ig.liked["reel"+i]) cn2+=1; return cn2; }
   var n = typeof r.likes==="number"? r.likes
     : String(r.likes).indexOf("万")>=0? Math.round(parseFloat(r.likes)*10000)
     : parseInt(String(r.likes).replace(/,/g,""),10)||0;
@@ -7198,6 +7267,7 @@ function miniIg(){
 function igxReelPost(i){
   var r=IGX_REELS[i];
   if(r.chal) return chalReelPost(r.chal);
+  if(r.chal2) return chal2ReelPost(r.chal2);
   return igxDynPost("igx-reel"+i, r.user, r.img, r.cap, typeof r.likes==="number"? r.likes : 0);
 }
 function renderIgxReels(){
@@ -7214,7 +7284,7 @@ function renderIgxReels(){
       + '<div class="igx-burst">'+IGX_SVG.burst+'</div>'
       + '<div class="rail">'
       + '<button data-xrlike="'+i+'"><span style="color:'+(on? "#ff3040":"#fff")+'">'+(on? IGX_SVG.heartFill : IGX_SVG.heart)+'</span>'+igxReelLikesFmt(igxReelLikesOf(r,i))+'</button>'
-      + '<button data-xrcmt="'+i+'">'+IGX_SVG.cmt+'<span>'+esc(r.chal? chalCmtsOf(r.chal) : r.cmts)+'</span></button>'
+      + '<button data-xrcmt="'+i+'">'+IGX_SVG.cmt+'<span>'+esc((r.chal||r.chal2)? chalCmtsOf(r.chal||r.chal2) : r.cmts)+'</span></button>'
       + '<button data-xrshare="'+i+'">'+IGX_SVG.share+'<span>共有</span></button>'
       + '<button data-xrsave="'+i+'">'+(sv? IGX_SVG.saveFill : IGX_SVG.save)+'<span>保存</span></button>'
       + '<span class="igxr-disc"><i></i></span></div>'
@@ -7222,7 +7292,7 @@ function renderIgxReels(){
       + '<button class="fol'+(fol? " on":"")+'" data-xrfol="'+i+'">'+(fol? "フォロー中":"フォロー")+'</button></div>'
       + '<p>'+esc(r.cap)+'</p>'
       + '<div class="igxr-song">'+IGX_SVG.music+'<span class="mq"><span>'+song+' ・ '+song+' ・&nbsp;</span></span></div>'
-      + (r.chal? '<div class="igxr-views">'+IGX_SVG.play+'<span>'+chalViewsFmt(r.chal)+'</span></div>' : '')
+      + ((r.chal||r.chal2)? '<div class="igxr-views">'+IGX_SVG.play+'<span>'+chalViewsFmt(r.chal||r.chal2)+'</span></div>' : '')
       + '</div>'
       + '</section>';
   }).join("");
@@ -7454,7 +7524,7 @@ function renderIgxTab(){
       + '</div>'
       + '<div class="igx-gridtabs"><button data-igptab="posts" class="'+(pt==="posts"? "on":"")+'" aria-label="投稿">'+IGX_SVG.grid+'</button><button data-igptab="reels" class="'+(pt==="reels"? "on":"")+'" aria-label="リール">'+IGX_SVG.reel+'</button><button data-igptab="saved" class="'+(pt==="saved"? "on":"")+'" aria-label="保存済み">'+IGX_SVG.save+'</button></div>';
     if(pt==="reels"){
-      html += '<div class="igx-grid">'+ IGX_REELS.map(function(r, i){ return '<button data-igpreel="'+i+'"><img loading="lazy" src="'+r.img+'" alt="nao_daysのリール"><span class="vcount">'+IGX_SVG.play+(r.chal? chalViewsShort(r.chal) : igxReelLikesFmt(igxReelLikesOf(r,i)))+'</span></button>'; }).join("") +'</div>';
+      html += '<div class="igx-grid">'+ IGX_REELS.map(function(r, i){ return '<button data-igpreel="'+i+'"><img loading="lazy" src="'+r.img+'" alt="nao_daysのリール"><span class="vcount">'+IGX_SVG.play+((r.chal||r.chal2)? chalViewsShort(r.chal||r.chal2) : igxReelLikesFmt(igxReelLikesOf(r,i)))+'</span></button>'; }).join("") +'</div>';
     } else if(pt==="saved"){
       var savedKeys=Object.keys(state.ig.saved||{});
       var savedTiles=[];

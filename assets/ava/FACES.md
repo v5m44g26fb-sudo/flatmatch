@@ -23,3 +23,19 @@
 
 生成時の共通指定： "Photorealistic square headshot portrait ... plain light-gray studio background,
 soft even lighting, close-up framing from shoulders up, flawless skin with no moles or beauty marks"
+
+## 本編ペア画像（v66追加：ツーショ／ペアチャレンジ）
+
+なお本人の生成画像許可範囲は従来どおり（作中SNSの「自分」アイコン＋本人のプロフィール写真＋下記のペア画像は
+本人の提案・採用による追加）。全て本人の参照写真と各人の既存写真（assets/<person>-1.webp／sns-<person>-selfie.webp）を
+同一性参照にして生成し、顔の特徴・ホクロなし（サクヤの小さな頬ホクロ／ユウシの両頬／シオンの左頬・顎の小さなものは
+参照由来のみ）を照合済み。シオンは黒髪が固定（金髪化した生成物は不採用）。
+
+- ツーショ（Photos内「ツーショット」アルバム、その人の ep60done で解放。公開投稿には置かない＝作中でも秘密の写真）：
+  `assets/sns/ts-hiroto.webp`（楽屋セルフィー）／`ts-sion.webp`（カフェ窓側・ラテアート）／`ts-yushi.webp`（猫カフェ）／
+  `ts-jaehee.webp`（カラオケ・デュエット）／`ts-riku.webp`（映画館・ポップコーン）／`ts-ryo.webp`（カフェ・マンゴーパフェ）／
+  `ts-sakuya.webp`（朝のパン屋前）
+- ペアチャレンジ（IG Reels、既存 chal リールの後ろに chal2 として追加。既存リールの index は不変）：
+  `assets/sns/chal2-hiroto.webp`（背中合わせ）／`chal2-sion.webp`（向かい合い・指先）／`chal2-yushi.webp`（フリースタイル・照れ笑い）／
+  `chal2-jaehee.webp`（ジャンプ）／`chal2-riku.webp`（向かい合ってハート＝最後のポーズ本命ver.）／`chal2-ryo.webp`（マイク持ち掛け合い）／
+  `chal2-sakuya.webp`（静かなシンクロ）
