@@ -2399,6 +2399,7 @@ var EP30 = {
     {label:"「分け合いたい」と返す", me:"分け合いたい", reply:"…はい。…約束、です。…朝の時間、分け合う日。…楽しみにしています", heart:5},
     {label:"「美味しそう」と言う", me:"美味しそう", reply:"…美味しい、です。…なおさんと分け合う日は、もっと美味しいはずです", heart:4}]}
 };
+Object.keys(EP30).forEach(function(k){ if(EPISODES[k]) EPISODES[k][30]=EP30[k]; });
 var EPD2 = {
  hiroto:{ title:"エピソード：行きつけ案内", img:1, scenes:[
     ["n","二度目の約束の日。待ち合わせ場所に、ひろが少し早めに着いて待っていた。"],
@@ -2471,6 +2472,7 @@ var EPD2 = {
     {label:"「星、つけてくれるんや」と言う", me:"星、つけてくれるんや", reply:"…はい。…特別な日の、印です。…なおさんとの日は、全部星つきにしたいくらいです", heart:5},
     {label:"「次のコースも楽しみ」と伝える", me:"次のコースも楽しみ", reply:"…考えておきます。…隣を歩く前提で。…朝の時間、分け合う日を", heart:4}]}
 };
+Object.keys(EPD2).forEach(function(k){ if(EPISODES[k]) EPISODES[k].d2=EPD2[k]; });
 
 var CALLBACKS = {
  hiroto:[ {atTopic:3, pickTopic:2, pickIdx:2, line:"そういやマロンの写真、選んどいたで。あとで送るわ", gain:3},
