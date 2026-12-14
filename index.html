@@ -6656,18 +6656,18 @@ var IGX_ACT=[
  { u:"sea_dalme", txt:"さんがあなたの投稿にいいねしました", time:"昨日", thumb:5 },
  { u:"mio_dalme", txt:"さんがあなたをフォローし始めました", time:"2日前", follow:true } ];
 var IGX_DM={
- yuna_dalme:{ photoReply:"写真ありがとう。…その顔、疲れてる。今日は早く休んで", photos:[
-   { src:"assets/nao-3.webp", reply:"写真ありがとう。…練習室のその顔、疲れてる。フォーメーションの最後は明日の朝イチで合わせれば大丈夫。今日は早く休んで" },
+ yuna_dalme:{ photoReply:"写真ありがとう。その顔、疲れてる。今日は早く休んで", photos:[
+   { src:"assets/nao-3.webp", reply:"写真ありがとう。練習室のその顔、疲れてる。フォーメーションの最後は明日の朝イチで合わせれば大丈夫。今日は早く休んで" },
    { src:"assets/nao-1.webp", reply:"衣装の写真、助かる。丈が短くなった分、脚のラインがきれいに見えるね。明日のフィッティングで最終確認しよ" },
    { src:"assets/sns/sns-nao-selfie.webp", reply:"楽屋のその顔、ほっとしてていい。本番前はそれくらい力が抜けてる方が、ステージが決まるよ" },
    { src:"assets/nao-4.webp", reply:"休みの日の写真、いい顔してる。その調子で今日はちゃんとオフにして。カフェオレ、ほどほどにね" } ], steps:[
    { them:["明日のリハ、30分早めに集まれる？ フォーメーションの最後、もう一度だけ合わせたい"], choices:[
      { me:"大丈夫、合わせよう", reply:["ありがとう。なおがいてくれると、最後の形が決まるんだ"] },
-     { me:"何か気になるところある？", reply:["ううん、確認のため。…本番前に、完璧にしておきたくて"] } ] },
+     { me:"何か気になるところある？", reply:["ううん、確認のため。本番前に、完璧にしておきたくて"] } ] },
    { them:["あと、今日の収録の衣装、なおの分だけ丈が変わったって。フィッティング、明日でいい？"], choices:[
      { me:"うん、明日やる", reply:["助かる。スタイリストさんにも伝えとく"] },
      { me:"丈、どっちに変わったの", reply:["少し短く。踊りやすくなるはず。着たら見せて"] } ] } ],
-  loop:[ { me:"おつかれさま", reply:["おつかれ。…今日も声、よく出てたよ"] },
+  loop:[ { me:"おつかれさま", reply:["おつかれ。今日も声、よく出てたよ"] },
          { me:"明日の入り時間は？", reply:["7時。朝ごはん、ちゃんと食べてきてね"] } ] },
  mio_dalme:{ photoReply:"写真きた！ …お姉ちゃん、今日もかわいいです", photos:[
    { src:"assets/sns/sns-nao-selfie.webp", reply:"写真きた！ …お姉ちゃん、今日もかわいいです。カフェオレ持ってピースしてる顔、楽しそう" },
@@ -6733,7 +6733,8 @@ function renderIgxDmList(body){
 function renderIgxDmThread(body){
   var u=igxView.dmUser; var T=IGX_DM[u]; if(!T){ igxView.tab="dm"; renderIgxTab(); return; }
   var d=igDmOf(u); var acc=igxAcc(u);
-  if(!d.started){ d.started=true; d.unread=0; T.steps[0].them.forEach(function(t){ d.msgs.push({from:"them", t:t}); }); }
+  if(!d.started){ d.started=true; T.steps[0].them.forEach(function(t){ d.msgs.push({from:"them", t:t}); }); }
+  d.unread=0; /* opening the thread always clears its unread flag */
   if(!d.react) d.react={};
   /* v35: the real app marks her latest message as read once a reply
      has landed after it */
@@ -6792,6 +6793,7 @@ function igDmSendPhoto(u){
   setTimeout(function(){
     d.msgs.push({ from:"them", t:reply });
     if(igxView.tab==="dmth" && igxView.dmUser===u) renderIgxTab();
+    else { d.unread=1; if(igxView.tab==="dm") renderIgxTab(); }
   }, 900);
 }
 function igDmShowChoices(u){
@@ -6810,7 +6812,8 @@ function igDmShowChoices(u){
     if(igxView.tab==="dmth" && igxView.dmUser===u) renderIgxTab();
     if(ch.reply) setTimeout(function(){
       ch.reply.forEach(function(t){ d.msgs.push({from:"them", t:t}); });
-      if(igxView.tab==="dmth" && igxView.dmUser===u) renderIgxTab(); else igDmShowChoices(u);
+      if(igxView.tab==="dmth" && igxView.dmUser===u) renderIgxTab();
+      else { d.unread=1; if(igxView.tab==="dm") renderIgxTab(); }
     }, 900);
   }); });
 }
