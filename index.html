@@ -319,16 +319,7 @@ img{ -webkit-user-drag:none; }
 .ep-card.bzcard{ border-color:#5B6B7C; background:linear-gradient(120deg,#E9EEF3,var(--surface2)); box-shadow:0 8px 20px rgba(91,107,124,.20); }
 .ep-card.bzcard .ep-go{ color:#41556B; }
 /* ---- BUZZ: fake SNS / news during the firestorm ---- */
-.buzz{ position:fixed; top:var(--app-t); left:var(--app-l); width:var(--app-w); height:var(--app-h); background:#F4F1F4; z-index:97; display:none; flex-direction:column; color:#241A20; }
-.buzz.open{ display:flex; }
-.buzz .bz-head{ display:flex; align-items:center; gap:10px; padding:12px 14px; background:#fff; border-bottom:1px solid #E7DFE5; }
-.buzz .bz-head b{ flex:1; font-size:15px; }
-.buzz .bz-head span{ font-size:11.5px; color:#C2432F; font-weight:800; }
-.buzz .bz-head .icon-btn{ color:#241A20; }
-.buzz .bz-tabs{ display:flex; gap:8px; padding:10px 14px 4px; }
-.buzz .bz-tabs button{ flex:1; padding:9px 0; border-radius:999px; border:1.5px solid #D8CFD6; background:#fff; font-weight:800; font-size:13px; color:#6B5A63; min-height:40px; }
-.buzz .bz-tabs button.on{ background:#241A20; color:#fff; border-color:#241A20; }
-.buzz .bz-body{ flex:1; overflow-y:auto; padding:10px 14px calc(16px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:10px; }
+.flame-links-h{ font-size:11.5px; color:#8A7680; font-weight:700; padding:2px 2px 0; }
 .xpost{ background:#fff; border:1px solid #E7DFE5; border-radius:14px; padding:11px 12px; display:flex; gap:10px; }
 .xpost .xava{ width:38px; height:38px; border-radius:50%; flex:none; display:grid; place-items:center; font-weight:900; color:#fff; font-size:15px; overflow:hidden; }
 .xpost .xava img{ width:100%; height:100%; border-radius:50%; object-fit:cover; object-position:50% 22%; display:block; }
@@ -492,27 +483,10 @@ img{ -webkit-user-drag:none; }
    action row, news hero card + thumbnail rows. Parts and texture
    only — no story, setting or text was carried over. ---- */
 @keyframes fadeUp{ from{ opacity:0; transform:translateY(12px); filter:blur(4px);} to{opacity:1; transform:none; filter:blur(0);} }
-.buzz.open{ animation:viewIn .26s ease; }
-.bz-body > *{ animation:fadeUp .3s ease-out both; }
-.bz-body > *:nth-child(2){ animation-delay:.1s; } .bz-body > *:nth-child(3){ animation-delay:.2s; }
-.bz-body > *:nth-child(4){ animation-delay:.3s; } .bz-body > *:nth-child(5){ animation-delay:.4s; }
-.bz-body > *:nth-child(n+6){ animation-delay:.5s; }
-.x-search{ display:flex; gap:8px; align-items:center; }
-.x-search .xs-pill{ flex:1; background:#EFF3F4; border:1px solid #CFD9DE; border-radius:999px; padding:8px 14px; font-size:13.5px; color:#536471; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.x-search .xs-btn{ background:#1D9BF0; color:#fff; border-radius:999px; padding:8px 15px; font-weight:800; font-size:13px; flex:none; }
 .xpost .xname .verified{ width:15px; height:15px; margin:0 0 -2px 3px; }
 /* v24: the BUZZ shell gets real-app chrome — underline tabs instead of
    pill buttons, and the X / Instagram tabs sit flush on white like the
    apps they imitate (the news tab keeps its tinted reading surface). */
-.buzz .bz-tabs{ display:flex; gap:0; padding:0 6px; background:#fff; border-bottom:1px solid #E7DFE5; }
-.buzz .bz-tabs button{ flex:1; padding:11px 0 9px; border:none; border-radius:0; background:none; font-weight:700; font-size:13.5px; color:#8A7680; min-height:42px; position:relative; }
-.buzz .bz-tabs button.on{ background:none; color:#241A20; border-color:transparent; }
-.buzz .bz-tabs button.on::after{ content:""; position:absolute; left:50%; transform:translateX(-50%); bottom:0; width:52px; height:3.5px; border-radius:99px; background:#241A20; }
-.bz-body.bz-flush{ padding:0; background:#fff; gap:0; }
-.bz-flush .xpost{ border:none; border-bottom:1px solid #eff3f4; border-radius:0; padding:12px 16px; }
-.bz-flush .x-search{ padding:12px 14px 2px; }
-.bz-flush .xtrend{ border-radius:0; margin:10px 0 0; }
-.bz-flush .bz-note{ padding:10px 0 2px; }
 .news-hero{ border-radius:14px; overflow:hidden; background:#111; color:#fff; }
 .news-hero img{ width:100%; height:170px; object-fit:cover; opacity:.85; display:block; }
 .news-hero .in{ padding:11px 13px 13px; }
@@ -833,7 +807,6 @@ button.igx-story{ background:none; font-family:inherit; cursor:pointer; }
 .sv-cap{ position:absolute; left:0; right:0; bottom:0; padding:36px 18px calc(20px + env(safe-area-inset-bottom)); background:linear-gradient(180deg,transparent,rgba(0,0,0,.72)); color:#fff; font-size:15px; font-weight:600; line-height:1.6; }
 .sv-zone{ position:absolute; top:0; bottom:0; width:38%; background:none; }
 .sv-zone.left{ left:0 } .sv-zone.right{ right:0 }
-.bz-storyrow{ background:#fff; border-bottom:1px solid #efefef; }
 .xprof{ }
 .xp-banner{ height:96px; }
 .xp-head{ display:flex; align-items:flex-end; justify-content:space-between; padding:0 16px; margin-top:-27px; }
@@ -969,7 +942,7 @@ button.igx-story{ background:none; font-family:inherit; cursor:pointer; }
 
 /* ===== polish pass: better-ui / better-motion values ===== */
 button{ -webkit-tap-highlight-color:transparent; }
-.cr-body,.sheet-body,.bz-body,.ep-body,.mini-body,.ln-body,.ln-scroll,.ln-choices,.ln-album,.filter-row,.match-scroll,.seg,.igx-stories{ overscroll-behavior:contain; }
+.cr-body,.sheet-body,.ep-body,.mini-body,.ln-body,.ln-scroll,.ln-choices,.ln-album,.filter-row,.match-scroll,.seg,.igx-stories{ overscroll-behavior:contain; }
 .ln-photo img,.m-photo-grid img,.igx-ph img,.igx-grid img,.igx-reel img,.news-hero img,.ln-album img{ outline:1px solid oklch(0 0 0 / .1); outline-offset:-1px; }
 .newsrow img,.ln-row img.ava,.ln-msg img.ava{ outline:1px solid oklch(0 0 0 / .1); outline-offset:-1px; }
 .ep-img,.sv-stage img.main{ outline:1px solid oklch(1 0 0 / .12); outline-offset:-1px; }
@@ -982,8 +955,6 @@ button{ -webkit-tap-highlight-color:transparent; }
 /* ---- v23 polish: press feedback where rows/chips had none ---- */
 .seg button{ transition:background-color .15s ease-out, color .15s ease-out, border-color .15s ease-out, transform .15s ease-out; }
 .seg button:active{ transform:scale(.96); }
-.buzz .bz-tabs button{ transition:background-color .15s ease-out, color .15s ease-out, border-color .15s ease-out, transform .15s ease-out; }
-.buzz .bz-tabs button:active{ transform:scale(.96); }
 .xp-follow{ transition:transform .15s ease-out; }
 .xp-follow:active{ transform:scale(.96); }
 .ln-plus button{ transition:transform .15s ease-out; }
@@ -1167,7 +1138,6 @@ button.igx-story:active,.match-circle:active{ transform:scale(.96); }
 .ln-input .send{ display:inline-flex; align-items:center; }
 .ep-card .ep-ic{ display:inline-flex; align-items:center; }
 .xpost .xmeta span{ display:inline-flex; align-items:center; gap:4px; }
-.x-search .xs-pill svg{ vertical-align:-2px; }
 .heart-meter .hm-ic{ display:inline-flex; align-items:center; }
 #crHeartLabel{ display:inline-flex; align-items:center; gap:3px; }
 .phv-badge{ text-shadow:none; filter:drop-shadow(0 1px 3px rgba(0,0,0,.55)); display:inline-flex; }
@@ -1607,16 +1577,10 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
   <div class="ep-foot" id="epFoot"></div>
 </div>
 
-<!-- BUZZ OVERLAY (fake SNS / news during the firestorm) -->
-<div class="buzz" id="buzz">
-  <div class="bz-head"><b>世間の様子</b><span id="bzPhase"></span><button class="icon-btn" id="bzClose" aria-label="閉じる"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-  <div class="bz-tabs">
-    <button data-bztab="x" class="on">X</button>
-    <button data-bztab="ig">Instagram</button>
-    <button data-bztab="news">ニュース</button>
-  </div>
-  <div class="bz-body" id="bzBody"></div>
-</div>
+<!-- v66: the old BUZZ overlay (X / Instagram / news mixed onto one
+     screen) is gone. The firestorm now lives inside each app itself:
+     flame posts in the X timeline, the sighting post in the Instagram
+     feed and story tray, the articles in the News app. -->
 
 <!-- ===== v22: fullscreen story viewer (mini IG + BUZZ IG share it) ===== -->
 <div id="storyView">
@@ -3045,18 +3009,20 @@ function finishAfter(st, p, c, ch){
   }
   renderStats();
 }
-/* ============ BUZZ — the firestorm as seen on fake SNS / news ======== */
-var buzzTab="x";
-function buzzToNews(id){
-  $("#buzz").classList.remove("open"); phone.layer="app";
-  openMini("news"); miniNewsFlame(id);
-}
-function openBuzz(tab, id){
-  if(id) state.buzzId=id; else if(state.currentChat) state.buzzId=state.currentChat;
-  if(!state.buzzId && !state.currentChat) return;
-  buzzTab=tab||"x";
-  renderBuzz();
-  $("#buzz").classList.add("open");
+/* ============ v66: the firestorm, split into the native apps ========
+   The old BUZZ overlay mixed X posts, an Instagram post and news
+   articles onto one screen with three tabs, and the home icons for
+   X / Instagram / news were hijacked into it while a flame was live.
+   That surface is gone. The flame content now renders inside each
+   app itself (xFlamePosts in the X timeline, igxFlamePost in the IG
+   feed + story tray, miniNewsFlame in the News app), and every entry
+   point — the chat cards, the push banner, the lock-screen
+   notification — routes straight into the matching app. ============ */
+function openFlameApp(kind, id){
+  id = id || flameTargetId(); if(!id) return;
+  if(kind==="ig"){ igxView.tab="home"; igxView.single=null; openMini("ig"); }
+  else if(kind==="news"){ openMini("news"); miniNewsFlame(id); }
+  else { xTab="tl"; xThreadPost=null; openMini("x"); }
 }
 var BZ_TIMES=["・2分","・9分","・21分","・47分","・1時間","・2時間","・4時間","・6時間"];
 /* v37: X counts parse/format (plain, comma and 万 notations) and the
@@ -3210,56 +3176,52 @@ function xWireActs(root){
     });
   });
 }
-function renderBuzz(){
-  var id=state.buzzId||state.currentChat; if(!id) return;
-  var p=byId(id); var c=state.chats[id];
-  var B=BUZZ[p.style] && BUZZ[p.style][c.route||"love"]; if(!B) return;
+/* v66: the flame's X posts — formerly the BUZZ X tab — as clones for
+   the X app's own timeline. Order mirrors the old surface (aftermath,
+   parallel aftermath, the resurfaced dance-challenge dig, the
+   parallel second wave, then the sighting posts); each clone carries
+   the same relative time label and the "buzz" stats kind it had
+   there, so counts render exactly as before, now inside X. */
+function xFlamePosts(){
+  var fid=flameTargetId(); if(!fid) return [];
+  var p=byId(fid), c=state.chats[fid]; if(!p||!c) return [];
+  var B=BUZZ[p.style] && BUZZ[p.style][c.route||"love"]; if(!B) return [];
+  var out=[];
   var aft = c.flameDone? (BUZZ_AFTER[p.style] && BUZZ_AFTER[p.style][c.ending]) : null;
-  $("#bzPhase").textContent = c.flameDone? "余波" : "拡散中…";
-  document.querySelectorAll("[data-bztab]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-bztab")===buzzTab); });
-  var body=$("#bzBody"); var html="";
-  body.classList.toggle("bz-flush", buzzTab!=="news");
-  if(buzzTab==="x"){
-    html+='<div class="x-search"><div class="xs-pill">'+ico('search',13)+' '+esc(B.trend)+'</div><div class="xs-btn">検索</div></div>';
-    html+='<div class="xtrend" data-bz2news="1" style="cursor:pointer"><small>トレンド入り</small><b>'+esc(B.trend)+'</b><span>'+esc(B.trendSub)+'</span><div style="margin-top:5px;font-size:11.5px;color:#1d9bf0;font-weight:700">関連ニュースを読む ›</div></div>';
-    if(aft){ html+='<div class="bz-note">— その後の投稿 —</div>' + aft.x.map(function(p,i){ return bzPostHTML(p,i,"buzz"); }).join(""); }
-    var parAf = (typeof parAfterPosts==="function")? parAfterPosts(p.style, c, id) : null;
-    if(parAf){ html+='<div class="bz-note">— 並行していた関係の余波 —</div>' + parAf.map(function(p2,i){ return bzPostHTML(p2,i,"buzz"); }).join(""); }
-    var chBp = (typeof chalBuzzPosts==="function")? chalBuzzPosts(p.style, c) : null;
-    if(chBp){ html+='<div class="bz-note">— 過去のダンスチャレンジ動画が掘り返されています —</div>' + chBp.map(function(p2,i){ return bzPostHTML(p2,i,"buzz"); }).join(""); }
-    var parBp = (typeof parBuzzPosts==="function")? parBuzzPosts(p.style, c, id) : null;
-    if(parBp){ html+='<div class="bz-note">— もう一人の存在が、浮上しています —</div>' + parBp.map(function(p2,i){ return bzPostHTML(p2,i,"buzz"); }).join(""); }
-    html+= B.x.map(function(p,i){ return bzPostHTML(p,i,"buzz"); }).join("");
-  } else if(buzzTab==="ig"){
-    var fep = c.route==="love"? AFTER[p.style].flameLove : AFTER[p.style].flamePlay;
-    var img = fep.imgSrc || p.photos[fep.img||0].src;
-    var cmts = B.ig.concat(aft? aft.ig : []).concat((typeof chalIgCmts==="function")? chalIgCmts(p.style, c) : []).concat((typeof parIgCmts==="function")? parIgCmts(p.style, c, id) : []);
-    if(!window.__igxDyn) window.__igxDyn={};
-    var bzPost = { id:"bz:"+id, user:B.igUser, loc:"大阪", img:img, likes:parseInt(String(B.igLikes).replace(/,/g,""),10)||0, time:"5時間前", cap:B.igCap,
-      comments: cmts.map(function(cm,i){ return [cm[0], cm[1], Math.max(1, 14-i*3)]; }),
-      choices:[ {me:"…見守るしかできない", reply:["fan_account_h","同じ気持ちの人、多いと思います"]}, {me:"二人が幸せなら、それでいい", reply:["news_hunter_jp","そういう声、増えてきています"]} ] };
-    window.__igxDyn[bzPost.id]=bzPost;
-    html+='<div class="bz-storyrow"><div class="igx-stories" style="padding-bottom:8px"><button class="igx-story" data-bzstory="1"><div class="igx-ring'+(state.storySeen && state.storySeen["bz:"+id]? " seen":"")+'"><img src="'+igxAvaSrc(B.igUser)+'" alt=""></div><p>'+esc(B.igUser)+'</p></button></div></div>';
-    html+= igxPostHTML(bzPost, 1);
-    if(aft) html+='<div class="bz-note">コメント欄には、その後の書き込みも混ざっています</div>';
-  } else {
-    if(aft) html+='<div class="newsart"><div class="n-cat">続報</div><h3>'+esc(aft.news)+'</h3><div class="n-meta">数日後配信</div><p>'+esc(aft.newsBody)+'</p></div>';
-    var chNw = (typeof chalBuzzNews==="function")? chalBuzzNews(p.style, c) : null;
-    if(chNw) html+='<div class="newsart"><div class="n-cat" style="color:#FF3B30">続報・掘り返し</div><h3>'+esc(chNw.head)+'</h3><div class="n-meta">ダンスチャレンジ動画の再拡散を受けて</div><p>'+esc(chNw.body)+'</p></div>';
-    var parNw = (typeof parBuzzNews==="function")? parBuzzNews(p.style, c, id) : null;
-    if(parNw){ parNw.forEach(function(nw){ html+='<div class="newsart"><div class="n-cat" style="color:#FF3B30">'+esc(nw.cat)+'</div><h3>'+esc(nw.head)+'</h3><div class="n-meta">続報</div><p>'+esc(nw.body)+'</p></div>'; }); }
-    var fep2 = c.route==="love"? AFTER[p.style].flameLove : AFTER[p.style].flamePlay;
-    var himg = fep2.imgSrc || p.photos[fep2.img||0].src;
-    html+='<div class="news-hero" data-bz2news="1" style="cursor:pointer"><img src="'+himg+'" alt=""><div class="in"><span class="tag">'+(c.route==="love"?"熱愛":"目撃")+'</span><h3>'+esc(B.newsHead)+'</h3><p>'+esc(B.newsBody[0].slice(0,64))+'…</p></div></div>';
-    html+='<div class="newsart" data-bz2news="1" style="cursor:pointer"><div class="n-cat">芸能・ゴシップ</div><div class="n-meta">'+esc(B.newsMeta)+' · ゴシップ速報</div>'
-      + B.newsBody.map(function(t){ return '<p>'+esc(t)+'</p>'; }).join("") +'</div>';
-    var thumbs=["assets/scenes/scene-"+p.style+"30.webp","assets/scenes/scene-"+p.style+"90.webp","assets/scenes/scene-"+p.style+"60.webp"];
-    html+='<div class="bz-note">— 関連記事 —</div>' + B.newsRel.map(function(t,i){ return '<div class="newsrow"><img src="'+thumbs[i%3]+'" alt=""><div><div class="h">'+esc(t)+'</div><div class="m">ゴシップ速報 · '+(2+i*3)+'時間前</div></div></div>'; }).join("");
-  }
-  body.innerHTML=html; body.scrollTop=0;
-  var bst=body.querySelector("[data-bzstory]"); if(bst) bst.addEventListener("click", function(){ openBuzzStory(id); });
-  body.querySelectorAll("[data-bz2news]").forEach(function(el){ el.addEventListener("click", function(){ buzzToNews(id); }); });
-  igxWireAll(body);
+  if(aft) out=out.concat(aft.x);
+  var parAf = (typeof parAfterPosts==="function")? parAfterPosts(p.style, c, fid) : null;
+  if(parAf) out=out.concat(parAf);
+  var chBp = (typeof chalBuzzPosts==="function")? chalBuzzPosts(p.style, c) : null;
+  if(chBp) out=out.concat(chBp);
+  var parBp = (typeof parBuzzPosts==="function")? parBuzzPosts(p.style, c, fid) : null;
+  if(parBp) out=out.concat(parBp);
+  out=out.concat(B.x);
+  return out.map(function(pt, i){
+    var q=pt.slice();
+    q[7]=BZ_TIMES[Math.min(i, BZ_TIMES.length-1)];
+    q[8]=(c.flameDay!=null? c.flameDay : (state.day||0));
+    q[9]="buzz";
+    return q;
+  });
+}
+/* v66: the flame's Instagram post — formerly the BUZZ Instagram tab —
+   built as a dynamic IG post (id "bz:<person>", unchanged, so likes /
+   saves / added comments in state.ig keep matching old saves) and
+   registered for the shared IG engine. The Instagram app's feed and
+   comment screen render it natively. */
+function igxFlamePost(id){
+  var p=byId(id); var c=state.chats[id]; if(!p||!c) return null;
+  var B=BUZZ[p.style] && BUZZ[p.style][c.route||"love"]; if(!B) return null;
+  var aft = c.flameDone? (BUZZ_AFTER[p.style] && BUZZ_AFTER[p.style][c.ending]) : null;
+  var cmts = B.ig.concat(aft? aft.ig : []).concat((typeof chalIgCmts==="function")? chalIgCmts(p.style, c) : []).concat((typeof parIgCmts==="function")? parIgCmts(p.style, c, id) : []);
+  var fep = c.route==="love"? AFTER[p.style].flameLove : AFTER[p.style].flamePlay;
+  var img = fep.imgSrc || p.photos[fep.img||0].src;
+  if(!window.__igxDyn) window.__igxDyn={};
+  var post = { id:"bz:"+id, user:B.igUser, loc:"大阪", img:img, likes:parseInt(String(B.igLikes).replace(/,/g,""),10)||0, time:"5時間前", cap:B.igCap,
+    comments: cmts.map(function(cm,i){ return [cm[0], cm[1], Math.max(1, 14-i*3)]; }),
+    choices:[ {me:"…見守るしかできない", reply:["fan_account_h","同じ気持ちの人、多いと思います"]}, {me:"二人が幸せなら、それでいい", reply:["news_hunter_jp","そういう声、増えてきています"]} ] };
+  window.__igxDyn[post.id]=post;
+  return post;
 }
 function stepEpisode(){
   var st=state.ep; if(!st) return;
@@ -3807,14 +3769,17 @@ function renderChatBody(){
     if(c.flameReady && !c.flameDone) html+='<button class="ep-card flame" data-after="flame"><span class="ep-ic" style="color:#FF6A00">'+icoF('flame',21)+'</span><span><b>緊急 — 写真が出回っているよ</b><small>'+esc((c.route==="love"? A.flameLove : A.flamePlay).title)+'</small></span><span class="ep-go">読む ›</span></button>';
     if(c.flameDone) html+='<div class="msg sys">'+(c.route==="love"?"交際中":"あそび継続中")+" — 炎上の着地："+(c.ending==="solid"?"乗り越えて、関係は固まった":c.ending==="cool"?"少し距離を置いている":"表向きは秘密のまま")+'</div>';
     if(c.flameDone && !c.after2Done && typeof AFTER2!=="undefined" && AFTER2[p.style]) html+='<button class="ep-card after" data-after="after2"><span class="ep-ic" style="color:#FF9500">'+ico('sunrise',21)+'</span><span><b>その後の日常が解放されたよ</b><small>'+esc(AFTER2[p.style].title)+' — 炎上の、その先の二人</small></span><span class="ep-go">読む ›</span></button>';
-    if(c.flameReady || c.flameDone) html+='<button class="ep-card bzcard" data-buzz="1"><span class="ep-ic">'+ico('smart',21)+'</span><span><b>SNSの様子を見る</b><small>'+(c.flameDone?"炎上の余波 — X・Instagram・ニュース":"炎上の広がり — X・Instagram・ニュース")+'</small></span><span class="ep-go">見る ›</span></button>';
+    if(c.flameReady || c.flameDone) html+='<div class="flame-links"><div class="flame-links-h">'+(c.flameDone?"炎上の余波 — 世間の様子":"炎上の広がり — 世間の様子")+'</div>'
+      +'<button class="ep-card bzcard" data-flame-go="x"><span class="ep-ic">'+ico('smart',21)+'</span><span><b>Xで見る</b><small>トレンド入り — 投稿と反応の広がり</small></span><span class="ep-go">見る ›</span></button>'
+      +'<button class="ep-card bzcard" data-flame-go="ig"><span class="ep-ic">'+ico('camera',21)+'</span><span><b>Instagramで見る</b><small>目撃投稿とコメント欄</small></span><span class="ep-go">見る ›</span></button>'
+      +'<button class="ep-card bzcard" data-flame-go="news"><span class="ep-ic">'+ico('news',21)+'</span><span><b>ニュースで見る</b><small>記事と続報</small></span><span class="ep-go">見る ›</span></button></div>';
   }
   html+='<div class="typing" id="typing"><i></i><i></i><i></i></div>';
   body.innerHTML=html; body.scrollTop=body.scrollHeight;
   body.querySelectorAll("[data-ep]").forEach(function(b){ b.addEventListener("click", function(){ openEpisode(parseInt(this.getAttribute("data-ep"),10)); }); });
   body.querySelectorAll("[data-epd2]").forEach(function(b){ b.addEventListener("click", function(){ openEpisode("d2"); }); });
   body.querySelectorAll("[data-after]").forEach(function(b){ b.addEventListener("click", function(){ openAfter(this.getAttribute("data-after")); }); });
-  body.querySelectorAll("[data-buzz]").forEach(function(b){ b.addEventListener("click", function(){ openBuzz("x"); }); });
+  body.querySelectorAll("[data-flame-go]").forEach(function(b){ b.addEventListener("click", function(){ openFlameApp(this.getAttribute("data-flame-go"), id); }); });
 }
 /* v46: fixed-arc scene openings — when the current topic carries pre
    lines, he opens the scene with them before the choices appear, so the
@@ -4194,9 +4159,7 @@ $("#fApply").addEventListener("click", applyFilters);
 $("#fReset").addEventListener("click", resetFilters);
 $("#vClose").addEventListener("click", closeViewer);
 $("#epClose").addEventListener("click", function(){ $("#episode").classList.remove("open"); state.ep=null; });
-$("#bzClose").addEventListener("click", function(){ $("#buzz").classList.remove("open"); });
 $("#igxcBack").addEventListener("click", closeIgxComments);
-document.querySelectorAll("[data-bztab]").forEach(function(b){ b.addEventListener("click", function(){ buzzTab=this.getAttribute("data-bztab"); renderBuzz(); }); });
 $("#vPrev").addEventListener("click", function(){ stepViewer(-1); });
 $("#vNext").addEventListener("click", function(){ stepViewer(1); });
 $("#introOk").addEventListener("click", function(){ state.introSeen=true; closeSheets(); });
@@ -4277,9 +4240,9 @@ document.addEventListener("keydown", function(e){
 /* ============ v17: iPhone shell — clock / badges / push / mini apps ====
    The shell is a layer over flatmatch: lock screen -> home screen ->
    apps. flatmatch itself is one of the apps on the phone. Badges and
-   the home widget read the live game state; the firestorm (BUZZ) can
-   be entered from the X / Instagram / news icons as well as from the
-   card inside the chat. No TikTok-style app exists on this phone. */
+   the home widget read the live game state; the firestorm lives inside the
+   X / Instagram / news apps themselves (v66), and the chat carries
+   one entry card per app. No TikTok-style app exists on this phone. */
 var phone={ layer:"lock", mini:null, prevUnread:-1, prevFlame:-1, pushTimer:null, pushTarget:null, pushApp:null, playing:false };
 var MINI_TITLES={ photos:"写真", calendar:"カレンダー", memo:"メモ", settings:"設定", music:"ミュージック", x:"X", ig:"Instagram", news:"ニュース" };
 function totalUnread(){ var t=0; matchedIds().forEach(function(id){ t+=(state.chats[id]?(state.chats[id].unread||0):0); }); return t; }
@@ -4459,7 +4422,7 @@ function updatePhoneUI(){
    v22 .ln-head collision is not repeated. ---- */
 function lockNotifItems(){
   var items=[]; var fl=flameIds();
-  if(fl.length){ var p=byId(fl[0]); var fc=state.chats[fl[0]]; items.push({app:"news", appName:"ニュース", title:p.name+"さんとの目撃写真、拡散中", body:"目撃情報の投稿がSNSで増えています", when:relDayLabel(fc? fc.flameDay : null), act:"buzz:"+fl[0]}); }
+  if(fl.length){ var p=byId(fl[0]); var fc=state.chats[fl[0]]; items.push({app:"news", appName:"ニュース", title:p.name+"さんとの目撃写真、拡散中", body:"目撃情報の投稿がSNSで増えています", when:relDayLabel(fc? fc.flameDay : null), act:"news:"+fl[0]}); }
   var lun=(typeof lineUnreadTotal==="function")? lineUnreadTotal():0;
   if(lun>0){
     var lid=null, lbs=-1, lsenders=0; matchedIds().forEach(function(id){ var c=state.chats[id]; if(c && c.line && (c.line.unread||0)>0){ lsenders++; if((c.line.seq||0)>lbs){ lbs=c.line.seq||0; lid=id; } } });
@@ -4510,7 +4473,7 @@ function routeLockAction(act){
   setTimeout(function(){
     if(kind==="chat" && id && state.chats[id]){ launchApp(); openChat(id); }
     else if(kind==="line"){ openLineApp(); }
-    else if(kind==="buzz" && id){ openBuzz("x", id); phone.layer="buzz"; }
+    else if((kind==="buzz" || kind==="news") && id){ openFlameApp("news", id); }
     else if(kind==="fm"){ launchApp(); }
     else if(kind==="mini"){ openMini(id); }
   }, 140);
@@ -4561,7 +4524,6 @@ function goHome(){
   closeSheets();
   if($("#viewer").classList.contains("open")) closeViewer();
   $("#episode").classList.remove("open"); state.ep=null;
-  $("#buzz").classList.remove("open");
   $("#matchModal").classList.remove("open");
   closeLineApp();
   closeMini();
@@ -4572,11 +4534,8 @@ function goHome(){
 function openPhoneApp(key){
   if(key==="flatmatch"){ launchApp(); return; }
   if(key==="messages"){ openLineApp(); return; }
-  if(key==="x" || key==="ig" || key==="news"){
-    var t=flameTargetId();
-    if(t){ openBuzz(key==="ig"? "ig" : key==="news"? "news" : "x", t); phone.layer="buzz"; return; }
-    openMini(key); return;
-  }
+  /* v66: the X / Instagram / news icons always open their own app —
+     the flame content lives inside them now, no detour surface. */
   openMini(key);
 }
 /* ---- mini apps ---- */
@@ -4790,18 +4749,21 @@ function miniNewsFlame(id){
     title=fz.newsHead; meta=fz.newsMeta+" · 芸能ニュース"; paras=fz.newsBody; rel=fz.newsRel; cmts=NEWS_FLAME_CMTS[c.route||"love"]||[];
     if(typeof parBuzzNews==="function"){ var pnw=parBuzzNews(p.style, c, id); if(pnw) paras=paras.concat(pnw.map(function(n){ return n.body; })); }
     if(typeof parNewsCmts==="function"){ var pnc=parNewsCmts(p.style, c, id); if(pnc.length) cmts=cmts.concat(pnc); } }
+  var chN=(typeof chalBuzzNews==="function")? chalBuzzNews(p.style, c) : null;
+  var chHtml = chN? '<div class="newsart" style="border:1px solid #E7DFE5;border-radius:14px;margin-top:12px"><div class="n-cat" style="color:#FF3B30">続報・掘り返し</div><h3>'+esc(chN.head)+'</h3><div class="n-meta">ダンスチャレンジ動画の再拡散を受けて</div><p>'+esc(chN.body)+'</p></div>' : "";
   body.innerHTML='<div style="display:flex;align-items:center"><button class="back" id="newsBack" style="color:#007aff;font-size:14.5px;font-weight:600;padding:4px 0 10px">‹ ニュース一覧</button></div>'
     +'<img src="'+sceneSrcs()[PEOPLE.indexOf(p)*3+2].src+'" style="width:100%;border-radius:14px;margin-bottom:11px" alt="">'
     +'<div class="newsart" style="border:1px solid #E7DFE5;border-radius:14px"><div class="n-cat" style="color:#FF3B30">芸能</div><h3>'+esc(title)+'</h3><div class="n-meta">'+esc(meta)+'</div>'
     + paras.map(function(t){ return '<p>'+esc(t)+'</p>'; }).join("") +'</div>'
+    + chHtml
     +(rel? '<div class="bz-note">— 関連記事 —</div>'+ rel.map(function(r){ return '<div class="newsrow"><div><div class="h" style="font-size:14px">'+esc(r)+'</div><div class="m">芸能ニュース</div></div></div>'; }).join("") : "")
-    +'<button id="newsToBuzz" style="display:block;width:100%;margin-top:12px;padding:12px;border:1px solid #E7DFE5;border-radius:12px;background:#fff;font-size:13.5px;font-weight:700;color:#1d9bf0">SNSの反応を見る（Xで開く）</button>'
+    +'<button id="newsToX" style="display:block;width:100%;margin-top:12px;padding:12px;border:1px solid #E7DFE5;border-radius:12px;background:#fff;font-size:13.5px;font-weight:700;color:#1d9bf0">Xで反応を見る</button>'
     +'<h3 class="ncm-head">コメント <span>'+cmts.length+'件</span></h3>'
     + cmts.map(function(cm, ci){ var key="fz:"+id+":"+ci; var on=!!state.newsLike[key]; var n=cm[3]+(on? 1:0);
       return '<div class="ncm"><div class="yh"><span class="ncm-ava"><img src="'+avaGenFor(cm[0])+'" alt=""></span> '+esc(cm[0])+'さん</div><div class="yt">'+esc(cm[2])+'</div><div class="yb"><button class="like-btn" data-fnlike="'+ci+'">'+icoF('thumb',12)+' そう思う '+n+'</button><span>返信</span></div></div>'; }).join("");
   body.scrollTop=0;
   $("#newsBack").addEventListener("click", function(){ renderMini("news"); });
-  var _ntb=$("#newsToBuzz"); if(_ntb) _ntb.addEventListener("click", function(){ openBuzz("x", id); });
+  var _ntb=$("#newsToX"); if(_ntb) _ntb.addEventListener("click", function(){ openFlameApp("x", id); });
   body.querySelectorAll("[data-fnlike]").forEach(function(b){ b.addEventListener("click", function(){
     var key="fz:"+id+":"+this.getAttribute("data-fnlike");
     if(state.newsLike[key]) delete state.newsLike[key]; else state.newsLike[key]=true;
@@ -5318,7 +5280,7 @@ function renderMini(key){
       if(fba) flameHtml='<div class="bz-note" style="margin-top:2px">— 速報の続報 —</div><div class="newsart" data-flamenews="'+flIds[0]+'" style="cursor:pointer"><div class="n-cat" style="color:#FF3B30">芸能・続報</div><h3>'+esc(fba.news)+'</h3><div class="n-meta">'+esc(fpp.name)+'さんとの件 · 芸能ニュース</div><p>'+esc(fba.newsBody)+'</p></div>';
       else if(ffz) flameHtml='<div class="bz-note" style="margin-top:2px">— 速報 —</div><div class="news-hero" data-flamenews="'+flIds[0]+'" style="cursor:pointer"><img src="'+sceneSrcs()[PEOPLE.indexOf(fpp)*3+2].src+'" alt=""><div class="in"><span class="tag" style="background:#FF3B30">芸能</span><h3>'+esc(ffz.newsHead)+'</h3><p>'+esc(ffz.newsBody[0].slice(0,58))+'…</p></div></div>';
       var chN3=(typeof chalBuzzNews==="function")? chalBuzzNews(fpp.style, fc) : null;
-      if(chN3) flameHtml+='<div class="newsart"><div class="n-cat" style="color:#FF3B30">続報・掘り返し</div><h3>'+esc(chN3.head)+'</h3><div class="n-meta">ダンスチャレンジ動画の再拡散</div><p>'+esc(chN3.body)+'</p></div>';
+      if(chN3) flameHtml+='<div class="newsart" data-flamenews="'+flIds[0]+'" style="cursor:pointer"><div class="n-cat" style="color:#FF3B30">続報・掘り返し</div><h3>'+esc(chN3.head)+'</h3><div class="n-meta">ダンスチャレンジ動画の再拡散</div><p>'+esc(chN3.body)+'</p></div>';
     }
     html= flameHtml + ((state.newsSaved||[]).length? '<div class="bz-note" style="margin-top:2px">— 保存した記事 —</div>'+ state.newsSaved.map(function(si){ var sa=NEWS_ARTS[si]; return sa? '<div class="newsrow" data-news="'+si+'" style="cursor:pointer"><img src="'+sceneSrcs()[sa.img||1].src+'" alt=""><div><div class="h">'+esc(sa.title)+'</div><div class="m">'+esc(sa.meta)+'</div></div></div>' : ""; }).join("") : "")
       +'<div class="news-hero" data-news="0" style="cursor:pointer"><img src="'+sceneSrcs()[1].src+'" alt=""><div class="in"><span class="tag">地域</span><h3>大阪の海鮮カウンターが人気　週末は予約で満席</h3><p>醤油漬けの海鮮を求めて、開店前から行列ができる店も…</p></div></div>'
@@ -6559,7 +6521,12 @@ function storyList(){
   var mem=["sion_oh"];
   if(day>=1) mem.push("jaehee_kim");
   if(day>=3) mem.push("hiroto_ikumi");
-  return mem.concat(["yuna_dalme","dalme_official","mio_dalme"]);
+  var out=mem.concat(["yuna_dalme","dalme_official","mio_dalme"]);
+  /* v66: while a firestorm is live, the witness account's story joins
+     the Instagram tray itself (it used to sit on the BUZZ screen) */
+  var fid=null; try{ fid=flameTargetId(); }catch(e){}
+  if(fid && buzzStoryEnsure(fid)) out.unshift("bz:"+fid);
+  return out;
 }
 var sv={ key:null, idx:0, timer:null, t0:0, elapsed:0, hold:false };
 var SV_DUR = 5000;
@@ -6622,9 +6589,11 @@ function markStorySeen(key){
   document.querySelectorAll('[data-story="'+key+'"] .igx-ring, [data-bzstory] .igx-ring').forEach(function(r){ r.classList.add("seen"); });
 }
 function closeStory(){ clearTimeout(sv.timer); sv.key=null; var v=$("#storyView"); if(v) v.classList.remove("open"); }
-function openBuzzStory(id){
-  var p=byId(id); var c=state.chats[id]; if(!p || !c) return;
-  var B=BUZZ[p.style] && BUZZ[p.style][c.route||"love"]; if(!B) return;
+/* v66: the witness story is built for the Instagram story tray;
+   openBuzzStory stays as the direct-open helper. */
+function buzzStoryEnsure(id){
+  var p=byId(id); var c=state.chats[id]; if(!p || !c) return false;
+  var B=BUZZ[p.style] && BUZZ[p.style][c.route||"love"]; if(!B) return false;
   var fep = c.route==="play"? AFTER[p.style].flamePlay : AFTER[p.style].flameLove;
   var img = fep.imgSrc || p.photos[fep.img||0].src;
   var frames=[{src:img, cap:B.igCap, time:"5時間前"}];
@@ -6633,8 +6602,9 @@ function openBuzzStory(id){
     frames.push({src:"assets/scenes/scene-"+p.style+"90.webp", cap: aft? aft.news : "その後の様子", time:"1時間前"});
   }
   STORIES["bz:"+id]={ name:B.igUser, frames:frames };
-  openStory("bz:"+id);
+  return true;
 }
+function openBuzzStory(id){ if(buzzStoryEnsure(id)) openStory("bz:"+id); }
 var X_FEED=[["大阪グルメ速報","@osaka_gourmet","大阪の海鮮カウンターで食べたカンジャンセウが忘れられない…。醤油漬けのエビ、優勝です","128","342","2,418"],["パン屋の店主","@bakery_morning","明日の朝焼きクロワッサン、いつもより多めに焼きます。焼きたての匂いで起きてほしい","46","210","1,873"],["DALMÉ 公式","@dalme_official","DALMÉの次回カムバック、準備が進んでいます。続報は近日。応援ありがとうございます","212","1,480","12,305"],["映画好きのつぶやき","@movie_diary","昨日の映画、席が2つ空いてたのが気になって仕方ない。次は誰かと行きたい","12","38","296"]];
 /* v37: photo avatars for the men's X accounts (handle without @) */
 /* v45: every other account gets an icon too — fictional cast faces
@@ -6944,6 +6914,10 @@ function xFeedAll(){
       if(pinf3.labelLv===2 && PAR[ppp.style].feedLabel){ var fl2=["週刊フラッシュ砲","@shukan_flash",PAR[ppp.style].feedLabel,"243","710","4,120"]; fl2[8]=state.day||0; fl2[9]="gen"; feed.unshift(fl2); }
     }
   }
+  /* v66: the firestorm's own posts (formerly the BUZZ X tab) lead the
+     timeline while a flame is live */
+  var xfp=xFlamePosts();
+  if(xfp.length) feed=xfp.concat(feed);
   return feed;
 }
 function renderXMini(){
@@ -7031,6 +7005,18 @@ function xRenderResults(){
   var box=$("#xResults"); if(!box) return;
   var q=xLastQuery;
   var hits=xFeedAll().filter(function(pt){ return (pt[0]+" "+pt[1]+" "+pt[2]).indexOf(q)>=0; });
+  /* v66: searching the flame's trend word brings the firestorm's posts
+     themselves, not just the posts that happen to quote the word */
+  var _fid=flameTargetId();
+  if(_fid){
+    var _fp=byId(_fid), _fc=state.chats[_fid];
+    var _B=(_fp && typeof BUZZ!=="undefined" && BUZZ[_fp.style])? BUZZ[_fp.style][_fc.route||"love"] : null;
+    if(_B && _B.trend && (_B.trend.replace("#","")===q || _B.trend.indexOf(q)>=0)){
+      var _seen={}; hits.forEach(function(pt){ _seen[xKeyOf(pt)]=1; });
+      var _extra=xFlamePosts().filter(function(pt){ return !_seen[xKeyOf(pt)]; });
+      hits=_extra.concat(hits);
+    }
+  }
   box.innerHTML= hits.length? hits.map(function(pt,i){ return '<div data-xhit="'+i+'" style="cursor:pointer">'+bzPostHTML(pt, i, "x")+'</div>'; }).join("")
     : '<div style="padding:26px 18px;color:#536471;font-size:13.5px">「'+esc(q)+'」のポストは見つからなかった。</div>';
   box.querySelectorAll("[data-xhit]").forEach(function(w){ w.addEventListener("click", function(){ var pt=hits[parseInt(this.getAttribute("data-xhit"),10)]; if(pt){ xThreadPost=pt; renderXMini(); } }); });
@@ -7470,6 +7456,7 @@ function renderIgxTab(){
       + '<button class="igx-story" data-story="nao_days"><div class="igx-ring plain"><img src="'+NAO_ICON+'" alt="" style="object-position:50% 22%"><span class="plus">+</span></div><p>nao_days</p></button>'
       + storyList().map(function(k){ var st=STORIES[k]; var seen=state.storySeen && state.storySeen[k]; return '<button class="igx-story" data-story="'+k+'"><div class="igx-ring'+(seen? " seen":"")+'"><img src="'+storyAvaSrc(k)+'" alt=""></div><p>'+esc(st.name)+'</p></button>'; }).join("")
       + '</div>'
+      + (function(){ var _fid=null; try{ _fid=flameTargetId(); }catch(e){} var _fp=_fid? igxFlamePost(_fid) : null; return _fp? igxPostHTML(_fp, 0) : ""; })()
       + (igEnsure().own||[]).map(function(o, i){ var op=igxFindPost(o.id); return op? igxPostHTML(op, i) : ""; }).join("")
       + igxVisiblePosts().map(function(p, i){ return igxPostHTML(p, i+2); }).join("")
       + '</div>' + igxTabbarHTML();
@@ -7990,11 +7977,10 @@ function initPhone(){
   document.querySelectorAll("[data-lnplus]").forEach(function(b){ b.addEventListener("click", function(){ lnPlusAction(this.getAttribute("data-lnplus")); }); });
   $("#lnField").addEventListener("click", function(){ if(lnCurrent && !lnBusy && !$("#lnChoices").classList.contains("on")) lnShowChoices(); });
   $("#pushBanner").addEventListener("click", function(){ hidePush();
-    if(phone.pushTarget){ openBuzz(phone.pushApp==="ig"? "ig" : phone.pushApp==="news"? "news" : "x", phone.pushTarget); phone.layer="buzz"; }
+    if(phone.pushTarget){ openFlameApp(phone.pushApp==="ig"? "ig" : phone.pushApp==="news"? "news" : "x", phone.pushTarget); }
     else if(phone.pushApp==="line"){ openLineApp(); }
     else if(phone.pushApp==="flatmatch"){ launchApp(); switchView("matches"); }
   });
-  $("#bzClose").addEventListener("click", function(){ phone.layer= $("#homeScreen").classList.contains("gone")? "app":"home"; });
   document.addEventListener("keydown", function(e){ if(e.key==="Escape" && $("#miniApp").classList.contains("open")){ closeMini(); phone.layer="home"; } });
   phone.prevUnread=totalUnread(); phone.prevFlame=flameIds().length;
   updatePhoneUI();
