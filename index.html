@@ -4044,6 +4044,17 @@ function openAfter(kind){
     ep={ title:A2.title, imgSrc:A2.imgSrc, scenes:base.concat(tail), choices:(c.route==="play" && A2.choicesPlay)? A2.choicesPlay : A2.choices };
   } else {
     ep = kind==="flame" ? (c.route==="love"? A.flameLove : A.flamePlay) : A[kind];
+    if(kind==="flame" && ep && typeof parInfo==="function"){
+      var pinf=parInfo(id);
+      var PP=(typeof PAR!=="undefined")? PAR[p.style] : null;
+      if(pinf && PP && PP.wave){
+        var wv=(PP.wave[c.route||"love"]||[]).map(function(sc){ return [sc[0], parFill(sc[1], pinf)]; });
+        var sr=(PP.secretReply||{})[c.route||"love"];
+        ep={ title:ep.title, img:ep.img, imgSrc:ep.imgSrc,
+          scenes: ep.scenes.concat(wv),
+          choices: ep.choices.map(function(ch){ var cc={}; for(var k in ch) cc[k]=ch[k]; if(ch.end==="secret" && sr) cc.reply=sr; return cc; }) };
+      }
+    }
   }
   if(!ep) return;
   state.ep={ id:id, key:kind, idx:0, ep:ep, after:true };
@@ -4083,6 +4094,9 @@ function finishAfter(st, p, c, ch){
     c.msgs.push({from:"sys", text:daySepText(2)}); advanceStory(2); touchC(c);
     if(typeof maybeLineEvents==="function") setTimeout(function(){ maybeLineEvents(p.id); }, 4200);
     var echoLine = AFTER_ECHO[p.style] && AFTER_ECHO[p.style][c.ending];
+    if(c.ending==="secret" && typeof parInfo==="function" && typeof PAR!=="undefined" && PAR[p.style] && PAR[p.style].echoSecret){
+      if(parInfo(p.id)) echoLine = PAR[p.style].echoSecret;
+    }
     if(echoLine){
       setTimeout(function(){
         var cc=state.chats[p.id]; if(!cc) return;
@@ -4272,13 +4286,17 @@ function renderBuzz(){
     html+='<div class="x-search"><div class="xs-pill">'+ico('search',13)+' '+esc(B.trend)+'</div><div class="xs-btn">検索</div></div>';
     html+='<div class="xtrend" data-bz2news="1" style="cursor:pointer"><small>トレンド入り</small><b>'+esc(B.trend)+'</b><span>'+esc(B.trendSub)+'</span><div style="margin-top:5px;font-size:11.5px;color:#1d9bf0;font-weight:700">関連ニュースを読む ›</div></div>';
     if(aft){ html+='<div class="bz-note">— その後の投稿 —</div>' + aft.x.map(function(p,i){ return bzPostHTML(p,i,"buzz"); }).join(""); }
+    var parAf = (typeof parAfterPosts==="function")? parAfterPosts(p.style, c, id) : null;
+    if(parAf){ html+='<div class="bz-note">— 並行していた関係の余波 —</div>' + parAf.map(function(p2,i){ return bzPostHTML(p2,i,"buzz"); }).join(""); }
     var chBp = (typeof chalBuzzPosts==="function")? chalBuzzPosts(p.style, c) : null;
     if(chBp){ html+='<div class="bz-note">— 過去のダンスチャレンジ動画が掘り返されています —</div>' + chBp.map(function(p2,i){ return bzPostHTML(p2,i,"buzz"); }).join(""); }
+    var parBp = (typeof parBuzzPosts==="function")? parBuzzPosts(p.style, c, id) : null;
+    if(parBp){ html+='<div class="bz-note">— もう一人の存在が、浮上しています —</div>' + parBp.map(function(p2,i){ return bzPostHTML(p2,i,"buzz"); }).join(""); }
     html+= B.x.map(function(p,i){ return bzPostHTML(p,i,"buzz"); }).join("");
   } else if(buzzTab==="ig"){
     var fep = c.route==="love"? AFTER[p.style].flameLove : AFTER[p.style].flamePlay;
     var img = fep.imgSrc || p.photos[fep.img||0].src;
-    var cmts = B.ig.concat(aft? aft.ig : []).concat((typeof chalIgCmts==="function")? chalIgCmts(p.style, c) : []);
+    var cmts = B.ig.concat(aft? aft.ig : []).concat((typeof chalIgCmts==="function")? chalIgCmts(p.style, c) : []).concat((typeof parIgCmts==="function")? parIgCmts(p.style, c, id) : []);
     if(!window.__igxDyn) window.__igxDyn={};
     var bzPost = { id:"bz:"+id, user:B.igUser, loc:"大阪", img:img, likes:parseInt(String(B.igLikes).replace(/,/g,""),10)||0, time:"5時間前", cap:B.igCap,
       comments: cmts.map(function(cm,i){ return [cm[0], cm[1], Math.max(1, 14-i*3)]; }),
@@ -4291,6 +4309,8 @@ function renderBuzz(){
     if(aft) html+='<div class="newsart"><div class="n-cat">続報</div><h3>'+esc(aft.news)+'</h3><div class="n-meta">数日後配信</div><p>'+esc(aft.newsBody)+'</p></div>';
     var chNw = (typeof chalBuzzNews==="function")? chalBuzzNews(p.style, c) : null;
     if(chNw) html+='<div class="newsart"><div class="n-cat" style="color:#FF3B30">続報・掘り返し</div><h3>'+esc(chNw.head)+'</h3><div class="n-meta">ダンスチャレンジ動画の再拡散を受けて</div><p>'+esc(chNw.body)+'</p></div>';
+    var parNw = (typeof parBuzzNews==="function")? parBuzzNews(p.style, c, id) : null;
+    if(parNw){ parNw.forEach(function(nw){ html+='<div class="newsart"><div class="n-cat" style="color:#FF3B30">'+esc(nw.cat)+'</div><h3>'+esc(nw.head)+'</h3><div class="n-meta">続報</div><p>'+esc(nw.body)+'</p></div>'; }); }
     var fep2 = c.route==="love"? AFTER[p.style].flameLove : AFTER[p.style].flamePlay;
     var himg = fep2.imgSrc || p.photos[fep2.img||0].src;
     html+='<div class="news-hero" data-bz2news="1" style="cursor:pointer"><img src="'+himg+'" alt=""><div class="in"><span class="tag">'+(c.route==="love"?"熱愛":"目撃")+'</span><h3>'+esc(B.newsHead)+'</h3><p>'+esc(B.newsBody[0].slice(0,64))+'…</p></div></div>';
@@ -4797,6 +4817,7 @@ function renderStats(){
 function openChat(id){
   var p=byId(id); state.currentChat=id;
   var c=state.chats[id]; c.unread=0; updateNavBadge(); renderMatches();
+  if(typeof maybeParEvents==="function") maybeParEvents(id);
   chatSeen[id]=c.msgs.length; /* history opens still; only fresh arrivals animate */
   $("#crAva").src=p.photos[0].src; $("#crAva").alt=p.name;
   $("#crName").textContent=p.name+"、"+p.age;
@@ -5829,7 +5850,9 @@ function miniNewsFlame(id){
   var ba=(c.flameDone && typeof BUZZ_AFTER!=="undefined" && BUZZ_AFTER[p.style])? BUZZ_AFTER[p.style][c.ending] : null;
   if(ba){ title=ba.news; meta="芸能ニュース · "+relDayLabel(c.flameDay); paras=[ba.newsBody]; cmts=NEWS_FLAME_CMTS_AFTER[c.ending]||[]; }
   else { var fz=(typeof BUZZ!=="undefined" && BUZZ[p.style])? BUZZ[p.style][c.route||"love"] : null; if(!fz) return;
-    title=fz.newsHead; meta=fz.newsMeta+" · 芸能ニュース"; paras=fz.newsBody; rel=fz.newsRel; cmts=NEWS_FLAME_CMTS[c.route||"love"]||[]; }
+    title=fz.newsHead; meta=fz.newsMeta+" · 芸能ニュース"; paras=fz.newsBody; rel=fz.newsRel; cmts=NEWS_FLAME_CMTS[c.route||"love"]||[];
+    if(typeof parBuzzNews==="function"){ var pnw=parBuzzNews(p.style, c, id); if(pnw) paras=paras.concat(pnw.map(function(n){ return n.body; })); }
+    if(typeof parNewsCmts==="function"){ var pnc=parNewsCmts(p.style, c, id); if(pnc.length) cmts=cmts.concat(pnc); } }
   body.innerHTML='<div style="display:flex;align-items:center"><button class="back" id="newsBack" style="color:#007aff;font-size:14.5px;font-weight:600;padding:4px 0 10px">‹ ニュース一覧</button></div>'
     +'<img src="'+sceneSrcs()[PEOPLE.indexOf(p)*3+2].src+'" style="width:100%;border-radius:14px;margin-bottom:11px" alt="">'
     +'<div class="newsart" style="border:1px solid #E7DFE5;border-radius:14px"><div class="n-cat" style="color:#FF3B30">芸能</div><h3>'+esc(title)+'</h3><div class="n-meta">'+esc(meta)+'</div>'
@@ -6954,6 +6977,273 @@ function chalBuzzNews(style, c){
   if(c.route && c.flameReady) return c.route==="play"? C.newsFlame.play : C.newsFlame.love;
   return null;
 }
+/* ============ v56: PARALLEL — when she is seeing two (or more) of
+   them at once, the routes stop being independent. A second route
+   turns any firestorm into a two-timing story: sightings get cross-
+   checked, the other man reacts in his own chat / LINE, hiding both
+   is visibly harder, and if every route is a casual one the gossip
+   layer starts labelling HER — fans split over the label. Everything
+   below is derived from the existing per-person state (route /
+   flameReady / flameDone), so single-route saves see none of it and
+   the save format is untouched (the only new fields are one-shot
+   flags on the chat / line objects, absent in old saves = falsy). */
+var X_PAR_FUTAGO_REPLIES=[["突き合わせ班","@tsukiawase_b","写真の時系列を並べると、二人の目撃が同じ週に重なってるんだよね","18","72","1,340"],["心配なファン","@shinpai_fan","二股かどうかは本人たちにしか分からない。決めつけで叩くのは違うと思う","14","53","1,102"],["憶測まとめ観察","@okusoku_watch","もう一人の方も本気の目撃ばかりなのが、逆に混乱する","22","88","1,476"],["しんぱい組","@sinpai_gumi","どっちの彼も、彼女も、誰も傷ついてほしくない…","16","49","1,208"],["冷静な古参","@reisei_kosama","事務所のコメントを待ちましょう。憶測の突き合わせは憶測でしかない","19","61","1,389"]];
+var X_PAR_LABEL_REPLIES=[["擁護したい人","@yougo_shitai","『軽い女』ってレッテルが一番軽いと思う。形の話は当人同士の問題でしょ","17","66","1,512"],["辛口コメント屋","@karakuchi_c","複数と形なしの組み合わせは、正直印象が悪い。それは事実としてある","21","58","1,190"],["なお応援垢","@nao_ouen_jp","彼女のステージも見ずにレッテル貼る人たち、まず音楽聴いてから言って","24","91","1,764"],["しんぱい組","@sinpai_gumi","叩かれてるのは彼女ばかりなの、おかしいと思う。相手の男たちにも責任はあるはず","15","57","1,296"],["冷静な古参","@reisei_kosama","風評で人を終わらせるのは簡単。でも簡単な方が正しいとは限らない","18","63","1,401"]];
+function parOthersOf(id){
+  var out=[];
+  matchedIds().forEach(function(oid){
+    if(oid===id) return;
+    var oc=state.chats[oid];
+    if(oc && oc.route) out.push({ id:oid, p:byId(oid), c:oc });
+  });
+  out.sort(function(a,b){
+    function w(o){ return o.c.flameDone? 3 : o.c.flameReady? 2 : o.c.routeEpDone? 1 : 0; }
+    return (w(b)-w(a)) || ((b.c.seq||0)-(a.c.seq||0));
+  });
+  return out;
+}
+function parInfo(id){
+  var c=state.chats[id]; if(!c || !c.route) return null;
+  var others=parOthersOf(id); if(!others.length) return null;
+  var routes=[c.route].concat(others.map(function(o){ return o.c.route; }));
+  var playN=0; routes.forEach(function(r){ if(r==="play") playN++; });
+  var loveN=routes.length-playN;
+  var labelLv = (playN>=2 && loveN===0)? 2 : (playN>=2 && playN>loveN)? 1 : 0;
+  var anyFlame = others.some(function(o){ return o.c.flameReady || o.c.flameDone; });
+  return { others:others, lead:others[0], playN:playN, loveN:loveN, labelLv:labelLv, anyFlame:anyFlame };
+}
+function parFill(t, info){ return String(t).split("{N}").join(info.lead.p.realName); }
+function parMapPosts(arr, info){ return (arr||[]).map(function(pp){ var q=pp.slice(); q[2]=parFill(q[2], info); return q; }); }
+function parMapCmts(arr, info){ return (arr||[]).map(function(cm){ return [cm[0], parFill(cm[1], info)]; }); }
+function parBuzzPosts(style, c, id){
+  if(!c || !c.flameReady || c.flameDone) return null;
+  var info=parInfo(id); if(!info) return null;
+  var P=PAR[style]; if(!P) return null;
+  var posts=parMapPosts(P.buzzX[c.route||"love"], info);
+  if(info.labelLv===2) posts=posts.concat(parMapPosts(P.labelX, info));
+  else if(info.labelLv===1 && P.labelX && P.labelX.length) posts.push(parMapPosts([P.labelX[0]], info)[0]);
+  return posts.length? posts : null;
+}
+function parAfterPosts(style, c, id){
+  if(!c || !c.flameDone) return null;
+  var info=parInfo(id); if(!info) return null;
+  var P=PAR[style]; if(!P || !P.afterX) return null;
+  var posts=parMapPosts(P.afterX[c.ending]||P.afterX.solid, info);
+  return posts.length? posts : null;
+}
+function parIgCmts(style, c, id){
+  if(!c || !c.flameReady) return [];
+  var info=parInfo(id); if(!info) return [];
+  var P=PAR[style]; if(!P) return [];
+  var out=[];
+  if(c.flameDone) return out;
+  out=out.concat(parMapCmts(P.buzzIg[c.route||"love"], info));
+  if(info.labelLv===2) out=out.concat(parMapCmts(P.labelIg, info));
+  return out;
+}
+function parBuzzNews(style, c, id){
+  if(!c || !c.flameReady || c.flameDone) return null;
+  var info=parInfo(id); if(!info) return null;
+  var P=PAR[style]; if(!P) return null;
+  var out=[];
+  var nw=P.buzzNews[c.route||"love"];
+  if(nw) out.push({ cat:"続報・二股疑惑", head:parFill(nw.head, info), body:parFill(nw.body, info) });
+  if(info.labelLv===2 && P.labelNews) out.push({ cat:"風評", head:P.labelNews.head, body:P.labelNews.body });
+  return out.length? out : null;
+}
+function parNewsCmts(style, c, id){
+  if(!c || !c.flameReady || c.flameDone) return [];
+  var info=parInfo(id); if(!info) return [];
+  var P=PAR[style]; if(!P || !P.newsCmts) return [];
+  return P.newsCmts.map(function(cm){ return [cm[0], cm[1], parFill(cm[2], info), cm[3]]; });
+}
+function maybeParEvents(id){
+  var c=state.chats[id]; if(!c || !c.route) return;
+  var p=byId(id); var P=(typeof PAR!=="undefined")? PAR[p.style] : null; if(!P) return;
+  var info=parInfo(id); if(!info) return;
+  if(info.anyFlame && !c.parReactDone){
+    c.parReactDone=true;
+    var lines = (info.labelLv===2 && c.route==="play" && P.reactPlayLabel)? P.reactPlayLabel
+      : (c.route==="love"? P.reactLove : P.reactPlay);
+    if(lines && lines.length){
+      c.msgs.push({from:"sys", text:"—— "+info.lead.p.realName+"さんとの写真が出回っている頃 ——"});
+      lines.forEach(function(t){ c.msgs.push({from:"them", text:parFill(t, info), time:nowTime(), d:(state.day||0)}); });
+      c.lastTime="今"; touchC(c);
+    }
+    return;
+  }
+  if(!info.anyFlame && c.routeEpDone && !c.flameReady && !c.flameDone && !c.parProbeDone){
+    c.parProbeDone=true;
+    if(P.probe && P.probe.length){
+      P.probe.forEach(function(t){ c.msgs.push({from:"them", text:t, time:nowTime(), d:(state.day||0)}); });
+      c.lastTime="今"; touchC(c);
+    }
+  }
+}
+var PAR = {
+hiroto:{
+ buzzX:{ love:[["目撃まとめ速報","@matome_soku","例のヒロトの件、時系列を突き合わせた人がいる。同じ頃、{N}とも歩いてる写真があるって。二人とも『行きつけ』に連れて行くタイプ…？ これは真剣が二人分ってこと？","402","1,530","9,870"],["駅前ウォッチャー","@ekimae_w","ヒロトの店の常連だけど、彼女さん、{N}の現場近くでも見たって話が出てる。どっちが本命とか、そういう次元じゃなくなってきた","156","689","4,120"]],
+ play:[["夜更かし目撃班","@yofukashi_m","ヒロトの件、続報。{N}とも夜の目撃があるらしい。形のない関係が複数同時進行って、さすがに擁護しにくい空気になってきた","388","1,204","7,540"],["辛口コメント屋","@karakuchi_c","遊びなら遊びで一人にしとけって話。相手の子が何股もかけられる筋合いはない","264","702","5,310"]] },
+ buzzIg:{ love:[["fan_account_h","{N}さんの方も本気っぽいって…二人とも、幸せになってほしいけど複雑"],["news_hunter_jp","二つの目撃、時期が重なります。続報を追います"]],
+ play:[["fan_account_h","{N}さんの方もあるの…？ あの笑顔、信じてたのに"],["karakuchi_observer","複数同時はさすがに擁護できない"]] },
+ buzzNews:{ love:{ head:"ヒロトの「真剣交際」に新たな影 — {N}との目撃情報も浮上、二股疑惑へ発展か", body:"ヒロトとなお（DALMÉ）の真剣交際報道に、新たな展開が出てきた。同じ時期に、なおが{N}とも親しくする姿が目撃されていたという情報が浮上し、SNSでは『二股では』との憶測が広がっている。双方の関係者はコメントを出しておらず、真相は藪の中だ。" },
+ play:{ head:"ヒロトの火遊びに「複数同時」疑惑 — {N}の名前も浮上、騒動は拡大", body:"形のない関係とみられていたヒロトとなお（DALMÉ）の目撃騒動は、なおと{N}の目撃情報まで浮上し、『複数同時進行では』との見方が強まっている。遊びの代償としては、あまりに大きな騒ぎになりつつある。" } },
+ labelX:[["ネットまとめ","@net_matome","お相手のDALMÉ・なお、関係が噂される男性が複数。しかもどれも『形のない関係』だという。ネットでは早くもキツいレッテルが貼られ始めている","356","1,102","6,540"],["擁護ガチ勢","@gachi_love_h","『ヤリマン』とか言うの本当にやめて。形を決めてないのは双方の合意かもしれないし、決めつけて叩くのはただの暴力だよ","289","934","7,210"]],
+ labelIg:[["karakuchi_observer","複数と形なしは、さすがに印象悪い"],["nao_ouen_jp","レッテル貼りが一番ひどい。彼女のステージ見てから言って"]],
+ labelNews:{ head:"DALMÉ・なおに「軽い女」レッテル — 複数の火遊び疑惑が呼んだ風評", body:"複数の男性との『形のない関係』が噂されるDALMÉのなおに対し、一部メディアが刺激的なレッテルで報じ始めた。一方、ファンの間では『決めつけの中傷だ』と反発も強く、風評を巡る対立が深まっている。" },
+ feed:{ love:"例のヒロトの件、{N}の名前も浮上してきた。真剣交際かと思ったら、まさかの二股疑惑に発展してる", play:"ヒロトの件、{N}とも目撃があるらしい。形のない関係が複数同時進行って話に変わってきた" },
+ feedLabel:"DALMÉ・なお、関係が噂される男性が複数で全員『形なし』とのこと。ネットのレッテル貼りが始まってる",
+ reactLove:["…見たわ。{N}のやつ","俺は平気な顔できるけどな。…なおが叩かれてるのは、見てられへん","俺のことは、どう思ってる？ …答え、急がんから。でも聞かせてほしいねん"],
+ reactPlay:["{N}の写真、見たで","…俺も『その一人』なんやろな。分かってたけど、数字で見ると堪えるわ","なおは、俺のこと何やと思ってるん？ …いや、今はええ。顔見たら分かる"],
+ reactPlayLabel:["ネットの言われよう、見たか","『その一人』って言われる側の気持ち、考えたことある？ …俺は今、考えてるわ","…軽い男でおるつもりやったのにな。しんどいわ、これ"],
+ lineReact:{ love:["なお、{N}の件見た","こっちでは本音で話そな","俺は逃げへんよ。…なおが決めることやけどな"], play:["{N}の写真、出回ってるな","俺も同じ立場やから、強くは言われへんけど","…ちょっとだけ、堪えてるわ"], playLabel:["言われよう、すごいな","俺も『その一人』に数えられてるらしい","…笑えへん日もあるわ"] },
+ probe:["なあ、聞いていい？ …他にも、会ってる人おる？","…いや、責めてるんちゃうねん。俺が本気になってきたから、気になるだけや"],
+ wave:{ love:[["n","騒ぎが一段落しかけた頃、第二の写真が出た。今度は、{N}と歩く彼女の姿だった。"],["n","『二人とも本命？』『二股では』——まとめサイトの見出しが、一気に厳しくなった。"],["t","…見たか。あっちの写真も出た。俺とのことは本気やと信じてる。…でも、隠すなら二つ分や。しんどいのは、なおの方やな"]],
+ play:[["n","騒ぎの中、{N}との目撃まで掘り返された。『形のない関係が複数』——話はそちらへ転がっていった。"],["t","…あっちも出たか。俺は軽い関係のつもりやったけどな。…なおが一番叩かれる形になったのは、俺のせいもある"]] },
+ secretReply:{ love:"…了解。表では知らん顔や。でもな、二人分隠すって、結構しんどいぞ。…それでも、なおがそう言うなら付き合うわ", play:"…分かった。知らんふりで通そ。ただ、あっちの件も出てる以上、前よりバレやすいのは覚悟しいや。…俺は、なおを守る方に回るからな" },
+ echoSecret:"表向きは静かやな。…でも二つ分の秘密抱えるの、なおが一番しんどいはずや。無理すんなよ。俺はずっとここにおる",
+ afterX:{ solid:[["目撃まとめ速報","@matome_soku","二股疑惑まで出た二人だったけど、逃げずに向き合ったことで空気が変わった。もう一人の件も含めて、全部引き受けた形。強いよ、この二人","213","701","5,640"]], cool:[["駅前ウォッチャー","@ekimae_w","距離を置いた二人。もう一方との噂もあって、店では彼の姿を見ない日が続いてる。…静かすぎるのが、逆に心配","128","356","2,140"]], secret:[["考察おじさん","@kosatsu_oj","表向きは鎮火。ただ二つ分の『なかったこと』を抱えるのは相当だと思う。水面下の話は、もう追わないでおく","94","245","1,720"]] },
+ newsCmts:[["考察勢","#E8871E","{N}さんの方の目撃と時期が重なるのが一番の焦点だと思う",16],["ファン歴3年","#B26BFF","どっちの関係も、本人たちにしか分からない。叩くのは違う",28]] },
+sion:{
+ buzzX:{ love:[["カフェ目撃情報","@cafe_mokugeki","例のシオンの件、突き合わせが出てきた。同じ時期、{N}とも穏やかな目撃があるって。車道側に回る優しさ、二人分あったの…？","342","1,208","8,120"],["考察おじさん","@kosatsu_oj","彼の誠実さは本物だと思ってた。だからこそ、{N}の件は簡単には決めつけたくない。本人たちの言葉を待ちたい","121","456","3,540"]],
+ play:[["カフェ目撃情報","@cafe_mokugeki","シオンの件、{N}との目撃まで出てきた。形のない関係が複数って、彼のイメージと真逆すぎて、余計にざわついてる","298","987","6,230"],["辛口コメント屋","@karakuchi_c","誠実そうな人ほど、こういう時の反動が大きい。相手の子が一番の被害者だと思う","187","498","3,870"]] },
+ buzzIg:{ love:[["fan_account_s","{N}さんの方も穏やかな目撃だけ…二人とも本気なら、どうなるの"],["news_hunter_jp","二つの関係の時期が重なっています。続報あり次第"]],
+ play:[["fan_account_s","{N}さんとも…？ 彼の誠実さ、信じたかった"],["cafe_lover22","複数同時は、さすがに擁護できないです"]] },
+ buzzNews:{ love:{ head:"シオンの「真剣交際」に二股疑惑 — {N}との目撃情報が浮上、誠実なイメージに動揺", body:"シオンとなお（DALMÉ）の真剣交際報道に、なおと{N}の目撃情報が重なった。『二人とも本命なのか』『二股では』——誠実なイメージの彼だけに、ファンの動揺は大きい。関係者は沈黙を続けている。" },
+ play:{ head:"シオンに「複数同時」疑惑 — {N}の名前も、形のない関係は二人分だったのか", body:"形のない関係とみられていたシオンとなお（DALMÉ）の騒動は、{N}との目撃情報の浮上で『複数同時進行』疑惑へ発展した。穏やかな目撃談しかなかった彼だけに、憶測の転がり方は速い。" } },
+ labelX:[["ネットまとめ","@net_matome","DALMÉ・なお、噂の相手が複数で全員『形なし』。相手が誠実そうな人ほど、彼女側への風当たりが強くなる構図。キツい言葉が並び始めている","301","876","5,430"],["擁護ガチ勢","@gachi_love_s","彼女へのレッテル貼りが一番見てられない。形の問題は当人同士の話で、外野が『軽い女』と決める権利はない","276","912","6,870"]],
+ labelIg:[["karakuchi_observer","複数と形なしの組み合わせは、印象が悪すぎる"],["nao_ouen_jp","叩く前に、彼女の音楽を聴いてほしい"]],
+ labelNews:{ head:"「軽い女」のレッテルは誰のためか — DALMÉ・なおへの風評と、ファンの反発", body:"複数の『形のない関係』が噂されるなお（DALMÉ）に対し、一部メディアのレッテル貼りが始まった。ただ、ファンの間では『決めつけの中傷だ』との反発も強く、騒動は風評を巡る対立の様相を呈している。" },
+ feed:{ love:"例のシオンの件、{N}の名前も浮上。真剣交際の線だったのに、二股疑惑に変わってきた", play:"シオンの件、{N}との目撃も出てきた。形のない関係、二人分だった疑惑" },
+ feedLabel:"DALMÉ・なおの噂の相手、複数で全員『形なし』らしい。彼女へのレッテル貼りが始まってる",
+ reactLove:["…{N}さんの件、見ました","僕は、なおさんを責めたくありません。…ただ、自分の立ち位置は、知っておきたいです","答えは急ぎません。でも、いつか聞かせてください"],
+ reactPlay:["{N}さんの写真、出ていますね","僕も『形のない』側の一人ですから、強くは言えません。…それでも、少しだけ苦しいです","なおさんは、どうしたいんですか。…今度、聞かせてください"],
+ reactPlayLabel:["ネットの言葉、見ました","『その一人』と数えられるのは、…正直、堪えます","僕は形のない関係が得意じゃないと、最初に言いました。…今も、変わりません"],
+ lineReact:{ love:["なおさん、{N}さんの件、見ました","ここでは落ち着いて話せます","僕は、なおさんの言葉を待ちます"], play:["{N}さんの件、出ていますね","僕も同じ側の人間です。…複雑です","返信は、落ち着いてからで大丈夫です"], playLabel:["言われ方が、強くなっていますね","『その一人』と書かれていました","…なおさんこそ、大丈夫ですか"] },
+ probe:["…一つ、聞いてもいいですか","他にも、こうして会っている人はいますか。…責めるためじゃありません。僕の気持ちの置き場所を、決めたくて"],
+ wave:{ love:[["n","騒ぎの中、{N}と歩く彼女の写真まで表に出た。『二股では』——見出しは、彼の誠実なイメージと並べて報じられた。"],["t","…あちらの写真も、出ましたね。隠すなら、二つ分になります。…それでも、なおさんと決めた形を、僕は守ります"]],
+ play:[["n","{N}との目撃が掘り返され、『形のない関係は複数だった』という話に変わっていった。"],["t","…見ました。あちらの件も。形がない分、守る壁も薄いんです。…なおさんが、一番矢面に立っています"]] },
+ secretReply:{ love:"…分かりました。表では今まで通りに。ただ、二人分を隠すのは、なおさんの負担が一番大きい。…無理は、しないでください", play:"…そうですか。知らないふりを通しましょう。ただ、あちらの件も出ている以上、以前より見つかりやすいはずです。…気をつけてください" },
+ echoSecret:"表向きは静かになりました。…二つ分の秘密を抱えるなおさんの方が、心配です。朝の一杯は、変わらず淹れています",
+ afterX:{ solid:[["カフェ目撃情報","@cafe_mokugeki","二股疑惑まで出た騒ぎだったけど、二人が向き合ったことで落ち着いた。もう一人の件も含め、全部を背負う形になったみたい。彼の淹れるラテのハート、今は綺麗らしい","176","623","4,980"]], cool:[["カフェ目撃情報","@cafe_mokugeki","距離を置いた二人。もう一方との件もあって、カフェの窓側の席は空いたまま。…彼の静けさが、少し心配","119","342","2,010"]], secret:[["考察おじさん","@kosatsu_oj","表向きは鎮火。ただ二つ分の秘密は重い。彼の静かな守り方が、どこまで続くか","87","231","1,540"]] },
+ newsCmts:[["考察勢","#E8871E","{N}さんの目撃と時期が重なる点が、疑惑の核心だと思う",14],["ファン歴3年","#B26BFF","誠実な人たちだと思う。決めつけはしたくない",25]] },
+yushi:{
+ buzzX:{ love:[["静かな目撃情報","@shizuka_info","例のユウシの件、突き合わせが出た。同じ頃、{N}とも静かな目撃があるって。袖を掴んだ勇気、二人分だったの…？","287","1,045","7,320"],["考察おじさん","@kosatsu_oj","静かな彼が二人分の気持ちを抱えるのは、想像するだけでしんどい。本人たちの言葉が出るまで、決めつけないでいたい","104","402","3,210"]],
+ play:[["静かな目撃情報","@shizuka_info","ユウシの件、{N}との目撃まで。形のない関係が複数って、俯く写真の意味が変わって見えてきた","254","876","5,640"],["辛口コメント屋","@karakuchi_c","静かな人ほど、相手を傷つける形になりやすい。彼女側の事情も含めて、複雑すぎる","165","432","3,120"]] },
+ buzzIg:{ love:[["fan_account_y","{N}さんの方も静かな目撃…二人とも、彼を泣かせないで"],["news_hunter_jp","二つの目撃の時期が重なります。続報を追います"]],
+ play:[["fan_account_y","{N}さんとも…？ 俯いてたのは、そのせいなの"],["book_lover_88","複数同時は、彼の性格では抱えきれないと思う"]] },
+ buzzNews:{ love:{ head:"ユウシの「真剣交際」に二股疑惑 — {N}との目撃も浮上、静かな彼を案じる声", body:"ユウシとなお（DALMÉ）の真剣交際報道に、なおと{N}の目撃情報が重なった。静かで誠実な彼だけに、『二股では』との憶測と同時に、彼を案じる声が多く上がっている。関係者はコメントしていない。" },
+ play:{ head:"ユウシに「複数同時」疑惑 — {N}の名前も浮上、俯く写真が再び波紋", body:"形のない関係とみられていたユウシとなお（DALMÉ）の騒動に、{N}との目撃情報が加わった。『複数同時進行では』との見方が広がり、彼の俯く写真が改めて拡散している。" } },
+ labelX:[["ネットまとめ","@net_matome","DALMÉ・なお、噂の相手が複数、全員『形なし』。静かな彼まで巻き込まれて、彼女への風当たりが一層強まっている。キツいレッテルも出始めた","287","843","5,120"],["擁護ガチ勢","@gachi_love_y","『ヤリマン』って言葉で彼女を叩くの、本当にやめて。形の決め方は当人同士の問題。静かな彼を盾に彼女だけ責めるのも違う","254","867","6,340"]],
+ labelIg:[["karakuchi_observer","複数と形なしは、どう見ても印象が悪い"],["nao_ouen_jp","レッテルで叩く人、彼女のラップ聴いたことあるの"]],
+ labelNews:{ head:"DALMÉ・なおへの「軽い女」レッテル — 静かな彼との騒動が呼んだ風評", body:"複数の『形のない関係』が噂されるなお（DALMÉ）へのレッテル貼りが、一部メディアで始まった。静かな彼との関係まで燃料になる中、ファンの反発も強まっている。" },
+ feed:{ love:"例のユウシの件、{N}の名前も浮上してきた。真剣な線だったのに二股疑惑へ", play:"ユウシの件、{N}との目撃も。形のない関係、複数だった疑惑が出てきた" },
+ feedLabel:"DALMÉ・なおの噂、相手が複数で全員『形なし』とのこと。彼女へのレッテル貼りが始まってる",
+ reactLove:["…{N}さんの件、見ました","…僕は、なおさんの隣にいたい気持ちは、変わりません","…ただ、少しだけ…聞いてもいいですか。僕は、なおさんにとって、何ですか"],
+ reactPlay:["{N}さんの写真、出ています","…僕も、その一人なんだと…分かってはいました","…分かっていても、数字で見ると、苦しいです"],
+ reactPlayLabel:["ネットの言葉、見てしまいました","『その一人』って、…僕のことでもありますね","…なおさんは、大丈夫ですか。…僕より、そちらが心配です"],
+ lineReact:{ love:["なおさん、{N}さんの件、見ました","…ここでは、落ち着いて話せます","僕の気持ちは、変わりません"], play:["{N}さんの件、出ています","…僕も同じ立場です。強く言えません","…少しだけ、苦しいですけど"], playLabel:["言われ方が、強くなっています","『その一人』と、書かれていました","…なおさんこそ、大丈夫ですか"] },
+ probe:["…あの、聞いてもいいですか","…他にも、会っている人は、いますか。…怒っていません。…知っておきたくて"],
+ wave:{ love:[["n","騒ぎの中、{N}と歩く彼女の写真まで出た。『二股では』——静かな彼への同情と憶測が、同時に広がった。"],["t","…あちらの写真も、出ました。…隠すなら、二人分ですね。…僕は、なおさんの決めた形に、ついていきます"]],
+ play:[["n","{N}との目撃が掘り返され、『形のない関係は複数だった』と報じられた。"],["t","…見ました。あちらの件も。…形がない分、なおさんが一番、言われ放題になっています"]] },
+ secretReply:{ love:"…分かりました。静かにしていましょう。…ただ、二人分を隠すのは、なおさんが一番大変です。…無理しないでください", play:"…はい。知らないふりで、通しましょう。…あちらの件も出ているので、前より見つかりやすいと思います。…気をつけてください" },
+ echoSecret:"表向きは、静かになりました。…二つ分の秘密は、重いですね。…図書館の席、僕は変わらずいます",
+ afterX:{ solid:[["静かな目撃情報","@shizuka_info","二股疑惑まで出た二人だったけど、向き合ったことで静かに落ち着いた。もう一人の件も含めて、全部を引き受けた形。彼の背筋、前より伸びてるって","154","512","4,120"]], cool:[["静かな目撃情報","@shizuka_info","距離を置いた二人。もう一方との件もあって、猫カフェの前を通っては入らずに帰る姿が、また目撃されてるらしい","142","423","2,760"]], secret:[["考察おじさん","@kosatsu_oj","表向きは鎮火。ただ二つ分の『なかったこと』は重い。静かな二人の行方は、静かなままにしておきたい","79","198","1,320"]] },
+ newsCmts:[["考察勢","#E8871E","{N}さんの目撃と時期が重なるのが焦点だと思う",12],["ファン歴3年","#B26BFF","静かな彼を思うと複雑。でも決めつけは違う",22]] },
+jaehee:{
+ buzzX:{ love:[["カラオケ目撃速報","@karaoke_soku","例のジェヒの件、突き合わせが出た。同じ頃、{N}とも目撃があるって。デュエットの相手、二人いたの…？","356","1,187","8,540"],["考察おじさん","@kosatsu_oj","まっすぐな彼が二股なんて、簡単には信じたくない。彼女側に二人分の気持ちがあったのか、本人の言葉を待ちたい","118","445","3,430"]],
+ play:[["カラオケ目撃速報","@karaoke_soku","ジェヒの件、{N}との目撃まで出てきた。形のない関係が複数って、曇った笑顔の写真の意味が変わってきた","312","1,023","6,870"],["辛口コメント屋","@karakuchi_c","明るい彼でも、複数同時は擁護できない。相手の子が一番傷つく","201","534","4,010"]] },
+ buzzIg:{ love:[["fan_account_j","{N}さんの方も本気の目撃…デュエットは誰とするの"],["news_hunter_jp","二つの目撃、時期が重なっています"]],
+ play:[["fan_account_j","{N}さんとも…？ 曇った笑顔、そういうことだったの"],["uta_lover_31","複数同時は、彼の歌でも擁護できない"]] },
+ buzzNews:{ love:{ head:"ジェヒの「真剣交際」に二股疑惑 — {N}との目撃情報も浮上", body:"ジェヒとなお（DALMÉ）の真剣交際報道に、なおと{N}の目撃情報が重なった。まっすぐで明るい彼だけに、『二股では』との憶測への戸惑いも大きい。関係者はコメントを出していない。" },
+ play:{ head:"ジェヒに「複数同時」疑惑 — {N}の名前も、曇った笑顔の理由は", body:"形のない関係とみられていたジェヒとなお（DALMÉ）の騒動は、{N}との目撃情報の浮上で『複数同時進行』疑惑へ発展した。彼の曇った笑顔の写真が、改めて拡散している。" } },
+ labelX:[["ネットまとめ","@net_matome","DALMÉ・なお、噂の相手が複数で全員『形なし』。明るい彼との騒動をきっかけに、彼女へのキツいレッテルが広がり始めている","298","856","5,310"],["擁護ガチ勢","@gachi_love_j","『ヤリマン』の一言で彼女を終わらせるの、絶対違う。形の話は当人同士の約束の問題でしょ。叩く側が一番軽いよ","267","889","6,540"]],
+ labelIg:[["karakuchi_observer","複数と形なし、印象は最悪に近い"],["nao_ouen_jp","レッテル貼りより、彼女のステージ見てから物を言って"]],
+ labelNews:{ head:"DALMÉ・なおに「軽い女」レッテル — 複数の火遊び疑惑と風評の行方", body:"複数の『形のない関係』が噂されるなお（DALMÉ）に対し、一部メディアが刺激的なレッテルで報じ始めた。ファンの間では『決めつけの中傷だ』との反発も強まっている。" },
+ feed:{ love:"例のジェヒの件、{N}の名前も浮上。真剣交際かと思ったら二股疑惑に発展", play:"ジェヒの件、{N}との目撃も出てきた。形のない関係、複数だった疑惑" },
+ feedLabel:"DALMÉ・なおの噂の相手、複数で全員『形なし』らしい。彼女へのレッテル貼りが始まってる",
+ reactLove:["なおさん…{N}さんの件、見ました","僕は、逃げません。…でも、聞いていいですか","僕は、なおさんにとって何番目ですか。…答え、怖いですけど。聞きたかったんです"],
+ reactPlay:["{N}さんの写真、出ていますね","…僕も、その一人です。分かっていました","…分かっていても、実際に見ると…笑えないですね"],
+ reactPlayLabel:["ネットの言われ方、見ました","『その一人』って、僕も入ってますね","…なおさんは、大丈夫ですか。僕の心配より、そっちです"],
+ lineReact:{ love:["なおさん、{N}さんの件見ました","こっちでは、本音で話せますか","僕は待ちます。…答えを"], play:["{N}さんの件、出ていますね","僕も同じ立場です。…複雑です","でも、なおさんの味方でいます"], playLabel:["言われ方、すごいですね","『その一人』に、僕も入ってました","…なおさんこそ、大丈夫ですか"] },
+ probe:["あの、聞いていいですか","他にも、会っている人いますか？ …怒ってないです。僕が本気だから、知りたいんです"],
+ wave:{ love:[["n","騒ぎの中、{N}と歩く彼女の写真まで表に出た。『二股では』——見出しは一気に厳しくなった。"],["t","…あちらの写真も、出ました。隠すなら、二人分です。…それでも、なおさんと決めた形は、僕が守ります"]],
+ play:[["n","{N}との目撃が掘り返され、『形のない関係は複数だった』という話に変わっていった。"],["t","…見ました。あちらの件も。形がない分、なおさんが一番言われています。…僕のせいでも、あります"]] },
+ secretReply:{ love:"…分かりました。表では今まで通りに。でも二人分隠すのは、なおさんが一番大変です。…無理しないでください", play:"…はい。知らないふりで通しましょう。あちらの件も出ているので、見つかりやすくなっています。…気をつけてください" },
+ echoSecret:"表向きは静かになりました。…二つ分の秘密、重くないですか。僕は変わらず、なおさんのための曲を書いています",
+ afterX:{ solid:[["カラオケ目撃速報","@karaoke_soku","二股疑惑まで出た騒ぎだったけど、二人が向き合ったことで落ち着いた。もう一人の件も含めて引き受けた形。彼の歌、前より伸びやかだって","165","578","4,760"]], cool:[["カラオケ目撃速報","@karaoke_soku","距離を置いた二人。もう一方との件もあって、キムチチムの店に一人で来てたって。箸の進みは、やっぱり今ひとつだったらしい","138","445","2,980"]], secret:[["考察おじさん","@kosatsu_oj","表向きは鎮火。ただ二つ分の秘密は重い。隠すのが下手な彼が隠せてるなら、それは本気の証拠だと思うけどね","84","218","1,430"]] },
+ newsCmts:[["考察勢","#E8871E","{N}さんの目撃と時期が重なる点が焦点だと思う",13],["ファン歴3年","#B26BFF","まっすぐな彼だと思う。決めつけはしたくない",24]] },
+riku:{
+ buzzX:{ love:[["目撃まとめ速報","@matome_soku","例のリクの件、突き合わせが出てきた。同じ頃、{N}とも目撃があるらしい。『彼女だけに本気』の線と、二股の線、どっちだ","423","1,623","10,240"],["辛口コメント屋","@karakuchi_c","過去の遊びの話がある彼だから、{N}の件は余計に疑われる。本人の言葉で示すしかない段階","276","734","5,120"]],
+ play:[["目撃まとめ速報","@matome_soku","リクの件、{N}との目撃まで出てきた。遊び歩きが複数同時進行って、過去最大級の燃え方になってる","467","1,712","9,860"],["辛口コメント屋","@karakuchi_c","遊び慣れてる同士ならまだしも、相手の子が何人もいる形は擁護できない。本人たち、責任持ってほしい","298","812","5,640"]] },
+ buzzIg:{ love:[["fan_account_r","{N}さんの方も本気っぽい目撃…彼の変化、信じたいのに"],["news_hunter_jp","二つの目撃、時期が重なっています。続報を追います"]],
+ play:[["fan_account_r","{N}さんとも…？ 遊びの代償、大きすぎる"],["furugi_lover9","複数同時は、さすがに擁護できない"]] },
+ buzzNews:{ love:{ head:"リクの真剣交際報道に二股疑惑 — {N}との目撃情報も浮上、過去の遊びが蒸し返される", body:"リクとなお（DALMÉ）の真剣交際報道に、なおと{N}の目撃情報が重なった。過去の遊びの噂がある彼だけに、『二股では』との憶測は強く、蒸し返しの勢いも増している。関係者はコメントしていない。" },
+ play:{ head:"リクの「遊び歩き」に複数同時疑惑 — {N}の名前も浮上、拡散は過去最大級", body:"リクとなお（DALMÉ）の目撃騒動は、{N}との目撃情報の浮上で『複数同時進行』疑惑へ発展し、拡散は過去最大級となっている。遊び歩きの代償としては、あまりに大きな騒ぎだ。" } },
+ labelX:[["ネットまとめ","@net_matome","DALMÉ・なお、噂の相手が複数で全員『形なし』。遊び慣れた彼との件が引き金で、彼女へのキツいレッテルが一気に広がっている","334","978","6,120"],["なお応援垢","@nao_ouen_jp","『ヤリマン』って決めつけるの、本当にやめてほしい。相手が遊び慣れてる側なのに、彼女だけが悪者になる構図が一番おかしい","301","956","7,430"]],
+ labelIg:[["karakuchi_observer","複数と形なしは擁護のしようがない"],["nao_ouen_jp","彼女だけが悪者にされる構図、おかしいと思いませんか"]],
+ labelNews:{ head:"DALMÉ・なおへの「軽い女」レッテル — 遊び歩き騒動の裏で進む風評", body:"複数の『形のない関係』が噂されるなお（DALMÉ）に対し、一部メディアのレッテル貼りが強まっている。相手側の過去の遊びまで蒸し返される中、ファンの反発も強まっている。" },
+ feed:{ love:"例のリクの件、{N}の名前も浮上してきた。真剣な線と二股の線で割れてる", play:"リクの件、{N}との目撃も出てきた。遊び歩き、複数同時進行の疑惑に拡大" },
+ feedLabel:"DALMÉ・なおの噂の相手、複数で全員『形なし』らしい。彼女へのレッテル貼りが始まってる",
+ reactLove:["…{N}の件、見たわ","俺は逃げへん。…けど、聞かせて。なおの中で、俺はどういう位置におるん","答え急がん。…でも、誤魔化すなよ。それだけや"],
+ reactPlay:["{N}の写真、出回ってるな","…俺も『その一人』や。分かってたけどな","なおにとっても、俺はその一人なんやろ。…数字で見ると、案外刺さるわ"],
+ reactPlayLabel:["ネットの言われよう、見たか","『その一人』ってな。…俺は遊びのつもりやった側やけど","…なおが一番叩かれてるのは、違うやろって思うわ"],
+ lineReact:{ love:["なお、{N}の件見た","こっちでは本音で話そ","俺は逃げへんよ。…なお次第やけどな"], play:["{N}の写真、出回ってる","俺も同じ立場や。強く言われへん","…ちょっとだけ、堪えてるわ"], playLabel:["言われよう、すごいな","俺も『その一人』に数えられてる","…なお、大丈夫なんか"] },
+ probe:["なあ、一つ聞いていい？","他にも、会ってるやつおる？ …責める気はないねん。俺の気持ちが本気寄りになってきたから、気になるだけや"],
+ wave:{ love:[["n","騒ぎの中、{N}と歩く彼女の写真まで表に出た。過去の遊びまで蒸し返され、『二股では』の見出しが並んだ。"],["t","…あっちの写真も出たか。隠すなら二人分や。…なおが一番しんどいのは、分かってる"]],
+ play:[["n","{N}との目撃が掘り返され、『遊び歩きは複数同時だった』という話に変わっていった。"],["t","…見たわ。あっちも出た。形ない分、なおが一番叩かれる形になった。…俺の責任も、ある"]] },
+ secretReply:{ love:"…分かった。表では知らん顔や。でも二人分隠すのは、なおが一番しんどいぞ。…無理すんな", play:"…了解。知らんふりで通そ。あっちの件も出てる分、前よりバレやすい。…俺は、なおを守る方に回るわ" },
+ echoSecret:"表向きは鎮火したな。…二つ分の秘密、抱えるのはなおや。深夜のスタジオには、俺がおるからな",
+ afterX:{ solid:[["目撃まとめ速報","@matome_soku","二股疑惑まで出た最大級の騒動だったけど、二人が逃げなかったことで空気が変わった。もう一人の件も含めて引き受けた形。彼のラップのフレーズ、本当に変わったらしい","245","834","6,720"]], cool:[["目撃まとめ速報","@matome_soku","距離を置いた二人。もう一方との件もあって、古着屋に一人で来ては掘り出し物を戻してたらしい。…彼らしくない静けさ","158","467","3,120"]], secret:[["考察おじさん","@kosatsu_oj","表向きは鎮火。ただ二つ分の秘密は重い。隠し通すのが一番うまいのは、実は彼みたいなタイプだと思う。水面下は知らないけどね","102","287","1,890"]] },
+ newsCmts:[["考察勢","#E8871E","{N}さんの目撃と時期が重なるのが一番の焦点だと思う",18],["ファン歴3年","#B26BFF","彼の変化を信じたい。決めつけはしたくない",27]] },
+ryo:{
+ buzzX:{ love:[["映画館目撃情報","@eigakan_info","例のリョウの件、突き合わせが出てきた。同じ頃、{N}とも目撃があるって。感想戦の相手、二人いたの…？","298","1,034","7,120"],["考察おじさん","@kosatsu_oj","年下の彼のまっすぐさは本物だと思ってた。{N}の件、彼女側の気持ちが複数だったのか、本人の言葉を待ちたい","97","389","2,980"]],
+ play:[["映画館目撃情報","@eigakan_info","リョウの件、{N}との目撃まで出てきた。形のない関係が複数って、彼の寂しげな表情の意味が変わって見える","267","912","5,980"],["辛口コメント屋","@karakuchi_c","年下の彼は一番傷つく立場だと思う。複数同時は擁護できない","176","467","3,340"]] },
+ buzzIg:{ love:[["fan_account_ry","{N}さんの方も本気の目撃…感想戦の相手は、誰なの"],["news_hunter_jp","二つの目撃、時期が重なっています"]],
+ play:[["fan_account_ry","{N}さんとも…？ あの表情、そういうことだったの"],["eiga_lover_7","複数同時は、彼の絵でも擁護できない"]] },
+ buzzNews:{ love:{ head:"リョウの「真剣交際」に二股疑惑 — {N}との目撃情報も浮上、年下の彼を案じる声", body:"リョウとなお（DALMÉ）の真剣交際報道に、なおと{N}の目撃情報が重なった。年下でまっすぐな彼だけに、『二股では』との憶測と同時に、彼を案じる声が多く上がっている。関係者はコメントしていない。" },
+ play:{ head:"リョウに「複数同時」疑惑 — {N}の名前も、寂しげな表情が再び波紋", body:"形のない関係とみられていたリョウとなお（DALMÉ）の騒動は、{N}との目撃情報の浮上で『複数同時進行』疑惑へ発展した。彼の寂しげな表情の写真が、改めて拡散している。" } },
+ labelX:[["ネットまとめ","@net_matome","DALMÉ・なお、噂の相手が複数で全員『形なし』。年下の彼まで巻き込まれて、彼女へのキツいレッテルが広がり始めている","276","812","4,980"],["擁護ガチ勢","@gachi_love_ry","『ヤリマン』って言葉、彼女に使うの本当にやめて。年下の彼を盾に彼女だけ叩くのも違う。形の話は当人同士の問題","243","834","6,120"]],
+ labelIg:[["karakuchi_observer","複数と形なしは、印象が悪すぎます"],["nao_ouen_jp","レッテルより、彼女のステージを見てほしいです"]],
+ labelNews:{ head:"DALMÉ・なおに「軽い女」レッテル — 年下の彼との騒動が呼んだ風評", body:"複数の『形のない関係』が噂されるなお（DALMÉ）に対し、一部メディアが刺激的なレッテルで報じ始めた。年下の彼を案じる声と並行して、彼女への風評も強まっている。" },
+ feed:{ love:"例のリョウの件、{N}の名前も浮上。真剣交際かと思ったら二股疑惑に発展", play:"リョウの件、{N}との目撃も出てきた。形のない関係、複数だった疑惑" },
+ feedLabel:"DALMÉ・なおの噂の相手、複数で全員『形なし』らしい。彼女へのレッテル貼りが始まってる",
+ reactLove:["なおさん…{N}さんの件、見ました","リョウは、逃げません。…でも、聞いてもいいですか","リョウは、なおさんにとって何ですか。…答え、怖いですけど、聞きたかったんです"],
+ reactPlay:["{N}さんの写真、出ています","…リョウも、その一人なんですね。分かってはいました","…分かっていても、見ると…感想戦の続き、書けそうにないです"],
+ reactPlayLabel:["ネットの言われ方、見ました","『その一人』に、リョウも入っていました","…なおさんは、大丈夫ですか。リョウの心配より、そちらです"],
+ lineReact:{ love:["なおさん、{N}さんの件見ました","こっちでは、本音で話せますか","リョウは待ちます。…答えを"], play:["{N}さんの件、出ています","リョウも同じ立場です。…複雑です","でも、なおさんの味方でいます"], playLabel:["言われ方、すごいですね","『その一人』に、リョウも入ってました","…なおさんこそ、大丈夫ですか"] },
+ probe:["あの、聞いてもいいですか","他にも、会っている人はいますか？ …怒っていないです。リョウが本気だから、知りたいんです"],
+ wave:{ love:[["n","騒ぎの中、{N}と歩く彼女の写真まで表に出た。『二股では』——見出しは一気に厳しくなった。"],["t","…あちらの写真も、出ました。隠すなら、二人分です。…それでも、なおさんと決めた形は、リョウが守ります"]],
+ play:[["n","{N}との目撃が掘り返され、『形のない関係は複数だった』という話に変わっていった。"],["t","…見ました。あちらの件も。形がない分、なおさんが一番言われています。…リョウのせいでも、あります"]] },
+ secretReply:{ love:"…分かりました。表では今まで通りに。でも二人分隠すのは、なおさんが一番大変です。…無理しないでください", play:"…はい。知らないふりで通しましょう。あちらの件も出ているので、見つかりやすくなっています。…気をつけてください" },
+ echoSecret:"表向きは静かになりました。…二つ分の秘密、重くないですか。リョウの絵の中では、二人は二人のままです",
+ afterX:{ solid:[["映画館目撃情報","@eigakan_info","二股疑惑まで出た騒ぎだったけど、二人が向き合ったことで落ち着いた。もう一人の件も含めて引き受けた形。彼、前より堂々としてたって","148","498","4,210"]], cool:[["映画館目撃情報","@eigakan_info","距離を置いた二人。もう一方との件もあって、一人で映画を観て感想をノートに書いてたらしい。相手のいない感想戦、切ない","131","412","2,780"]], secret:[["考察おじさん","@kosatsu_oj","表向きは鎮火。ただ二つ分の秘密は重い。絵に残るものは消せない。彼の静かな答えは、増えているのかもしれない","76","203","1,410"]] },
+ newsCmts:[["考察勢","#E8871E","{N}さんの目撃と時期が重なる点が焦点だと思う",12],["ファン歴3年","#B26BFF","年下の彼を思うと複雑。でも決めつけは違う",21]] },
+sakuya:{
+ buzzX:{ love:[["朝の目撃情報","@asa_mokugeki","例のサクヤの件、突き合わせが出た。同じ頃、{N}とも目撃があるって。朝の時間、二人分あったの…？","265","934","6,540"],["考察おじさん","@kosatsu_oj","言葉を大事にする彼が、二人分の気持ちの渦中にいるのはしんどい話だ。本人たちの言葉が出るまで、静かに待ちたい","89","356","2,760"]],
+ play:[["朝の目撃情報","@asa_mokugeki","サクヤの件、{N}との目撃まで出てきた。形のない関係が複数って、ペンが止まる写真の意味が変わって見える","238","845","5,430"],["辛口コメント屋","@karakuchi_c","静かな彼が一番傷つく形だと思う。複数同時は擁護できない","154","423","2,980"]] },
+ buzzIg:{ love:[["fan_account_sa","{N}さんの方も穏やかな目撃…特別なページ、二人分なの"],["news_hunter_jp","二つの目撃、時期が重なっています"]],
+ play:[["fan_account_sa","{N}さんとも…？ ペンが止まってたのは、そのせい"],["pan_lover_3","複数同時は、彼の言葉でも擁護できない"]] },
+ buzzNews:{ love:{ head:"サクヤの「真剣交際」に二股疑惑 — {N}との目撃情報も浮上、言葉を案じる声", body:"サクヤとなお（DALMÉ）の真剣交際報道に、なおと{N}の目撃情報が重なった。言葉を大事にする静かな彼だけに、『二股では』との憶測と同時に、彼を案じる声が多く上がっている。関係者はコメントしていない。" },
+ play:{ head:"サクヤに「複数同時」疑惑 — {N}の名前も、ペンが止まる写真が再び波紋", body:"形のない関係とみられていたサクヤとなお（DALMÉ）の騒動は、{N}との目撃情報の浮上で『複数同時進行』疑惑へ発展した。彼のペンが止まる写真が、改めて拡散している。" } },
+ labelX:[["ネットまとめ","@net_matome","DALMÉ・なお、噂の相手が複数で全員『形なし』。静かな彼まで巻き込まれて、彼女へのキツいレッテルが広がり始めている","264","798","4,870"],["擁護ガチ勢","@gachi_love_sa","『ヤリマン』って言葉で彼女を終わらせるの、やめてほしい。形の話は当人同士の問題。静かな彼を盾に彼女だけ責めるのも違う","232","801","5,980"]],
+ labelIg:[["karakuchi_observer","複数と形なしは、印象が悪すぎる"],["nao_ouen_jp","レッテルより、彼女のステージを見てから言ってほしい"]],
+ labelNews:{ head:"DALMÉ・なおに「軽い女」レッテル — 静かな彼との騒動が呼んだ風評", body:"複数の『形のない関係』が噂されるなお（DALMÉ）に対し、一部メディアが刺激的なレッテルで報じ始めた。静かな彼との関係まで燃料になる中、ファンの反発も強まっている。" },
+ feed:{ love:"例のサクヤの件、{N}の名前も浮上。真剣な線だったのに二股疑惑へ", play:"サクヤの件、{N}との目撃も出てきた。形のない関係、複数だった疑惑" },
+ feedLabel:"DALMÉ・なおの噂の相手、複数で全員『形なし』らしい。彼女へのレッテル貼りが始まってる",
+ reactLove:["…{N}さんの件、見ました","…僕の気持ちは、変わりません","…ただ、言葉を選ぶのに、少し時間がかかります。…僕は、なおさんにとって、何ですか"],
+ reactPlay:["{N}さんの写真、出ています","…僕も、その一人なんだと…分かってはいました","…分かっていても、ノートのペンが、止まってしまいます"],
+ reactPlayLabel:["ネットの言葉、見てしまいました","『その一人』って、…僕のことも、書かれていました","…なおさんは、大丈夫ですか。…僕より、そちらが心配です"],
+ lineReact:{ love:["なおさん、{N}さんの件、見ました","…ここでは、落ち着いて話せます","僕の気持ちは、変わりません"], play:["{N}さんの件、出ています","…僕も同じ立場です。強く言えません","…少しだけ、苦しいですけど"], playLabel:["言われ方が、強くなっています","『その一人』と、書かれていました","…なおさんこそ、大丈夫ですか"] },
+ probe:["…あの、聞いてもいいですか","…他にも、会っている人は、いますか。…怒っていません。…言葉にしておきたくて"],
+ wave:{ love:[["n","騒ぎの中、{N}と歩く彼女の写真まで表に出た。『二股では』——見出しは一気に厳しくなった。"],["t","…あちらの写真も、出ました。…隠すなら、二人分ですね。…僕は、なおさんと決めた形を、守ります"]],
+ play:[["n","{N}との目撃が掘り返され、『形のない関係は複数だった』という話に変わっていった。"],["t","…見ました。あちらの件も。…形がない分、なおさんが一番、言われ放題になっています"]] },
+ secretReply:{ love:"…分かりました。静かにしていましょう。…ただ、二人分を隠すのは、なおさんが一番大変です。…無理しないでください", play:"…はい。知らないふりで、通しましょう。…あちらの件も出ているので、前より見つかりやすいと思います。…気をつけてください" },
+ echoSecret:"表向きは、静かになりました。…二つ分の秘密は、重いですね。…ノートの中では、二人は二人のままです",
+ afterX:{ solid:[["朝の目撃情報","@asa_mokugeki","二股疑惑まで出た二人だったけど、向き合ったことで静かに落ち着いた。もう一人の件も含めて引き受けた形。彼のノート、特別なページが増えた顔してたって","121","423","3,670"]], cool:[["朝の目撃情報","@asa_mokugeki","距離を置いた二人。もう一方との件もあって、一人でパン屋に来てクロワッサンを二つ買って、一つ持ち帰ってたらしい。誰の分かは、言わなくても","154","456","3,010"]], secret:[["考察おじさん","@kosatsu_oj","表向きは鎮火。ただ二つ分の秘密は重い。言葉は消えない。彼のノートの中では、二人は二人のままなんだと思う","71","176","1,210"]] },
+ newsCmts:[["考察勢","#E8871E","{N}さんの目撃と時期が重なる点が焦点だと思う",11],["ファン歴3年","#B26BFF","静かな彼を思うと複雑。でも決めつけは違う",20]] }
+};
+
 /* v37: the feed is no longer the same four posts in the same order —
    posts with a `day` appear when the story reaches that day (sorted
    newest-day first) and their time label ages from "◯時間前" into a
@@ -7588,6 +7878,11 @@ function xThreadReplies(post){
   if(slots<=0) return base;
   var pools=[];
   if(hot) pools=pools.concat(X_FLAME_REPLIES);
+  if(hot && typeof parInfo==="function"){
+    var pinf4=null; try{ var ft4=flameTargetId(); if(ft4) pinf4=parInfo(ft4); }catch(e){}
+    if(pinf4) pools=pools.concat(X_PAR_FUTAGO_REPLIES);
+    if(pinf4 && pinf4.labelLv>0) pools=pools.concat(X_PAR_LABEL_REPLIES);
+  }
   if(X_FAN_BY_HANDLE[post[1]]) pools=pools.concat(X_FAN_BY_HANDLE[post[1]]);
   var tp=xTopicPool(post[2]); if(tp) pools=pools.concat(tp);
   pools=pools.concat(X_FAN_GENERIC);
@@ -7631,6 +7926,16 @@ function xFeedAll(){
     if(CC2 && fcc2){
       var dtx = fcc2.flameDone? (CC2.xDigAfter[fcc2.ending]||CC2.xDigAfter.solid) : CC2.xDig[fcc2.route||"love"];
       if(dtx){ var dp2=["動画切り抜き班","@kirinuki_ban",dtx,"214","863","5,214"]; dp2[8]=state.day||0; dp2[9]="gen"; feed.unshift(dp2); }
+    }
+  }
+  var ptid=flameTargetId();
+  if(ptid){
+    var ppp=byId(ptid), pcc=state.chats[ptid];
+    var pinf3=(ppp && pcc && typeof parInfo==="function")? parInfo(ptid) : null;
+    if(pinf3 && pcc.flameReady && !pcc.flameDone && typeof PAR!=="undefined" && PAR[ppp.style]){
+      var pft=PAR[ppp.style].feed && PAR[ppp.style].feed[pcc.route||"love"];
+      if(pft){ var fp=["ネットまとめ","@net_matome",parFill(pft, pinf3),"187","642","3,980"]; fp[8]=state.day||0; fp[9]="gen"; feed.unshift(fp); }
+      if(pinf3.labelLv===2 && PAR[ppp.style].feedLabel){ var fl2=["週刊フラッシュ砲","@shukan_flash",PAR[ppp.style].feedLabel,"243","710","4,120"]; fl2[8]=state.day||0; fl2[9]="gen"; feed.unshift(fl2); }
     }
   }
   return feed;
@@ -8273,7 +8578,7 @@ function wireIgxTabs(body){
    carries it. Delivery is lazy and guarded, like the rest of the app:
    lines are appended to state first, rendered if the room is open. */
 var lnTab="talks", lnCurrent=null, lnBusy=false, lnLastId=null;
-function lineOf(c){ if(!c.line) c.line={ msgs:[], step:0, loopAt:0, unread:0, started:false, worryDone:false, afterDone:false, last:"", lastTime:"" }; return c.line; }
+function lineOf(c){ if(!c.line) c.line={ msgs:[], step:0, loopAt:0, unread:0, started:false, worryDone:false, afterDone:false, parDone:false, last:"", lastTime:"" }; return c.line; }
 function lineUnlocked(c){ return !!(c && c.dateSent); }
 function lineUnreadTotal(){ var t=0; matchedIds().forEach(function(id){ var c=state.chats[id]; if(c && c.line) t+=c.line.unread||0; }); return t; }
 function openLineApp(){
@@ -8296,6 +8601,14 @@ function maybeLineEvents(id){
   }
   if(c.flameReady && !c.flameDone && !L.worryDone){ L.worryDone=true; deliver(T.worry); }
   else if(c.flameDone && !L.afterDone){ L.afterDone=true; deliver(T.after[c.ending]||T.after.solid); }
+  else if(c.route && !L.parDone && typeof parInfo==="function"){
+    var pinf=parInfo(id);
+    if(pinf && pinf.anyFlame && typeof PAR!=="undefined" && PAR[p.style] && PAR[p.style].lineReact){
+      var lr = (pinf.labelLv===2 && c.route==="play" && PAR[p.style].lineReact.playLabel)? PAR[p.style].lineReact.playLabel
+        : (c.route==="love"? PAR[p.style].lineReact.love : PAR[p.style].lineReact.play);
+      if(lr && lr.length){ L.parDone=true; deliver(lr.map(function(t){ return parFill(t, pinf); })); }
+    }
+  }
 }
 function renderLineList(){
   document.querySelectorAll("[data-lntab]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-lntab")===lnTab); });
