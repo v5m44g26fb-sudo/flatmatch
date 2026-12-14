@@ -5557,7 +5557,7 @@ function igxFmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
    Public posts to fans, official accounts and member->nao lines keep
    their polite register on purpose. */
 var IGX_POSTS = [
- { id:"igp-bakery", user:"mio_dalme", loc:"朝のパン屋さん", img:"assets/scenes/scene-sakuya60.webp", likes:1208, time:"3時間前",
+ { id:"igp-bakery", user:"mio_dalme", loc:"朝のパン屋さん", img:"assets/sns/sns-mio-bakery.webp", likes:1208, time:"3時間前",
    cap:"朝イチのパン屋さん。メンバーの分まで買うのが末っ子のお仕事です。クロワッサンは、私の分がいちばん大きいやつ",
    comments:[["sea_dalme","私の分、小さかったら泣くよ",24],["yuna_dalme","ありがとう。リハ前に助かる",18]],
    choices:[ {me:"メンバーの分まで、優しいですね", reply:["mio_dalme","みんなで食べると美味しいので"]}, {me:"クロワッサン、私も朝派です", reply:["mio_dalme","朝の焼きたては別格ですよね"]} ] },
@@ -5661,9 +5661,9 @@ var IGX_REELS = [
  { user:"hiroto_ikumi", img:"assets/sns/sns-hiroto-stage.webp", likes:"24.6万", cmts:"1,893", cap:"ダンスブレイク。足の裏が熱い日", song:"Heat Step ・ Hiroto Ikumi" },
  { user:"yushi_tokuno", img:"assets/sns/sns-yushi-practice.webp", likes:"9.8万", cmts:"642", cap:"深夜練の鏡撮り。もう少しだけ、の記録", song:"Mirror Practice ・ Yushi Tokuno" },
  { user:"sakuya_fujinaga", img:"assets/sns/sns-sakuya-stage.webp", likes:"12.4万", cmts:"758", cap:"ラップパート。言葉は届くところに", song:"Low Word ・ Sakuya Fujinaga" },
- { user:"mio_dalme", img:"assets/scenes/scene-jaehee60.webp", likes:"1.2万", cmts:"214", cap:"カラオケのからあげ盛り、破壊力。衣サクサク、歌う前から勝ち", song:"からあげロック ・ Karaage Band" },
+ { user:"mio_dalme", img:"assets/sns/sns-mio-karaoke.webp", likes:"1.2万", cmts:"214", cap:"カラオケのからあげ盛り、破壊力。衣サクサク、歌う前から勝ち", song:"からあげロック ・ Karaage Band" },
  { user:"dalme_official", img:"assets/scenes/scene-hiroto90.webp", likes:"8,431", cmts:"96", cap:"本日のステージ、ありがとうございました。会場の余韻まで届けます", song:"Midnight Drive ・ Neon Waves" },
- { user:"sea_dalme", img:"assets/scenes/scene-yushi90.webp", likes:"5,214", cmts:"61", cap:"レイトショーの帰り道。エンドロールの余韻と、この静けさが好き", song:"Cinema Rain ・ slow film" }
+ { user:"sea_dalme", img:"assets/sns/sns-sea-night.webp", likes:"5,214", cmts:"61", cap:"レイトショーの帰り道。エンドロールの余韻と、この静けさが好き", song:"Cinema Rain ・ slow film" }
 ];
 /* ============ v45: the dance-challenge past =======================
    During a music-show promo period, nao filmed a collab dance
@@ -7143,16 +7143,14 @@ function renderIgxAct(body){
   var html='<div class="igx"><button class="igx-back" id="igxActBack"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg>お知らせ</button>'
     + IGX_ACT.map(function(r){
       var acc=igxAcc(r.u);
-      var right= r.follow? '<button class="iga-fb'+(state.ig.fback && state.ig.fback[r.u]? " done":"")+'" data-igfb="'+r.u+'">'+(state.ig.fback && state.ig.fback[r.u]? "フォロー中":"フォローバック")+'</button>'
+      var right= r.follow? '<button class="iga-fb'+(igFol(r.u)? " done":"")+'" data-igfb="'+r.u+'">'+(igFol(r.u)? "フォロー中":"フォローバック")+'</button>'
         : '<img class="iga-thumb" src="'+scs[r.thumb%scs.length].src+'" alt="">';
       return '<div class="iga-row"><span class="iga-ava"><img src="'+igxAvaSrc(r.u)+'" alt=""></span><span style="flex:1;min-width:0"><b>'+esc(r.u)+'</b>'+esc(r.txt)+' <span class="iga-tm">'+esc(r.time)+'</span></span>'+right+'</div>';
     }).join("") + '</div>';
   body.innerHTML=html; body.scrollTop=0;
   $("#igxActBack").addEventListener("click", function(){ igxView.tab="home"; renderIgxTab(); });
   body.querySelectorAll("[data-igfb]").forEach(function(b){ b.addEventListener("click", function(){
-    var u=this.getAttribute("data-igfb");
-    if(!state.ig.fback) state.ig.fback={};
-    if(state.ig.fback[u]) delete state.ig.fback[u]; else state.ig.fback[u]=true;
+    igFolToggle(this.getAttribute("data-igfb"));
     renderIgxTab();
   }); });
 }
@@ -7274,7 +7272,7 @@ function renderIgxReels(){
   var keepTop=list.scrollTop;
   list.innerHTML = IGX_REELS.map(function(r, i){
     var key="reel"+i; var on=!!state.ig.liked[key]; var sv=!!state.ig.saved[key]; var acc=igxAcc(r.user);
-    var fol=!!state.ig.fback[r.user];
+    var fol=igFol(r.user);
     var song=esc(r.song||"オリジナル音源");
     return '<section class="igxr" data-igxr="'+i+'"><img class="bg" src="'+r.img+'" alt="リール動画">'
       + '<div class="shade"></div>'
@@ -7301,6 +7299,15 @@ function renderIgxReels(){
     if(bar){ while(bar.firstChild) nav.appendChild(bar.firstChild); }
   }
   if(keepTop) list.scrollTop=keepTop;
+  /* v69 (IG audit): a tap on a profile-grid / saved reel cover used
+     to land here with no target, so the surface always opened at
+     reel 0 — the cover and the opened reel never matched. reelTo
+     carries the tapped index once; consume and clear it. */
+  if(igxView.reelTo!=null){
+    var tgt=list.querySelector('[data-igxr="'+igxView.reelTo+'"]');
+    if(tgt) list.scrollTop += tgt.getBoundingClientRect().top - list.getBoundingClientRect().top;
+    igxView.reelTo=null;
+  }
   list.querySelectorAll("[data-xrlike]").forEach(function(b){ b.addEventListener("click", function(){
     var key="reel"+this.getAttribute("data-xrlike");
     if(state.ig.liked[key]) delete state.ig.liked[key]; else state.ig.liked[key]=true;
@@ -7319,7 +7326,7 @@ function renderIgxReels(){
   list.querySelectorAll("[data-xrshare]").forEach(function(b){ b.addEventListener("click", function(){ toast("シェア先は体感版ではお休み中です"); }); });
   list.querySelectorAll("[data-xrfol]").forEach(function(b){ b.addEventListener("click", function(){
     var u=IGX_REELS[parseInt(this.getAttribute("data-xrfol"),10)].user;
-    if(state.ig.fback[u]) delete state.ig.fback[u]; else state.ig.fback[u]=true;
+    igFolToggle(u);
     renderIgxReels();
   }); });
   list.querySelectorAll(".igxr").forEach(function(sec){
@@ -7377,6 +7384,28 @@ function renderIgcFoot(){
 /* v35: followers / following list — the follow buttons share the
    state.ig.fback store with the activity panel, so both surfaces
    always agree. */
+/* v69 (IG audit): the follow state now has one source of truth.
+   IGX_FOL_FOLLOWING is who she follows by default; state.ig.fback
+   only stores DEVIATIONS from that base (an explicit true = she
+   followed someone outside the base set, an explicit false = she
+   unfollowed someone inside it). Before this, fback started empty
+   and doubled as the state itself, so the フォロー中 list showed
+   フォローする for everyone she already follows and followers she
+   follows back showed フォローバック. Old saves stay valid: a
+   stored true meant "she followed this account", which igFol()
+   still honours. */
+function igFol(u){
+  var fb=(state.ig && state.ig.fback) || {};
+  if(Object.prototype.hasOwnProperty.call(fb, u)) return !!fb[u];
+  return IGX_FOL_FOLLOWING.indexOf(u)>=0;
+}
+function igFolToggle(u){
+  if(!state.ig) state.ig={ liked:{}, saved:{}, added:{}, clikes:{}, fback:{}, dm:{}, replies:{}, own:[], bio:null };
+  if(!state.ig.fback) state.ig.fback={};
+  var next=!igFol(u);
+  if(next === (IGX_FOL_FOLLOWING.indexOf(u)>=0)) delete state.ig.fback[u];
+  else state.ig.fback[u]=next;
+}
 var IGX_FOL_FOLLOWING=["dalme_official","yuna_dalme","sea_dalme","mio_dalme","lumen_ent","sion_oh","yushi_tokuno","jaehee_kim","riku_maeda","ryo_hirose","sakuya_fujinaga","hiroto_ikumi","jun_kairo","choreo_mika","stylist_rin","glowlab_beauty"];
 var IGX_FOL_FOLLOWERS=["dalme_official","yuna_dalme","sea_dalme","mio_dalme","sion_oh","jaehee_kim","hiroto_ikumi","jun_kairo","choreo_mika","stylist_rin","mag_onair","wish_daily","wish_kr_gram","wish_global_fan"];
 function renderIgxFol(body){
@@ -7384,8 +7413,8 @@ function renderIgxFol(body){
   var mode=igxView.folMode||"followers";
   var html='<div class="igx"><button class="igx-back" id="igxFolBack"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg>'+(mode==="followers"? "フォロワー":"フォロー中")+'</button>'
     + '<div class="igx-searchbar"><span>'+ico('search',15)+'</span><span>検索</span></div>'
-    + (mode==="followers"? IGX_FOL_FOLLOWERS : IGX_FOL_FOLLOWING).map(function(u){
-      var acc=igxAcc(u); var on=!!state.ig.fback[u];
+    + (mode==="followers"? IGX_FOL_FOLLOWERS : IGX_FOL_FOLLOWING.filter(function(u){ return igFol(u); }).concat(Object.keys(state.ig.fback||{}).filter(function(u){ return state.ig.fback[u]===true && IGX_FOL_FOLLOWING.indexOf(u)<0; }))).map(function(u){
+      var acc=igxAcc(u); var on=igFol(u);
       var label= on? "フォロー中" : (mode==="followers"? "フォローバック" : "フォローする");
       return '<div class="iga-row">'+igxAvaHTML(u)+'<span style="flex:1;min-width:0"><b>'+esc(u)+'</b><div style="color:#737373;font-size:12px">'+esc(acc.name)+'</div></span>'
         + '<button class="iga-fb'+(on? " done":"")+'" data-igfolb="'+u+'">'+label+'</button></div>';
@@ -7393,8 +7422,7 @@ function renderIgxFol(body){
   body.innerHTML=html; body.scrollTop=0;
   $("#igxFolBack").addEventListener("click", function(){ igxView.tab="profile"; renderIgxTab(); });
   body.querySelectorAll("[data-igfolb]").forEach(function(b){ b.addEventListener("click", function(){
-    var u=this.getAttribute("data-igfolb");
-    if(state.ig.fback[u]) delete state.ig.fback[u]; else state.ig.fback[u]=true;
+    igFolToggle(this.getAttribute("data-igfolb"));
     renderIgxTab();
   }); });
 }
@@ -7523,7 +7551,13 @@ function renderIgxTab(){
       + '</div>'
       + '<div class="igx-gridtabs"><button data-igptab="posts" class="'+(pt==="posts"? "on":"")+'" aria-label="投稿">'+IGX_SVG.grid+'</button><button data-igptab="reels" class="'+(pt==="reels"? "on":"")+'" aria-label="リール">'+IGX_SVG.reel+'</button><button data-igptab="saved" class="'+(pt==="saved"? "on":"")+'" aria-label="保存済み">'+IGX_SVG.save+'</button></div>';
     if(pt==="reels"){
-      html += '<div class="igx-grid">'+ IGX_REELS.map(function(r, i){ return '<button data-igpreel="'+i+'"><img loading="lazy" src="'+r.img+'" alt="nao_daysのリール"><span class="vcount">'+IGX_SVG.play+((r.chal||r.chal2)? chalViewsShort(r.chal||r.chal2) : igxReelLikesFmt(igxReelLikesOf(r,i)))+'</span></button>'; }).join("") +'</div>';
+      /* v69 (IG audit): her profile's reels tab listed ALL of
+         IGX_REELS — the men's solo reels, the members' and the
+         official account's reels included. A real profile's reels
+         tab only carries her own reels; the pair dance challenges
+         (chal / chal2) are genuine collabs with her in them, so
+         those stay. The others live only on the reels surface. */
+      html += '<div class="igx-grid">'+ IGX_REELS.map(function(r, i){ return (r.chal||r.chal2)? '<button data-igpreel="'+i+'"><img loading="lazy" src="'+r.img+'" alt="nao_daysのリール"><span class="vcount">'+IGX_SVG.play+chalViewsShort(r.chal||r.chal2)+'</span></button>' : ''; }).join("") +'</div>';
     } else if(pt==="saved"){
       var savedKeys=Object.keys(state.ig.saved||{});
       var savedTiles=[];
@@ -7549,9 +7583,9 @@ function renderIgxTab(){
     body.querySelectorAll("[data-igown]").forEach(function(b){ b.addEventListener("click", function(){
       igxView.single=this.getAttribute("data-igown"); renderIgxTab();
     }); });
-    body.querySelectorAll("[data-igpreel]").forEach(function(b){ b.addEventListener("click", function(){ igxView.tab="reels"; igxView.single=null; renderIgxTab(); }); });
+    body.querySelectorAll("[data-igpreel]").forEach(function(b){ b.addEventListener("click", function(){ igxView.reelTo=parseInt(this.getAttribute("data-igpreel"),10); igxView.tab="reels"; igxView.single=null; renderIgxTab(); }); });
     body.querySelectorAll("[data-igsaved]").forEach(function(b){ b.addEventListener("click", function(){
-      if(this.getAttribute("data-kind")==="reel"){ igxView.tab="reels"; igxView.single=null; }
+      if(this.getAttribute("data-kind")==="reel"){ igxView.reelTo=parseInt(this.getAttribute("data-ref"),10); igxView.tab="reels"; igxView.single=null; }
       else igxView.single=this.getAttribute("data-ref");
       renderIgxTab();
     }); });
