@@ -5326,11 +5326,22 @@ var TWOSHOTS = {
   ryo:{ src:"assets/sns/ts-ryo.webp", cap:"リョウと。マンゴーパフェと、見せたいものがある顔" },
   sakuya:{ src:"assets/sns/ts-sakuya.webp", cap:"サクヤと。朝のパン屋さんの前で" }
 };
+/* ============ v67: sleeping faces — the most private tier. One
+   unguarded sleeping photo per person, unlocking only once the
+   relationship's shape is set (c.route, the AFTER phase) — the
+   moment she has actually been close enough to see it. Photos-only,
+   never posted. Entries exist only for people whose photo exists;
+   the album appears when at least one is unlocked. ============ */
+var SLEEPING = {
+  hiroto:{ src:"assets/sns/sleep-hiroto.webp", cap:"ヒロトの寝顔。コーラ飲みかけで、ソファで落ちてた" },
+  yushi:{ src:"assets/sns/sleep-yushi.webp", cap:"ユウシの寝顔。クッション抱えたまま、猫と一緒に落ちてた" }
+};
 function photoList(){
   var out=[];
   PEOPLE.forEach(function(p){ p.photos.forEach(function(ph,i){ out.push({src:ph.src, cap:ph.cap||(p.name+"の写真"), key:"ph:"+p.id+":"+i}); }); });
   if(typeof ME!=="undefined" && ME.photos) ME.photos.forEach(function(ph,i){ out.push({src:ph.src, cap:ph.cap||"なおの写真", key:"ph:nao:"+i}); });
   PEOPLE.forEach(function(p){ var T=TWOSHOTS[p.id]; var c=state.chats[p.id]; if(T && c && c.ep60done) out.push({src:T.src, cap:T.cap, key:"ts:"+p.id}); });
+  PEOPLE.forEach(function(p){ var S=SLEEPING[p.id]; var c=state.chats[p.id]; if(S && c && c.route) out.push({src:S.src, cap:S.cap, key:"sl:"+p.id}); });
   sceneSrcs().forEach(function(sc,i){ out.push({src:sc.src, cap:sc.cap, key:"sc:"+i}); });
   return out;
 }
@@ -5344,6 +5355,7 @@ function miniPhotos(mode){
     PEOPLE.forEach(function(p){ defs.push({key:"p:"+p.id, title:p.name+"の写真", items:all.filter(function(x){ return x.key.indexOf("ph:"+p.id+":")===0; })}); });
     defs.push({key:"nao", title:"なおの写真", items:all.filter(function(x){ return x.key.indexOf("ph:nao:")===0; })});
     defs.push({key:"ts", title:"ツーショット", items:all.filter(function(x){ return x.key.indexOf("ts:")===0; })});
+    defs.push({key:"sl", title:"寝顔", items:all.filter(function(x){ return x.key.indexOf("sl:")===0; })});
     defs.push({key:"scenes", title:"エピソードの場面", items:all.filter(function(x){ return x.key.indexOf("sc:")===0; })});
     defs.push({key:"fav", title:"お気に入り", items:all.filter(function(x){ return favs[x.key]; })});
     return defs.filter(function(d){ return d.items.length; });

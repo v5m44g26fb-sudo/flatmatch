@@ -39,3 +39,12 @@ soft even lighting, close-up framing from shoulders up, flawless skin with no mo
   `assets/sns/chal2-hiroto.webp`（背中合わせ）／`chal2-sion.webp`（向かい合い・指先）／`chal2-yushi.webp`（フリースタイル・照れ笑い）／
   `chal2-jaehee.webp`（ジャンプ）／`chal2-riku.webp`（向かい合ってハート＝最後のポーズ本命ver.）／`chal2-ryo.webp`（マイク持ち掛け合い）／
   `chal2-sakuya.webp`（静かなシンクロ）
+
+## 寝顔（v67・部分）
+
+Photos内「寝顔」アルバム、その人の route 確定（その後フェーズ）で解放。公開投稿には置かない私的な写真。
+- 採用済み：`assets/sns/sleep-hiroto.webp`（ソファ・コーラ缶）／`sleep-yushi.webp`（クッション＋猫）
+- 未生成（画像生成サービスの連続エラーで本便では生成不可、再試行は次便で）：
+  シオン（車の助手席）／ジェヒ（スタジオのソファ）／リク（映画の灯り・リモコン）／リョウ（カフェでうたた寝・スケッチブック）／サクヤ（朝の光・パン袋）
+  → ファイルを置いて SLEEPING に1行ずつ足せばそのまま解放される構造にしてある。
+- ツーショ／ペアチャレンジの熱量強化版（距離・視線を強めた差し替え）も同便で全て生成失敗。現行は v66 版のまま。
