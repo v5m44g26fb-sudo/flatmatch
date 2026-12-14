@@ -16,5 +16,10 @@
 | ミカ | choreo_mika（IG） | src-mika.webp | 振付師、日本人女性31歳。黒髪のショートボブ、最小限のナチュラルメイク、自信のある落ち着いた表情、黒のクルーネック、シルバーのフープピアス |
 | リン | stylist_rin（IG） | src-rin.webp | スタイリスト、日本人女性28歳。片側に流したダークブラウンのロングウェーブ、きちんとしたメイクと深めのリップ、黒のブレザー、ゴールドの小ぶりピアス |
 
+追加写真（ストーリー用、基準ファイルの顔で生成・照合済み）：
+- ユナ：`assets/sns/sns-yuna-story.webp`（本番後の楽屋セルフィー、ステージ衣装）
+- ミオ：`assets/sns/sns-mio-story.webp`（楽屋セルフィー、ピンクのカーディガン）
+- DALMÉ公式ストーリー用ワイドショット：`assets/sns/sns-dalme-story.webp`（音楽番組ステージ全景、個人の顔は判別できない距離）
+
 生成時の共通指定： "Photorealistic square headshot portrait ... plain light-gray studio background,
 soft even lighting, close-up framing from shoulders up, flawless skin with no moles or beauty marks"
