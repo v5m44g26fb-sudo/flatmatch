@@ -8035,7 +8035,7 @@ var igcSel=null;
 function openIgxCreate(){
   igEnsure(); igcSel=null;
   var grid=$("#igcGrid"); if(!grid) return;
-  grid.innerHTML = sceneSrcs().map(function(sc, i){ return '<button data-igc="'+i+'"><img loading="lazy" src="'+sc.src+'" alt="投稿する写真"></button>'; }).join("");
+  grid.innerHTML = NAO_PHOTO_POOL.map(function(src, i){ return '<button data-igc="'+i+'"><img loading="lazy" src="'+src+'" alt="投稿する写真"></button>'; }).join("");
   renderIgcFoot();
   $("#igxCreate").classList.add("open");
   grid.querySelectorAll("[data-igc]").forEach(function(b){ b.addEventListener("click", function(){
@@ -8053,9 +8053,9 @@ function renderIgcFoot(){
     + caps.map(function(c, i){ return '<button data-igccap="'+i+'">'+esc(c)+'</button>'; }).join("") + '</div>';
   foot.querySelectorAll("[data-igccap]").forEach(function(b){ b.addEventListener("click", function(){
     var cap=caps[parseInt(this.getAttribute("data-igccap"),10)];
-    var sc=sceneSrcs()[igcSel]; if(!sc) return;
+    var sc=NAO_PHOTO_POOL[igcSel]; if(!sc) return;
     igEnsure();
-    var entry={ id:"igx-own"+Date.now(), img:sc.src, cap:cap, likes:6+state.ig.own.length*3, time:"たった今", comments:[] };
+    var entry={ id:"igx-own"+Date.now(), img:sc, cap:cap, likes:6+state.ig.own.length*3, time:"たった今", comments:[] };
     state.ig.own.unshift(entry);
     igxRegOwn();
     $("#igxCreate").classList.remove("open");
@@ -8108,7 +8108,28 @@ function renderIgxEdit(body){
     toast("プロフィールを更新しました");
   });
 }
-var NAO_POST_CAPS=["収録の日のステージ。今日の入り、決まった気がする","楽屋でのオフショット。出番前がいちばん緊張する","練習室。フロー詰めの途中、マイクが一番落ち着く","オフのソウル。カフェオレで充電中","リハ終わり。フォーメーション、今日は揃った","釜山の下調べ中。食べたいものリストが増えていく","帰り道の空。明日も早いけど、悪くない日だった","レッスン着のまま寄り道。コーラは瓶派","衣装合わせの日。鏡の前で最終確認","朝の光で撮れた一枚。今日も行ってきます","振り入れ動画の見返し中。あと少しで体に入る","夜のスタジオ。誰もいない時間の集中力"];
+/* v56: her profile-grid posts are fixed img/cap pairs — the photo is
+   chosen FOR the caption (the grid previously borrowed the men's
+   episode-scene photos and paired them with these captions by index,
+   so no photo matched its text). Post ids (igx-me<i>) and the like
+   counts are unchanged, so saved likes/comments stay attached. */
+var NAO_POSTS=[
+ { img:"assets/sns/sns-nao-stage.webp", cap:"収録の日のステージ。今日の入り、決まった気がする" },
+ { img:"assets/sns/sns-nao-selfie.webp", cap:"楽屋でのオフショット。出番前がいちばん緊張する" },
+ { img:"assets/nao-3.webp", cap:"練習室。フロー詰めの途中、マイクが一番落ち着く" },
+ { img:"assets/nao-4.webp", cap:"オフのソウル。カフェオレで充電中" },
+ { img:"assets/sns/sns-nao-rehearsal.webp", cap:"リハ終わり。フォーメーション、今日は揃った" },
+ { img:"assets/sns/sns-nao-busan.webp", cap:"釜山の下調べ中。食べたいものリストが増えていく" },
+ { img:"assets/sns/sns-nao-sky.webp", cap:"帰り道の空。明日も早いけど、悪くない日だった" },
+ { img:"assets/sns/sns-nao-cola.webp", cap:"レッスン着のまま寄り道。コーラは瓶派" },
+ { img:"assets/nao-2.webp", cap:"衣装合わせの日。鏡の前で最終確認" },
+ { img:"assets/sns/sns-nao-morning.webp", cap:"朝の光で撮れた一枚。今日も行ってきます" },
+ { img:"assets/sns/sns-nao-review.webp", cap:"振り入れ動画の見返し中。あと少しで体に入る" },
+ { img:"assets/sns/sns-nao-nightstudio.webp", cap:"夜のスタジオ。誰もいない時間の集中力" }
+];
+/* v56: photos she can pick when creating a post — her own photos
+   only (the picker previously offered the men's episode scenes). */
+var NAO_PHOTO_POOL=["assets/nao-1.webp","assets/nao-2.webp","assets/nao-3.webp","assets/nao-4.webp","assets/sns/sns-nao-stage.webp","assets/sns/sns-nao-selfie.webp","assets/sns/sns-nao-rehearsal.webp","assets/sns/sns-nao-busan.webp","assets/sns/sns-nao-sky.webp","assets/sns/sns-nao-cola.webp","assets/sns/sns-nao-morning.webp","assets/sns/sns-nao-review.webp","assets/sns/sns-nao-nightstudio.webp"];
 function renderIgxTab(){
   var body=$("#miniBody"); if(!body) return;
   var ro=$("#igxReels");
@@ -8173,7 +8194,7 @@ function renderIgxTab(){
   else if(igxView.tab==="edit"){ renderIgxEdit(body); return; }
   else { /* profile */
     igEnsure();
-    var scs2=sceneSrcs().slice(2,14);
+    var scs2=NAO_POSTS;
     var ownPosts=state.ig.own||[];
     var bio = state.ig.bio || '大阪出身 / DALMÉ（ダルメ）のラップ担当\n好き： エビ、からあげ、サウナ、韓国旅行（釜山）\n拠点は韓国。大阪に帰る日の記録も';
     var pt = igxView.profTab || "posts";
@@ -8205,13 +8226,13 @@ function renderIgxTab(){
     } else {
       html += '<div class="igx-grid">'
         + ownPosts.map(function(o){ return '<button data-igown="'+o.id+'"><img loading="lazy" src="'+o.img+'" alt="nao_daysの投稿"></button>'; }).join("")
-        + scs2.map(function(sc, i){ return '<button data-igprof="'+i+'"><img loading="lazy" src="'+sc.src+'" alt="nao_daysの投稿"></button>'; }).join("") +'</div>';
+        + scs2.map(function(sc, i){ return '<button data-igprof="'+i+'"><img loading="lazy" src="'+sc.img+'" alt="nao_daysの投稿"></button>'; }).join("") +'</div>';
     }
     html += '</div>' + igxTabbarHTML();
     body.innerHTML=html; body.scrollTop=0;
     body.querySelectorAll("[data-igprof]").forEach(function(b){ b.addEventListener("click", function(){
       var i=parseInt(this.getAttribute("data-igprof"),10);
-      igxDynPost("igx-me"+i, "nao_days", scs2[i].src, NAO_POST_CAPS[i%NAO_POST_CAPS.length], 48+i*13);
+      igxDynPost("igx-me"+i, "nao_days", scs2[i].img, scs2[i].cap, 48+i*13);
       igxView.single="igx-me"+i; renderIgxTab();
     }); });
     body.querySelectorAll("[data-igown]").forEach(function(b){ b.addEventListener("click", function(){
