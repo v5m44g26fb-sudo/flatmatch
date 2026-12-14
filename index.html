@@ -7783,7 +7783,11 @@ var IGX_ACT=[
  { u:"sea_dalme", txt:"さんがあなたの投稿にいいねしました", time:"昨日", thumb:5 },
  { u:"mio_dalme", txt:"さんがあなたをフォローし始めました", time:"2日前", follow:true } ];
 var IGX_DM={
- yuna_dalme:{ photoReply:"写真ありがとう。…その顔、疲れてる。今日は早く休んで", steps:[
+ yuna_dalme:{ photoReply:"写真ありがとう。…その顔、疲れてる。今日は早く休んで", photos:[
+   { src:"assets/nao-3.webp", reply:"写真ありがとう。…練習室のその顔、疲れてる。フォーメーションの最後は明日の朝イチで合わせれば大丈夫。今日は早く休んで" },
+   { src:"assets/nao-1.webp", reply:"衣装の写真、助かる。丈が短くなった分、脚のラインがきれいに見えるね。明日のフィッティングで最終確認しよ" },
+   { src:"assets/sns/sns-nao-selfie.webp", reply:"楽屋のその顔、ほっとしてていい。本番前はそれくらい力が抜けてる方が、ステージが決まるよ" },
+   { src:"assets/nao-4.webp", reply:"休みの日の写真、いい顔してる。その調子で今日はちゃんとオフにして。カフェオレ、ほどほどにね" } ], steps:[
    { them:["明日のリハ、30分早めに集まれる？ フォーメーションの最後、もう一度だけ合わせたい"], choices:[
      { me:"大丈夫、合わせよう", reply:["ありがとう。なおがいてくれると、最後の形が決まるんだ"] },
      { me:"何か気になるところある？", reply:["ううん、確認のため。…本番前に、完璧にしておきたくて"] } ] },
@@ -7792,7 +7796,11 @@ var IGX_DM={
      { me:"丈、どっちに変わったの", reply:["少し短く。踊りやすくなるはず。着たら見せて"] } ] } ],
   loop:[ { me:"おつかれさま", reply:["おつかれ。…今日も声、よく出てたよ"] },
          { me:"明日の入り時間は？", reply:["7時。朝ごはん、ちゃんと食べてきてね"] } ] },
- mio_dalme:{ photoReply:"写真きた！ …お姉ちゃん、今日もかわいいです", steps:[
+ mio_dalme:{ photoReply:"写真きた！ …お姉ちゃん、今日もかわいいです", photos:[
+   { src:"assets/sns/sns-nao-selfie.webp", reply:"写真きた！ …お姉ちゃん、今日もかわいいです。カフェオレ持ってピースしてる顔、楽しそう" },
+   { src:"assets/nao-2.webp", reply:"わぁ、その衣装のお姉ちゃん、すごく似合ってます…！ ウインク、ずるいです" },
+   { src:"assets/nao-4.webp", reply:"私服のお姉ちゃん、初めて見ました…！ デニムのジャケット、かわいい。今度お買い物、連れてってください" },
+   { src:"assets/nao-1.webp", reply:"ステージのお姉ちゃん、かっこよすぎます。ラップのところ、鳥肌でした" } ], steps:[
    { them:["お姉ちゃん、聞いてください。今日のボーカルレッスン、初めて褒められました"], choices:[
      { me:"すごいじゃん！ おめでとう", reply:["えへへ。…なお姉ちゃんに一番に言いたかったんです"] },
      { me:"どのフレーズ？", reply:["サビの入りです。何回も練習したところで"] } ] },
@@ -7801,7 +7809,11 @@ var IGX_DM={
      { me:"今日は疲れてて…", reply:["分かりました。また誘います。…無理しないでくださいね"] } ] } ],
   loop:[ { me:"今日もお疲れさま", reply:["お姉ちゃんも！ 明日も一緒にがんばりましょう"] },
          { me:"新曲の振り、どう？", reply:["サビは覚えました。…間奏がまだ怪しいです"] } ] },
- choreo_mika:{ photoReply:"写真ありがとうございます。その角度、振りの見え方チェックに助かります", steps:[
+ choreo_mika:{ photoReply:"写真ありがとうございます。その角度、振りの見え方チェックに助かります", photos:[
+   { src:"assets/nao-3.webp", reply:"写真ありがとうございます。練習室のその立ち姿、振りの見え方チェックに助かります" },
+   { src:"assets/sns/sns-nao-stage.webp", reply:"ステージの写真、ありがとうございます。センター移動の大きさ、客席からの見え方まで確認できました" },
+   { src:"assets/nao-1.webp", reply:"衣装での一枚、助かります。丈が短くなっても、振りの邪魔にはならなさそうですね" },
+   { src:"assets/nao-2.webp", reply:"楽屋の写真までありがとうございます。本番前の表情、いい緊張感です。そのまま本番へどうぞ" } ], steps:[
    { them:["なおさん、間奏の振り、少し変えました。動画送るので確認お願いします"], choices:[
      { me:"見ました。カウント、こっちの方が合います", reply:["よかった。じゃあ明日のリハで全体に落とします"] },
      { me:"前の振りと迷います", reply:["気持ちは分かります。でも新しい方が、ラップの入りが映えます"] } ] },
@@ -7886,16 +7898,28 @@ function renderIgxDmThread(body){
   igDmShowChoices(u);
 }
 /* v35: send a photo into the DM thread; the account answers it like
-   any other message. Photos cycle through the scene library. */
+   any other message. v54: the photo now comes from the thread's own
+   pool — pictures of Nao that fit who she is talking to (practice
+   room for the choreographer, backstage selfies for the members) —
+   and the reply answers that exact photo, instead of cycling the
+   episode scene library regardless of the conversation. */
 function igDmSendPhoto(u){
   var T=IGX_DM[u]; if(!T) return;
   var d=igDmOf(u);
-  var scs=sceneSrcs();
-  var src=scs[(d.msgs.length*3+1)%scs.length].src;
+  var src, reply;
+  if(T.photos && T.photos.length){
+    var sent=d.msgs.filter(function(m){ return m.from==="me" && m.img; }).length;
+    var entry=T.photos[sent%T.photos.length];
+    src=entry.src; reply=entry.reply;
+  } else {
+    var scs=sceneSrcs();
+    src=scs[(d.msgs.length*3+1)%scs.length].src;
+    reply=T.photoReply || "写真ありがとうございます";
+  }
   d.msgs.push({ from:"me", img:src });
   if(igxView.tab==="dmth" && igxView.dmUser===u) renderIgxTab();
   setTimeout(function(){
-    d.msgs.push({ from:"them", t:T.photoReply || "写真ありがとうございます" });
+    d.msgs.push({ from:"them", t:reply });
     if(igxView.tab==="dmth" && igxView.dmUser===u) renderIgxTab();
   }, 900);
 }
