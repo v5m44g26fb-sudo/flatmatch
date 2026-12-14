@@ -2332,6 +2332,17 @@ var BUZZ_HOT = {
 Object.keys(LOOP_HOT).forEach(function(k){ LOOP[k]=LOOP[k].concat(LOOP_HOT[k]); });
 Object.keys(STAGE_HOT).forEach(function(k){ Object.keys(STAGE_HOT[k]).forEach(function(s){ STAGE[k][s]=STAGE[k][s].concat(STAGE_HOT[k][s]); }); });
 Object.keys(LINETALK_HOT).forEach(function(k){ LINETALK[k].loop=LINETALK[k].loop.concat(LINETALK_HOT[k]); });
+/* v76: loop partner-leading — every LOOP / LINETALK-loop entry carries
+   his opening line(s) (pre), delivered before her choices are shown,
+   so the loop reads his-move-first exactly like the arc's pre.
+   LOOP_PRE is index-aligned with the final LOOP order (base +
+   challenge push + LOOP_HOT); LINETALK_PRE with the final LINE loop
+   order (base + LINETALK_HOT). The merge writes the pre onto the
+   entry itself: LOOP entries get e[3], LINE loop entries get e.pre. */
+var LOOP_PRE = {"hiroto": [["レッスン終わり。腹減って、顔に出てるやろ"], ["マロンな、今日も天才やったわ"], ["明日のレッスン、振り固まったで"], ["大阪、案内できるコース増えたわ"], ["なおの笑い声、思い出してた"], ["そろそろ寝るわ。その前に、声"], ["コーラの次に覚えた味、あるねん"], ["夕方、マロンの散歩行くわ"], ["来月の休み、調整つきそうや"], ["なお、休みの日って何してるん？"], ["今日もコーラ、開けてもうた"], ["マロン、最近ちょっと丸いねん"], ["レッスン着、そろそろ新調したいねん"], ["なおの手料理、食べてみたいねん"], ["あのチャレンジ動画、また見てもうた"], ["もう寝る時間やな"], ["昼、スタッフと行った店、当たりやったわ"]], "sion": [["朝の写真、送ります。コーヒーだけ、ですけど"], ["今日の収録、終わりました"], ["今日は、少し疲れました"], ["次の休み、計画を立てています"], ["雨、強くなってきました"], ["現場で、大きな声で『ありがとう』と言いました"], ["朝の僕は、見せたことがないですね"], ["計画は、僕が立てる方が得意です"], ["ラテアート、練習しました。写真、送ります"], ["ドライブの計画、進んでいます"], ["朝、弱い日は、僕にもあります"], ["短編集、読み終わりました"], ["今日は、まとめ役を早く下りられました"], ["帰りに、ケーキを買いました。写真です"], ["『シグナル・ラブ』、見返していました"], ["まだ、起きています"], ["今日は、後輩の相談に乗りました"]], "yushi": [["猫の動画、開いたら止まらなくて"], ["帰り道、昨日と同じ曲でした"], ["例の静かな場所、今日も行ってきました"], ["ゲーム、始めるところです。一人で"], ["明日、本番です。少し緊張してます"], ["激辛ラーメン、食べてきました"], ["秋の空気が、好きです"], ["セルカ、練習してました"], ["猫カフェの前、通ってきました"], ["あの曲、送れる形になりました"], ["図書館の静かな席、見つけました"], ["セルカ、撮ってはみたんです"], ["雨、降ってきましたね"], ["あのチャレンジ、見返してました"], ["夜は、考えごとが増えます"], ["今日、メンバーと笑いすぎました"]], "jaehee": [["今日も一日、終わりました！ハイライト、決まってます！"], ["テンション、上げたい日なんです！"], ["カラオケの曲、リスト作ってます！"], ["今日は、声が枯れるまで歌いました"], ["新しい歌い方、練習してました！"], ["明日の僕に、喝を入れたいです！"], ["元気ない日は、顔に出ます"], ["新しい曲、進んでます！"], ["十八番、まだ秘密です！"], ["店のリスト、また増やしました！"], ["勝ち飯の候補、増えました！"], ["今日は、悔しいことがあって"], ["デュエットの相手、決めてます！"], ["『ダッシュ!』、見返してました！"], ["会いたい気持ち、止まらない日です"], ["会えない日は、写真を見返します"]], "riku": [["今日の服、写真あるで"], ["劇場版の日程、出たで"], ["言葉遊び、できたで。『なお』と『会おう』、似てるやろ"], ["なあ、会いたいわ"], ["休みの日、空けてあるで"], ["新作グミ、出たみたいやな"], ["服、今日も3秒で決めたわ"], ["音源、もう少しで形なるわ"], ["今夜、声聞きたいねん"], ["俺の気持ち、気になる？"], ["終電の時間、調べたわ"], ["ピアス、新しいの買ったわ"], ["会話から曲、一節できたで"], ["夜、帰す時間は決めてへん"], ["今日、服褒められたわ"], ["電話、長い方やで、俺"], ["団子、切らしたことないわ"], ["ポップコーン・ハート、見返してた"], ["今から会いたいわ、ほんまは"], ["終電、ない日がええな"]], "ryo": [["映画メモ、今日も書きました！"], ["描きたいもの、リクエストありますか"], ["甘え方、練習中なんです"], ["韓国語、今日も覚えました！"], ["今日は、頑張った日です！"], ["明日の目標、決めました！"], ["描いた絵、見せたいんです"], ["緊張した日、すること決めてます"], ["感想戦の候補、考えてきました！"], ["新しい絵、描けました"], ["釜山のお店、調べました！"], ["韓国語、一番聞きたい言葉があるんです"], ["先輩に、褒められました！"], ["好きな果物、今日も食べてます"], ["『マイクチェック、大阪』、見返してました"], ["夜、声が聞きたい日なんです"], ["隣の席、空けてあります"]], "sakuya": [["今日のパン、報告があります"], ["言葉は、残るものだと思います"], ["朝の匂いの話、していいですか"], ["静かな場所、見つけました"], ["今日は、甘い気分です"], ["今日のページ、書きました"], ["パンの次に好きな匂い、決まってます"], ["ノートのページ、増えました"], ["パン屋巡りのコース、考えました"], ["最近書いた言葉、見せますか"], ["今朝のパンの話、していいですか"], ["今日の言葉、決まりました"], ["一番好きなパン、変わりません"], ["『夏の輪郭』、見返してました"], ["寝る前に、言葉を読み返します"], ["今日、なおさんの近くにいた人を、見てました"]]};
+var LINETALK_PRE = {"hiroto": [["マロンとゴロゴロしてた"], ["まだ起きてるで"], ["明日のレッスン、時間決まったわ"], ["今日、目合ったな"], ["マロンの写真、撮ったで"], ["今日のレッスン、手応えあったわ"], ["明日、起こしてくれる人、探してる"], ["寝る前、声聞きたいねん"]], "sion": [["段取りの確認が、途中で止まっています"], ["まだ、起きていますよ"], ["明日は、電話で起こしてほしいです"], ["コーヒーは、朝の一杯だけでした"], ["今日、現場で会えましたね"], ["ドライブの行き先、決めました"], ["そろそろ、休みます"], ["眠れない夜は、起きています"]], "yushi": [["ゲーム、してました"], ["まだ、起きてます"], ["明日のレッスン、終わる時間決まりました"], ["猫の写真、撮れました"], ["今日の帰り道、静かでした"], ["帰り道の曲、決めました"], ["そろそろ寝ます。声、聞けました"], ["今日も、会いたかったです"]], "jaehee": [["曲、聴いてました！"], ["夜は、まだ元気です！"], ["明日、歌い終わったら連絡します！"], ["ごはん、食べました！"], ["今日のステージ、手応えありました！"], ["ボイトレ、終わりました！"], ["明日の天気、晴れ予報です！"], ["今すぐ会いに行きたいです！"]], "riku": [["音源、いじってる"], ["眠気、どっかいったわ"], ["明日、スタジオやねん"], ["映画、下見してきたで"], ["新作のフレーズ、できたで"], ["今日の服、さっき撮ったわ"], ["寝る前の声、聞きたいわ"], ["今から会いたいわ"]], "ryo": [["絵、描いてました"], ["夜ふかし、付き合えます！"], ["明日、終わったら連絡します"], ["おすすめの映画、メモしてあります"], ["映画メモ、増えました！"], ["絵、少しずつ進んでます"], ["韓国語、今日の分、覚えました"], ["寝る前に、電話したいです"]], "sakuya": [["ノート、開いています"], ["少し眠いです。まだ起きてます"], ["明日も、朝早いです"], ["明日の朝、パン屋に寄ります"], ["今日のページ、題名が決まりました"], ["今日の言葉、もう決まっています"], ["そろそろ、寝ます"], ["今日の言葉、言います"]]};
+Object.keys(LOOP_PRE).forEach(function(k){ (LOOP[k]||[]).forEach(function(e,i){ if(LOOP_PRE[k][i]) e[3]=LOOP_PRE[k][i]; }); });
+Object.keys(LINETALK_PRE).forEach(function(k){ var pool=(LINETALK[k]&&LINETALK[k].loop)||[]; pool.forEach(function(e,i){ if(LINETALK_PRE[k][i]) e.pre=LINETALK_PRE[k][i]; }); });
 Object.keys(EPD2_HOT).forEach(function(k){ EPD2[k].scenes=EPD2[k].scenes.concat(EPD2_HOT[k]); });
 Object.keys(AFTER_HOT).forEach(function(k){ AFTER[k].love.scenes=AFTER[k].love.scenes.concat(AFTER_HOT[k].love); AFTER[k].play.scenes=AFTER[k].play.scenes.concat(AFTER_HOT[k].play); });
 Object.keys(BUZZ_HOT).forEach(function(k){ BUZZ[k].love.x=BUZZ[k].love.x.concat(BUZZ_HOT[k].love); BUZZ[k].play.x=BUZZ[k].play.x.concat(BUZZ_HOT[k].play); });
@@ -3008,7 +3019,7 @@ function doMatch(p, isSuper){ buzzVib([20,40,20]);
   if(!state.matches[p.id]){
     isNew=true;
     state.matches[p.id]=true;
-    state.chats[p.id]={ msgs:[], unread:0, heart:8, idx:0, dateSent:false, lastTime:"今" };
+    state.chats[p.id]={ msgs:[], unread:0, heart:8, idx:0, dateSent:false, loopPreAt:-1, lastTime:"今" };
     state.chats[p.id].matchDay=state.day||0; touchC(state.chats[p.id]);
   }
   $("#mmAva").src=p.photos[0].src; $("#mmAva").alt=p.name;
@@ -3167,7 +3178,7 @@ function openChat(id){
   var st=$("#crStatus"); st.textContent = p.online? "オンライン中" : "最終ログイン "+p.lastLogin; st.className = p.online? "" : "off";
   updateHeartUI(); renderChoices(); renderChatBody();
   $("#chatRoom").classList.add("open");
-  deliverPre(id);
+  deliverPre(id); deliverLoopPre(id);
 }
 function closeChat(){ state.currentChat=null; $("#chatRoom").classList.remove("open"); renderMatches(); }
 function setCrStatus(typing){
@@ -3242,6 +3253,51 @@ function deliverPre(id){
   c.preFor=ti;
   var lines=t.pre;
   if(t.preAlt && c.picks && c.picks[t.preAlt.pt]===t.preAlt.pi && t.preAlt.lines && t.preAlt.lines.length) lines=t.preAlt.lines;
+  if(state.currentChat!==id){
+    lines.forEach(function(tx){ c.msgs.push({from:"them", text:tx, time:nowTime(), d:(state.day||0)}); });
+    c.unread=(c.unread||0)+1; c.lastTime="今"; touchC(c); updateNavBadge(); renderMatches();
+    return;
+  }
+  c.waiting=true; renderChoices();
+  var typing=$("#typing"); if(typing) typing.classList.add("show");
+  setCrStatus(true);
+  lines.forEach(function(tx, li){
+    setTimeout(function(){
+      var cc=state.chats[id]; if(!cc) return;
+      if(cc.dateSent){ deliverThem(id, tx); } /* moved mid-delivery: hand the line to LINE */
+      else {
+        cc.msgs.push({from:"them", text:tx, time:nowTime(), d:(state.day||0)}); cc.lastTime="今"; touchC(cc);
+        if(state.currentChat===id){ sfx("recv"); renderChatBody(); }
+      }
+      if(li===lines.length-1){
+        cc.waiting=false;
+        var ty=$("#typing"); if(ty) ty.classList.remove("show");
+        if(state.currentChat===id){ setCrStatus(false); renderChoices(); }
+      }
+    }, 800+li*1100);
+  });
+}
+/* v76: the LOOP's deliverPre — once the arc is done, each loop set
+   opens with his line(s) (the head entry's pre, e[3]) before her
+   choices appear, with the same typing manner as the arc's pre.
+   Delivered once per loopAt (c.loopPreAt). Saves from before v76
+   carry no loopPreAt, so their current set simply opens with his
+   line the next time the talk is shown — nothing else changes. */
+function loopPreLines(p, c){
+  var pool=LOOP[p.style]||[];
+  if(!pool.length) return [];
+  var e=pool[((c.loopAt||0)*3)%pool.length];
+  if(!e || !e[3]) return [];
+  return Array.isArray(e[3])? e[3] : [e[3]];
+}
+function deliverLoopPre(id){
+  var p=byId(id); var c=state.chats[id]; if(!p || !c || c.waiting) return;
+  if(c.dateSent) return; /* after the move, the LINE loop runs its own pre */
+  if((c.topic||0)<(PTOPICS[p.style]||[]).length) return;
+  if(c.loopPreAt===(c.loopAt||0)) return;
+  var lines=loopPreLines(p, c);
+  c.loopPreAt=(c.loopAt||0);
+  if(!lines.length) return;
   if(state.currentChat!==id){
     lines.forEach(function(tx){ c.msgs.push({from:"them", text:tx, time:nowTime(), d:(state.day||0)}); });
     c.unread=(c.unread||0)+1; c.lastTime="今"; touchC(c); updateNavBadge(); renderMatches();
@@ -3342,7 +3398,7 @@ function chooseReply(i){
        the invite fires (and with it the move to LINE) instead of the
        next scene opening here */
     var willInvite = (c.heart>=60 && !c.dateSent);
-    if(willInvite) fireInvite(id); else deliverPre(id);
+    if(willInvite) fireInvite(id); else { deliverPre(id); deliverLoopPre(id); }
     if(state.currentChat===id){ updateHeartUI(); renderChatBody(); renderChoices(); setCrStatus(false); }
     else { c.unread++; updateNavBadge(); }
     renderMatches();
@@ -7126,7 +7182,7 @@ function wireIgxTabs(body){
    carries it. Delivery is lazy and guarded, like the rest of the app:
    lines are appended to state first, rendered if the room is open. */
 var lnTab="talks", lnCurrent=null, lnBusy=false, lnLastId=null;
-function lineOf(c){ if(!c.line) c.line={ msgs:[], step:0, loopAt:0, unread:0, started:false, worryDone:false, afterDone:false, parDone:false, last:"", lastTime:"" }; return c.line; }
+function lineOf(c){ if(!c.line) c.line={ msgs:[], step:0, loopAt:0, loopPreAt:-1, unread:0, started:false, worryDone:false, afterDone:false, parDone:false, last:"", lastTime:"" }; return c.line; }
 function lineUnlocked(c){ return !!(c && c.dateSent); }
 function lineUnreadTotal(){ var t=0; matchedIds().forEach(function(id){ var c=state.chats[id]; if(c && c.line) t+=c.line.unread||0; }); return t; }
 function openLineApp(){
@@ -7290,7 +7346,18 @@ function lnShowChoices(){
     box.querySelectorAll("[data-lnarc]").forEach(function(b){ b.addEventListener("click", function(){ lnChooseArc(parseInt(this.getAttribute("data-lnarc"),10)); }); });
     return;
   }
-  var pool=T.loop; var off=(L.loopAt*2)%pool.length; chs=[pool[off%pool.length], pool[(off+1)%pool.length]];
+  var pool=T.loop; var off=(L.loopAt*2)%pool.length;
+  /* v76: his opening line for this loop set (the head entry's pre)
+     lands before the choices — once per loopAt (L.loopPreAt). Old
+     saves have no loopPreAt, so their current set just opens with
+     his line the next time choices would show. */
+  var lpHead=pool[off%pool.length];
+  if(lpHead && lpHead.pre && lpHead.pre.length && L.loopPreAt!==L.loopAt){
+    L.loopPreAt=L.loopAt;
+    lnDeliver(lpHead.pre.slice(), function(){ lnShowChoices(); });
+    return;
+  }
+  chs=[pool[off%pool.length], pool[(off+1)%pool.length]];
   box.innerHTML='<p class="q">返信を選んでね</p>'+chs.map(function(ch,i){ return '<button data-lnchoice="'+i+'">'+esc(ch.me)+'</button>'; }).join("");
   box.classList.add("on");
   box.querySelectorAll("[data-lnchoice]").forEach(function(b){ b.addEventListener("click", function(){ chooseLineChoice(parseInt(this.getAttribute("data-lnchoice"),10)); }); });
