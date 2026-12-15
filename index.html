@@ -1384,6 +1384,16 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
 .ncm-head span{ color:#8e8e93; font-size:12.5px; font-weight:600; }
 .news-bm{ margin-left:auto; background:#f2f2f7; border:none; border-radius:999px; padding:7px 13px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; color:#111; display:inline-flex; align-items:center; gap:5px; }
 .news-bm.on{ background:#111; color:#fff; }
+/* v82: news article page — the article sits flat on the page surface
+   like a real news app: full-bleed hero, bookmark inside the meta row,
+   and one shared 16px gutter for article / comments / related. */
+.news-hero-img{ width:100%; display:block; }
+.newsart .n-meta{ display:flex; align-items:center; gap:8px; }
+.newsart .n-meta>span{ flex:1; }
+.news-bm.sm{ margin-left:0; padding:4px 11px; font-size:11.5px; flex:none; }
+.flush .ncm{ padding-left:16px; padding-right:16px; }
+.flush .ncm-head{ margin-left:16px; margin-right:16px; }
+.flush .m-card{ margin:0; border-radius:0; box-shadow:none; padding:14px 16px; }
 </style>
 </head>
 <body>
@@ -4116,7 +4126,7 @@ function openMini(key){
   renderMini(key);
   $("#miniApp").classList.add("open");
 }
-function closeMini(){ closeStory(); muStopTimer(); phone.xprof=null; $("#miniApp").classList.remove("open"); var _ro=$("#igxReels"); if(_ro) _ro.classList.remove("open"); var _rc=$("#igxCreate"); if(_rc) _rc.classList.remove("open"); phone.mini=null; if(phone.layer==="mini") phone.layer= $("#homeScreen").classList.contains("gone")? "app":"home"; }
+function closeMini(){ closeStory(); muStopTimer(); phone.xprof=null; miniSubBack=null; $("#miniApp").classList.remove("open"); var _ro=$("#igxReels"); if(_ro) _ro.classList.remove("open"); var _rc=$("#igxCreate"); if(_rc) _rc.classList.remove("open"); phone.mini=null; if(phone.layer==="mini") phone.layer= $("#homeScreen").classList.contains("gone")? "app":"home"; }
 function sceneSrcs(){ var out=[]; PEOPLE.forEach(function(p){ [30,60,90].forEach(function(k){ out.push({src:"assets/scenes/scene-"+p.style+k+".webp", cap:p.name+"とのエピソード（"+k+"%）の場面"}); }); });
   /* v37: the SNS photo layer joins the explore/profile pools */
   out.push({src:"assets/sns/sns-wish-group-stage.webp", cap:"音楽番組のステージ"});
@@ -4294,17 +4304,15 @@ function miniNewsView(i){
   if(!state.newsLike) state.newsLike={}; if(!state.newsSaved) state.newsSaved=[];
   var saved=state.newsSaved.indexOf(i)>=0;
   var cmts=NEWS_CMTS[i]||[];
-  body.innerHTML='<div style="display:flex;align-items:center"><button class="back" id="newsBack" style="color:#007aff;font-size:14.5px;font-weight:600;padding:4px 0 10px">‹ ニュース一覧</button>'
-    +'<button class="news-bm'+(saved? " on":"")+'" id="newsBm">'+ico('bookmark',13)+' '+(saved? "保存済み":"保存")+'</button></div>'
-    +(a.img!=null? '<img src="'+sceneSrcs()[a.img].src+'" style="width:100%;border-radius:14px;margin-bottom:11px" alt="">':"")
-    +'<div class="newsart" style="border:1px solid #E7DFE5;border-radius:14px"><div class="n-cat">'+esc(a.tag)+'</div><h3>'+esc(a.title)+'</h3><div class="n-meta">'+esc(a.meta)+'</div>'+ a.body.split("\n\n").map(function(pp){ return '<p>'+esc(pp)+'</p>'; }).join("") +'</div>'
+  body.innerHTML=(a.img!=null? '<img class="news-hero-img" src="'+sceneSrcs()[a.img].src+'" alt="">':"")
+    +'<div class="newsart"><div class="n-cat">'+esc(a.tag)+'</div><h3>'+esc(a.title)+'</h3><div class="n-meta"><span>'+esc(a.meta)+'</span><button class="news-bm sm'+(saved? " on":"")+'" id="newsBm">'+ico('bookmark',13)+' '+(saved? "保存済み":"保存")+'</button></div>'+ a.body.split("\n\n").map(function(pp){ return '<p>'+esc(pp)+'</p>'; }).join("") +'</div>'
     +'<h3 class="ncm-head">コメント <span>'+cmts.length+'件</span></h3>'
     + cmts.map(function(cm, ci){ var key=i+":"+ci; var on=!!state.newsLike[key]; var n=cm[3]+(on? 1:0);
       return '<div class="ncm"><div class="yh"><span class="ncm-ava"><img src="'+avaGenFor(cm[0])+'" alt=""></span> '+esc(cm[0])+'さん</div><div class="yt">'+esc(cm[2])+'</div><div class="yb"><button class="like-btn" data-nlike="'+ci+'">'+icoF('thumb',12)+' そう思う '+n+'</button><span>返信</span></div></div>'; }).join("")
     + (function(){ var rel=[]; for(var k2=1;k2<NEWS_ARTS.length && rel.length<2;k2++){ var j=(i+k2)%NEWS_ARTS.length; if(j!==i) rel.push(j); }
         return rel.length? '<h3 class="ncm-head">関連記事</h3>'+ rel.map(function(j){ var ra=NEWS_ARTS[j]; return '<div class="newsrow" data-newsrel="'+j+'" style="cursor:pointer"><img src="'+sceneSrcs()[ra.img||1].src+'" alt=""><div><div class="h">'+esc(ra.title)+'</div><div class="m">'+esc(ra.meta)+'</div></div></div>'; }).join("") : ""; })();
   body.scrollTop=0;
-  $("#newsBack").addEventListener("click", function(){ renderMini("news"); });
+  miniSubBack=function(){ renderMini("news"); };
   $("#newsBm").addEventListener("click", function(){
     var ix=state.newsSaved.indexOf(i);
     if(ix>=0) state.newsSaved.splice(ix,1); else state.newsSaved.push(i);
@@ -4339,19 +4347,18 @@ function miniNewsFlame(id){
     if(typeof parBuzzNews==="function"){ var pnw=parBuzzNews(p.style, c, id); if(pnw) paras=paras.concat(pnw.map(function(n){ return n.body; })); }
     if(typeof parNewsCmts==="function"){ var pnc=parNewsCmts(p.style, c, id); if(pnc.length) cmts=cmts.concat(pnc); } }
   var chN=(typeof chalBuzzNews==="function")? chalBuzzNews(p.style, c) : null;
-  var chHtml = chN? '<div class="newsart" style="border:1px solid #E7DFE5;border-radius:14px;margin-top:12px"><div class="n-cat" style="color:#FF3B30">続報・掘り返し</div><h3>'+esc(chN.head)+'</h3><div class="n-meta">ダンスチャレンジ動画の再拡散を受けて</div><p>'+esc(chN.body)+'</p></div>' : "";
-  body.innerHTML='<div style="display:flex;align-items:center"><button class="back" id="newsBack" style="color:#007aff;font-size:14.5px;font-weight:600;padding:4px 0 10px">‹ ニュース一覧</button></div>'
-    +'<img src="'+sceneSrcs()[PEOPLE.indexOf(p)*3+2].src+'" style="width:100%;border-radius:14px;margin-bottom:11px" alt="">'
-    +'<div class="newsart" style="border:1px solid #E7DFE5;border-radius:14px"><div class="n-cat" style="color:#FF3B30">芸能</div><h3>'+esc(title)+'</h3><div class="n-meta">'+esc(meta)+'</div>'
+  var chHtml = chN? '<div class="newsart"><div class="n-cat" style="color:#FF3B30">続報・掘り返し</div><h3>'+esc(chN.head)+'</h3><div class="n-meta"><span>ダンスチャレンジ動画の再拡散を受けて</span></div><p>'+esc(chN.body)+'</p></div>' : "";
+  body.innerHTML='<img class="news-hero-img" src="'+sceneSrcs()[PEOPLE.indexOf(p)*3+2].src+'" alt="">'
+    +'<div class="newsart"><div class="n-cat" style="color:#FF3B30">芸能</div><h3>'+esc(title)+'</h3><div class="n-meta"><span>'+esc(meta)+'</span></div>'
     + paras.map(function(t){ return '<p>'+esc(t)+'</p>'; }).join("") +'</div>'
     + chHtml
     +(rel? '<div class="bz-note">— 関連記事 —</div>'+ rel.map(function(r){ return '<div class="newsrow"><div><div class="h" style="font-size:14px">'+esc(r)+'</div><div class="m">芸能ニュース</div></div></div>'; }).join("") : "")
-    +'<button id="newsToX" style="display:block;width:100%;margin-top:12px;padding:12px;border:1px solid #E7DFE5;border-radius:12px;background:#fff;font-size:13.5px;font-weight:700;color:#1d9bf0">Xで反応を見る</button>'
+    +'<button id="newsToX" style="display:block;width:calc(100% - 32px);margin:12px 16px 0;padding:12px;border:1px solid #E7DFE5;border-radius:12px;background:#fff;font-size:13.5px;font-weight:700;color:#1d9bf0">Xで反応を見る</button>'
     +'<h3 class="ncm-head">コメント <span>'+cmts.length+'件</span></h3>'
     + cmts.map(function(cm, ci){ var key="fz:"+id+":"+ci; var on=!!state.newsLike[key]; var n=cm[3]+(on? 1:0);
       return '<div class="ncm"><div class="yh"><span class="ncm-ava"><img src="'+avaGenFor(cm[0])+'" alt=""></span> '+esc(cm[0])+'さん</div><div class="yt">'+esc(cm[2])+'</div><div class="yb"><button class="like-btn" data-fnlike="'+ci+'">'+icoF('thumb',12)+' そう思う '+n+'</button><span>返信</span></div></div>'; }).join("");
   body.scrollTop=0;
-  $("#newsBack").addEventListener("click", function(){ renderMini("news"); });
+  miniSubBack=function(){ renderMini("news"); };
   var _ntb=$("#newsToX"); if(_ntb) _ntb.addEventListener("click", function(){ openFlameApp("x", id); });
   body.querySelectorAll("[data-fnlike]").forEach(function(b){ b.addEventListener("click", function(){
     var key="fz:"+id+":"+this.getAttribute("data-fnlike");
@@ -4808,6 +4815,10 @@ function calEventsFor(dt){
 }
 var MINI_THEMES={ photos:"flush", x:"flush", ig:"flush", news:"flush", memo:"flush", music:"white" };
 var MINI_FLUSH={ photos:1, x:1, ig:1, news:1, memo:1 };
+/* v82: detail views inside a mini app register their "back to the
+   list" here; the shared header chevron consumes it instead of
+   closing the app, so no screen needs its own back-link row. */
+var miniSubBack=null;
 var calOff=0;
 function renderMini(key){
   if(key!=="music") muStopTimer();
@@ -4818,6 +4829,7 @@ function renderMini(key){
   var th=MINI_THEMES[key]||"grey";
   $("#miniApp").setAttribute("data-th", th);
   body.classList.toggle("flush", !!MINI_FLUSH[key]);
+  miniSubBack=null;
   if(key==="photos"){ miniPhotos("all"); }
   else if(key==="calendar"){
     var _st0=storyToday(), _base=new Date(_st0.getFullYear(), _st0.getMonth()+(calOff||0), 1);
@@ -4911,8 +4923,8 @@ function miniMemoList(){
   var body=$("#miniBody");
   body.innerHTML= MEMOS.map(function(m,i){ return '<button class="m-row m-note" data-memo="'+i+'"><span style="flex:1"><b>'+esc(m.t)+'</b><span>'+m.w+' ・ '+esc(m.d.split("\n")[0].replace(/^・/,""))+'</span></span><span class="chev">›</span></button>'; }).join("");
   body.querySelectorAll("[data-memo]").forEach(function(b){ b.addEventListener("click", function(){ var m=MEMOS[parseInt(this.getAttribute("data-memo"),10)];
-    body.innerHTML='<button class="back" id="memoBack" style="color:#007aff;font-size:14.5px;font-weight:600;padding:4px 0 10px">‹ メモ一覧</button><div class="m-card"><h4>'+esc(m.t)+'</h4><p style="white-space:pre-line">'+esc(m.d)+'</p><p style="color:#8e8e93;font-size:11.5px;margin-top:9px">'+m.w+'に編集</p></div>';
-    $("#memoBack").addEventListener("click", miniMemoList);
+    body.innerHTML='<div class="m-card"><h4>'+esc(m.t)+'</h4><p style="white-space:pre-line">'+esc(m.d)+'</p><p style="color:#8e8e93;font-size:11.5px;margin-top:9px">'+m.w+'に編集</p></div>';
+    miniSubBack=function(){ miniMemoList(); };
   }); });
 }
 /* ============ v23: photos viewer — the Photos mini gets its own
@@ -4961,6 +4973,7 @@ function photoList(){
 }
 var phv={ list:[], idx:0 };
 function miniPhotos(mode){
+  miniSubBack=null;
   var body=$("#miniBody"); var all=photoList(); var favs=state.favs||{};
   function cell(x){ var gi=all.indexOf(x); return '<button data-phv="'+gi+'"><img loading="lazy" src="'+x.src+'" alt="'+esc(x.cap)+'">'+(favs[x.key]? '<span class="phv-badge">'+icoF('heart',13)+'</span>':"")+'</button>'; }
   function gridOf(items){ return '<div class="m-photo-grid">'+items.map(cell).join("")+'</div>'; }
@@ -4983,7 +4996,8 @@ function miniPhotos(mode){
     html='<div style="padding:8px 0 10px">'+albumDefs().map(function(d){ return '<button class="m-row" data-album="'+d.key+'" style="margin:0 12px 8px;width:calc(100% - 24px)"><img src="'+d.items[0].src+'" alt="" style="width:52px;height:52px;border-radius:9px;object-fit:cover;flex:none"><span style="flex:1"><b>'+esc(d.title)+'</b><span>'+d.items.length+'枚</span></span><span class="chev">›</span></button>'; }).join("")+'</div>';
   } else if(mode && mode.indexOf("album:")===0){ tab="albums";
     var dk=mode.slice(6); var def=albumDefs().filter(function(d){ return d.key===dk; })[0];
-    html= def? '<button class="back" id="phAlbBack" style="color:#007aff;font-size:14.5px;font-weight:600;padding:10px 14px 2px">‹ アルバム</button><div class="sec-title" style="margin:8px 16px;">'+esc(def.title)+'</div>'+gridOf(def.items) : gridOf(all);
+    html= def? '<div class="sec-title" style="margin:14px 16px 8px;">'+esc(def.title)+'</div>'+gridOf(def.items) : gridOf(all);
+    if(def) miniSubBack=function(){ miniPhotos("albums"); };
   } else if(mode==="search"){ tab="search";
     html='<div style="padding:10px 12px 4px"><input id="phSearch" type="search" placeholder="写真を検索（名前・場面）" style="width:100%;border:none;background:#e9e9ee;border-radius:10px;padding:9px 12px;font-size:14px;outline:none"></div><div id="phResults">'+gridOf(all)+'</div>';
   } else {
@@ -4997,7 +5011,6 @@ function miniPhotos(mode){
   body.querySelectorAll("[data-phv]").forEach(function(b){ b.addEventListener("click", function(){ miniPhotoView(parseInt(this.getAttribute("data-phv"),10)); }); });
   body.querySelectorAll("[data-phtab]").forEach(function(b){ b.addEventListener("click", function(){ miniPhotos(this.getAttribute("data-phtab")); }); });
   body.querySelectorAll("[data-album]").forEach(function(b){ b.addEventListener("click", function(){ miniPhotos("album:"+this.getAttribute("data-album")); }); });
-  var bk=$("#phAlbBack"); if(bk) bk.addEventListener("click", function(){ miniPhotos("albums"); });
   var si=$("#phSearch");
   if(si){ si.addEventListener("input", function(){
     var q=this.value.trim(); var res=q? all.filter(function(x){ return x.cap.indexOf(q)>=0; }) : all;
@@ -5015,6 +5028,7 @@ function miniPhotoView(idx){
     +'<div class="phv-cap" id="phvCap"></div></div>';
   body.scrollTop=0;
   drawPhv();
+  miniSubBack=function(){ renderMini("photos"); };
   $("#phvBack").addEventListener("click", function(){ renderMini("photos"); });
   $("#phvPrev").addEventListener("click", function(){ phvGo(-1); });
   $("#phvNext").addEventListener("click", function(){ phvGo(1); });
@@ -7888,7 +7902,7 @@ function initPhone(){
   var hb=$("#homeBar"), hy=null;
   hb.addEventListener("pointerdown", function(e){ hy=e.clientY; });
   hb.addEventListener("pointerup", function(e){ if(hy!==null && hy-e.clientY>24){ if(phone.layer==="lock") unlockPhone(); else goHome(); } hy=null; });
-  $("#miniBack").addEventListener("click", function(){ if($("#storyView").classList.contains("open")){ closeStory(); return; } if(phone.mini==="x" && phone.xprof){ phone.xprof=null; renderMini("x"); return; } closeMini(); phone.layer="home"; });
+  $("#miniBack").addEventListener("click", function(){ if($("#storyView").classList.contains("open")){ closeStory(); return; } if(miniSubBack){ var _sb=miniSubBack; miniSubBack=null; _sb(); return; } if(phone.mini==="x" && phone.xprof){ phone.xprof=null; renderMini("x"); return; } closeMini(); phone.layer="home"; });
   $("#svClose").addEventListener("click", function(){ closeStory(); });
   $("#svNext").addEventListener("click", function(){ storyNext(); });
   $("#svPrev").addEventListener("click", function(){ storyPrev(); });
