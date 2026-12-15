@@ -53,7 +53,7 @@ img{display:block}
 .logo em{ font-style:normal; color:var(--ink); }
 .top-actions{ display:flex; gap:6px; align-items:center;}
 .icon-btn{ width:40px;height:40px;border-radius:50%; display:grid; place-items:center; position:relative; color:var(--ink);}
-.icon-btn:active{ background:var(--surface2);}
+.icon-btn:active{ background:var(--surface2); transform:scale(.96); }
 .icon-btn .dot{ position:absolute; top:7px; right:8px; width:9px;height:9px;border-radius:50%;background:var(--accent); border:2px solid var(--bg);}
 .premise-bar{ margin:2px 14px 0; padding:8px 12px; border-radius:12px; background:linear-gradient(120deg,#fff3e6,#ffe9f0); border:1px solid #ffd9c2; color:#8a5a2b; font-size:12px; font-weight:800; text-align:center; letter-spacing:.02em; }
 .locbar{ display:flex; align-items:center; gap:6px; padding:2px 4px 6px; flex:none; font-size:12px; color:var(--ink2); font-weight:500;}
@@ -166,7 +166,6 @@ img{ -webkit-user-drag:none; }
 .match-circle p{ margin:4px 0 0; font-size:11.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .match-circle .new{ position:absolute; top:-2px; right:2px; background:var(--accent); color:#fff; font-size:8.5px; font-weight:900; padding:2px 6px; border-radius:99px; z-index:2;}
 .chat-row{ display:flex; gap:11px; align-items:center; width:100%; text-align:left; padding:11px 8px; border-radius:14px; min-height:72px;}
-.chat-row:active{ background:var(--surface2);}
 .chat-row .ava{ width:54px;height:54px;border-radius:50%; flex:none; object-fit:cover;  object-position:50% 15%; }
 .chat-row .mid{ flex:1; min-width:0;}
 .chat-row .mid .r1{ display:flex; justify-content:space-between; align-items:baseline; gap:8px;}
@@ -228,7 +227,7 @@ img{ -webkit-user-drag:none; }
 .quick{ display:flex; flex-direction:column; gap:7px; padding:8px 12px calc(10px + env(safe-area-inset-bottom)); background:var(--bg); border-top:1px solid var(--line); }
 .choice-label{ margin:0; font-size:11px; color:var(--ink3); font-weight:700; }
 .choice-btn{ text-align:left; background:var(--surface); border:1.5px solid var(--line); color:var(--ink); font-weight:600; font-size:13.5px; padding:11px 14px; border-radius:14px; min-height:44px; transition:transform .15s ease-out, border-color .15s ease-out; }
-.choice-btn:active{ transform:scale(.96); border-color:var(--accent); }
+.choice-btn:active{ transform:scale(.96); border-color:var(--accent); background:var(--accent-soft); }
 .choice-wait{ margin:0; font-size:12px; color:var(--ink3); padding:10px 2px; }
 
 /* match modal */
@@ -345,13 +344,9 @@ img{ -webkit-user-drag:none; }
 /* ---- v42: X post translation (real-app style link under the text) ---- */
 .xpost .xtrans{ display:inline-block; margin-top:5px; padding:2px 0; background:none; border:none; font-family:inherit; font-size:12.5px; font-weight:600; color:#1D9BF0; cursor:pointer; }
 .xpost .xtrans-body{ font-size:13.5px; line-height:1.65; margin-top:2px; white-space:pre-wrap; color:#0F1419; }
-.act:active{ transform:scale(.9); }
-.btn-primary:active,.btn-ghost:active{ transform:scale(.97); }
-.choice-btn:active,.ep-choice:active{ transform:scale(.98); }
 .nav-btn:active{ transform:scale(.93); }
 .p-icon:active{ transform:scale(.88); }
-.chat-row:active,.ln-row:active{ background:var(--accent-soft); }
-.match-circle:active{ transform:scale(.93); }
+.chat-row:active{ background:var(--accent-soft); }
 .modal-bg.open .pair img.me{ animation:pairL .5s cubic-bezier(.22,.9,.28,1) both; }
 .modal-bg.open .pair #mmAva{ animation:pairR .5s cubic-bezier(.22,.9,.28,1) .07s both; }
 .modal-bg.open .pair .heart-c{ animation:pairC .45s cubic-bezier(.34,1.56,.64,1) .18s both; }
@@ -552,7 +547,6 @@ body{ background:linear-gradient(180deg, #FBF7F4 0%, var(--bg) 220px); }
 .logo em{ -webkit-text-fill-color:var(--ink); }
 .topbar{ padding-top:calc(10px + env(safe-area-inset-top)); }
 .icon-btn{ transition:background-color .15s ease-out, transform .15s ease-out; }
-.icon-btn:active{ transform:scale(.96); }
 .filter-row{ -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent); mask-image:linear-gradient(90deg,#000 88%,transparent); }
 .fchip{ transition:background-color .16s ease, color .16s ease, border-color .16s ease, transform .15s ease-out; box-shadow:0 1px 3px rgba(90,30,40,.05); }
 .fchip:active{ transform:scale(.96); }
@@ -595,7 +589,6 @@ body{ background:linear-gradient(180deg, #FBF7F4 0%, var(--bg) 220px); }
 .msg.them{ box-shadow:0 1px 3px rgba(90,30,40,.08); border:1px solid rgba(90,30,40,.05); }
 .day-chip{ background:color-mix(in srgb, var(--ink) 13%, transparent); color:var(--ink2); backdrop-filter:blur(4px); }
 .choice-btn{ box-shadow:0 1px 3px rgba(90,30,40,.06), 0 6px 14px rgba(90,30,40,.06); }
-.choice-btn:active{ background:var(--accent-soft); }
 .cr-head{ box-shadow:0 4px 14px rgba(90,30,40,.06); }
 .sheet{ box-shadow:0 -18px 48px rgba(20,6,10,.30); }
 .sheet .grab{ width:52px; height:5.5px; }
@@ -976,6 +969,22 @@ button{ -webkit-tap-highlight-color:transparent; }
 .thumbs button:active{ transform:scale(.96); }
 button.igx-story,.match-circle{ transition:transform .15s ease-out; }
 button.igx-story:active,.match-circle:active{ transform:scale(.96); }
+/* v80 UI polish (better-ui / better-motion): one press language —
+   buttons scale to .96 over 150ms ease-out, rows answer with a
+   background shift, grid cells with opacity. */
+.newsrow{ transition:background-color .15s ease-out; }
+.newsrow:active{ background:#f7f3f5; }
+.mu-plrow{ transition:background-color .15s ease-out; }
+.mu-plrow:active{ background:#f2f2f7; }
+.cal-nav{ transition:transform .15s ease-out; }
+.cal-nav:active{ transform:scale(.96); }
+.m-cal td:active{ background:#e8f2ff; }
+.xtrend{ transition:background-color .15s ease-out; }
+.xtrend:active{ background:rgba(127,127,127,.16); }
+.igx-grid button{ transition:opacity .15s ease-out; }
+.igx-grid button:active{ opacity:.82; }
+.ximg{ outline:1px solid oklch(0 0 0 / .1); outline-offset:-1px; }
+.m-row,.ln-row,.chat-row{ transition:background-color .15s ease-out; }
 .locbar .chev{ transition:transform .15s ease-out; }
 .locbar .chev:active{ transform:scale(.96); }
 .m-row{ transition:background-color .15s ease-out; }
@@ -4195,7 +4204,10 @@ var MU_SONGS=[
  {id:"step", t:"ステップ・バイ・ミー", a:"ヒロト", al:"大阪ナイト", dur:176, g:"linear-gradient(140deg,#d9480f,#ffa94d)", lyr:["鏡の前で数えるカウント","1、2、つまずいて笑う","完璧じゃなくていいから","隣でステップ踏んでほしい","失敗の数だけ近づける","このリズムは二人だけのもの"]},
  {id:"inu", t:"実家の犬", a:"ヒロト", al:"大阪ナイト", dur:213, g:"linear-gradient(140deg,#f08c00,#ffd43b)", lyr:["玄関を開けたら全力ダッシュ","しっぽの振り幅が答えだ","散歩の道は決まってる","でも毎日が初めまして","小さな相棒に教わる","ただいまの言い方を"]},
  {id:"yofukashi", t:"夜更かしダンス", a:"ヒロト", al:"大阪ナイト", dur:195, g:"linear-gradient(140deg,#862e9c,#cc5de8)", lyr:["深夜0時のリビングで","音量小さめステップ大きめ","眠気なんて置いてきた","フローリングがステージになる","夜更かしの理由は単純で","踊り足りないだけなんだ"]},
- {id:"mic", t:"マイクチェック、大阪", a:"DALMÉ", al:"ラップノート", dur:169, g:"linear-gradient(140deg,#c2255c,#f06595)", lyr:["ワン、ツー、聞こえてる？","大阪の空からマイクチェック","言葉は速く心は熱く","一言ごとに場が沸く","私の声で始まる合図","今日もステージは満員だ"]},
+ {id:"signal", t:"シグナル", a:"DALMÉ", al:"シグナル", yr:2026, dur:187, g:"linear-gradient(140deg,#8f1d56,#e64980)", lyr:["聞こえる？ 私のシグナル","言葉の矢印、真っすぐ飛ばす","迷子の気持ちに周波数を合わせ","受信したなら、もう離さないで","夜の街に灯るサイン","この声が届くまで歌う"]},
+{id:"tsukiyo", t:"月夜のフロー", a:"DALMÉ", al:"シグナル", yr:2026, dur:204, g:"linear-gradient(140deg,#5f2a84,#9d4edd)", lyr:["月明かり、ビートの代わり","静かな夜にフローを置く","言葉は少なく、熱は深く","あなたの鼓動とシンクする","朝が来るまで、あと少し","この夜は私たちのもの"]},
+{id:"homeroom", t:"放課後シグナル", a:"DALMÉ", al:"シグナル", yr:2026, dur:172, g:"linear-gradient(140deg,#c2255c,#ff8fab)", lyr:["チャイムのあとで会おう","内緒の合図、決めてある","廊下の角で交わす視線","放課後は二人だけの周波数","誰にも聞かれないように","小さな声で、大きく好き"]},
+{id:"mic", t:"マイクチェック、大阪", a:"DALMÉ", al:"ラップノート", dur:169, g:"linear-gradient(140deg,#c2255c,#f06595)", lyr:["ワン、ツー、聞こえてる？","大阪の空からマイクチェック","言葉は速く心は熱く","一言ごとに場が沸く","私の声で始まる合図","今日もステージは満員だ"]},
  {id:"free", t:"帰り道フリースタイル", a:"DALMÉ", al:"ラップノート", dur:201, g:"linear-gradient(140deg,#a61e4d,#e64980)", lyr:["イヤホン外して歩く帰り道","街の音がビートになる","思いついた言葉を繋いで","誰にも聞かれないフリースタイル","信号のリズムに乗せて","明日への予行演習"]},
  {id:"note", t:"秘密のノート", a:"DALMÉ", al:"ラップノート", dur:194, g:"linear-gradient(140deg,#881337,#fb7185)", lyr:["ノートの隅に書いた本音","誰にも見せない行がある","ラップにしたら言えるのに","普段は笑ってごまかす","秘密のページをめくるのは","もう少し勇気がいる"]},
  {id:"syrup", t:"甘いシロップ", a:"ミッドナイトカフェ", al:"深夜カフェ", dur:207, g:"linear-gradient(140deg,#5b6b7c,#2f3b4c)", lyr:["コーヒーには甘いシロップ","二つ分けて注ぐ朝","苦いだけじゃ終われない","君の分まで甘くする","カフェの窓に映る二人","休日の予定は未定のまま"]},
@@ -4226,6 +4238,7 @@ var MU_ALBUMS=[
  {id:"al-yoidon", t:"YO-I-DON! / BOY MEETS GIRL", a:"NCT WISH", yr:"2026", g:"linear-gradient(140deg,#d00000,#ffba08)", songs:["yoidon","boymeetsgirl"]},
  {id:"al3", t:"大阪ナイト", a:"ヒロト", yr:"2024", g:"linear-gradient(140deg,#e8590c,#fd7e35)", songs:["cola","step","inu","yofukashi"]},
  {id:"al4", t:"ラップノート", a:"DALMÉ", yr:"2025", g:"linear-gradient(140deg,#c2255c,#f06595)", songs:["mic","free","note"]},
+ {id:"al-dalme2", t:"シグナル", a:"DALMÉ", yr:"2026", g:"linear-gradient(140deg,#8f1d56,#e64980)", songs:["signal","tsukiyo","homeroom"]},
  {id:"al5", t:"深夜カフェ", a:"Various Artists", yr:"2024", g:"linear-gradient(140deg,#5b6b7c,#2f3b4c)", songs:["syrup","madobe","ameagari","rusu","neon"]}
 ];
 var MU_PLAYLISTS=[
@@ -4237,7 +4250,7 @@ var MU_PLAYLISTS=[
  {id:"pl-riku", t:"スタジオ籠り", by:"リク", desc:"制作の合間に回すやつ。和菓子ブレイクはマジで休憩用", img:"assets/riku-3.webp", songs:["neon","mic","wagashi","free","videohood","step"]},
  {id:"pl-ryo", t:"映画のあとで", by:"リョウ", desc:"映画の帰り道に聴きたい曲です。余韻が残る感じの", img:"assets/ryo-2.webp", songs:["cinema","mango","voyage","faraway","inu"]},
  {id:"pl-sakuya", t:"パン屋までの道", by:"サクヤ", desc:"朝、パン屋さんまで歩く時に聴くプレイリストです", img:"assets/sakuya-1.webp", songs:["panya","waltz","goodmorning","supercute","wishfulwinter"]},
- {id:"pl-nao", t:"なおの本番前", by:"なお", desc:"ステージ前に気持ちを作るための一枚。自分の曲も入れてる", img:"assets/sns/sns-nao-stage.webp", songs:["mic","free","poppop","steady","note","cola"]},
+ {id:"pl-nao", t:"なおの本番前", by:"なお", desc:"ステージ前に気持ちを作るための一枚。自分の曲も入れてる", img:"assets/sns/sns-nao-stage.webp", songs:["signal","mic","free","poppop","steady","note","cola"]},
  {id:"pl-mix1", t:"朝のコーヒー", by:"ミックス", desc:"通勤ミックス ・ 朝の始まりに", g:"linear-gradient(140deg,#fc5c7d,#fa2d48)", songs:["madobe","syrup","panya","goodmorning"]},
  {id:"pl-mix2", t:"夜のドライブ", by:"ミックス", desc:"チル系まとめ ・ 夜道のお供に", g:"linear-gradient(140deg,#5b6b7c,#2f3b4c)", songs:["cola","neon","voyage","ameagari"]},
  {id:"pl-mix3", t:"帰り道のプレイリスト", by:"ミックス", desc:"ゆっくりしたい夜に", g:"linear-gradient(140deg,#f2994a,#eb5757)", songs:["free","still3pm","rusu","likeadream"]},
@@ -4257,7 +4270,9 @@ var NEWS_ARTS=[
  { tag:"エンタメ", title:"DALMÉ、新曲のティーザー映像を公開　ラップパートが早くも話題に", meta:"本日配信 · エンタメニュース", img:null, body:"ガールズグループDALMÉが、新曲のティーザー映像を公開した。30秒ほどの短い映像ながら、ラップ担当・なおのパートが切り取られた部分がSNSで拡散され、「短いのに印象が強い」と話題になっている。所属事務所LUMENエンターテインメントは「本編ではさらに強いパートが待っている」とコメントした。\n\n新曲の音源とミュージックビデオは来週公開予定。ティーザーの再生数は公開から半日でグループ史上最速のペースで伸びているという。" },
  { tag:"エンタメ", title:"年末の音楽特番、出演ラインナップ発表　NCT WISHら若手が集結", meta:"本日配信 · エンタメニュース", img:null, body:"年末に放送される音楽特番の出演ラインナップが発表された。NCT WISHをはじめとする若手グループが多数名を連ね、コラボステージの企画も予告されている。放送日程とタイムテーブルは後日発表される。\n\n番組側は「世代を越えたコラボを複数用意している」とし、ファンの間では組み合わせの予想が盛り上がっている。事前収録の観覧募集も始まっており、倍率は高くなりそうだ。" },
  { tag:"地域", title:"中之島でイルミネーション点灯始まる　点灯は17時半から", meta:"地域ニュース · 3時間前", img:null, body:"大阪・中之島のイルミネーションが今年も点灯を始めた。川沿いの並木が光に包まれ、初日から多くの人で賑わっている。点灯は毎日17時半からで、週末は混雑が予想されるため、早めの時間の来場が呼びかけられている。\n\n期間中は近くのカフェで限定メニューも出るという。主催者は「川面に映る光まで含めて楽しんでほしい」と話す。点灯は来月下旬まで続く予定だ。" },
- { tag:"グルメ", title:"釜山のカンジャンセウ専門店、日本からの観光客で賑わう", meta:"地域ニュース · 6時間前", img:null, body:"韓国・釜山の海鮮の醤油漬け「カンジャンセウ」の専門店が、日本からの観光客で賑わっている。エビの甘みとタレの深さが評判で、週末は開店前から行列ができる店もあるという。\n\n店主は「漬け込み時間は店の命」と話し、食材ごとに時間を変えるこだわりを語る。日本語メニューを用意する店も増えており、リピーターも多いそうだ。" }
+ { tag:"グルメ", title:"釜山のカンジャンセウ専門店、日本からの観光客で賑わう", meta:"地域ニュース · 6時間前", img:null, body:"韓国・釜山の海鮮の醤油漬け「カンジャンセウ」の専門店が、日本からの観光客で賑わっている。エビの甘みとタレの深さが評判で、週末は開店前から行列ができる店もあるという。\n\n店主は「漬け込み時間は店の命」と話し、食材ごとに時間を変えるこだわりを語る。日本語メニューを用意する店も増えており、リピーターも多いそうだ。" },
+ { tag:"エンタメ", title:"DALMÉ、新曲『シグナル』をリリース　ショーケースで初披露", meta:"本日配信 · エンタメニュース", img:null, body:"ガールズグループDALMÉが、新曲『シグナル』をリリースした。ティーザー公開時から話題だったラップパートは、ラップ担当・なお本人が作詞に参加したパートで、ショーケースの配信では初披露の瞬間にコメントが大きく沸いたという。\n\nリーダーのユナは「なおのラップは、隣で育ってきた言葉。その強さがこの曲の中心です」とコメント。音源は同日から配信が始まっており、音楽番組でのステージも今週から始まる。" },
+ { tag:"エンタメ", title:"年末の音楽特番が放送　若手の共演ステージに大きな反響", meta:"本日配信 · エンタメニュース", img:null, body:"年末の音楽特番が放送され、出演ラインナップ発表の時点から注目されていた若手同士の共演ステージが大きな反響を呼んだ。NCT WISHの揃ったフォーメーションと、ソロで出演したヒロトのステージは、放送直後からSNSのトレンド上位に入った。\n\nDALMÉは新曲『シグナル』をテレビ初披露。なおの作詞パートでは会場の歓声が一段と大きくなったといい、番組の公式アカウントが公開した舞台裏の投稿も伸び続けている。" }
 ];
 /* v32: article comments with そう思う counts + saved articles, ported
    from the Tinder version's news (.ycmt rows, renderSaved). Comments
@@ -4268,10 +4283,12 @@ var NEWS_CMTS=[
  [["パン屋の店主","#E8871E","紹介ありがとうございます。朝焼きは8時です",21],["朝活の記録","#B26BFF","クロワッサンの新作、並んででも食べたい",8]],
  [["海鮮好きの常連","#43A673","カウンター越しのライブ感がいいんですよね",7]],
  [["レイトショー派","#5B6B7C","特集上映の組み方、今年は攻めてます",4],["映画好きのつぶやき","#B26BFF","席が空いてたら誰か誘いたい",2]],
- [["DALMÉ箱推し","#B26BFF","30秒でこの印象、なおのラップは本当に言葉が立つ",26],["カムバ待ち組","#43A673","ティーザーの伸び方がグループ史上最速なの納得",13]],
- [["特番楽しみ勢","#5B8DEF","コラボステージの組み合わせ予想で一晩盛り上がった",9]],
+ [["DALMÉ箱推し","#B26BFF","30秒でこの印象、なおのラップは本当に言葉が立つ",26],["カムバ待ち組","#43A673","ティーザーの伸び方がグループ史上最速なの納得",13],["ショーケース組","#E8871E","本編公開済みの今見ると、この30秒の伏線がすごい",7]],
+ [["特番楽しみ勢","#5B8DEF","コラボステージの組み合わせ予想で一晩盛り上がった",9],["本番見た組","#B26BFF","放送終わった今も舞台裏の話で盛り上がってる",6]],
  [["夜景カメラ部","#5B8DEF","17時半の点灯直後が一番きれいでした",15],["大阪おでかけ記録","#E8871E","川面に映る光まで含めて最高",6]],
- [["釜山リピーター","#43A673","この店の漬け込み時間、ほんとに絶妙なんです",11]] ];
+ [["釜山リピーター","#43A673","この店の漬け込み時間、ほんとに絶妙なんです",11]],
+ [["ショーケース組","#E8871E","配信、最初から最後まで目が離せなかった",17],["DALMÉ箱推し","#B26BFF","作詞パート、ティーザーの3倍刺さりました",21],["カムバ待ち組","#43A673","ユナさんの言葉に泣いた組です",8]],
+ [["本番見た組","#B26BFF","共演ステージ、予想の3倍良かった",14],["特番楽しみ勢","#5B8DEF","舞台裏の投稿まで含めて最高の年末でした",9]] ];
 function miniNewsView(i){
   var a=NEWS_ARTS[i]; if(!a) return; var body=$("#miniBody");
   if(!state.newsLike) state.newsLike={}; if(!state.newsSaved) state.newsSaved=[];
@@ -4771,6 +4788,13 @@ function calEventsFor(dt){
   if(dow===0) ev.push(idx%2===0? {t:"個人練習", s:"午前中・スタジオ予約済み"} : {t:"オフ", s:"完全オフ。買い物と昼寝の日"});
   if(dd===1) ev.push({t:"月初ミーティング", s:"事務所・今月のスケジュール確認"});
   if(dd===25) ev.push({t:"給料日", s:"毎月の楽しみ"});
+  if(mo===11 && dd===24) ev.push({t:"クリスマス特番の収録", s:"夕方入り・事前収録"});
+  if(mo===11 && dd===30) ev.push({t:"年末特番リハーサル", s:"本番会場・通し稽古"});
+  if(mo===11 && dd===31) ev.push({t:"年末音楽特番（本番）", s:"生放送・DALMÉは新曲を披露"});
+  if(mo===0 && dd===1) ev.push({t:"オフ", s:"元日。実家に電話する日"});
+  if(idx===9) ev.push({t:"カムバック前日", s:"最終リハ・衣装の最終確認"});
+  if(idx===10) ev.push({t:"DALMÉ カムバック当日", s:"19:00〜 ショーケース配信"});
+  if(idx===11) ev.push({t:"音楽番組カムバ初日", s:"新曲『シグナル』初ステージ"});
   var IDOL_EV={1:[["ダンスレッスン","13:00〜 スタジオ・振り入れ"]],2:[["韓国語レッスン","10:00〜 会話中心"],["ラップレッスン","15:00〜 録音ブース"]],3:[["ボーカルレッスン","11:00〜 ボイトレ"],["音楽番組の収録","午前入り・事前収録"]],4:[["DALMÉ リハーサル","13:00〜 フォーメーション確認"],["衣装フィッティング","リハ後・衣装室"]],5:[["音楽番組の収録","夕方から・生放送の日"]]};
   if(IDOL_EV[dow]) IDOL_EV[dow].forEach(function(e){ ev.push({t:e[0], s:e[1]}); });
   matchedIds().forEach(function(id){ var c=state.chats[id]; if(!c) return; var nm=byId(id).name;
@@ -4865,7 +4889,7 @@ function renderMini(key){
       +'<div class="bz-note">— 関連記事 —</div>'
       +[["人気パン屋の新作まとめ、大阪のベーカリー特集","2時間前",19,2],["大阪の海鮮カウンター特集、行列のできる店","5時間前",1,3],["映画館の週末イベント、レイトショー特集","8時間前",16,4]].map(function(r){ return '<div class="newsrow" data-news="'+r[3]+'" style="cursor:pointer"><img src="'+sceneSrcs()[r[2]].src+'" alt=""><div><div class="h">'+r[0]+'</div><div class="m">地域ニュース · '+r[1]+'</div></div></div>'; }).join("")
       +'<div class="bz-note">— エンタメ・新着 —</div>'
-      +[[5,2],[6,5],[7,8],[8,11]].map(function(r){ var sa=NEWS_ARTS[r[0]]; return sa? '<div class="newsrow" data-news="'+r[0]+'" style="cursor:pointer"><img src="'+sceneSrcs()[r[1]].src+'" alt=""><div><div class="h">'+esc(sa.title)+'</div><div class="m">'+esc(sa.meta)+'</div></div></div>' : ""; }).join("");
+      +[[5,2],[6,5],[7,8],[8,11],[9,14],[10,17]].map(function(r){ var sa=NEWS_ARTS[r[0]]; return sa? '<div class="newsrow" data-news="'+r[0]+'" style="cursor:pointer"><img src="'+sceneSrcs()[r[1]].src+'" alt=""><div><div class="h">'+esc(sa.title)+'</div><div class="m">'+esc(sa.meta)+'</div></div></div>' : ""; }).join("");
     body.innerHTML=html;
     body.querySelectorAll("[data-news]").forEach(function(el){ el.addEventListener("click", function(){ miniNewsView(parseInt(this.getAttribute("data-news"),10)); }); });
     body.querySelectorAll("[data-flamenews]").forEach(function(el){ el.addEventListener("click", function(){ miniNewsFlame(this.getAttribute("data-flamenews")); }); });
@@ -4879,7 +4903,9 @@ var MEMOS=[
   { t:"韓国語フレーズ", w:"一昨日", d:"・お疲れ様でした ＝ 수고하셨습니다\n・少し待ってください ＝ 잠깐만 기다려 주세요\n・今日の収録、よろしくお願いします\n発音はユナに聞くこと" },
   { t:"カムバ準備リスト", w:"3日前", d:"・タイトル曲、2番のラップの歌詞を直す\n・振り入れは来週から\n・コンセプト写真は3案目の衣装が好き\n・ティーザーの公開日を確認" },
   { t:"お礼を言う人", w:"先週", d:"・差し入れのケーキ：スタッフさん全員に一言\n・振付のミカさん：お礼の連絡\n・衣装のリンさん：サイズ直しありがとう" },
-  { t:"帰国便と買い物", w:"先週", d:"・帰国便は夕方の便に変更済み\n・釜山で買う：カンジャンセウ、オリヤンのストック\n・お土産は実家分だけ" }
+  { t:"カムバ当日の持ち物", w:"今日", d:"・喉のケア（はちみつ、のど飴）\n・ショーケースの台本、最終版\n・作詞ノート（『シグナル』の直しメモ）\n・終わったらメンバーで打ち上げ" },
+ { t:"年末特番メモ", w:"一昨日", d:"・リハは30日、本番は31日の生放送\n・共演ステージの立ち位置を再確認\n・舞台裏で会ったら挨拶： WISHの楽屋は3階" },
+ { t:"帰国便と買い物", w:"先週", d:"・帰国便は夕方の便に変更済み\n・釜山で買う：カンジャンセウ、オリヤンのストック\n・お土産は実家分だけ" }
 ];
 function miniMemoList(){
   var body=$("#miniBody");
@@ -5174,16 +5200,16 @@ var IGX_POSTS = [
  { id:"igp-sion-selfie", user:"sion_oh", loc:"音楽番組の控え室", img:"assets/sns/sns-sion-selfie.webp", likes:48213, time:"2時間前", day:0, ago:"2時間前",
    cap:"녹화 전 대기실. 챙겨주신 케이크 잘 먹었습니다. 본방, 다녀오겠습니다",
    capJa:"収録前の控え室。差し入れのケーキをいただきました。本番、行ってきます",
-   comments:[["jaehee_kim","케이크, 내 몫은 있어…?",842,"ケーキ、僕の分ある…？"],["sakuya_fujinaga","リーダー、今日もよろしく",517],["wish_daily","朝からお疲れさまです！",203],["wish_kr_gram","리더 오늘도 수고했어요 ㅠㅠ 케이크 맛있겠다",312,"リーダー、今日もお疲れさまでした ㅠㅠ ケーキ美味しそう"]],
+   comments:[["jaehee_kim","케이크, 내 몫은 있어…?",842,"ケーキ、僕の分ある…？"],["sakuya_fujinaga","リーダー、今日もよろしく",517],["wish_kr_gram","아침부터 멋있어요. 오늘 무대도 기대 중",298,"朝からかっこいいです。今日のステージも期待中"],["wish_daily","朝からお疲れさまです！",203],["wish_kr_gram","리더 오늘도 수고했어요 ㅠㅠ 케이크 맛있겠다",312,"リーダー、今日もお疲れさまでした ㅠㅠ ケーキ美味しそう"]],
    choices:[ {me:"ケーキ、美味しそうですね", reply:["sion_oh","단 건 본방 전의 연료예요","甘いものは本番前の燃料です"]}, {me:"今日のステージ、楽しみにしています", reply:["sion_oh","감사합니다. 지켜봐 주세요","ありがとうございます。見ていてください"]} ] },
  { id:"igp-jaehee-selfie", user:"jaehee_kim", loc:"待機室", img:"assets/sns/sns-jaehee-selfie.webp", likes:39864, time:"3時間前", day:0, ago:"3時間前",
    cap:"녹화 중간! 가라아게랑 제로콜라로 충전 완료예요. 오후에도 웃으면서 갈게요",
    capJa:"収録の合間！ からあげとゼロコーラで充電完了です。午後も笑顔でいきます",
-   comments:[["ryo_hirose","リョウの分は…聞くだけ無駄だったか",623],["riku_maeda","その組み合わせ、最強やな",388],["wish_kr_gram","가라아게랑 제로콜라 조합은 못 참지 ㅋㅋ",274,"からあげとゼロコーラの組み合わせは我慢できない ㅋㅋ"]],
+   comments:[["ryo_hirose","リョウの分は…聞くだけ無駄だったか",623],["riku_maeda","その組み合わせ、最強やな",388],["wish_kr_gram","가라아게 먹고 싶어졌어요",231,"からあげ食べたくなりました"],["wish_kr_gram","가라아게랑 제로콜라 조합은 못 참지 ㅋㅋ",274,"からあげとゼロコーラの組み合わせは我慢できない ㅋㅋ"]],
    choices:[ {me:"充電の仕方が豪快ですね", reply:["jaehee_kim","먹으면 움직일 수 있는 타입이에요","食べたら動けるタイプなんです"]}, {me:"ゼロコーラ、私も好きです", reply:["jaehee_kim","동지네요! 이건 양보 못 하는 조합이에요","仲間ですね！ これは譲れない組み合わせです"]} ] },
  { id:"igp-riku-stage", user:"riku_maeda", loc:"音楽番組ステージ", img:"assets/sns/sns-riku-stage.webp", likes:52147, time:"7時間前", day:0, ago:"7時間前",
    cap:"今日のラップ、自分でも手応えあった。ステージの熱は嘘つかへん",
-   comments:[["sion_oh","인트로, 완벽했어",764,"入り、完璧だった"],["wish_daily","紫の照明と相性良すぎました",291]],
+   comments:[["sion_oh","인트로, 완벽했어",764,"入り、完璧だった"],["wish_daily","紫の照明と相性良すぎました",291],["wish_global_fan","that intro gave me chills",187]],
    choices:[ {me:"ラップ、痺れました", reply:["riku_maeda","ほんま？ その言葉で明日も頑張れるわ"]}, {me:"ステージの写真、迫力あります", reply:["riku_maeda","撮ってくれた人に感謝やね"]} ] },
  { id:"igp-group-fan", user:"wish_daily", loc:"音楽番組 会場", img:"assets/sns/sns-wish-group-stage.webp", likes:31208, time:"4時間前", day:0, ago:"4時間前",
    cap:"今日のWISHのステージ、フォーメーションが美しすぎて息を止めて見ていました。現地レポです",
@@ -5203,7 +5229,7 @@ var IGX_POSTS = [
    choices:[ {me:"「層の本」、好きな表現です", reply:["sakuya_fujinaga","伝わりましたか。…嬉しいです"]}, {me:"チーズケーキも正解でしたか", reply:["sakuya_fujinaga","静かに、でも確実に美味しいケーキでした"]} ] },
  { id:"igp-hiroto-stage", user:"hiroto_ikumi", loc:"音楽番組ステージ", img:"assets/sns/sns-hiroto-stage.webp", likes:29486, time:"6時間前", day:1, ago:"6時間前",
    cap:"本番終わり。足の裏の熱が、今日も正直でした",
-   comments:[["sakuya_fujinaga","ダンスブレイク、鳥肌でした",428],["wish_daily","ソロの存在感、すごかったです",176]],
+   comments:[["sakuya_fujinaga","ダンスブレイク、鳥肌でした",428],["wish_daily","ソロの存在感、すごかったです",176],["wish_global_fan","his stage presence is on another level",154]],
    choices:[ {me:"ダンス、圧巻でした", reply:["hiroto_ikumi","…ありがとう。見ててくれたんやな"]}, {me:"足の裏が熱い、って表現いいですね", reply:["hiroto_ikumi","ほんまに熱いねん。嘘ちゃうで"]} ] },
  { id:"igp-sion-stage", user:"sion_oh", loc:"音楽番組ステージ", img:"assets/sns/sns-sion-stage.webp", likes:61420, time:"5時間前", day:2, ago:"5時間前",
    cap:"오늘 무대. 아쉬운 점은 제 안에 담아두고, 다음으로 이어가겠습니다. 응원 감사합니다",
@@ -5222,7 +5248,7 @@ var IGX_POSTS = [
  { id:"igp-trio", user:"sion_oh", loc:"控え室", img:"assets/sns/sns-collab-trio.webp", likes:83754, time:"1時間前", day:2, ago:"1時間前",
    cap:"대기실에서. 리쿠랑 재희랑. 본방 전의, 늘 있는 풍경입니다",
    capJa:"控え室にて。リクとジェヒと。本番前の、いつもの景色です",
-   comments:[["jaehee_kim","제로콜라는 내 단짝이야",921,"ゼロコーラは僕の相方"],["riku_maeda","ピース、決まってるやろ",655],["wish_daily","3人の空気感、最高です",384],["wish_global_fan","the three of you together is my favorite view",428]],
+   comments:[["jaehee_kim","제로콜라는 내 단짝이야",921,"ゼロコーラは僕の相方"],["riku_maeda","ピース、決まってるやろ",655],["wish_kr_gram","대기실 분위기 너무 좋아 보여요",264,"控え室の雰囲気、すごく良さそうです"],["wish_daily","3人の空気感、最高です",384],["wish_global_fan","the three of you together is my favorite view",428]],
    choices:[ {me:"3人の空気、いいですね", reply:["sion_oh","늘 이런 느낌이에요. 시끄러울 정도로요","いつもこんな感じです。うるさいくらいに"]}, {me:"本番前とは思えないリラックス感", reply:["sion_oh","이 시간이 본방의 힘이 되고 있어요","この時間が、本番の力になっています"]} ] },
  { id:"igp-riku-night", user:"riku_maeda", loc:"帰り道", img:"assets/sns/sns-riku-selfie.webp", likes:26409, time:"1時間前", day:3, ago:"1時間前",
    cap:"練習帰りの寄り道。おにぎりと和菓子、今日の締めはこれで決まり",
@@ -5239,16 +5265,58 @@ var IGX_POSTS = [
    choices:[ {me:"仲の良さが伝わります", reply:["jaehee_kim","료는 동생 같은 존재예요","リョウは弟みたいな存在です"]}, {me:"ポップコーン、楽屋にあるんですね", reply:["jaehee_kim","료 간식이에요. 몰래 집어먹었어요","リョウのおやつです。つまみ食いしました"]} ] },
  { id:"igp-sakuya-stage", user:"sakuya_fujinaga", loc:"音楽番組ステージ", img:"assets/sns/sns-sakuya-stage.webp", likes:37620, time:"3時間前", day:4, ago:"3時間前",
    cap:"本番終わり。今日置いてきた言葉が、誰かのところに届いていますように",
-   comments:[["hiroto_ikumi","低音、効いてたで",463],["riku_maeda","ラップ組、今日は特に良かった",371]],
+   comments:[["hiroto_ikumi","低音、効いてたで",463],["riku_maeda","ラップ組、今日は特に良かった",371],["wish_daily","サクヤの言葉、現場でも刺さりました",203]],
    choices:[ {me:"言葉の置き方、素敵です", reply:["sakuya_fujinaga","…届いたなら、それで十分です"]}, {me:"ラップ、低く響いてました", reply:["sakuya_fujinaga","床まで届いたなら、本望です"]} ] },
  { id:"igp-ryo-movie", user:"ryo_hirose", loc:"映画館", img:"assets/sns/sns-ryo-selfie.webp", likes:23164, time:"4時間前", day:5, ago:"4時間前",
    cap:"ポップコーンとマンゴースムージー。予告編の時点で、今日は当たりの日です",
-   comments:[["sea_dalme","予告編で当たりがわかる感覚、あります",245],["jaehee_kim","망고, 나도 좋아해",198,"マンゴー、僕も好き"]],
+   comments:[["sea_dalme","予告編で当たりがわかる感覚、あります",245],["jaehee_kim","망고, 나도 좋아해",198,"マンゴー、僕も好き"],["wish_daily","映画館の組み合わせ、私も同じです",132]],
    choices:[ {me:"映画館の組み合わせ、完璧ですね", reply:["ryo_hirose","この2つがないと始まらないんです"]}, {me:"当たりの日でよかったですね", reply:["ryo_hirose","本編も当たりでした！ ネタバレはしません"]} ] },
  { id:"igp-collab-dance", user:"hiroto_ikumi", loc:"ダンススタジオ", img:"assets/sns/sns-collab-hiroto-sakuya.webp", likes:44927, time:"2時間前", day:5, ago:"2時間前",
    cap:"サクヤとの合わせ練。鏡の中で息が揃う瞬間が増えてきた",
-   comments:[["sakuya_fujinaga","合わせ、ありがとうございました。息が合ってきました",502],["wish_daily","このコラボ、待ってました",267]],
-   choices:[ {me:"息の合ったダンス、見たいです", reply:["hiroto_ikumi","…見せられる日が来たら、最初に言うわ"]}, {me:"鏡の前の2人、絵になります", reply:["hiroto_ikumi","練習中は、だいたいこんな感じやで"]} ] }
+   comments:[["sakuya_fujinaga","合わせ、ありがとうございました。息が合ってきました",502],["wish_daily","このコラボ、待ってました",267],["wish_global_fan","the sync in the mirror is unreal",176]],
+   choices:[ {me:"息の合ったダンス、見たいです", reply:["hiroto_ikumi","…見せられる日が来たら、最初に言うわ"]}, {me:"鏡の前の2人、絵になります", reply:["hiroto_ikumi","練習中は、だいたいこんな感じやで"]} ] },
+ { id:"igp-yuna-practice", user:"yuna_dalme", loc:"練習室", img:"assets/sns/sns-yuna-story.webp", likes:15234, time:"6時間前", day:6, ago:"6時間前",
+   cap:"カムバまであと少し。フォーメーション、今日は全員で揃いました。リーダーの仕事は、最後まで空気を作ること",
+   comments:[["mio_dalme","ユナさんのカウントで全員揃うの、ほんとにすごい",214],["sea_dalme","揃った瞬間、鳥肌だった",167]],
+   choices:[ {me:"揃ったフォーメーション、楽しみです", reply:["yuna_dalme","ありがとうございます。ステージで証明します"]}, {me:"リーダーの空気作り、伝わります", reply:["yuna_dalme","見ててくれる人がいるから、作れるんです"]} ] },
+ { id:"igp-yushi-book", user:"yushi_tokuno", loc:"書店", img:"assets/yushi-4.webp", likes:19842, time:"5時間前", day:7, ago:"5時間前",
+   cap:"静かな書店で、長く読める一冊を探す時間。今日はこの一冊に決めました",
+   comments:[["sion_oh","조용한 시간, 잘 어울려",342,"静かな時間、よく似合う"],["jaehee_kim","책 읽는 모습, 반전이야",256,"本を読んでる姿、ギャップがある"]],
+   choices:[ {me:"静かな時間、大事ですね", reply:["yushi_tokuno","ありがとうございます。…こういう時間が、次に出す力になります"]}, {me:"その本、気になります", reply:["yushi_tokuno","読み終わったら、感想言いますね"]} ] },
+ { id:"igp-mio-karaoke", user:"mio_dalme", loc:"カラオケ", img:"assets/sns/sns-mio-karaoke.webp", likes:12047, time:"9時間前", day:6, ago:"9時間前",
+   cap:"オフの日のカラオケ。レッスンで褒められたフレーズ、ここでも歌ってみました",
+   comments:[["sea_dalme","末っ子の本気、聞きたい",189],["yuna_dalme","楽しそうで何より",142]],
+   choices:[ {me:"褒められたフレーズ、私も聞きたいです", reply:["mio_dalme","今度、楽屋でこっそり歌いますね"]}, {me:"オフも歌なんですね", reply:["mio_dalme","好きなことって、結局そこに戻ります"]} ] },
+ { id:"igp-riku-record", user:"riku_maeda", loc:"レコード屋", img:"assets/riku-4.webp", likes:22136, time:"8時間前", day:8, ago:"8時間前",
+   cap:"映画の前にレコード屋。掘り出し物の一枚、今日は当たりの日や",
+   comments:[["yushi_tokuno","レコード、僕の分も見ておいて",203],["sakuya_fujinaga","掘り出し物の話、聞きたい",178]],
+   choices:[ {me:"当たりの日、いいですね", reply:["riku_maeda","せやろ。この一枚、聴くのが楽しみやねん"]}, {me:"映画の前の寄り道、わかります", reply:["riku_maeda","寄り道込みで一日の完成形やと思ってる"]} ] },
+ { id:"igp-sea-night", user:"sea_dalme", loc:"夜の帰り道", img:"assets/sns/sns-sea-night.webp", likes:13589, time:"11時間前", day:8, ago:"11時間前",
+   cap:"レッスン帰りの夜道。頭の中で振りをなぞりながら歩くのが、いちばん覚える",
+   comments:[["yuna_dalme","帰り道も練習なの、さすが",176],["mio_dalme","夜道、気をつけてくださいね",121]],
+   choices:[ {me:"帰り道の反復、効きそうですね", reply:["sea_dalme","体が覚えるまで、がモットーなんです"]}, {me:"夜の写真、雰囲気あります", reply:["sea_dalme","ありがとうございます。この静けさ、好きなんです"]} ] },
+ { id:"igp-sion-latte", user:"sion_oh", loc:"カフェ", img:"assets/sion-2.webp", likes:51208, time:"4時間前", day:9, ago:"4時間前",
+   cap:"라테아트, 하트가 조금씩 나아지고 있어요. 연습은 배신하지 않네요",
+   capJa:"ラテアート、ハートが少しずつ上手くなってきました。練習は裏切りませんね",
+   comments:[["jaehee_kim","내 것도 만들어 줘!",688,"僕のも作って！"],["riku_maeda","上達してる。リーダーの本気やな",402]],
+   choices:[ {me:"ハート、上手くなってますね", reply:["sion_oh","감사합니다. 다음엔 더 예쁘게","ありがとうございます。次はもっと綺麗に"]}, {me:"練習は裏切らない、同感です", reply:["sion_oh","그 말이 제일 힘이 돼요","その言葉が一番力になります"]} ] },
+ { id:"igp-sakuya-note", user:"sakuya_fujinaga", loc:"カフェ", img:"assets/sakuya-3.webp", likes:30417, time:"6時間前", day:9, ago:"6時間前",
+   cap:"言葉のノート、今日の分。『焼きたての匂いは、朝の挨拶』。…悪くない",
+   comments:[["ryo_hirose","その言葉、リョウも使いたい",289],["mio_dalme","言葉集め、私も始めたいです",156]],
+   choices:[ {me:"今日の言葉も、いいですね", reply:["sakuya_fujinaga","…届いたなら、十分です"]}, {me:"ノート、続いてますね", reply:["sakuya_fujinaga","言葉は、選んで残すものですから"]} ] },
+ { id:"igp-dalme-release", user:"dalme_official", loc:"LUMENエンターテインメント", img:"assets/sns/sns-dalme-story.webp", likes:92468, time:"3時間前", day:10, ago:"3時間前",
+   cap:"DALMÉ、新曲『シグナル』をリリースしました。なおのラップパートは、本人が作詞に参加しています。本日19時、ショーケース配信でお会いしましょう",
+   comments:[["yuna_dalme","ついに今日。よろしくお願いします",1204],["wish_daily","ティーザーの伸び方、史上最速でした",863],["nao_ouen_jp","なおの作詞パート、待ってました",745]],
+   choices:[ {me:"リリースおめでとうございます", reply:["dalme_official","ありがとうございます。ショーケースでお会いしましょう"]}, {me:"作詞パート、楽しみです", reply:["dalme_official","なおの言葉、ぜひ聴いてください"]} ] },
+ { id:"igp-jaehee-rehearsal", user:"jaehee_kim", loc:"リハーサル会場", img:"assets/jaehee-1.webp", likes:41973, time:"5時間前", day:11, ago:"5時間前",
+   cap:"연말 특집 리허설! 큰 무대라 더 신나게 준비 중이에요",
+   capJa:"年末特番リハーサル！ 大きな舞台だから、もっと楽しく準備中です",
+   comments:[["ryo_hirose","リハから全力なの、ジェヒらしい",534],["sion_oh","본방까지 컨디션 관리 잘해",421,"本番まで体調管理しっかりね"]],
+   choices:[ {me:"リハから楽しそうですね", reply:["jaehee_kim","큰 무대는 역시 설레요!","大きな舞台はやっぱりワクワクします！"]}, {me:"本番、楽しみにしています", reply:["jaehee_kim","본방에서 꼭 만나요","本番で必ず会いましょう"]} ] },
+ { id:"igp-hiroto-special", user:"hiroto_ikumi", loc:"ダンススタジオ", img:"assets/hiroto-1.webp", likes:33754, time:"7時間前", day:12, ago:"7時間前",
+   cap:"年末特番の合わせ、始まった。ソロで立つ分、全部自分で背負う",
+   comments:[["sakuya_fujinaga","ソロの合わせ、見学したいです",467],["jaehee_kim","혼자 서는 무대, 응원해요",358,"一人で立つ舞台、応援してます"]],
+   choices:[ {me:"ソロの舞台、楽しみです", reply:["hiroto_ikumi","見ててくれたら、それで十分や"]}, {me:"背負うって言葉、重いですね", reply:["hiroto_ikumi","重い分、本気になれるんやと思う"]} ] }
 ];
 var IGX_REELS = [
  { user:"riku_maeda", img:"assets/sns/sns-riku-stage.webp", likes:"18.2万", cmts:"1,204", cap:"ラップパート、本番の一発。紫の照明の日", song:"Purple Line ・ Riku Maeda" },
@@ -6104,13 +6172,27 @@ var STORIES = {
  hiroto_ikumi:{ name:"hiroto_ikumi", frames:[
    {src:"assets/sns/sns-hiroto-stage.webp", cap:"今日のステージ", time:"5時間前"},
    {src:"assets/sns/sns-hiroto-selfie.webp", cap:"移動中。コーラは瓶派", time:"1時間前"} ]},
+ yushi_tokuno:{ name:"yushi_tokuno", frames:[
+   {src:"assets/sns/sns-yushi-practice.webp", cap:"深夜練、終わり", time:"2時間前"},
+   {src:"assets/sns/sns-yushi-selfie.webp", cap:"今日の激辛、完食しました", time:"1時間前"} ]},
+ riku_maeda:{ name:"riku_maeda", frames:[
+   {src:"assets/sns/sns-riku-stage.webp", cap:"今日のステージ、出し切った", time:"3時間前"},
+   {src:"assets/sns/sns-riku-selfie.webp", cap:"帰り道。おにぎりと和菓子", time:"1時間前"} ]},
+ ryo_hirose:{ name:"ryo_hirose", frames:[
+   {src:"assets/sns/sns-ryo-practice.webp", cap:"練習室。間違えたとこ、明日直す", time:"4時間前"},
+   {src:"assets/sns/sns-ryo-selfie.webp", cap:"映画の帰り道", time:"2時間前"} ]},
+ sakuya_fujinaga:{ name:"sakuya_fujinaga", frames:[
+   {src:"assets/sns/sns-sakuya-stage.webp", cap:"本番終わり。言葉、届いてますように", time:"3時間前"},
+   {src:"assets/sns/sns-sakuya-selfie.webp", cap:"朝のパン屋さん。今日の収穫", time:"6時間前"} ]},
  /* v44: her group's stories join the tray */
  yuna_dalme:{ name:"yuna_dalme", frames:[
    {src:"assets/sns/sns-yuna-story.webp", cap:"今日のステージ、ありがとうございました", time:"2時間前"} ]},
  dalme_official:{ name:"dalme_official", frames:[
-   {src:"assets/sns/sns-dalme-story.webp", cap:"本日の収録、まもなく本番です", time:"3時間前"} ]},
+   {src:"assets/sns/sns-dalme-story.webp", cap:"本日の収録、まもなく本番です", time:"3時間前"},
+   {src:"assets/sns/sns-nao-rehearsal.webp", cap:"カムバック準備中。練習室から", time:"5時間前"} ]},
  mio_dalme:{ name:"mio_dalme", frames:[
-   {src:"assets/sns/sns-mio-story.webp", cap:"楽屋にて。今日もがんばります", time:"1時間前"} ]},
+   {src:"assets/sns/sns-mio-story.webp", cap:"楽屋にて。今日もがんばります", time:"1時間前"},
+   {src:"assets/sns/sns-mio-bakery.webp", cap:"朝のパン屋さん。今日も末っ子のお仕事", time:"4時間前"} ]},
  /* v35: the player's own profile highlights (labelled, grey rings) */
  hl_gohan:{ name:"nao_days", frames:[
    {src:"assets/scenes/scene-hiroto60.webp", cap:"カンジャンセウの日。また行きたい", time:"ハイライト"} ]},
@@ -6126,7 +6208,11 @@ function storyList(){
   var day=(typeof state!=="undefined" && state)? (state.day||0) : 0;
   var mem=["sion_oh"];
   if(day>=1) mem.push("jaehee_kim");
+  if(day>=2) mem.push("yushi_tokuno");
   if(day>=3) mem.push("hiroto_ikumi");
+  if(day>=4) mem.push("riku_maeda");
+  if(day>=5) mem.push("ryo_hirose");
+  if(day>=6) mem.push("sakuya_fujinaga");
   var out=mem.concat(["yuna_dalme","dalme_official","mio_dalme"]);
   /* v66: while a firestorm is live, the witness account's story joins
      the Instagram tray itself (it used to sit on the BUZZ screen) */
@@ -6211,7 +6297,7 @@ function buzzStoryEnsure(id){
   return true;
 }
 function openBuzzStory(id){ if(buzzStoryEnsure(id)) openStory("bz:"+id); }
-var X_FEED=[["大阪グルメ速報","@osaka_gourmet","大阪の海鮮カウンターで食べたカンジャンセウが忘れられない…。醤油漬けのエビ、優勝です","128","342","2,418"],["パン屋の店主","@bakery_morning","明日の朝焼きクロワッサン、いつもより多めに焼きます。焼きたての匂いで起きてほしい","46","210","1,873"],["DALMÉ 公式","@dalme_official","DALMÉの次回カムバック、準備が進んでいます。続報は近日。応援ありがとうございます","212","1,480","12,305"],["映画好きのつぶやき","@movie_diary","昨日の映画、席が2つ空いてたのが気になって仕方ない。次は誰かと行きたい","12","38","296"]];
+var X_FEED=[["大阪グルメ速報","@osaka_gourmet","大阪の海鮮カウンターで食べたカンジャンセウが忘れられない…。醤油漬けのエビ、優勝です","128","342","2,418"],["パン屋の店主","@bakery_morning","明日の朝焼きクロワッサン、いつもより多めに焼きます。焼きたての匂いで起きてほしい","46","210","1,873"],["DALMÉ 公式","@dalme_official","DALMÉの次回カムバック、準備が進んでいます。続報は近日。応援ありがとうございます","212","1,480","12,305"],["映画好きのつぶやき","@movie_diary","昨日の映画、席が2つ空いてたのが気になって仕方ない。次は誰かと行きたい","12","38","296"],["大阪おでかけ情報","@osaka_dekake","中之島のイルミネーション、点灯初日の人出がすごい。川沿いは17時半の点灯直後がおすすめ","31","128","964"],["映画好きのつぶやき","@movie_diary","レイトショー特集、今年の組み方が攻めてる。静かな客席で観る名作は格別","18","52","431"],["大阪の日常","@osaka_daily","週末の大阪、昼は上着いらず。洗濯物がよく乾く週末になりそう","9","27","188"],["カフェ巡りの記録","@cafe_hopping","中崎町の看板猫のいるカフェ、今日も膝を占領されました","26","89","702"],["WISH現場レポ","@wish_live_repo","今日の音楽番組、WISHのフォーメーションが美しすぎた。現地レポです","342","2,108","18,436"],["パン屋の店主","@bakery_morning","新作の塩パン、朝8時の焼きたてが一番です。並ぶ価値あり","58","246","2,104"]];
 /* v37: photo avatars for the men's X accounts (handle without @) */
 /* v45: every other account gets an icon too — fictional cast faces
    (fixed per person, see assets/ava/FACES.md), logo marks for official
@@ -6224,7 +6310,7 @@ var X_AVA={ hiroto_ikumi:"assets/hiroto-1.webp", sion_oh:"assets/sion-1.webp", y
  wish_live_repo:"assets/ava/fan-wish.webp", wish_fancam_kr:"assets/ava/fan-wish2.webp", stage_cam_jp:"assets/ava/fan-stage.webp",
  gachi_love_h:"assets/ava/fan-hiroto.webp", gachi_love_s:"assets/ava/fan-sion.webp", gachi_love_y:"assets/ava/fan-yushi.webp",
  gachi_love_j:"assets/ava/fan-jaehee.webp", gachi_love_r:"assets/ava/fan-riku.webp", gachi_love_ry:"assets/ava/fan-ryo.webp", gachi_love_sa:"assets/ava/fan-sakuya.webp",
- sion_smile_jp:"assets/ava/fan-sion.webp", wish_ouen:"assets/ava/fan-wish3.webp", wish_hako2:"assets/ava/fan-wish.webp", wish_new2026:"assets/ava/fan-wish2.webp", wish_mom_jp:"assets/ava/fan-wish.webp", wish_mother:"assets/ava/fan-wish3.webp",
+ sion_smile_jp:"assets/ava/fan-sion.webp", wish_ouen:"assets/ava/fan-wish3.webp", wish_hako2:"assets/ava/fan-wish.webp", wish_new2026:"assets/ava/fan-wish2.webp", wish_mom_jp:"assets/ava/fan-wish.webp", wish_snow_jp:"assets/ava/fan-wish2.webp", wish_kr_home:"assets/ava/fan-wish3.webp", wish_2nd_row:"assets/ava/fan-stage.webp", stage_cam_jp:"assets/ava/fan-stage.webp", wish_genba:"assets/ava/fan-stage.webp", curry_do_jp:"assets/ava/fan-yushi.webp", kaizen_love:"assets/ava/icon-gourmet.webp", cafe_musume:"assets/ava/ava-cafe.webp", wish_mother:"assets/ava/fan-wish3.webp",
  gekikara_bucho:"assets/ava/fan-yushi.webp", gekikara_bu:"assets/ava/fan-yushi.webp", gekikara_ch:"assets/ava/fan-yushi.webp", ase_kan:"assets/ava/fan-yushi.webp", curry_do_jp:"assets/ava/fan-yushi.webp", yushi_hand:"assets/ava/fan-yushi.webp",
  jaehee_zero:"assets/ava/fan-jaehee.webp", jaehee_numa:"assets/ava/fan-jaehee.webp", daegu_pride_kr:"assets/ava/fan-jaehee.webp", kimchi_ya_t:"assets/ava/fan-jaehee.webp",
  riku_rap_line:"assets/ava/fan-riku.webp", fukui_star_jp:"assets/ava/fan-riku.webp", wagashi_club:"assets/ava/fan-riku.webp", wish_genba:"assets/ava/fan-stage.webp",
@@ -6277,7 +6363,22 @@ var X_IDOL=[
  {day:3, ago:"3時間", n:"위시 직캠러", h:"@wish_fancam_kr", t:"오늘 무대 직캠 올렸어요. 랩 파트에서 소름 돋은 사람 저만 아니죠", tJa:"今日のステージの推しカメラ上げました。ラップパートで鳥肌立った人、私だけじゃないですよね", img:"assets/sns/sns-wish-group-stage.webp", rp:"64", rt:"812", lk:"3,940"},
  {day:2, ago:"1時間", gate:"route", n:"ネットまとめ", h:"@net_matome", t:"最近、音楽番組の楽屋まわりがざわついているという話。真偽はまだ不明", rp:"96", rt:"1,120", lk:"2,340"},
  {day:2, ago:"5時間", n:"DALMÉ 公式", h:"@dalme_official", t:"【お知らせ】DALMÉ、日本での音楽番組出演が決まりました。詳細は公式サイトにて。応援よろしくお願いします", rp:"212", rt:"3,480", lk:"18,940"},
- {day:4, ago:"2時間", n:"なお", h:"@nao_days", t:"DALMÉのリハ終わり。フォーメーション、今日は全員で揃った気がする。おつかれさまでした", img:"assets/nao-3.webp", rp:"87", rt:"1,098", lk:"11,376"}
+ {day:4, ago:"2時間", n:"なお", h:"@nao_days", t:"DALMÉのリハ終わり。フォーメーション、今日は全員で揃った気がする。おつかれさまでした", img:"assets/nao-3.webp", rp:"87", rt:"1,098", lk:"11,376"},
+ {day:3, ago:"3時間", n:"リク", h:"@riku_maeda", t:"劇場版の新作、公開日決まったらしい。今年も初日に行くって決めてる", rp:"264", rt:"3,102", lk:"27,845"},
+ {day:4, ago:"6時間", n:"ユウシ", h:"@yushi_tokuno", t:"カレー、3辛で汗だく。…でも、勝ちました", rp:"187", rt:"2,340", lk:"22,108"},
+ {day:4, ago:"2時間", n:"サクヤ", h:"@sakuya_fujinaga", t:"今日の言葉。『焼きたての匂いは、朝の挨拶』", rp:"298", rt:"3,977", lk:"35,204"},
+ {day:5, ago:"4時間", n:"ジェヒ", h:"@jaehee_kim", t:"어제 료랑 노래방. 듀엣, 생각보다 잘 맞았어요", tJa:"昨日リョウとカラオケ。デュエット、思ったより合いました", rp:"402", rt:"5,611", lk:"44,930"},
+ {day:6, ago:"5時間", n:"シオン", h:"@sion_oh", t:"밤 드라이브 전에, 달달한 커피 한 잔. 오늘도 고생했어요", tJa:"夜ドライブの前に、甘いコーヒーを一杯。今日もお疲れさまでした", rp:"356", rt:"5,208", lk:"47,655"},
+ {day:6, ago:"1時間", n:"リョウ", h:"@ryo_hirose", t:"映画の感想戦、相手募集中。…って言っても、相手は決まってるんですけど", rp:"176", rt:"2,055", lk:"19,842"},
+ {day:7, ago:"3時間", n:"DALMÉ 公式", h:"@dalme_official", t:"【お知らせ】DALMÉ新曲ティーザー、公開3日で200万回再生を突破しました。たくさんの反応、ありがとうございます", rp:"486", rt:"8,930", lk:"42,317"},
+ {day:8, ago:"7時間", n:"サクヤ", h:"@sakuya_fujinaga", t:"パンの耳は『本の栞』。…今日は、そういう気分です", rp:"244", rt:"3,310", lk:"30,208"},
+ {day:9, ago:"4時間", n:"シオン", h:"@sion_oh", t:"연말 특집 리허설이 시작됐습니다. 큰 무대, 긴장되지만 기대돼요", tJa:"年末特番のリハーサルが始まりました。大きな舞台、緊張しますが楽しみです", rp:"428", rt:"6,742", lk:"55,390"},
+ {day:10, ago:"2時間", n:"DALMÉ 公式", h:"@dalme_official", t:"【お知らせ】DALMÉ、新曲『シグナル』をリリースしました。本日19時からショーケースを配信します", rp:"923", rt:"21,480", lk:"96,540"},
+ {day:10, ago:"1時間", n:"ユナ", h:"@yuna_dalme", t:"ついに今日。なおのラップ、世界に届きますように。リーダーとして、隣で見てきました", rp:"342", rt:"4,865", lk:"31,204"},
+ {day:11, ago:"5時間", n:"ユウシ", h:"@yushi_tokuno", t:"リハの差し入れ、激辛でした。…出してくれた人、絶対分かっててやってます", rp:"219", rt:"2,688", lk:"24,370"},
+ {day:12, ago:"3時間", n:"ヒロト", h:"@hiroto_ikumi", t:"年末特番、出演します。ソロで立つ分、背負うものは自分で選ぶ", rp:"387", rt:"5,930", lk:"41,275"},
+ {day:13, ago:"6時間", n:"ジェヒ", h:"@jaehee_kim", t:"연말 특집, 리허설만으로 벌써 설레요. 본방에서 만나요", tJa:"年末特番、リハーサルだけでもうワクワクです。本番で会いましょう", rp:"365", rt:"5,104", lk:"43,882"},
+ {day:14, ago:"2時間", n:"なお", h:"@nao_days", t:"カムバ初週、ありがとうございました。音楽番組のステージ、全部出し切った", rp:"158", rt:"2,940", lk:"21,530"}
 ];
 function xDaySeed(n){ var x=(n*2654435761)>>>0; if(!x) x=97; return function(){ x^=x<<13; x>>>=0; x^=x>>17; x^=x<<5; x>>>=0; return x/4294967296; }; }
 function xIdolVisible(){
@@ -6398,8 +6499,8 @@ var X_TRENDS=[
  ["旅行","#釜山","9,870 件のポスト"],
  ["音楽番組","年末特番ラインナップ","3.1万 件のポスト"],
  ["エンタメ","DALMÉ カムバック","1.5万 件のポスト"],
- ["大阪・イベント","中之島イルミネーション","6,420 件のポスト"]];
-var X_SUGS=["大阪グルメ","カンジャンセウ","クロワッサン","釜山","映画","DALMÉ","イルミネーション"];
+ ["大阪・イベント","中之島イルミネーション","6,420 件のポスト"],["音楽番組","DALMÉ 新曲『シグナル』","4.2万 件のポスト"],["エンタメ","#DALMÉカムバック","2.7万 件のポスト"],["音楽番組","年末特番リハーサル","1.9万 件のポスト"]];
+var X_SUGS=["大阪グルメ","カンジャンセウ","クロワッサン","釜山","映画","DALMÉ","イルミネーション","DALMÉ 新曲","年末特番"];
 var X_REPLIES={
  "@osaka_gourmet":[["海鮮好きの常連","@kaizen_love","殻を剥く時間も含めて美味しい派です","4","12","86"],["大阪グルメ速報","@osaka_gourmet","たくさんの反応ありがとうございます。週末は予約が確実です","1","3","42"]],
  "@bakery_morning":[["カフェ巡り記録","@cafe_hopping","朝の匂いだけで起きられるやつ…","2","5","64"],["パン好きの近所の人","@pan_shufu","明日の分、取り置きできますか？","0","1","18"]],
@@ -6425,20 +6526,20 @@ var X_REPLIES_FALLBACK=[["大阪の日常","@osaka_daily","わかります、そ
    Reply counts scale with the parent post's reach. Nothing is
    stored — everything derives from the post key + story day. */
 var X_FAN_BY_HANDLE={
- "@sion_oh":[["シオンの笑顔担当","@sion_smile_jp","リーダー今日もお疲れさまです。ケーキの差し入れ、メンバーの分もあったのか気になります","3","18","412"],["데뷔부터 함께한 위시즈니","@wish_hako2","데뷔 때부터 봤는데 리더로서 점점 단단해지는 게 보여서 눈물남 ㅠㅠ","5","41","968"],["新規のウィシズニ","@wish_new2026","最近好きになったんですけど、この人の穏やかさに毎日救われてます","2","9","287"]],
- "@yushi_tokuno":[["激辛部 部長","@gekikara_bucho","完食報告待ってました。汗かくユウシも含めて最高です","4","22","503"],["유우시 손 덕후","@yushi_hand","연습 끝나고도 저렇게까지 하는 거 진짜 존경…","1","14","366"],["カレー同好会","@curry_do_jp","次は一番辛いの行くって言ってましたよね？ 期待してます","0","6","198"]],
- "@jaehee_kim":[["ジェヒのゼロコーラ","@jaehee_zero","からあげ＋ゼロコーラは公式の燃料ですよね。今日も一日お疲れさま","6","28","621"],["대구의 자랑","@daegu_pride_kr","우리 재희 오늘도 밝네 ㅎㅎ 그 에너지가 팀을 살린다","3","19","445"],["ジェヒ沼の住人","@jaehee_numa","イヤモニ調整中の静かなジェヒ、ギャップで毎回やられます","2","11","354"]],
- "@riku_maeda":[["リクのラップ担","@riku_rap_line","ラップの入り、自画自賛していいやつでした。現場で鳥肌立った","7","35","812"],["福井の星を応援","@fukui_star_jp","地元から応援してます。和菓子差し入れしたい…","1","8","243"],["위시 현장 레포","@wish_genba","오늘 무대 랩 파트에서 소리 질렀어요 ㅋㅋ 최고","4","26","590"]],
- "@ryo_hirose":[["リョウの映画部","@ryo_eigabu","予告編で当たりがわかるの分かりすぎます。ポップコーンは塩派ですか","2","13","389"],["年下組の母心","@wish_mother","間違えて笑っちゃうリョウ、可愛いがすぎる。でも覚えてるって言えるのが偉い","3","17","471"],["mango club","@mango_club_en","mango smoothie + movie day = perfect ryo day","0","5","176"]],
- "@sakuya_fujinaga":[["言葉集めの人","@kotoba_hiroi","「層の本」今日もいただきました。サクヤの言葉は保存版","5","24","655"],["크로와상 단골","@pan_joren","크로와상 비유 매번 신선해요 ㅋㅋ 다음 표현도 기대 중","2","12","298"],["サクヤの低音担","@sakuya_low","ラップの低さ、床に響くの現地で体感しました。語彙力も含めて唯一無二","4","21","527"]],
- "@hiroto_ikumi":[["ダンス動画の住人","@dance_junin","足の裏が熱いって表現、踊る人にしか分からないやつ。ステージ最高でした","3","16","438"],["瓶コーラ派","@bin_cola_ha","瓶派の人見つけて嬉しい。車内セルカの空気感すき","1","9","264"],["大阪のダンス担","@osaka_dance_tan","地元出身として誇らしい。ソロでもこの存在感","2","12","341"]],
- "@nao_days":[["なお応援垢","@nao_ouen_jp","今日のラップ、入りから鳥肌でした。本当にお疲れさま","8","36","924"],["ラップパート担","@nao_rap_ouen","なおさんのラップは言葉が立つんですよね。現場の空気変わるの分かる","4","19","587"],["부산의 나오팬","@busan_nao_fan","수고했어요 ㅠㅠ 다음 무대도 기대할게요","2","11","402"]]
+ "@sion_oh":[["シオンの笑顔担当","@sion_smile_jp","リーダー今日もお疲れさまです。ケーキの差し入れ、メンバーの分もあったのか気になります","3","18","412"],["데뷔부터 함께한 위시즈니","@wish_hako2","데뷔 때부터 봤는데 리더로서 점점 단단해지는 게 보여서 눈물남 ㅠㅠ","5","41","968"],["新規のウィシズニ","@wish_new2026","最近好きになったんですけど、この人の穏やかさに毎日救われてます","2","9","287"],["シオンの笑顔担当","@sion_smile_jp","リハの真剣な顔と、終わった後の笑顔。両方見られる現場組の特権","5","21","498"],["데뷔부터 함께한 위시즈니","@wish_hako2","연말 특집 리허설 소식에 벌써 두근거려요","4","19","455"]],
+ "@yushi_tokuno":[["激辛部 部長","@gekikara_bucho","完食報告待ってました。汗かくユウシも含めて最高です","4","22","503"],["유우시 손 덕후","@yushi_hand","연습 끝나고도 저렇게까지 하는 거 진짜 존경…","1","14","366"],["カレー同好会","@curry_do_jp","次は一番辛いの行くって言ってましたよね？ 期待してます","0","6","198"],["激辛部 部長","@gekikara_bucho","差し入れの激辛、犯人は絶対身内だと思ってます","7","26","588"],["유우시 손 덕후","@yushi_hand","연습실 사진, 손끝까지 긴장감이 전해져요","2","15","377"]],
+ "@jaehee_kim":[["ジェヒのゼロコーラ","@jaehee_zero","からあげ＋ゼロコーラは公式の燃料ですよね。今日も一日お疲れさま","6","28","621"],["대구의 자랑","@daegu_pride_kr","우리 재희 오늘도 밝네 ㅎㅎ 그 에너지가 팀을 살린다","3","19","445"],["ジェヒ沼の住人","@jaehee_numa","イヤモニ調整中の静かなジェヒ、ギャップで毎回やられます","2","11","354"],["ジェヒのゼロコーラ","@jaehee_zero","年末特番のリハ、もう楽しそうなのが伝わってくる","5","24","566"],["대구의 자랑","@daegu_pride_kr","연말 무대에서 만나요. 대구에서 올라갈게요","3","17","431"]],
+ "@riku_maeda":[["リクのラップ担","@riku_rap_line","ラップの入り、自画自賛していいやつでした。現場で鳥肌立った","7","35","812"],["福井の星を応援","@fukui_star_jp","地元から応援してます。和菓子差し入れしたい…","1","8","243"],["위시 현장 레포","@wish_genba","오늘 무대 랩 파트에서 소리 질렀어요 ㅋㅋ 최고","4","26","590"],["リクのラップ担","@riku_rap_line","劇場版の初日、同じ列にいそうな気がしてます","6","27","701"],["福井の星を応援","@fukui_star_jp","レコード屋の写真、似合いすぎてます。地元の誇り","2","11","356"]],
+ "@ryo_hirose":[["リョウの映画部","@ryo_eigabu","予告編で当たりがわかるの分かりすぎます。ポップコーンは塩派ですか","2","13","389"],["年下組の母心","@wish_mother","間違えて笑っちゃうリョウ、可愛いがすぎる。でも覚えてるって言えるのが偉い","3","17","471"],["mango club","@mango_club_en","mango smoothie + movie day = perfect ryo day","0","5","176"],["リョウの映画部","@ryo_eigabu","感想戦の相手、決まってるって言い方、ずるいです","4","18","462"],["年下組の母心","@wish_mother","年末の舞台、成長した姿を母心で見守ります","3","14","389"]],
+ "@sakuya_fujinaga":[["言葉集めの人","@kotoba_hiroi","「層の本」今日もいただきました。サクヤの言葉は保存版","5","24","655"],["크로와상 단골","@pan_joren","크로와상 비유 매번 신선해요 ㅋㅋ 다음 표현도 기대 중","2","12","298"],["サクヤの低音担","@sakuya_low","ラップの低さ、床に響くの現地で体感しました。語彙力も含めて唯一無二","4","21","527"],["言葉集めの人","@kotoba_hiroi","『パンの耳は本の栞』、今日も名言いただきました","6","25","688"],["크로와상 단골","@pan_joren","아침 빵집에서 마주치면 인사할게요 ㅋㅋ","3","13","298"]],
+ "@hiroto_ikumi":[["ダンス動画の住人","@dance_junin","足の裏が熱いって表現、踊る人にしか分からないやつ。ステージ最高でした","3","16","438"],["瓶コーラ派","@bin_cola_ha","瓶派の人見つけて嬉しい。車内セルカの空気感すき","1","9","264"],["大阪のダンス担","@osaka_dance_tan","地元出身として誇らしい。ソロでもこの存在感","2","12","341"],["ダンス動画の住人","@dance_junin","年末特番のソロ、今から心臓が持ちません","8","31","823"],["瓶コーラ派","@bin_cola_ha","ソロで立つ分、背負うものは自分で選ぶ。名言すぎる","5","22","534"]],
+ "@nao_days":[["なお応援垢","@nao_ouen_jp","今日のラップ、入りから鳥肌でした。本当にお疲れさま","8","36","924"],["ラップパート担","@nao_rap_ouen","なおさんのラップは言葉が立つんですよね。現場の空気変わるの分かる","4","19","587"],["부산의 나오팬","@busan_nao_fan","수고했어요 ㅠㅠ 다음 무대도 기대할게요","2","11","402"],["なお応援垢","@nao_ouen_jp","カムバ初週お疲れさまでした。ラップ、全部出し切ってた","9","38","977"],["ラップパート担","@nao_rap_ouen","ユナさんの言葉に泣いた組です。リーダーの隣で育ったラップ","7","29","845"]]
 };
-var X_FAN_SPICY=[["激辛チャレンジ部","@gekikara_ch","辛さの向こう側の感想も待ってます","1","7","203"],["汗だく観察日記","@ase_kan","汗かいてる報告まで含めて推せる","0","4","156"]];
-var X_FAN_STAGE=[["現場の空気レポ","@genba_kuuki","今日のステージ、現地の歓声すごかったです。映像でも伝わる熱量","6","29","743"],["双眼鏡の奥","@sogankyo_oku","フォーメーションの美しさ、双眼鏡越しでも完璧でした","3","15","402"]];
-var X_FAN_PRACTICE=[["練習室の住人","@renshu_junin","鏡の前の一人反省会、そういう積み重ねがステージに出るんですよね","2","10","311"],["努力の目撃者","@doryoku_moku","誰も見てない時間の努力が一番尊い","1","8","267"]];
-var X_FAN_FOOD=[["差し入れ研究会","@sashiire_lab","食べ物の話してる時が一番楽しそうで、こっちまで幸せになります","2","12","356"],["グルメなファン","@gourmet_fan_jp","その組み合わせ、今度真似します","0","5","148"]];
-var X_FAN_GENERIC=[["ウィシズニ2年生","@wishini_2","毎日投稿ありがとうございます。それだけで頑張れる","3","14","389"],["新規参入組","@wish_newcomer","最近沼に入りました。過去の投稿遡ってます、全部いい","1","6","203"],["global wishzen","@wishzen_global","your stage today was insane. thank you for always giving 100%","5","23","618"],["古参の余裕","@wish_kosama","古参です。新規さんが増えてて嬉しい、現場で会いましょう","2","9","276"]];
+var X_FAN_SPICY=[["激辛チャレンジ部","@gekikara_ch","辛さの向こう側の感想も待ってます","1","7","203"],["汗だく観察日記","@ase_kan","汗かいてる報告まで含めて推せる","0","4","156"],["激辛チャレンジ部","@gekikara_ch","3辛クリアおめでとうございます。次は5辛の世界で会いましょう","2","9","287"],["汗だく観察日記","@ase_kan","辛いもの食べてる時の真剣な顔、ギャップがすごい","1","6","198"],["カレー道","@curry_do_jp","カレーの辛さは裏切らない。名言いただきました","3","11","342"]];
+var X_FAN_STAGE=[["現場の空気レポ","@genba_kuuki","今日のステージ、現地の歓声すごかったです。映像でも伝わる熱量","6","29","743"],["双眼鏡の奥","@sogankyo_oku","フォーメーションの美しさ、双眼鏡越しでも完璧でした","3","15","402"],["現場の空気レポ","@genba_kuuki","リハから見てた組です。本番の完成度、鳥肌でした","8","33","861"],["双眼鏡の奥","@sogankyo_oku","年末の大きな舞台、今から双眼鏡の手入れしてます","4","16","433"],["現場のウィシズニ","@wish_genba","収録の合間のわちゃわちゃまで含めてWISHです","5","24","690"],["ステージカメラ","@stage_cam_jp","フォーメーションの切り替わり、映像でも完璧でした","7","28","754"]];
+var X_FAN_PRACTICE=[["練習室の住人","@renshu_junin","鏡の前の一人反省会、そういう積み重ねがステージに出るんですよね","2","10","311"],["努力の目撃者","@doryoku_moku","誰も見てない時間の努力が一番尊い","1","8","267"],["練習室の住人","@renshu_junin","深夜練の報告、待ってました。その積み重ねが本番に出る","3","13","388"],["努力の目撃者","@doryoku_moku","誰も見てない時間の努力が一番尊い。本当に","2","9","301"],["ダンス動画の住人","@dance_junin","鏡越しの反復練習、動画で何回も見返してます","4","15","402"]];
+var X_FAN_FOOD=[["差し入れ研究会","@sashiire_lab","食べ物の話してる時が一番楽しそうで、こっちまで幸せになります","2","12","356"],["グルメなファン","@gourmet_fan_jp","その組み合わせ、今度真似します","0","5","148"],["差し入れ研究会","@sashiire_lab","差し入れのセンス、毎回勉強になります","3","14","401"],["グルメなファン","@gourmet_fan_jp","瓶コーラ派の人、初めて見ました。即フォロー","1","7","233"],["改善提案の人","@kaizen_love","その店、週末は予約した方が確実です。人気出てきてます","0","4","129"],["カフェの娘","@cafe_musume","看板猫のカフェ、聖地巡礼してきました。膝、占領されました","2","10","318"]];
+var X_FAN_GENERIC=[["ウィシズニ2年生","@wishini_2","毎日投稿ありがとうございます。それだけで頑張れる","3","14","389"],["新規参入組","@wish_newcomer","最近沼に入りました。過去の投稿遡ってます、全部いい","1","6","203"],["global wishzen","@wishzen_global","your stage today was insane. thank you for always giving 100%","5","23","618"],["古参の余裕","@wish_kosama","古参です。新規さんが増えてて嬉しい、現場で会いましょう","2","9","276"],["雪国のウィシズニ","@wish_snow_jp","雪国から応援してます。配信組だけど気持ちは現場","4","17","445"],["집에서 응원 중","@wish_kr_home","오늘도 방구석 1열에서 응원 중이에요","3","15","402"],["2列目の住人","@wish_2nd_row","2列目から見た推し、近すぎて記憶が飛びました","6","21","587"],["新規参入組","@wish_newcomer","沼が深い。過去のステージ動画、全部遡りました","2","8","264"],["ウィシズニ2年生","@wishini_2","推しの言葉をメモする癖がつきました。ノート2冊目","5","19","503"]];
 var X_FLAME_REPLIES=[["心配なファン","@shinpai_fan","本人たちから何か出るまでは、憶測で叩かないでほしい","12","48","1,204"],["擁護したい人","@yougo_shitai","目撃だけで全部決めつけるのは違うと思う。幸せならそれでいい","9","37","986"],["憶測まとめ観察","@okusoku_watch","写真の時系列、前に出てた話と合わない気がするんだけど","21","86","1,587"],["しんぱい組","@sinpai_gumi","お相手の子への攻撃だけはやめて…どっちのファンも冷静に","15","52","1,342"],["冷静な古参","@reisei_kosama","事務所のコメント出るまで待ちましょう。今までも誠実だった人たちです","18","64","1,468"],["한국 위시즈니","@wishzen_kr_home","사진만으로 단정하지 마세요. 두 사람 다 소중한 사람들이에요","14","45","1,120"],["global wishzen","@wishzen_global","please don't spread unconfirmed photos. wait for the official statement","8","31","764"]];
 function xTopicPool(text){
   text=String(text||"");
@@ -7295,6 +7396,39 @@ function maybeLineEvents(id){
     }
   }
 }
+
+/* v80: official accounts on the LINE friends tab — read-only broadcast
+   rooms whose messages arrive with the story clock. No save fields:
+   the feed is derived from state.day, like the X idol layer. */
+var LN_OFFICIAL={
+ dalme:{ name:"DALMÉ 公式", img:"assets/ava/logo-dalme.webp", msgs:[
+   {d:0, t:"DALMÉ、新曲のティーザー映像を公開しました。30秒の映像、ぜひチェックしてください。音源とMVは近日公開です", time:"12:00"},
+   {d:7, t:"ティーザーの再生数が200万回を突破しました。たくさんの反応、ありがとうございます", time:"18:30"},
+   {d:10, t:"新曲『シグナル』をリリースしました。本日19時から、ショーケースを配信します", time:"12:00"},
+   {d:13, t:"年末の音楽特番にDALMÉが出演します。新曲『シグナル』をテレビで初披露します", time:"10:00"},
+   {d:17, t:"年末特番、ありがとうございました。舞台裏の様子は公式XとInstagramで公開中です", time:"23:40"} ]},
+ lumen:{ name:"LUMENエンターテインメント", img:"assets/ava/logo-lumen.webp", msgs:[
+   {d:0, t:"【お知らせ】年末の音楽特番、出演ラインナップが発表されました。所属アーティストの応援をよろしくお願いします", time:"11:00"},
+   {d:10, t:"【お知らせ】DALMÉ『シグナル』ショーケースは本日19時から配信です", time:"15:00"},
+   {d:13, t:"【お知らせ】年末特番のリハーサルのため、31日は通常スケジュールを変更します", time:"09:00"} ]}
+};
+function lnOfficialView(key){
+  var A=LN_OFFICIAL[key]; if(!A) return;
+  lnCurrent=null;
+  $("#lnHeadTitle").textContent=A.name;
+  var day=(state.day||0);
+  var vis=A.msgs.filter(function(m){ return day>=m.d; });
+  var body=$("#lnBody");
+  var html='<button class="back" id="lnOffBack" style="color:#06c755;font-size:14.5px;font-weight:600;padding:10px 14px 2px">‹ 友だち</button>';
+  html+='<div style="display:flex;flex-direction:column;align-items:center;padding:14px 0 6px"><img src="'+A.img+'" alt="" style="width:64px;height:64px;border-radius:50%;outline:1px solid rgba(0,0,0,.1);outline-offset:-1px"><div style="font-weight:700;font-size:16px;margin-top:8px">'+esc(A.name)+'</div><div style="font-size:12px;color:#8e8e93">公式アカウント</div></div>';
+  if(!vis.length) html+='<div class="ln-empty">まだ配信がないよ。</div>';
+  html+= vis.map(function(m){
+    return '<div style="display:flex;gap:8px;padding:8px 14px;align-items:flex-end"><img src="'+A.img+'" alt="" style="width:34px;height:34px;border-radius:50%;flex:none"><div style="background:#fff;border-radius:16px;padding:9px 12px;font-size:14px;line-height:1.55;max-width:75%">'+esc(m.t)+'</div><span style="font-size:10.5px;color:#8e8e93;flex:none">'+relDayLabel(m.d)+' '+m.time+'</span></div>';
+  }).join("");
+  body.innerHTML=html;
+  body.scrollTop=0;
+  $("#lnOffBack").addEventListener("click", function(){ renderLineList(); });
+}
 function renderLineList(){
   document.querySelectorAll("[data-lntab]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-lntab")===lnTab); });
   var tb=$("#lnTabBadge"); var un=lineUnreadTotal();
@@ -7309,9 +7443,12 @@ function renderLineList(){
     html+= ids.map(function(id){ var p=byId(id); var c=state.chats[id]; var un2=lineUnlocked(c);
       return '<button class="ln-row" data-lnfriend="'+id+'"><img class="ava" loading="lazy" src="'+p.photos[0].src+'" alt="'+esc(p.name)+'"><span class="mid"><span class="nm">'+esc(p.name)+'</span><div class="pv">'+esc(un2? p.one : "まだ連絡先を交換していない")+'</div></span></button>';
     }).join("");
+    html+='<div class="ln-sec">公式アカウント</div>'+Object.keys(LN_OFFICIAL).map(function(k){ var A=LN_OFFICIAL[k]; var vis=A.msgs.filter(function(m){ return (state.day||0)>=m.d; }); var last=vis[vis.length-1];
+      return '<button class="ln-row" data-lnoff="'+k+'"><img class="ava" loading="lazy" src="'+A.img+'" alt="'+esc(A.name)+'"><span class="mid"><span class="nm">'+esc(A.name)+'</span><div class="pv">'+esc(last? last.t : "まだ配信がないよ")+'</div></span></button>'; }).join("");
     body.innerHTML=html;
     body.querySelectorAll("[data-lnfriend]").forEach(function(b){ b.addEventListener("click", function(){ var id=this.getAttribute("data-lnfriend"); var c=state.chats[id];
       if(lineUnlocked(c)) openLineRoom(id); else toast("まだ連絡先を交換していないよ。会う約束をすると交換できるよ"); }); });
+    body.querySelectorAll("[data-lnoff]").forEach(function(b){ b.addEventListener("click", function(){ lnOfficialView(this.getAttribute("data-lnoff")); }); });
     return;
   }
   var open=ids.filter(function(id){ return lineUnlocked(state.chats[id]); });
