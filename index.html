@@ -333,6 +333,15 @@ img{ -webkit-user-drag:none; }
 .xtrend b{ display:block; font-size:16px; margin-top:2px; }
 .xtrend span{ font-size:12px; opacity:.8; }
 .bz-note{ font-size:11.5px; color:#8A7680; font-weight:700; text-align:center; padding:2px 0; }
+/* -- v91: news list section headers — plain bold labels like a real
+   news app, not dashed blog-style notes -- */
+.n-sec{ font-size:15.5px; font-weight:800; color:#1c1c1e; padding:18px 16px 4px; }
+/* -- v91: memo list in the Notes app's shape — search field on top,
+   no disclosure chevrons, note count at the bottom -- */
+.mm-search{ margin:10px 14px 8px; background:#f2f2f7; border-radius:10px; display:flex; gap:6px; align-items:center; padding:8px 10px; color:#8e8e93; }
+.mm-search input{ flex:1; border:none; background:transparent; outline:none; font:inherit; font-size:14.5px; color:#1c1c1e; min-width:0; }
+.mm-count{ text-align:center; color:#8e8e93; font-size:12px; padding:14px 0 4px; }
+.mm-none{ text-align:center; color:#8e8e93; font-size:13.5px; padding:30px 0; }
 /* ---- v37: X post photos + tappable like/repost (counts move, colours
    follow the real app), uniform press feedback, match-pair entrance,
    and the Face ID beat on unlock ---- */
@@ -650,9 +659,9 @@ input[type=range]{ cursor:pointer; }
 #lockScreen.away{ transform:translateY(10px) scale(.996); opacity:0; pointer-events:none; }
 #lockScreen.gone{ display:none; }
 .lock-inner{ position:relative; z-index:2; flex:1; display:flex; flex-direction:column; padding:0 18px calc(20px + env(safe-area-inset-bottom)); }
-.lock-pad{ text-align:center; margin-top:58px; margin-bottom:6px; opacity:.96; }
-.lock-date{ text-align:center; font-size:17px; font-weight:600; text-shadow:0 2px 8px rgba(0,0,0,.5); }
-.lock-time{ text-align:center; font-size:88px; font-weight:800; letter-spacing:-1.5px; line-height:1.04; text-shadow:0 4px 24px rgba(0,0,0,.35); font-variant-numeric:tabular-nums; }
+.lock-pad{ text-align:center; margin-top:50px; margin-bottom:6px; opacity:.96; }
+.lock-date{ text-align:center; font-size:17px; font-weight:600; text-shadow:0 1px 6px rgba(0,0,0,.35); }
+.lock-time{ text-align:center; font-size:90px; font-weight:700; letter-spacing:-1px; line-height:1.02; text-shadow:0 2px 14px rgba(0,0,0,.28); font-variant-numeric:tabular-nums; }
 .lock-notifs{ margin-top:26px; display:flex; flex-direction:column; gap:8px; }
 .lock-notif{ display:flex; gap:10px; background:rgba(30,30,34,.52); backdrop-filter:blur(22px) saturate(1.6); -webkit-backdrop-filter:blur(22px) saturate(1.6); border-radius:26px; padding:12px 14px; text-align:left; color:#fff; width:100%; border:none; box-shadow:0 10px 28px rgba(0,0,0,.22); animation:lockIn .4s ease-out both; }
 .lock-notifs>*:nth-child(2){ animation-delay:.1s } .lock-notifs>*:nth-child(3){ animation-delay:.2s }
@@ -662,11 +671,9 @@ input[type=range]{ cursor:pointer; }
 .lock-notif .lkn-head span:last-child{ flex:none; }
 .lock-notif .lkn-title{ font-size:14.5px; font-weight:600; margin-top:2px; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .lock-notif .lkn-body{ font-size:13.5px; color:rgba(255,255,255,.85); line-height:1.4; margin-top:1px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-.lock-hint{ margin-top:auto; text-align:center; font-size:13px; letter-spacing:.04em; color:rgba(255,255,255,.92); text-shadow:0 1px 6px rgba(0,0,0,.4); animation:pulseHint 2.2s ease infinite; }
-@keyframes pulseHint{ 0%,100%{ opacity:.55 } 50%{ opacity:1 } }
+.lock-quick{ display:flex; justify-content:space-between; padding:0 44px; margin-top:auto; margin-bottom:2px; }
 #lockFlash{ position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; transition:opacity .45s ease; z-index:40; }
-.lock-quick{ display:flex; justify-content:space-between; padding:0 24px; margin-bottom:32px; }
-.lock-quick span{ width:47px; height:47px; border-radius:50%; background:rgba(25,25,28,.55); backdrop-filter:blur(12px); display:grid; place-items:center; cursor:pointer; }
+.lock-quick span{ width:50px; height:50px; border-radius:50%; background:rgba(22,22,26,.45); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); display:grid; place-items:center; cursor:pointer; }
 /* ---- home screen ---- */
 #homeScreen{ z-index:45; display:flex; flex-direction:column; color:#fff; transition:transform .34s cubic-bezier(.22,.9,.28,1), opacity .3s cubic-bezier(.22,.9,.28,1); }
 #homeScreen.gone{ display:none; }
@@ -711,7 +718,7 @@ input[type=range]{ cursor:pointer; }
 .p-pages i{ width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,.45); }
 .p-pages i.on{ background:#fff; }
 .p-pages .p-search{ margin-left:8px; background:rgba(255,255,255,.28); backdrop-filter:blur(10px); font-size:11px; font-weight:600; padding:3px 10px; border-radius:12px; color:#fff; display:inline-flex; gap:4px; align-items:center; }
-.p-dock{ background:rgba(255,255,255,.22); backdrop-filter:blur(16px); border-radius:26px; padding:10px 14px; display:flex; justify-content:space-between; border:1px solid rgba(255,255,255,.28); box-shadow:0 12px 28px rgba(0,0,0,.32); }
+.p-dock{ background:rgba(255,255,255,.22); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border-radius:28px; padding:10px 14px; display:flex; justify-content:space-between; box-shadow:0 8px 22px rgba(0,0,0,.18); }
 .p-dock .p-icon .ic{ border-radius:13.5px; }
 /* ---- push banner ---- */
 #pushBanner{ position:fixed; top:calc(var(--app-t) + 58px); left:calc(var(--app-l) + var(--app-w)/2); transform:translate(-50%,-190%); width:min(calc(var(--app-w) - 20px),420px); z-index:126; background:rgba(248,248,250,.86); backdrop-filter:blur(22px) saturate(1.6); -webkit-backdrop-filter:blur(22px) saturate(1.6); border-radius:26px; padding:12px 14px; display:flex; gap:10px; box-shadow:0 12px 32px rgba(0,0,0,.28); transition:transform .55s cubic-bezier(.2,.9,.25,1); color:#111; text-align:left; border:1px solid rgba(255,255,255,.55); }
@@ -858,6 +865,16 @@ button.igx-story{ background:none; font-family:inherit; cursor:pointer; }
 .ln-tabs button .ti{ font-size:19px; line-height:1.1; }
 .ln-tabs button.on{ color:#1c1c1e; }
 .ln-tabs button.dim{ opacity:.55; }
+/* -- v91: LINE Pay-style wallet view (the wallet tab is a real
+   screen now, not a dimmed placeholder) -- */
+.lnw-card{ background:linear-gradient(120deg,#07c95f,#04a946); border-radius:16px; color:#fff; padding:17px 18px 15px; box-shadow:0 4px 14px rgba(6,199,85,.28); }
+.lnw-logo{ font-weight:900; font-size:17px; letter-spacing:.02em; }
+.lnw-balrow{ display:flex; gap:26px; margin-top:15px; }
+.lnw-balrow .lab{ display:block; font-size:11px; opacity:.88; }
+.lnw-balrow .val{ display:block; font-size:19px; font-weight:800; margin-top:1px; }
+.lnw-grid{ display:flex; padding:16px 10px 2px; }
+.lnw-grid .it{ flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; font-size:11px; font-weight:600; color:#1c1c1e; }
+.lnw-grid .ic{ width:46px; height:46px; border-radius:50%; background:#f2f2f7; display:grid; place-items:center; color:#05a847; }
 .ln-tab-badge{ position:absolute; top:-2px; right:calc(50% - 19px); min-width:17px; height:17px; border-radius:9px; background:#06c755; color:#fff; font-size:10px; font-weight:700; display:none; align-items:center; justify-content:center; padding:0 4px; }
 .ln-tab-badge.on{ display:inline-flex; }
 /* room */
@@ -1021,6 +1038,34 @@ button.igx-story:active,.match-circle:active{ transform:scale(.96); }
 .m-cal td.today .cal-dot{ background:#fff; }
 .m-cal td.sel{ box-shadow:inset 0 0 0 2px #007aff; font-weight:800; }
 .m-cal td.sel.today{ box-shadow:inset 0 0 0 2px rgba(255,255,255,.9); }
+/* -- v91: calendar restyled to the iOS Calendar month view — white
+   full-bleed instead of a card on grey, left-aligned black month
+   title, plain red month chevrons, circular today marker, grey
+   event dots, and a day list with colour bars -- */
+.m-cal{ background:transparent; border-radius:0; padding:8px 14px 2px; margin-bottom:0; }
+.m-cal .cm{ justify-content:space-between; margin-bottom:4px; }
+.m-cal .cm .cm-t{ font-size:16.5px; font-weight:700; color:#1c1c1e; }
+.m-cal .cm .cm-nav{ display:flex; gap:2px; }
+.cal-nav{ background:none; color:#ff3b30; font-size:22px; }
+.m-cal th{ color:#8e8e93; font-weight:600; }
+.m-cal th:first-child{ color:#8e8e93; } .m-cal th:last-child{ color:#8e8e93; }
+.m-cal td{ padding:3px 0 7px; border-radius:0; }
+.m-cal td .cd{ display:inline-grid; place-items:center; width:31px; height:31px; border-radius:50%; font-size:13.5px; }
+.m-cal td.today{ background:none; color:#1c1c1e; }
+.m-cal td.today .cd{ background:#ff3b30; color:#fff; font-weight:700; }
+.m-cal td.sel{ box-shadow:none; font-weight:400; }
+.m-cal td.sel .cd{ background:#e9e9ee; }
+.m-cal td.today.sel .cd{ background:#ff3b30; }
+.m-cal td .cal-dot{ background:#b9b9c0; width:4px; height:4px; bottom:0; }
+.m-cal td.today .cal-dot{ background:#ff3b30; }
+#calDetail{ background:none; box-shadow:none; border:none; border-radius:0; margin:8px 0 0; padding:10px 16px 4px; border-top:1px solid #e9e9ee; }
+.cal-dhead{ font-size:13px; font-weight:700; color:#1c1c1e; margin-bottom:4px; }
+.cal-ev{ display:flex; gap:9px; padding:7px 0; border-bottom:1px solid #f2f2f5; }
+.cal-ev .bar{ width:3.5px; border-radius:99px; background:#ff9500; flex:none; }
+.cal-ev .tx{ min-width:0; }
+.cal-ev .tx b{ display:block; font-size:14px; font-weight:600; }
+.cal-ev .tx span{ display:block; font-size:12px; color:#8e8e93; margin-top:1px; }
+.cal-none{ color:#8e8e93; font-size:13px; padding:6px 0; }
 .mu-btn{ position:relative; width:56px; height:56px; border-radius:50%; background:#1c1c1e; color:#fff; display:grid; place-items:center; margin:14px auto 0; transition:transform .15s ease-out; }
 .mu-btn:active{ transform:scale(.96); }
 .mu-btn .mu-ic{ grid-area:1/1; display:grid; place-items:center; transition:opacity .3s cubic-bezier(.2,0,0,1), scale .3s cubic-bezier(.2,0,0,1), filter .3s cubic-bezier(.2,0,0,1); }
@@ -1086,13 +1131,16 @@ button.igx-story:active,.match-circle:active{ transform:scale(.96); }
 .mu-ava{ width:92px; height:92px; border-radius:50%; margin:0 auto; display:grid; place-items:center; color:#fff; font-size:30px; font-weight:800; box-shadow:0 8px 20px rgba(0,0,0,.18); overflow:hidden; }
 .mu-ava img{ width:100%; height:100%; object-fit:cover; }
 .mu-foot{ flex:none; background:rgba(252,252,253,.94); backdrop-filter:blur(18px); border-top:1px solid #e7e7ea; }
-.mu-mini{ position:relative; display:flex; align-items:center; gap:10px; width:100%; text-align:left; padding:8px 12px 7px; }
+.mu-mini{ position:relative; display:flex; align-items:center; gap:10px; width:auto; text-align:left; padding:7px 10px; margin:0 10px 8px; border-radius:13px; background:rgba(250,250,252,.95); box-shadow:0 4px 16px rgba(0,0,0,.14); }
 .mu-mini .mu-art{ width:41px; height:41px; border-radius:6px; }
 .mu-mini .tt{ flex:1; min-width:0; }
 .mu-mini .tt b{ display:block; font-size:13.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .mu-mini .tt span{ display:block; font-size:11.5px; color:#8e8e93; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .mu-mini .mb{ width:38px; height:38px; display:grid; place-items:center; color:#1c1c1e; flex:none; }
-.mu-mini-prog{ position:absolute; top:-1px; left:0; height:2px; background:#fa2d48; width:0%; transition:width .25s linear; }
+.mu-mini-prog{ position:absolute; top:0; left:10px; height:2px; background:#fa2d48; width:0%; transition:width .25s linear; }
+/* -- v91: music search field, same shape as the Notes one -- */
+.mu-sbar{ display:flex; gap:6px; align-items:center; background:#f2f2f7; border-radius:10px; padding:8px 10px; color:#8e8e93; margin-bottom:8px; }
+.mu-sbar input{ flex:1; border:none; background:transparent; outline:none; font:inherit; font-size:14.5px; color:#1c1c1e; min-width:0; }
 .mu-tabs{ display:flex; border-top:1px solid #eeeef0; }
 .mu-tabs button{ flex:1; padding:6px 0 calc(7px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; align-items:center; gap:1px; color:#aeaeb2; font-size:10px; font-weight:600; transition:transform .15s ease-out; }
 .mu-tabs button:active{ transform:scale(.92); }
@@ -1250,7 +1298,29 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
 .xth-wrap .xpost{ position:relative; }
 .xth-wrap .xpost .xava{ position:relative; z-index:1; }
 .xth-wrap .xth-parent .xpost::after,.xth-wrap .xth-list .xpost:not(:last-child)::after{ content:""; position:absolute; left:30px; top:54px; bottom:-18px; width:2px; background:#E7DFE5; border-radius:2px; z-index:0; }
-.xcompose{ position:absolute; right:16px; bottom:26px; width:54px; height:54px; border-radius:50%; background:#1d9bf0; color:#fff; border:none; box-shadow:0 6px 18px rgba(29,155,240,.45); cursor:pointer; z-index:60; display:flex; align-items:center; justify-content:center; }
+.xcompose{ position:absolute; right:16px; bottom:calc(70px + env(safe-area-inset-bottom)); width:56px; height:56px; border-radius:50%; background:#1d9bf0; color:#fff; border:none; box-shadow:0 6px 18px rgba(29,155,240,.45); cursor:pointer; z-index:60; display:flex; align-items:center; justify-content:center; }
+/* -- v91: X rebuilt to the real app's frame — slim top bar (avatar /
+   logo / search field by tab), no search bar on the timeline, and a
+   bottom tab bar (home / search / notifications / profile) living in
+   #miniApp like the compose button. -- */
+.x-topbar{ position:sticky; top:0; z-index:4; background:rgba(255,255,255,.96); display:flex; align-items:center; gap:12px; padding:7px 14px 7px; }
+.x-topbar>button[data-xself]{ flex:none; border-radius:50%; overflow:hidden; background:none; border:none; padding:0; cursor:pointer; }
+.x-topbar>button[data-xself] img{ width:32px; height:32px; border-radius:50%; object-fit:cover; object-position:50% 22%; display:block; }
+.x-topbar .x-logo{ flex:1; display:flex; justify-content:center; }
+.x-topbar .x-tt{ flex:1; text-align:center; font-size:16.5px; font-weight:800; color:#0f1419; }
+.x-topbar .xsb{ flex:1; display:flex; align-items:center; gap:7px; background:#eff3f4; border-radius:999px; padding:8px 13px; color:#536471; }
+.x-topbar .xsb input{ flex:1; border:none; background:transparent; outline:none; font-size:14.5px; font-family:inherit; color:#0f1419; min-width:0; padding:0; }
+.x-topbar .xsb input::placeholder{ color:#536471; }
+.x-topbar>button.x-back{ flex:none; background:none; border:none; font-size:21px; line-height:1; cursor:pointer; font-family:inherit; color:#0f1419; padding:2px 4px; }
+.x-sec{ padding:13px 16px 3px; font-size:18px; font-weight:800; color:#0f1419; }
+.xtabbar{ position:absolute; left:0; right:0; bottom:0; z-index:55; display:none; align-items:stretch; background:rgba(255,255,255,.97); border-top:1px solid #eff3f4; }
+.xtabbar button{ flex:1; background:none; border:none; cursor:pointer; padding:10px 0 calc(18px + env(safe-area-inset-bottom)); display:flex; align-items:center; justify-content:center; color:#0f1419; position:relative; transition:transform .15s ease-out; }
+.xtabbar button:active{ transform:scale(.92); }
+.xtabbar button svg{ display:block; }
+.xtabbar button.on svg{ stroke-width:3; }
+.xtabbar button img{ width:25px; height:25px; border-radius:50%; object-fit:cover; object-position:50% 22%; display:block; }
+.xtabbar button.on img{ box-shadow:0 0 0 2px #fff, 0 0 0 4px #0f1419; }
+.xtabbar .xb-dot{ position:absolute; top:6px; left:calc(50% + 3px); width:7px; height:7px; border-radius:50%; background:#1d9bf0; display:none; }
 .xcompose:active{ transform:scale(.96); }
 .xcomp-ov{ position:absolute; inset:0; background:rgba(0,0,0,.4); z-index:70; display:none; align-items:flex-end; }
 .xcomp-ov.open{ display:flex; }
@@ -1409,7 +1479,6 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
 
   <!-- DISCOVER -->
   <section class="view active" id="viewDiscover">
-  <div class="premise-bar">招待制 ・ 業界内だけの秘密のアプリ（全員、事務所認証済み）</div>
   <div class="locbar">
     <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--accent)"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>
     <span>現在地：<b>大阪市内</b> ・ 半径10km</span>
@@ -1430,7 +1499,6 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
       <button class="act super" id="btnSuper" aria-label="スーパーいいね"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span class="cnt">3</span></button>
       <button class="act like" id="btnLike" aria-label="いいね"><svg width="29" height="29" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.4 5c3.4 0 5.3 3.6 3.6 6.7C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1,1)"/></svg></button>
     </div>
-    <p class="hint">写真は左右タップで切替・中央タップで全画面 ／ 横ドラッグでスワイプ</p>
   </section>
 
   <!-- MATCHES -->
@@ -1707,9 +1775,8 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
     <div class="lock-date" data-lockdate>—</div>
     <div class="lock-time" data-clock>--:--</div>
     <div class="lock-notifs" id="lockNotifs"></div>
-    <div class="lock-hint">タップしてロック解除</div>
     <div class="lock-quick">
-      <span data-lq="flash"><svg width="21" height="21" viewBox="0 0 24 24" fill="#fff"><path d="M9 2h6v3H9zM10 5h4l-.6 4.2A3.5 3.5 0 1 1 10.6 9z"/></svg></span>
+      <span data-lq="flash"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M18 2H6v4.3c0 .2.1.4.2.5L8 8.6V20c0 1.1.9 2 2 2h4c1.1 0 2-.9 2-2V8.6l1.8-1.8c.1-.1.2-.3.2-.5V2zM7.5 4h9v1.5h-9V4zM12 18.2a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z" fill-rule="evenodd"/></svg></span>
       <span data-lq="cam"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M4 7h3l2-2.5h6L17 7h3a1.5 1.5 0 0 1 1.5 1.5V18A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V8.5A1.5 1.5 0 0 1 4 7zm8 3.2A3.6 3.6 0 1 0 12 17.4a3.6 3.6 0 0 0 0-7.2z"/></svg></span>
     </div>
   </div>
@@ -1728,15 +1795,14 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
 <div class="p-layer" id="lineApp">
   <div class="p-status dark"><span data-clock>--:--</span><span class="p-sicons"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".4"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4a10 10 0 0 1 13 0"/><path d="M4 6.8a6.4 6.4 0 0 1 8 0"/><circle cx="8" cy="9.9" r="1.2" fill="currentColor" stroke="none"/></svg><span class="p-batt">72<span class="box"><span class="fill"></span></span></span></span></div>
   <div id="lnListWrap" style="flex:1;display:flex;flex-direction:column;min-height:0;background:#fff">
-    <div class="ln-head"><button class="ln-back" id="lnBackList" aria-label="ホームへ戻る">‹</button><span class="ln-title" id="lnHeadTitle">トーク</span><span class="ln-head-ic"><span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.6"/><path d="M4.6 19.4c.7-2.9 2.8-4.4 5.4-4.4 1.1 0 2.2.25 3.1.8"/><path d="M18.6 8.2v5.6M15.8 11h5.6"/></svg></span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></span></div>
-    <div class="ln-search"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><input id="lnSearchInput" placeholder="検索" autocomplete="off" aria-label="トークを検索"></div>
+    <div class="ln-head"><button class="ln-back" id="lnBackList" aria-label="ホームへ戻る">‹</button><span class="ln-title" id="lnHeadTitle">トーク</span><span class="ln-head-ic"><span id="lnSearchToggle" role="button" aria-label="検索" style="cursor:pointer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.6"/><path d="M4.6 19.4c.7-2.9 2.8-4.4 5.4-4.4 1.1 0 2.2.25 3.1.8"/><path d="M18.6 8.2v5.6M15.8 11h5.6"/></svg></span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span id="lnGear" role="button" aria-label="設定" style="cursor:pointer;display:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span></span></div>
+    <div class="ln-search" id="lnSearchBar" style="display:none"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><input id="lnSearchInput" placeholder="検索" autocomplete="off" aria-label="トークを検索"></div>
     <div class="ln-body" id="lnBody"></div>
     <div class="ln-tabs">
       <button data-lntab="friends"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-7 8 7"/><path d="M6.2 9.3V20h11.6V9.3"/><path d="M10 20v-5h4v5"/></svg></span>ホーム</button>
       <button data-lntab="talks" class="on"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></span>トーク<span class="ln-tab-badge" id="lnTabBadge"></span></button>
-      <button class="dim"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="15" height="16" rx="2"/><path d="M18 9.5h1.2A1.8 1.8 0 0 1 21 11.3V19a1.8 1.8 0 0 1-1.8 1.8H6.5"/><path d="M6.5 8.5h8M6.5 12h8M6.5 15.5h8"/></svg></span>ニュース</button>
-      <button class="dim"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="16.8" cy="12.5" r="1.25" fill="currentColor" stroke="none"/></svg></span>ウォレット</button>
-      <button class="dim"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span>設定</button>
+      <button data-lntab="news"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="15" height="16" rx="2"/><path d="M18 9.5h1.2A1.8 1.8 0 0 1 21 11.3V19a1.8 1.8 0 0 1-1.8 1.8H6.5"/><path d="M6.5 8.5h8M6.5 12h8M6.5 15.5h8"/></svg></span>ニュース</button>
+      <button data-lntab="wallet"><span class="ti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="16.8" cy="12.5" r="1.25" fill="currentColor" stroke="none"/></svg></span>ウォレット</button>
     </div>
   </div>
   <div class="ln-room" id="lnRoom">
@@ -5037,7 +5103,7 @@ function muCardHTML(o, kind, id, sub){
 }
 /* ---------- screens ---------- */
 function muHomeHTML(){
-  var h='<div class="mu-h1">今すぐ聴く</div><div class="mu-h1sub">おかえり、なお。今日の一枚を選んで</div>';
+  var h='<div class="mu-h1">ホーム</div>';
   var rec=phone.music.recent.map(muSong).filter(Boolean);
   if(rec.length){
     h+='<div class="mu-sec"><b>最近再生した項目</b></div><div class="mu-hrow">'
@@ -5051,6 +5117,13 @@ function muHomeHTML(){
   h+='<div class="mu-sec"><b>アルバム</b><span data-mulib="albums">すべて見る</span></div><div class="mu-hrow">'
     + MU_ALBUMS.map(function(a){ return muCardHTML(a,"al",a.id, a.a+" ・ "+a.yr); }).join("") + '</div>';
   return h;
+}
+/* -- v91: the search tab Apple Music has always had — a field over
+   the whole catalog, results rendered as a normal song list -- */
+function muSearchHTML(){
+  return '<div class="mu-h1">検索</div>'
+    +'<div class="mu-sbar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="muQ" placeholder="アーティスト、曲、プレイリスト" autocomplete="off" aria-label="検索"></div>'
+    +'<div id="muSRes"><div class="mu-sec"><b>すべての曲</b></div>'+muSongListHTML(MU_SONGS.map(function(s){ return s.id; }))+'</div>';
 }
 function muLibHTML(){
   var favN=Object.keys(muFavMap()).length;
@@ -5190,9 +5263,18 @@ function muRender(){
   else if(v.k==="al") html=muAlHTML(muAl(v.id));
   else if(v.k==="ar") html=muArHTML(v.name);
   else if(v.k==="list") html=muListHTML(v.id);
-  else html= phone.mu.tab==="lib"? muLibHTML() : muHomeHTML();
+  else html= phone.mu.tab==="lib"? muLibHTML() : phone.mu.tab==="search"? muSearchHTML() : muHomeHTML();
   sc.innerHTML=html;
   sc.scrollTop=0;
+  if(phone.mu.tab==="search" && v.k==="root"){
+    var mq=$("#muQ");
+    if(mq) mq.addEventListener("input", function(){
+      var res=$("#muSRes"); if(!res) return;
+      var q=this.value.trim();
+      var ids=MU_SONGS.filter(function(s){ return !q || (s.t+" "+s.a+" "+(s.al||"")).indexOf(q)>=0; }).map(function(s){ return s.id; });
+      res.innerHTML= ids.length? muSongListHTML(ids) : '<div class="mu-empty">「'+esc(q)+'」は見つかりませんでした</div>';
+    });
+  }
   var foot=$("#muFoot"); if(foot) foot.style.display= v.k==="now"? "none":"";
   document.querySelectorAll("[data-mutab]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-mutab")===phone.mu.tab); });
   muWireNow();
@@ -5279,6 +5361,7 @@ function miniMusic(){
     +   '<div class="mu-tabs">'
     +     '<button data-mutab="home">'+MU_SVG.home+'ホーム</button>'
     +     '<button data-mutab="lib">'+MU_SVG.lib+'ライブラリ</button>'
+    +     '<button data-mutab="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>検索</button>'
     +   '</div>'
     + '</div></div>';
   $("#muMiniPlay").addEventListener("click", function(e){ e.stopPropagation(); muTogglePlay(); });
@@ -5362,8 +5445,8 @@ function calEventsFor(dt){
   });
   return ev;
 }
-var MINI_THEMES={ photos:"flush", x:"flush", ig:"flush", news:"flush", memo:"flush", music:"white" };
-var MINI_FLUSH={ photos:1, x:1, ig:1, news:1, memo:1 };
+var MINI_THEMES={ photos:"flush", x:"flush", ig:"flush", news:"flush", memo:"flush", calendar:"flush", music:"white" };
+var MINI_FLUSH={ photos:1, x:1, ig:1, news:1, memo:1, calendar:1 };
 /* v82: detail views inside a mini app register their "back to the
    list" here; the shared header chevron consumes it instead of
    closing the app, so no screen needs its own back-link row. */
@@ -5371,7 +5454,7 @@ var miniSubBack=null;
 var calOff=0;
 function renderMini(key){
   if(key!=="music") muStopTimer();
-  if(key!=="x"){ var _xcb=$("#xCompose"); if(_xcb) _xcb.style.display="none"; var _xov=$("#xCompOv"); if(_xov) _xov.classList.remove("open"); }
+  if(key!=="x"){ var _xcb=$("#xCompose"); if(_xcb) _xcb.style.display="none"; var _xov=$("#xCompOv"); if(_xov) _xov.classList.remove("open"); var _xtb=$("#xTabBar"); if(_xtb) _xtb.style.display="none"; }
   var body=$("#miniBody"); var html="";
   body.style.paddingBottom="";
   body.style.padding=""; body.style.overflow="";
@@ -5388,18 +5471,18 @@ function renderMini(key){
     function evFor(dd){ return calEventsFor(new Date(y,mo,dd)); }
     var cellsArr=[];
     for(var i=0;i<first;i++) cellsArr.push('<td class="dim">'+(prev-first+1+i)+'</td>');
-    for(var dd=1; dd<=days; dd++) cellsArr.push('<td data-calday="'+dd+'" class="'+(dd===today?"today sel":(calOff && dd===1?"sel":""))+'">'+dd+(evFor(dd).length? '<span class="cal-dot"></span>':"")+'</td>');
+    for(var dd=1; dd<=days; dd++) cellsArr.push('<td data-calday="'+dd+'" class="'+(dd===today?"today sel":(calOff && dd===1?"sel":""))+'"><span class="cd">'+dd+'</span>'+(evFor(dd).length? '<span class="cal-dot"></span>':"")+'</td>');
     while(cellsArr.length%7) cellsArr.push('<td class="dim">'+(cellsArr.length-first-days+1)+'</td>');
     var rows=""; var all="<th>日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th>";
     for(var r=0;r<cellsArr.length;r+=7) rows+="<tr>"+cellsArr.slice(r,r+7).join("")+"</tr>";
-    html='<div class="m-cal"><div class="cm"><button class="cal-nav" data-calnav="-1" aria-label="前の月">‹</button><span><span>'+(mo+1)+'月</span> '+y+'年</span><button class="cal-nav" data-calnav="1" aria-label="次の月">›</button></div><table><tr>'+all+'</tr>'+rows+'</table></div>'
+    html='<div class="m-cal"><div class="cm"><span class="cm-t">'+y+'年'+(mo+1)+'月</span><span class="cm-nav"><button class="cal-nav" data-calnav="-1" aria-label="前の月">‹</button><button class="cal-nav" data-calnav="1" aria-label="次の月">›</button></span></div><table><tr>'+all+'</tr>'+rows+'</table></div>'
       +'<div class="m-card" id="calDetail"></div>';
     body.innerHTML=html;
     body.querySelectorAll("[data-calnav]").forEach(function(b){ b.addEventListener("click", function(){ calOff=(calOff||0)+parseInt(this.getAttribute("data-calnav"),10); renderMini("calendar"); }); });
     function drawCal(dd){
       var ev=evFor(dd); var dow=new Date(y,mo,dd).getDay();
-      $("#calDetail").innerHTML='<h4>'+(mo+1)+'月'+dd+'日（'+dows[dow]+'）の予定</h4>'
-        +(ev.length? ev.map(function(e){ return '<p><b>'+esc(e.t)+'</b> ・ '+esc(e.s)+'</p>'; }).join("") : '<p>予定は入ってないよ。</p>');
+      $("#calDetail").innerHTML='<div class="cal-dhead">'+(mo+1)+'月'+dd+'日（'+dows[dow]+'）</div>'
+        +(ev.length? ev.map(function(e){ return '<div class="cal-ev"><span class="bar"></span><span class="tx"><b>'+esc(e.t)+'</b><span>'+esc(e.s)+'</span></span></div>'; }).join("") : '<p class="cal-none">予定はありません</p>');
     }
     drawCal(calOff? 1 : today);
     body.querySelectorAll("[data-calday]").forEach(function(td){ td.addEventListener("click", function(){
@@ -5439,17 +5522,17 @@ function renderMini(key){
       var fc=state.chats[flIds[0]]; var fpp=byId(flIds[0]);
       var fba=(fc.flameDone && typeof BUZZ_AFTER!=="undefined" && BUZZ_AFTER[fpp.style])? BUZZ_AFTER[fpp.style][fc.ending] : null;
       var ffz=(!fba && typeof BUZZ!=="undefined" && BUZZ[fpp.style])? BUZZ[fpp.style][fc.route||"love"] : null;
-      if(fba) flameHtml='<div class="bz-note" style="margin-top:2px">— 速報の続報 —</div><div class="newsart" data-flamenews="'+flIds[0]+'" style="cursor:pointer"><div class="n-cat" style="color:#FF3B30">芸能・続報</div><h3>'+esc(fba.news)+'</h3><div class="n-meta">'+esc(fpp.name)+'さんとの件 · 芸能ニュース</div><p>'+esc(fba.newsBody)+'</p></div>';
-      else if(ffz) flameHtml='<div class="bz-note" style="margin-top:2px">— 速報 —</div><div class="news-hero" data-flamenews="'+flIds[0]+'" style="cursor:pointer"><img src="'+sceneSrcs()[PEOPLE.indexOf(fpp)*3+2].src+'" alt=""><div class="in"><span class="tag" style="background:#FF3B30">芸能</span><h3>'+esc(ffz.newsHead)+'</h3><p>'+esc(ffz.newsBody[0].slice(0,58))+'…</p></div></div>';
+      if(fba) flameHtml='<div class="n-sec">速報・続報</div><div class="newsart" data-flamenews="'+flIds[0]+'" style="cursor:pointer"><div class="n-cat" style="color:#FF3B30">芸能・続報</div><h3>'+esc(fba.news)+'</h3><div class="n-meta">'+esc(fpp.name)+'さんとの件 · 芸能ニュース</div><p>'+esc(fba.newsBody)+'</p></div>';
+      else if(ffz) flameHtml='<div class="n-sec">速報</div><div class="news-hero" data-flamenews="'+flIds[0]+'" style="cursor:pointer"><img src="'+sceneSrcs()[PEOPLE.indexOf(fpp)*3+2].src+'" alt=""><div class="in"><span class="tag" style="background:#FF3B30">芸能</span><h3>'+esc(ffz.newsHead)+'</h3><p>'+esc(ffz.newsBody[0].slice(0,58))+'…</p></div></div>';
       var chN3=(typeof chalBuzzNews==="function")? chalBuzzNews(fpp.style, fc) : null;
       if(chN3) flameHtml+='<div class="newsart" data-flamenews="'+flIds[0]+'" style="cursor:pointer"><div class="n-cat" style="color:#FF3B30">続報・掘り返し</div><h3>'+esc(chN3.head)+'</h3><div class="n-meta">ダンスチャレンジ動画の再拡散</div><p>'+esc(chN3.body)+'</p></div>';
     }
-    html= flameHtml + ((state.newsSaved||[]).length? '<div class="bz-note" style="margin-top:2px">— 保存した記事 —</div>'+ state.newsSaved.map(function(si){ var sa=NEWS_ARTS[si]; return sa? '<div class="newsrow" data-news="'+si+'" style="cursor:pointer"><img src="'+sceneSrcs()[sa.img||1].src+'" alt=""><div><div class="h">'+esc(sa.title)+'</div><div class="m">'+esc(sa.meta)+'</div></div></div>' : ""; }).join("") : "")
+    html= flameHtml + ((state.newsSaved||[]).length? '<div class="n-sec">保存した記事</div>'+ state.newsSaved.map(function(si){ var sa=NEWS_ARTS[si]; return sa? '<div class="newsrow" data-news="'+si+'" style="cursor:pointer"><img src="'+sceneSrcs()[sa.img||1].src+'" alt=""><div><div class="h">'+esc(sa.title)+'</div><div class="m">'+esc(sa.meta)+'</div></div></div>' : ""; }).join("") : "")
       +'<div class="news-hero" data-news="0" style="cursor:pointer"><img src="'+sceneSrcs()[1].src+'" alt=""><div class="in"><span class="tag">地域</span><h3>大阪の海鮮カウンターが人気　週末は予約で満席</h3><p>醤油漬けの海鮮を求めて、開店前から行列ができる店も…</p></div></div>'
       +'<div class="newsart" data-news="1" style="cursor:pointer"><div class="n-cat">天気・交通</div><h3>週末は広く晴れ　行楽日和に</h3><div class="n-meta">本日配信 · 地域ニュース</div><p>高気圧に覆われ、週末は広い範囲で晴れる見込み。日中は上着いらずの陽気になりそうだ。</p></div>'
-      +'<div class="bz-note">— 関連記事 —</div>'
+      +'<div class="n-sec">地域の話題</div>'
       +[["人気パン屋の新作まとめ、大阪のベーカリー特集","2時間前",19,2],["大阪の海鮮カウンター特集、行列のできる店","5時間前",1,3],["映画館の週末イベント、レイトショー特集","8時間前",16,4]].map(function(r){ return '<div class="newsrow" data-news="'+r[3]+'" style="cursor:pointer"><img src="'+sceneSrcs()[r[2]].src+'" alt=""><div><div class="h">'+r[0]+'</div><div class="m">地域ニュース · '+r[1]+'</div></div></div>'; }).join("")
-      +'<div class="bz-note">— エンタメ・新着 —</div>'
+      +'<div class="n-sec">エンタメ・新着</div>'
       +[[5,2],[6,5],[7,8],[8,11],[9,14],[10,17]].map(function(r){ var sa=NEWS_ARTS[r[0]]; return sa? '<div class="newsrow" data-news="'+r[0]+'" style="cursor:pointer"><img src="'+sceneSrcs()[r[1]].src+'" alt=""><div><div class="h">'+esc(sa.title)+'</div><div class="m">'+esc(sa.meta)+'</div></div></div>' : ""; }).join("");
     body.innerHTML=html;
     body.querySelectorAll("[data-news]").forEach(function(el){ el.addEventListener("click", function(){ miniNewsView(parseInt(this.getAttribute("data-news"),10)); }); });
@@ -5470,11 +5553,21 @@ var MEMOS=[
 ];
 function miniMemoList(){
   var body=$("#miniBody");
-  body.innerHTML= MEMOS.map(function(m,i){ return '<button class="m-row m-note" data-memo="'+i+'"><span style="flex:1"><b>'+esc(m.t)+'</b><span>'+m.w+' ・ '+esc(m.d.split("\n")[0].replace(/^・/,""))+'</span></span><span class="chev">›</span></button>'; }).join("");
-  body.querySelectorAll("[data-memo]").forEach(function(b){ b.addEventListener("click", function(){ var m=MEMOS[parseInt(this.getAttribute("data-memo"),10)];
+  function openMemo(i){
+    var m=MEMOS[i]; if(!m) return;
     body.innerHTML='<div class="m-card"><h4>'+esc(m.t)+'</h4><p style="white-space:pre-line">'+esc(m.d)+'</p><p style="color:#8e8e93;font-size:11.5px;margin-top:9px">'+m.w+'に編集</p></div>';
     miniSubBack=function(){ miniMemoList(); };
-  }); });
+  }
+  function draw(q){
+    var list=MEMOS.map(function(m,i){ return i; }).filter(function(i){ return !q || (MEMOS[i].t+" "+MEMOS[i].d).indexOf(q)>=0; });
+    body.innerHTML='<div class="mm-search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="mmQ" placeholder="検索" autocomplete="off" aria-label="メモを検索" value="'+esc(q||"")+'"></div>'
+      + (list.length? list.map(function(i){ var m=MEMOS[i]; return '<button class="m-row m-note" data-memo="'+i+'"><span style="flex:1"><b>'+esc(m.t)+'</b><span>'+m.w+' ・ '+esc(m.d.split("\n")[0].replace(/^・/,""))+'</span></span></button>'; }).join("") : '<div class="mm-none">メモがありません</div>')
+      + '<div class="mm-count">'+MEMOS.length+'件のメモ</div>';
+    body.querySelectorAll("[data-memo]").forEach(function(b){ b.addEventListener("click", function(){ openMemo(parseInt(this.getAttribute("data-memo"),10)); }); });
+    var inp=$("#mmQ");
+    if(inp) inp.addEventListener("input", function(){ var v=this.value, pos=this.selectionStart; draw(v); var n=$("#mmQ"); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} } });
+  }
+  draw("");
 }
 /* ============ v23: photos viewer — the Photos mini gets its own
    fullscreen viewer (tap zones + swipe to move, favourite toggle
@@ -7028,9 +7121,11 @@ function renderXProfile(handle){
     + tabBody
     +'</div>';
   body.innerHTML=html; body.scrollTop=0;
+  body.style.paddingBottom="96px";
   body.querySelectorAll("[data-xptab]").forEach(function(b){ b.addEventListener("click", function(){ phone.xprofTab=this.getAttribute("data-xptab"); renderXProfile(handle); }); });
   body.querySelectorAll("[data-xfol]").forEach(function(b){ b.addEventListener("click", function(){ var h=this.getAttribute("data-xfol"); xFolState[h]= (xFolState[h]===false)? true : false; renderXProfile(handle); }); });
   xWireActs(body);
+  xTabBar(handle==="@nao_days"? "me" : "");
 }
 var xFolState={};
 
@@ -7197,13 +7292,20 @@ function xFeedAll(){
 }
 function renderXMini(){
   var body=$("#miniBody"); if(!body) return;
-  var html='<div class="x-selfrow"><button data-xself="1" aria-label="自分のプロフィール"><img src="'+NAO_ICON+'" alt=""></button><b>ホーム</b><span style="width:32px;flex:none"></span></div>'
-    +'<div class="xsb"><input id="xQ" placeholder="キーワード検索" autocomplete="off" aria-label="キーワード検索"><button id="xGo">検索</button></div>'
-    +'<div class="m-xtabs">'
-    +'<b data-xtab="tl" class="'+(xTab==="tl"? "on":"")+'">タイムライン</b>'
-    +'<b data-xtab="trend" class="'+(xTab==="trend"? "on":"")+'">トレンド</b>'
-    +'<b data-xtab="mention" class="'+(xTab==="mention"? "on":"")+'">メンション</b>'
-    +'<b data-xtab="me">自分</b></div>';
+  body.style.paddingBottom="96px";
+  var avaBtn='<button data-xself="1" aria-label="自分のプロフィール"><img src="'+NAO_ICON+'" alt=""></button>';
+  var searchIc='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>';
+  var html="";
+  if(xThreadPost){
+    html=""; /* the thread view carries its own sticky header */
+  } else if(xTab==="search"){
+    html='<div class="x-topbar">'+(xLastQuery? '<button class="x-back" id="xSearchBack" aria-label="検索に戻る">‹</button>' : avaBtn)
+      +'<div class="xsb">'+searchIc+'<input id="xQ" placeholder="検索" autocomplete="off" aria-label="検索" value="'+esc(xLastQuery||"")+'"></div></div>';
+  } else if(xTab==="mention"){
+    html='<div class="x-topbar">'+avaBtn+'<b class="x-tt">通知</b><span style="width:32px;flex:none"></span></div>';
+  } else {
+    html='<div class="x-topbar">'+avaBtn+'<span class="x-logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="#0f1419" aria-label="X"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H4.08l4.713 6.231 5.451-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644z"/></svg></span><span style="width:32px;flex:none"></span></div>';
+  }
   if(xThreadPost){
     var rp=xThreadReplies(xThreadPost);
     html+='<div class="xth-head"><button id="xThBack" aria-label="戻る">‹</button> ポスト</div>'
@@ -7214,13 +7316,21 @@ function renderXMini(){
     $("#xThBack").addEventListener("click", function(){ xThreadPost=null; renderXMini(); });
     xWireHead(body); xWireActs(body);
     xComposeBtn(false);
+    xTabBar("home");
     return;
   }
-  if(xTab==="trend"){
+  if(xTab==="search" && !xLastQuery){
+    /* explore: the real app's search tab — trends first, then
+       suggested words and recent searches under the field */
     xCurTrends=xTrendList();
-    html+= xCurTrends.map(function(t,i){ return '<button class="xtr" data-xtrend="'+i+'"><div class="cat">'+(i+1)+' ・ '+esc(t[0])+'</div><div class="kw">'+esc(t[1])+'</div><div class="cnt">'+esc(t[2])+'</div></button>'; }).join("");
+    html+='<div class="x-sec">トレンド</div>'
+      + xCurTrends.map(function(t,i){ return '<button class="xtr" data-xtrend="'+i+'"><div class="cat">'+(i+1)+' ・ '+esc(t[0])+'</div><div class="kw">'+esc(t[1])+'</div><div class="cnt">'+esc(t[2])+'</div></button>'; }).join("")
+      +'<div style="padding:14px 14px 0;font-weight:800;font-size:13.5px;color:#536471">おすすめワード</div>'
+      +'<div class="xsug">'+X_SUGS.map(function(s){ return '<button data-xsug="'+esc(s)+'">'+esc(s)+'</button>'; }).join("")+'</div>'
+      +(xHist.length? '<div class="xsug"><span class="hh">最近の検索</span>'+xHist.map(function(s){ return '<button data-xsug="'+esc(s)+'">'+esc(s)+'</button>'; }).join("")+'</div>' : "");
     body.innerHTML=html; body.scrollTop=0;
     body.querySelectorAll("[data-xtrend]").forEach(function(b){ b.addEventListener("click", function(){ var t=xCurTrends[parseInt(this.getAttribute("data-xtrend"),10)]; if(t) xDoSearch(t[1].replace("#","")); }); });
+    body.querySelectorAll("[data-xsug]").forEach(function(b){ b.addEventListener("click", function(){ xDoSearch(this.getAttribute("data-xsug")); }); });
   } else if(xTab==="mention"){
     var mfid=null; try{ mfid=flameTargetId(); }catch(e){}
     if(mfid){
@@ -7233,12 +7343,9 @@ function renderXMini(){
     }
     body.innerHTML=html; body.scrollTop=0;
   } else if(xTab==="search"){
-    html+='<div style="padding:10px 14px 0;font-weight:800;font-size:13.5px;color:#536471">おすすめワード</div>'
-      +'<div class="xsug">'+X_SUGS.map(function(s){ return '<button data-xsug="'+esc(s)+'">'+esc(s)+'</button>'; }).join("")+'</div>'
-      +(xHist.length? '<div class="xsug"><span class="hh">最近の検索</span>'+xHist.map(function(s){ return '<button data-xsug="'+esc(s)+'">'+esc(s)+'</button>'; }).join("")+'</div>' : "")
-      +'<div id="xResults"></div>';
+    html+='<div id="xResults"></div>';
     body.innerHTML=html; body.scrollTop=0;
-    body.querySelectorAll("[data-xsug]").forEach(function(b){ b.addEventListener("click", function(){ xDoSearch(this.getAttribute("data-xsug")); }); });
+    var _sb=body.querySelector("#xSearchBack"); if(_sb) _sb.addEventListener("click", function(){ xLastQuery=""; renderXMini(); var q=$("#xQ"); if(q) q.focus(); });
     xRenderResults();
   } else {
     html+='<div class="m-xtabs"><b data-xtl="osusume" class="'+(xTlMode==="osusume"? "on":"")+'">おすすめ</b><b data-xtl="follow" class="'+(xTlMode==="follow"? "on":"")+'">フォロー中</b></div>';
@@ -7258,7 +7365,36 @@ function renderXMini(){
     }); });
   }
   xWireHead(body); xWireActs(body);
+  xTabBar(xTab==="tl"? "home" : xTab);
   xComposeBtn(xTab==="tl");
+}
+/* v91: the real app's bottom tab bar for X — home / search /
+   notifications / own profile. Lives in #miniApp next to the compose
+   button; renderMini hides it for every other mini app. */
+function xTabBar(act){
+  var app=$("#miniApp"); if(!app) return;
+  var bar=$("#xTabBar");
+  if(!bar){
+    var ic=function(p){ return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'; };
+    bar=document.createElement("div"); bar.id="xTabBar"; bar.className="xtabbar";
+    bar.innerHTML=
+      '<button data-xbar="home" aria-label="ホーム">'+ic('<path d="m3 10.5 9-7.5 9 7.5"/><path d="M5.5 9v11h13V9"/>')+'</button>'
+      +'<button data-xbar="search" aria-label="検索">'+ic('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>')+'</button>'
+      +'<button data-xbar="mention" aria-label="通知">'+ic('<path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.7 8.5 2.7 8.5H3.3S6 15 6 8.5"/><path d="M10.2 20a2 2 0 0 0 3.6 0"/>')+'<span class="xb-dot" id="xBarDot"></span></button>'
+      +'<button data-xbar="me" aria-label="プロフィール"><img src="'+NAO_ICON+'" alt=""></button>';
+    app.appendChild(bar);
+    bar.querySelectorAll("[data-xbar]").forEach(function(b){ b.addEventListener("click", function(){
+      var k=this.getAttribute("data-xbar");
+      if(k==="me"){ xComposeBtn(false); renderXProfile("@nao_days"); xTabBar("me"); return; }
+      if(k==="home") xTab="tl";
+      else if(k==="search"){ xTab="search"; xLastQuery=""; }
+      else if(k==="mention") xTab="mention";
+      xThreadPost=null; renderXMini();
+    }); });
+  }
+  bar.style.display="flex";
+  bar.querySelectorAll("[data-xbar]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-xbar")===act); });
+  var dot=$("#xBarDot"); if(dot){ var fid=null; try{ fid=flameTargetId(); }catch(e){} dot.style.display= fid? "block":"none"; }
 }
 function xWireHead(body){
   var xs=body.querySelector("[data-xself]"); if(xs) xs.addEventListener("click", function(){ renderXProfile("@nao_days"); });
@@ -7268,7 +7404,8 @@ function xWireHead(body){
     xTab=t; xThreadPost=null; renderXMini();
   }); });
   var go=body.querySelector("#xGo"), q=body.querySelector("#xQ");
-  if(go && q){ go.addEventListener("click", function(){ xDoSearch(q.value); }); q.addEventListener("keydown", function(e){ if(e.key==="Enter") xDoSearch(q.value); }); }
+  if(go && q) go.addEventListener("click", function(){ xDoSearch(q.value); });
+  if(q) q.addEventListener("keydown", function(e){ if(e.key==="Enter") xDoSearch(q.value); });
 }
 function xDoSearch(q){
   q=(q||"").trim(); if(!q) return;
@@ -7301,7 +7438,7 @@ function xComposeBtn(show){
   var btn=$("#xCompose"), ov=$("#xCompOv");
   if(!btn){
     btn=document.createElement("button"); btn.id="xCompose"; btn.className="xcompose"; btn.setAttribute("aria-label","ポストする");
-    btn.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+    btn.innerHTML='<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="m16 8-14 14"/><path d="M17.5 15H9"/><path d="M3 2v4M1 4h4"/></svg>';
     app.appendChild(btn);
     ov=document.createElement("div"); ov.id="xCompOv"; ov.className="xcomp-ov";
     ov.innerHTML='<div class="xcomp-box"><textarea id="xCompText" rows="4" placeholder="いまどうしてる？" aria-label="ポスト内容"></textarea><div class="xcomp-row"><button class="xcomp-cancel" id="xCompCancel">やめる</button><button class="xcomp-post" id="xCompPost">ポストする</button></div></div>';
@@ -7996,7 +8133,8 @@ function renderLineList(){
   document.querySelectorAll("[data-lntab]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-lntab")===lnTab); });
   var tb=$("#lnTabBadge"); var un=lineUnreadTotal();
   if(tb){ tb.textContent=un; tb.classList.toggle("on", un>0); }
-  $("#lnHeadTitle").textContent = lnTab==="talks"? "トーク" : "ホーム";
+  $("#lnHeadTitle").textContent = lnTab==="talks"? "トーク" : lnTab==="wallet"? "ウォレット" : "ホーム";
+  var _lnGear=$("#lnGear"); if(_lnGear) _lnGear.style.display= lnTab==="friends"? "" : "none";
   var body=$("#lnBody"); var ids=matchedIds();
   if(lnQuery){ ids=ids.filter(function(id){ var p=byId(id); var c=state.chats[id]; var L=c&&c.line; return (p.name+" "+p.full+" "+(L? (L.last||""):"")).indexOf(lnQuery)>=0; }); }
   if(lnTab==="friends"){
@@ -8014,11 +8152,23 @@ function renderLineList(){
     body.querySelectorAll("[data-lnoff]").forEach(function(b){ b.addEventListener("click", function(){ lnOfficialView(this.getAttribute("data-lnoff")); }); });
     return;
   }
+  if(lnTab==="wallet"){
+    var wIc=function(p){ return '<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg></span>'; };
+    body.innerHTML='<div style="padding:14px 16px 4px"><div class="lnw-card"><div class="lnw-logo">LINE Pay</div><div class="lnw-balrow"><span><span class="lab">残高</span><span class="val">¥0</span></span><span><span class="lab">LINEポイント</span><span class="val">0 P</span></span></div></div></div>'
+      +'<div class="lnw-grid">'
+      +'<span class="it">'+wIc('<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M13.5 13.5h3v3h-3zM20.5 17v3.5h-3.5"/>')+'コード支払い</span>'
+      +'<span class="it">'+wIc('<circle cx="12" cy="12" r="8.5"/><path d="M12 8.5v7M8.5 12h7"/>')+'チャージ</span>'
+      +'<span class="it">'+wIc('<path d="M6 18 18 6"/><path d="M9 6h9v9"/>')+'送金</span>'
+      +'<span class="it">'+wIc('<path d="M4.5 12a7.5 7.5 0 1 1 2.2 5.3"/><path d="M4.5 12H2.8M4.5 12l-.9-2.7"/><path d="M12 8.5V12l2.5 1.5"/>')+'履歴</span>'
+      +'</div>'
+      +'<div class="ln-sec">履歴</div><div class="ln-empty" style="padding:18px 26px">まだ履歴がありません</div>';
+    return;
+  }
   var open=ids.filter(function(id){ return lineUnlocked(state.chats[id]); });
   open.sort(function(a,b){ var La=lineOf(state.chats[a]), Lb=lineOf(state.chats[b]);
     var ua=(La.unread>0)?1:0, ub=(Lb.unread>0)?1:0; if(ua!==ub) return ub-ua;
     return (Lb.seq||0)-(La.seq||0); });
-  if(!open.length){ body.innerHTML= lnQuery? '<div class="ln-empty-search">検索結果がありません</div>' : '<div class="ln-empty">まだ、連絡先を交換した人がいないよ。<br>マッチした人と会う約束をすると（仲良し度60%のお誘いのあと）、<br>ここにトークが増えていくよ。</div>'; return; }
+  if(!open.length){ body.innerHTML= lnQuery? '<div class="ln-empty-search">検索結果がありません</div>' : '<div class="ln-empty">まだトークがありません</div>'; return; }
   body.innerHTML= open.map(function(id){ var p=byId(id); var L=lineOf(state.chats[id]);
     var pv = L.last || "連絡先を交換しました。話しかけてみよう";
     var pvIc="", lm=L.msgs && L.msgs[L.msgs.length-1];
@@ -8345,6 +8495,13 @@ function chooseFlameChoice(i){
 var lnQuery="";
 var lnSearchEl=$("#lnSearchInput");
 if(lnSearchEl) lnSearchEl.addEventListener("input", function(){ lnQuery=this.value.trim(); renderLineList(); });
+var lnSearchToggle=$("#lnSearchToggle");
+if(lnSearchToggle) lnSearchToggle.addEventListener("click", function(){
+  var bar=$("#lnSearchBar"); if(!bar) return;
+  var open=bar.style.display!=="none";
+  if(open){ bar.style.display="none"; lnQuery=""; if(lnSearchEl) lnSearchEl.value=""; renderLineList(); }
+  else { bar.style.display=""; if(lnSearchEl) lnSearchEl.focus(); }
+});
 function lnProfOpen(id){
   var p=byId(id); if(!p) return;
   var prof=$("#lnProf"); if(!prof) return;
@@ -8557,8 +8714,10 @@ function initPhone(){
     chips.querySelectorAll("[data-svchip]").forEach(function(b){ b.addEventListener("click", function(){ svSendReply(this.getAttribute("data-svchip")); }); });
   });
   $("#lnBackList").addEventListener("click", function(){ closeLineApp(); });
+  var lnGearEl=$("#lnGear");
+  if(lnGearEl) lnGearEl.addEventListener("click", function(){ closeLineApp(); openPhoneApp("settings"); });
   $("#lnRoomBack").addEventListener("click", function(){ closeLineRoom(); });
-  document.querySelectorAll("[data-lntab]").forEach(function(b){ b.addEventListener("click", function(){ lnTab=this.getAttribute("data-lntab"); renderLineList(); }); });
+  document.querySelectorAll("[data-lntab]").forEach(function(b){ b.addEventListener("click", function(){ var t=this.getAttribute("data-lntab"); if(t==="news"){ closeLineApp(); openPhoneApp("news"); return; } lnTab=t; renderLineList(); }); });
   $("#lnPlusBtn").addEventListener("click", function(){ lnPanels($("#lnPlus").classList.contains("on")? null : "#lnPlus"); });
   document.querySelectorAll("[data-lnplus]").forEach(function(b){ b.addEventListener("click", function(){ lnPlusAction(this.getAttribute("data-lnplus")); }); });
   $("#lnField").addEventListener("click", function(){ if(lnCurrent && !lnBusy && !$("#lnChoices").classList.contains("on")) lnShowChoices(); });
