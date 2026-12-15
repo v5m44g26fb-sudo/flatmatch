@@ -6701,6 +6701,19 @@ function igDmOf(u){
   if(!state.ig.dm[u]) state.ig.dm[u]={ msgs:[], step:0, loopAt:0, unread:(u==="choreo_mika"? 0:1), started:false };
   return state.ig.dm[u];
 }
+/* v78: step transitions in IG DM are sequenced — her pick, their
+   reply, then the NEXT step's "them" lines, and only then that step's
+   choices. Before v78 the next step's opener was never delivered at
+   all (only steps[0] was seeded, at thread start), so step-2 choices
+   answered a line the user had never seen (e.g. Mio's dinner choices
+   appearing right after the vocal-lesson reply, with the invitation
+   itself missing). igDmBusy marks a transition in flight so the
+   choice row stays empty until the opener has landed. Runtime-only:
+   the save format is unchanged. */
+var igDmBusy={};
+function igDmStepThemPresent(T, d, si){
+  return T.steps[si].them.every(function(t){ return d.msgs.some(function(m){ return m.from==="them" && m.t===t; }); });
+}
 function igDmUnread(){ var t=0; Object.keys(IGX_DM).forEach(function(u){ var d=state.ig && state.ig.dm && state.ig.dm[u]; t+= d? (d.unread||0) : (u==="choreo_mika"? 0:1); }); return t; }
 function renderIgxAct(body){
   var scs=sceneSrcs();
@@ -6734,6 +6747,13 @@ function renderIgxDmThread(body){
   var u=igxView.dmUser; var T=IGX_DM[u]; if(!T){ igxView.tab="dm"; renderIgxTab(); return; }
   var d=igDmOf(u); var acc=igxAcc(u);
   if(!d.started){ d.started=true; T.steps[0].them.forEach(function(t){ d.msgs.push({from:"them", t:t}); }); }
+  /* v78: a save left mid-steps by the pre-v78 flow can sit on a step
+     whose opener was never delivered; append it now so the choices
+     below have the line they answer. Skipped while a live transition
+     is delivering that opener in order. */
+  if(!igDmBusy[u] && d.step>0 && d.step<T.steps.length && !igDmStepThemPresent(T, d, d.step)){
+    T.steps[d.step].them.forEach(function(t){ d.msgs.push({from:"them", t:t}); });
+  }
   d.unread=0; /* opening the thread always clears its unread flag */
   if(!d.react) d.react={};
   /* v35: the real app marks her latest message as read once a reply
@@ -6799,6 +6819,7 @@ function igDmSendPhoto(u){
 function igDmShowChoices(u){
   var box=$("#igdChoices"); if(!box || igxView.tab!=="dmth" || igxView.dmUser!==u) return;
   var T=IGX_DM[u]; var d=igDmOf(u); var chs;
+  if(igDmBusy[u]){ box.innerHTML=""; return; }
   if(d.step < T.steps.length) chs=T.steps[d.step].choices;
   else { var off=d.loopAt%T.loop.length; chs=[T.loop[off]]; }
   box.innerHTML='<div class="igd-tools"><button data-igdphoto2="1">'+IGX_SVG.image.replace('width="21" height="21"','width="16" height="16"')+'写真を送る</button></div>'
@@ -6807,14 +6828,36 @@ function igDmShowChoices(u){
   box.querySelectorAll("[data-igdch]").forEach(function(b){ b.addEventListener("click", function(){
     var ch=chs[parseInt(this.getAttribute("data-igdch"),10)]; if(!ch) return;
     d.msgs.push({from:"me", t:ch.me});
-    if(d.step < T.steps.length) d.step++; else d.loopAt++;
+    var wasStep = d.step < T.steps.length;
+    if(wasStep) d.step++; else d.loopAt++;
+    igDmBusy[u]=true;
     box.innerHTML="";
     if(igxView.tab==="dmth" && igxView.dmUser===u) renderIgxTab();
-    if(ch.reply) setTimeout(function(){
+    var viewing=function(){ return igxView.tab==="dmth" && igxView.dmUser===u; };
+    var finish=function(){
+      igDmBusy[u]=false;
+      if(viewing()) renderIgxTab();
+      else if(igxView.tab==="dm") renderIgxTab();
+    };
+    /* v78: after their reply lands, deliver the next step's opener
+       first — its choices are only shown once it is in the thread,
+       mirroring the LINETALK step flow. */
+    var afterReply=function(){
+      if(wasStep && d.step < T.steps.length && !igDmStepThemPresent(T, d, d.step)){
+        setTimeout(function(){
+          T.steps[d.step].them.forEach(function(t){ d.msgs.push({from:"them", t:t}); });
+          if(!viewing()) d.unread=1;
+          finish();
+        }, 700);
+      } else finish();
+    };
+    if(ch.reply && ch.reply.length) setTimeout(function(){
       ch.reply.forEach(function(t){ d.msgs.push({from:"them", t:t}); });
-      if(igxView.tab==="dmth" && igxView.dmUser===u) renderIgxTab();
+      if(viewing()) renderIgxTab();
       else { d.unread=1; if(igxView.tab==="dm") renderIgxTab(); }
+      afterReply();
     }, 900);
+    else afterReply();
   }); });
 }
 function miniIg(){
