@@ -2040,6 +2040,62 @@ var BRANCHES = {"hiroto":[{"topic":4,"choice":0,"needTopic":1,"needIdx":2,"r":"�
 /* EP_ECHO: a short follow-up message that arrives after an episode ends,
    so the shared time is not forgotten the moment the reader closes. */
 var EP_ECHO = {"hiroto":{"30":"レッスンの話、続き気になる？ なおの顔見たら休憩終わるん早すぎるわ","60":"帰り道ずっと考えてた、指先触れた時の顔な。次はもっと長い店にする","90":"まだ頭の中ライブや。客席のなお、俺だけ見てたかった","d2":"今日の店メモしといた。次はもっと遅くまで開いてる方や、帰すん惜しい日用な"},"sion":{"30":"朝の一杯、思い出していました。隣で飲む顔が見たくて、淹れたいです","60":"帰り道の手の近さ、僕はずっと気づいていました","90":"今日は、ありがとうございました。直接言う日、目を逸らさないでください","d2":"今日もありがとうございました。帰り道、手の近さを思い出していました"},"yushi":{"30":"猫の話、思い出してました。帰り道の肩の距離も","60":"今日のこと思い出してます。あの距離、僕の基準になりました","90":"汗かいた顔のまま、真っ先に連絡しました。見ていいのは、なおさんだけです","d2":"今日の猫、あくびしてました。膝の距離も覚えてます。次はもう少し近くてもいいですか"},"jaehee":{"30":"ボイトレ帰りの話、続きがあります！耳元で歌う日の話です、また聞いてくださいね","60":"今日のカラオケ、楽しかったです！声の重なり、思い出してます","90":"歌、もう一回聞いてくれましたか？声、耳に残りましたか。残ってたら今夜、電話で上書きします！","d2":"今日はありがとうございました！なおさんの好きな店、また行きましょう！　剥くのは、また僕です。　指先、見ててくださいね！"},"riku":{"30":"劇場版の話、まだ途中やったな。続きは、観に行く日に。隣の席で、な。","60":"家、着いたか。隣の席の感触、まだ残ってるわ。次も端、取るで","90":"次の曲も、なおで書くわ。最後のフレーズみたいに、な","d2":"今日はありがとな。続きはスタジオで一緒に聞こな。二人きりでな"},"ryo":{"30":"描きかけの絵、少し進みました。完成したら見せますね。近くで、見てください。","60":"映画の感想、まだ言い足りないです。続きはメッセージで。隣の席の話も、です。","90":"ちゃんとします、って言ったこと、忘れないでくださいね。隣に立つって言ったことも。","d2":"今日の絵、大事にしてくださいね。次のページも描きます。なおさんの横顔、ばかりです。"},"sakuya":{"30":"今朝のパン屋、思い出してました。指先が触れた近さ、覚えてます","60":"今朝のパンの匂い、まだ残ってます。指先の感触も、です","90":"ノート、枕元に置きました。渡す日まで、増やし続けます","d2":"今日のコース、メモに星つけました。次は星の数、増やします"}};
+/* LINE_OFFER (v90): the LINE exchange is no longer an automatic
+   migration. When closeness first crosses 60%, HE brings it up as a
+   scene in the app chat — his ask lines land, and her choices answer
+   them. Accepting runs the old exchange (fireInvite). Declining
+   keeps the app-side talk going; he brings it up once more at the
+   end of the next scene (ask2), and if she declines that too he
+   stops asking — a standing card in the chat (renderChatBody) lets
+   her take the exchange whenever she wants, so the talk never
+   dead-ends. Per person: ask / ask2 (his proposal lines), yesT /
+   noT (her choices), yesR (his reply on accept), noR / noR2 (his
+   replies on the first / second decline). All strings are unique
+   per person, in each man's v74 voice. */
+var LINE_OFFER = {
+hiroto:{ ask:["なあ、なお。ここ、返信の間がもどかしいねん","LINE交換しよ。…俺から言いたかった"],
+  yesT:"交換しよ。…ヒロトから言ってくれるの、待ってた", noT:"まだ、ここで話したい",
+  yesR:"決まりや。向こうでも俺やで。…夜、声聞かせて",
+  noR:"分かった、無理には言わん。…でも気持ちは変わらん。また聞くわ",
+  ask2:["やっぱり言うわ。LINE、交換しよ","ここだけやと、なおの全部は足りひんねん"],
+  noR2:"分かった。ここで待つわ。…気が変わったら、言ってな" },
+sion:{ ask:["なおさん。一つ、提案があります","アプリの外でも話したいです。LINE、交換しませんか"],
+  yesT:"交換しよ。シオンから言ってくれて嬉しい", noT:"もうちょっと、ここで",
+  yesR:"ありがとうございます。…向こうでは、もっと近くで話せます",
+  noR:"分かりました。急ぎません。…気持ちの方は、決まったままです",
+  ask2:["もう一度だけ、言います","LINE、交換しませんか。…近くにいたいです"],
+  noR2:"分かりました。ここで待ちます。なおさんが決めた日で、いいです" },
+yushi:{ ask:["…あの、なおさん","ここだけじゃなく、LINEでも話したいです。交換、しませんか"],
+  yesT:"交換しよ。…ユウシから言ってくれて、嬉しい", noT:"ごめん、まだここがいい",
+  yesR:"ありがとうございます。…向こうでも、そばにいさせてください",
+  noR:"分かりました。無理には言いません。…でも、また聞いてもいいですか",
+  ask2:["…やっぱり言います。LINE、交換しませんか","なおさんの声、もっと近くで聞きたくて"],
+  noR2:"分かりました。ここで待ってます。なおさんがいい日で、大丈夫です" },
+jaehee:{ ask:["なおさん！大事な話です！","このアプリ、卒業しませんか！LINE交換したいです。ずっと言いたかったんです！"],
+  yesT:"交換しよ！ジェヒから言ってくれるの待ってた", noT:"まだ、ここでいいかな",
+  yesR:"やった！決まりです！向こうでも全力でいきます。朝も夜も連絡します！",
+  noR:"分かりました！無理には言いません。…でも諦めないですよ、僕。次はもっと上手に言います！",
+  ask2:["なおさん、もう一度言います！LINE、交換しませんか！","練習してきました。…なんて、気持ちは最初から本気です！"],
+  noR2:"分かりました！ここで待ってます。僕はいつでも準備できてます！" },
+riku:{ ask:["なあ、なお","LINE交換しよ。文字だけやと、足りん"],
+  yesT:"交換しよ。…リクから言うの、待ってた", noT:"まだ、ここでええ",
+  yesR:"決まりや。向こうでも俺や。…夜、電話しよ",
+  noR:"分かった。無理には言わん。…気が変わったら言えよ",
+  ask2:["やっぱり言うわ。LINEや","ここだけやと、届かん部分あるやろ"],
+  noR2:"分かった。ここにおるわ。…待つの、嫌いやないしな" },
+ryo:{ ask:["なおさん、大事な話です","LINE、交換しませんか。リョウから言いたかったんです"],
+  yesT:"交換しよ。リョウから言ってくれて嬉しい", noT:"まだアプリで話そ",
+  yesR:"本当ですか！やった！向こうでも、リョウが一番に連絡します！",
+  noR:"分かりました。無理には言いません。…でもリョウの気持ちは、変わらないです",
+  ask2:["もう一度だけ、言わせてください","LINE、交換しませんか。なおさんの、もっと近くにいたいんです"],
+  noR2:"分かりました。ここで待ってます。なおさんが決める日まで、リョウは変わらないです" },
+sakuya:{ ask:["…大事な話です","LINE、交換しませんか。言葉より、近くにいたくて"],
+  yesT:"交換しよ。サクヤから言ってくれて嬉しい", noT:"まだ、ここがいい",
+  yesR:"…ありがとうございます。向こうでも、言葉を全部受け取ります",
+  noR:"分かりました。待ちます。…気持ちは、ノートに書いておきます",
+  ask2:["…もう一度、言います","LINE、交換しませんか。なおさんの言葉、もっと近くで受け取りたい"],
+  noR2:"分かりました。ここで待ちます。…急ぎません" }
+};
 /* EP_BRIDGE (v89): the short hand-off exchange that plays when the
    talk resumes after an episode. His line (queued at the head of the
    hold queue, where the EP_ECHO used to sit alone) picks the episode
@@ -2567,6 +2623,7 @@ function stageOf(c){ return c.heart<30?0 : c.heart<60?1 : c.heart<90?2 : 3; }
    held state itself survives saves and restores with no new fields. */
 function pendingEventKey(id){
   var p=byId(id); var c=state.chats[id]; if(!p || !c) return null;
+  if(c.offerPending) return "offer"; /* v90: his LINE-exchange proposal is an event too — the normal talk waits until she answers it */
   if(typeof EPISODES!=="undefined" && EPISODES[p.style]){
     if(c.heart>=30 && !c.ep30done && EPISODES[p.style][30]) return "30";
     if(c.dateSent && c.heart>=60 && !c.ep60done && EPISODES[p.style][60]) return "60";
@@ -3477,12 +3534,14 @@ function renderChatBody(){
       +'<button class="ep-card bzcard" data-flame-go="ig"><span class="ep-ic">'+ico('camera',21)+'</span><span><b>Instagramで見る</b><small>目撃投稿とコメント欄</small></span><span class="ep-go">見る ›</span></button>'
       +'<button class="ep-card bzcard" data-flame-go="news"><span class="ep-ic">'+ico('news',21)+'</span><span><b>ニュースで見る</b><small>記事と続報</small></span><span class="ep-go">見る ›</span></button></div>';
   }
+  if(p && !c.dateSent && !c.offerPending && (c.offerN||0)>=2 && c.heart>=60 && typeof LINE_OFFER!=="undefined" && LINE_OFFER[p.style]) html+='<button class="ep-card" data-lineoffer="1"><span class="ep-ic">'+ico('smart',21)+'</span><span><b>LINE交換のお誘いが来ているよ</b><small>'+esc(p.name)+'さんから — タップで交換する</small></span><span class="ep-go">交換 ›</span></button>';
   if(c.dateSent) html+='<div class="msg sys">連絡先を交換済み — この人との会話は、LINEに移っているよ</div>';
   html+='<div class="typing" id="typing"><i></i><i></i><i></i></div>';
   body.innerHTML=html; body.scrollTop=body.scrollHeight;
   body.querySelectorAll("[data-ep]").forEach(function(b){ b.addEventListener("click", function(){ openEpisode(parseInt(this.getAttribute("data-ep"),10)); }); });
   body.querySelectorAll("[data-epd2]").forEach(function(b){ b.addEventListener("click", function(){ openEpisode("d2"); }); });
   body.querySelectorAll("[data-after]").forEach(function(b){ b.addEventListener("click", function(){ var k=this.getAttribute("data-after"); if(k==="flame" && !state.chats[id].flameReady){ igniteFlame(id); return; } openAfter(k); }); });
+  body.querySelectorAll("[data-lineoffer]").forEach(function(b){ b.addEventListener("click", function(){ acceptLineOfferCard(id); }); });
   body.querySelectorAll("[data-flame-go]").forEach(function(b){ b.addEventListener("click", function(){ openFlameApp(this.getAttribute("data-flame-go"), id); }); });
 }
 /* v46: fixed-arc scene openings — when the current topic carries pre
@@ -3614,8 +3673,7 @@ function chooseBridge(i){
     if(talkMoved(c)){ deliverThem(id, ch.r); }
     else { c.msgs.push({from:"them", text:ch.r, time:nowTime(), d:(state.day||0)}); c.lastTime="今"; touchC(c); if(state.currentChat===id) sfx("recv"); }
     c.waiting=false;
-    var willInvite = (c.heart>=60 && !c.dateSent);
-    if(willInvite) fireInvite(id); else { deliverPre(id); deliverLoopPre(id); }
+    postReplyBeat(id); /* v90: crossing 60% now opens his LINE-exchange proposal scene instead of migrating on its own */
     if(state.currentChat===id){ updateHeartUI(); renderChatBody(); renderChoices(); setCrStatus(false); }
     else { c.unread++; updateNavBadge(); }
     renderMatches();
@@ -3653,6 +3711,16 @@ function renderChoices(){
     var bchs=currentChoices(p, c);
     bar.innerHTML='<p class="choice-label">あなたの返信を選んでね</p>'+bchs.map(function(ch,i){ return '<button class="choice-btn" data-choice="'+i+'">'+esc(ch.t)+'</button>'; }).join("");
     bar.querySelectorAll("[data-choice]").forEach(function(b){ b.addEventListener("click", function(){ chooseReply(parseInt(this.getAttribute("data-choice"),10)); }); });
+    return;
+  }
+  /* v90: his LINE-exchange proposal is on the table — the choices
+     are the proposal's own until she answers it */
+  if(c.offerPending && typeof LINE_OFFER!=="undefined" && LINE_OFFER[p.style]){
+    var lo=LINE_OFFER[p.style];
+    bar.innerHTML='<p class="choice-label">あなたの返信を選んでね</p>'
+      +'<button class="choice-btn" data-offer="0">'+esc(lo.yesT)+'</button>'
+      +'<button class="choice-btn" data-offer="1">'+esc(lo.noT)+'</button>';
+    bar.querySelectorAll("[data-offer]").forEach(function(b){ b.addEventListener("click", function(){ chooseLineOffer(parseInt(this.getAttribute("data-offer"),10)); }); });
     return;
   }
   /* v88: an event is holding this talk — the everyday choices stay
@@ -3710,11 +3778,10 @@ function chooseReply(i){
     } else finishReply();
     function finishReply(){
     c.waiting=false;
-    /* v66: the reply that crosses 60% is the app chat's last beat —
-       the invite fires (and with it the move to LINE) instead of the
-       next scene opening here */
-    var willInvite = (c.heart>=60 && !c.dateSent);
-    if(willInvite) fireInvite(id); else { deliverPre(id); deliverLoopPre(id); }
+    /* v90: the reply that crosses 60% used to fire the exchange (and
+       the move to LINE) by itself. Now it opens his proposal scene —
+       the exchange happens only if she accepts it there */
+    postReplyBeat(id);
     if(state.currentChat===id){ updateHeartUI(); renderChatBody(); renderChoices(); setCrStatus(false); }
     else { c.unread++; updateNavBadge(); }
     renderMatches();
@@ -3724,7 +3791,10 @@ function chooseReply(i){
 }
 
 /* ============ v66: the talk moves to LINE at the 60% exchange ====
-   Up to 60% the conversation lives in the flatmatch chat. The moment
+   (v90: reaching 60% no longer fires the exchange by itself — he
+   proposes it as a scene, LINE_OFFER above, and fireInvite below
+   runs only once she has accepted.) Up to the exchange the
+   conversation lives in the flatmatch chat. The moment
    the date invite lands (c.dateSent — contacts exchanged) the pair
    keeps talking in the LINE room instead: the rest of the arc, EP60,
    EPD2, EP90 and the whole AFTER phase play there. The arc state
@@ -3749,7 +3819,112 @@ function fireInvite(id){
     renderMatches(); if(typeof updatePhoneUI==="function") updatePhoneUI();
   }, 2200);
 }
-function maybeInvite(id){ var c=state.chats[id]; if(c && c.heart>=60 && !c.dateSent) fireInvite(id); }
+/* v90: fireInvite above is now only the completion step of the
+   exchange — it runs when she has accepted his proposal (or tapped
+   the standing card). maybeInvite no longer migrates anyone: it
+   presents his proposal scene, and only at a moment when nothing
+   else owns the talk (no episode bridge waiting, no event holding,
+   no held lines still to land). Called from openChat, renderChoices
+   and episode close; the reply-completion path presents the scene
+   with typing via postReplyBeat instead. */
+function maybeInvite(id){
+  var c=state.chats[id]; if(!c || c.dateSent || c.offerPending || c.waiting) return;
+  if(c.heart<60 || (c.offerN||0)>0) return;
+  var p=byId(id); if(!p) return;
+  if(bridgeOf(p, c)) return;
+  if(pendingEventKey(id)) return;
+  if(holdQ[id] && holdQ[id].length) return;
+  presentLineOffer(id, false);
+}
+function presentLineOffer(id, animate){
+  var p=byId(id); var c=state.chats[id]; if(!p || !c || c.dateSent || c.offerPending) return;
+  var O=(typeof LINE_OFFER!=="undefined")? LINE_OFFER[p.style] : null; if(!O) return;
+  var lines = (c.offerN||0)>=1 ? O.ask2 : O.ask;
+  c.offerN=(c.offerN||0)+1;
+  c.offerPending=true;
+  if(animate && state.currentChat===id && !c.waiting){
+    c.waiting=true; renderChoices();
+    var typing=$("#typing"); if(typing) typing.classList.add("show");
+    setCrStatus(true);
+    lines.forEach(function(tx, li){
+      setTimeout(function(){
+        var cc=state.chats[id]; if(!cc) return;
+        cc.msgs.push({from:"them", text:tx, time:nowTime(), d:(state.day||0)}); cc.lastTime="今"; touchC(cc);
+        if(state.currentChat===id){ sfx("recv"); renderChatBody(); }
+        if(li===lines.length-1){
+          cc.waiting=false;
+          var ty=$("#typing"); if(ty) ty.classList.remove("show");
+          if(state.currentChat===id){ setCrStatus(false); renderChoices(); }
+        }
+      }, 800+li*1100);
+    });
+  } else {
+    lines.forEach(function(tx){ c.msgs.push({from:"them", text:tx, time:nowTime(), d:(state.day||0)}); });
+    c.lastTime="今"; touchC(c);
+    if(state.currentChat===id) renderChatBody();
+    else { c.unread=(c.unread||0)+1; updateNavBadge(); }
+    renderMatches();
+  }
+}
+/* the beat after one of his replies lands: if the exchange is due,
+   his proposal scene opens here instead of the next everyday scene */
+function postReplyBeat(id){
+  var c=state.chats[id]; if(!c) return;
+  if(!c.dateSent && !c.offerPending && c.heart>=60){
+    if((c.offerN||0)===0){ presentLineOffer(id, true); return; }
+    if(c.offerAgain){ c.offerAgain=false; presentLineOffer(id, true); return; }
+  }
+  deliverPre(id); deliverLoopPre(id);
+}
+function chooseLineOffer(i){
+  var id=state.currentChat; if(!id) return;
+  var p=byId(id); var c=state.chats[id]; if(!c || c.waiting || !c.offerPending) return;
+  var O=(typeof LINE_OFFER!=="undefined")? LINE_OFFER[p.style] : null; if(!O) return;
+  releaseHold(id); /* her tap is the resume action, as with a normal reply */
+  var accept = (i===0);
+  c.offerPending=false;
+  c.waiting=true;
+  c.msgs.push({from:"me", text: accept? O.yesT : O.noT, time:nowTime(), read:false, d:(state.day||0)}); c.lastTime="今"; touchC(c);
+  sfx("send");
+  updateHeartUI(); renderChatBody(); renderChoices();
+  setTimeout(function(){
+    var changed=false;
+    c.msgs.forEach(function(m){ if(m.from==="me" && !m.read){ m.read=true; changed=true; } });
+    if(changed && state.currentChat===id) renderChatBody();
+  }, p.online? 1100 : 2600);
+  var typing=$("#typing"); if(typing) typing.classList.add("show");
+  setCrStatus(true);
+  var crb=$("#crBody"); if(crb) crb.scrollTop=crb.scrollHeight;
+  var delay = p.online? (1500+Math.random()*1200) : (2800+Math.random()*1500);
+  setTimeout(function(){
+    c.msgs.forEach(function(m){ if(m.from==="me") m.read=true; });
+    var reply = accept? O.yesR : ((c.offerN||0)>=2? O.noR2 : O.noR);
+    c.msgs.push({from:"them", text:reply, time:nowTime(), d:(state.day||0)}); c.lastTime="今"; touchC(c);
+    if(state.currentChat===id) sfx("recv");
+    c.waiting=false;
+    if(accept){
+      fireInvite(id); /* the exchange itself — app side freezes, his date line lands, LINE unlocks */
+      if(state.currentChat===id){ updateHeartUI(); renderChatBody(); renderChoices(); setCrStatus(false); }
+    } else {
+      if((c.offerN||0)===1) c.offerAgain=true; /* declined once: he brings it up once more, at the end of the next scene */
+      deliverPre(id); deliverLoopPre(id);
+      if(state.currentChat===id){ updateHeartUI(); renderChatBody(); renderChoices(); setCrStatus(false); }
+      else { c.unread++; updateNavBadge(); }
+    }
+    renderMatches();
+  }, delay);
+}
+/* the standing card (shown after two declines): tapping it is her
+   taking the exchange on her own timing — his yes-reply lands and
+   the exchange completes */
+function acceptLineOfferCard(id){
+  var p=byId(id); var c=state.chats[id]; if(!p || !c || c.dateSent || c.offerPending) return;
+  var O=(typeof LINE_OFFER!=="undefined")? LINE_OFFER[p.style] : null; if(!O) return;
+  c.msgs.push({from:"them", text:O.yesR, time:nowTime(), d:(state.day||0)}); c.lastTime="今"; touchC(c);
+  fireInvite(id);
+  if(state.currentChat===id){ updateHeartUI(); renderChatBody(); renderChoices(); }
+  renderMatches();
+}
 /* v88: while an episode / AFTER event is live, the NORMAL
    conversation is what gets held. Timed follow-ups (stage lines,
    callbacks, echoes, the firestorm's first word) queue per person
