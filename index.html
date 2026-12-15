@@ -430,7 +430,23 @@ img{ -webkit-user-drag:none; }
 .igx-grid button{ padding:0; aspect-ratio:1; overflow:hidden; position:relative; }
 .igx-grid img{ width:100%; height:100%; object-fit:cover; display:block; }
 .igx-profhead{ display:flex; align-items:center; gap:10px; padding:10px 14px 2px; }
-.igx-profhead b{ font-size:19px; font-weight:800; flex:1; }
+.igx-profhead .pname{ display:inline-flex; align-items:center; gap:5px; min-width:0; }
+.igx-profhead .pname b{ font-size:19px; font-weight:800; }
+.igx-profhead .pname .verified{ width:17px; height:17px; margin:0; }
+.igx-profhead .pname .chev{ flex:none; color:#111; display:inline-flex; }
+.igx-profhead .sp{ flex:1; }
+/* v94: mini-app bottom sheet (IG profile menu / photo viewer menu) —
+   same slide-up language as the main app's .sheet, layered above the
+   mini apps (z 103+) instead of under them. */
+#miniSheetBg{ position:fixed; top:var(--app-t); left:var(--app-l); width:var(--app-w); height:var(--app-h); background:rgba(15,5,8,.55); z-index:103; opacity:0; visibility:hidden; transition:opacity .22s ease-out, visibility 0s linear .22s; }
+#miniSheetBg.open{ opacity:1; visibility:visible; transition:opacity .3s ease-out; }
+#miniSheet{ position:fixed; left:calc(var(--app-l) + max(0px, (var(--app-w) - 440px)/2)); transform:translate(0,106%); bottom:var(--app-b); width:min(var(--app-w),440px); background:#fff; color:#111; z-index:104; border-radius:22px 22px 0 0; transition:transform .26s ease-out; overflow:hidden; box-shadow:0 -18px 48px rgba(20,6,10,.30); padding-bottom:calc(8px + env(safe-area-inset-bottom)); }
+#miniSheet.open{ transform:translate(0,0); transition:transform .34s cubic-bezier(.32,.9,.35,1); }
+#miniSheet .grab{ width:42px; height:5px; border-radius:99px; background:#dbdbdb; margin:9px auto 4px; }
+.msh-row{ display:flex; align-items:center; gap:14px; width:100%; text-align:left; padding:13px 20px; font-size:15px; font-weight:600; color:#111; font-family:inherit; cursor:pointer; transition:transform .15s ease-out, background-color .15s ease-out; }
+.msh-row:active{ transform:scale(.98); background:#f5f5f5; }
+.msh-row .mi{ width:26px; height:26px; display:grid; place-items:center; color:#111; flex:none; }
+.msh-cancel{ display:block; width:100%; text-align:center; padding:13px 20px 6px; font-size:15px; font-weight:700; color:#111; border-top:1px solid #efefef; margin-top:4px; font-family:inherit; cursor:pointer; }
 .igx-stats{ display:flex; align-items:center; gap:0; padding:10px 14px 4px; }
 .igx-stats .igx-ring{ width:82px; height:82px; margin:0; }
 .igx-nums{ flex:1; display:flex; justify-content:space-around; text-align:center; margin-left:14px; }
@@ -1033,6 +1049,47 @@ button.igx-story:active,.match-circle:active{ transform:scale(.96); }
 .phv-zone{ position:absolute; top:0; bottom:0; width:38%; }
 .phv-zone.left{ left:0 } .phv-zone.right{ right:0 }
 .phv-cap{ padding:12px 16px 6px; font-size:13px; line-height:1.6; color:rgba(255,255,255,.92); }
+/* v94: Photos face pass — iOS Photos structure: albums as 2-col
+   cards under a section head (not settings-style rows), a plain
+   count footer at the end of the library grid, and a viewer with a
+   two-line date head, filmstrip and a bottom toolbar. */
+.ph-count{ text-align:center; color:#8e8e93; font-size:12.5px; font-weight:600; padding:16px 0 20px; }
+.ph-alb-head{ font-size:19px; font-weight:800; color:#111; padding:16px 16px 10px; }
+.ph-alb-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px 14px; padding:0 16px 8px; }
+.ph-alb{ text-align:left; padding:0; display:flex; flex-direction:column; background:none; font-family:inherit; cursor:pointer; transition:transform .15s ease-out; }
+.ph-alb:active{ transform:scale(.97); }
+.ph-alb img{ width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; display:block; }
+.ph-alb b{ font-size:14.5px; font-weight:700; color:#111; margin-top:7px; }
+.ph-alb span{ font-size:12.5px; color:#8e8e93; margin-top:1px; font-variant-numeric:tabular-nums; }
+.ph-util{ display:flex; align-items:center; gap:11px; width:calc(100% - 32px); margin:2px 16px 12px; padding:10px 0 2px; border-top:1px solid #e5e5ea; text-align:left; background:none; font-family:inherit; cursor:pointer; }
+.ph-util .pu-ic{ width:30px; height:30px; border-radius:7px; background:#ff2d55; color:#fff; display:grid; place-items:center; flex:none; }
+.ph-util b{ font-size:15px; font-weight:600; color:#111; }
+.ph-util .pu-n{ color:#8e8e93; font-size:14px; font-variant-numeric:tabular-nums; }
+.ph-util .chev{ margin-left:auto; color:#c7c7cc; font-size:19px; }
+.ph-alb-title{ padding:14px 16px 10px; font-size:21px; font-weight:800; color:#111; line-height:1.3; }
+.ph-alb-title span{ display:block; font-size:13px; font-weight:600; color:#8e8e93; margin-top:2px; }
+.phv{ height:100%; }
+.phv-date{ flex:1; text-align:center; line-height:1.3; min-width:0; }
+.phv-date b{ display:block; font-size:14.5px; font-weight:700; color:#fff; }
+.phv-date span{ display:block; font-size:11.5px; font-weight:600; color:rgba(255,255,255,.55); font-variant-numeric:tabular-nums; }
+.phv-more{ margin-left:auto; width:40px; height:40px; display:grid; place-items:center; color:#fff; flex:none; transition:transform .15s ease-out; }
+.phv-more:active{ transform:scale(.96); }
+.phv-stage{ flex:1; min-height:0; }
+.phv-stage img{ height:100%; }
+.phv-cap{ flex:none; padding:10px 16px 2px; font-size:12.5px; color:rgba(255,255,255,.82); }
+.phv-cap.off{ display:none; }
+.phv-strip{ flex:none; display:flex; gap:3px; overflow-x:auto; padding:10px 12px 4px; scrollbar-width:none; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
+.phv-strip::-webkit-scrollbar{ display:none; }
+.phv-strip button{ flex:none; width:46px; height:46px; padding:0; border-radius:5px; overflow:hidden; opacity:.42; transition:opacity .15s ease-out; }
+.phv-strip button.on{ opacity:1; box-shadow:0 0 0 2px #fff; }
+.phv-strip img{ width:100%; height:100%; object-fit:cover; display:block; }
+.phv-tools{ flex:none; display:flex; align-items:center; justify-content:space-between; padding:4px 36px calc(10px + env(safe-area-inset-bottom)); }
+.phv-tools>button{ width:44px; height:44px; display:grid; place-items:center; color:#fff; transition:transform .15s ease-out, opacity .15s ease-out; }
+.phv-tools>button:active{ transform:scale(.96); }
+.phv-tools .phv-fav{ margin:0; width:44px; height:44px; background:none; border-radius:0; color:#fff; }
+.phv-tools .phv-fav.on{ color:#fff; background:none; }
+.phv-tools #phvInfo.off{ opacity:.4; }
+.phv-badge{ right:auto; left:5px; color:#fff; }
 .m-cal td{ position:relative; padding:6px 0 9px; cursor:pointer; }
 .m-cal td .cal-dot{ position:absolute; left:50%; bottom:2px; transform:translateX(-50%); width:4.5px; height:4.5px; border-radius:50%; background:#ff9500; }
 .m-cal td.today .cal-dot{ background:#fff; }
@@ -1721,6 +1778,14 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
   <div class="igxc-head"><button id="igcBack" aria-label="投稿作成を閉じる" style="color:#111;padding:6px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button><b>新規投稿</b></div>
   <div class="igc-grid" id="igcGrid"></div>
   <div class="igc-foot" id="igcFoot"></div>
+</div>
+
+<!-- ===== v94: mini-app bottom sheet (IG profile menu / photo viewer menu) ===== -->
+<div id="miniSheetBg"></div>
+<div id="miniSheet" role="dialog" aria-label="メニュー">
+  <div class="grab"></div>
+  <div id="miniSheetRows"></div>
+  <button class="msh-cancel" id="miniSheetCancel">キャンセル</button>
 </div>
 
 <!-- ===== v17: iPhone shell (lock / home / mini apps / push / home bar) ===== -->
@@ -4741,7 +4806,7 @@ function openMini(key){
   renderMini(key);
   $("#miniApp").classList.add("open");
 }
-function closeMini(){ closeStory(); muStopTimer(); phone.xprof=null; miniSubBack=null; $("#miniApp").classList.remove("open"); var _ro=$("#igxReels"); if(_ro) _ro.classList.remove("open"); var _rc=$("#igxCreate"); if(_rc) _rc.classList.remove("open"); phone.mini=null; if(phone.layer==="mini") phone.layer= $("#homeScreen").classList.contains("gone")? "app":"home"; }
+function closeMini(){ closeStory(); muStopTimer(); if(typeof closeMiniSheet==="function") closeMiniSheet(); if(typeof phvStopSlide==="function") phvStopSlide(); phone.xprof=null; miniSubBack=null; $("#miniApp").classList.remove("open"); var _ro=$("#igxReels"); if(_ro) _ro.classList.remove("open"); var _rc=$("#igxCreate"); if(_rc) _rc.classList.remove("open"); phone.mini=null; if(phone.layer==="mini") phone.layer= $("#homeScreen").classList.contains("gone")? "app":"home"; }
 function sceneSrcs(){ var out=[]; PEOPLE.forEach(function(p){ [30,60,90].forEach(function(k){ out.push({src:"assets/scenes/scene-"+p.style+k+".webp", cap:p.name+"とのエピソード（"+k+"%）の場面"}); }); });
   /* v37: the SNS photo layer joins the explore/profile pools */
   out.push({src:"assets/sns/sns-wish-group-stage.webp", cap:"音楽番組のステージ"});
@@ -5457,7 +5522,7 @@ function renderMini(key){
   if(key!=="x"){ var _xcb=$("#xCompose"); if(_xcb) _xcb.style.display="none"; var _xov=$("#xCompOv"); if(_xov) _xov.classList.remove("open"); var _xtb=$("#xTabBar"); if(_xtb) _xtb.style.display="none"; }
   var body=$("#miniBody"); var html="";
   body.style.paddingBottom="";
-  body.style.padding=""; body.style.overflow="";
+  body.style.padding=""; body.style.overflow=""; body.style.background="";
   var th=MINI_THEMES[key]||"grey";
   $("#miniApp").setAttribute("data-th", th);
   body.classList.toggle("flush", !!MINI_FLUSH[key]);
@@ -5616,7 +5681,7 @@ function photoList(){
 var phv={ list:[], idx:0 };
 function miniPhotos(mode){
   miniSubBack=null;
-  var body=$("#miniBody"); var all=photoList(); var favs=state.favs||{};
+  var body=$("#miniBody"); body.style.background="#fff"; var all=photoList(); var favs=state.favs||{};
   function cell(x){ var gi=all.indexOf(x); return '<button data-phv="'+gi+'"><img loading="lazy" src="'+x.src+'" alt="'+esc(x.cap)+'">'+(favs[x.key]? '<span class="phv-badge">'+icoF('heart',13)+'</span>':"")+'</button>'; }
   function gridOf(items){ return '<div class="m-photo-grid">'+items.map(cell).join("")+'</div>'; }
   function albumDefs(){
@@ -5633,20 +5698,25 @@ function miniPhotos(mode){
   if(mode==="fav"){ tab="fav";
     var favList=all.filter(function(x){ return favs[x.key]; });
     html= favList.length? gridOf(favList)
-      : '<div class="ln-empty">まだお気に入りがないよ。<br>写真を開いて右上のハートを押すと、ここに集まるよ。</div>';
+      : '<div class="ln-empty">まだお気に入りがないよ。<br>写真を開いて下のハートを押すと、ここに集まるよ。</div>';
   } else if(mode==="albums"){ tab="albums";
-    html='<div style="padding:8px 0 10px">'+albumDefs().map(function(d){ return '<button class="m-row" data-album="'+d.key+'" style="margin:0 12px 8px;width:calc(100% - 24px)"><img src="'+d.items[0].src+'" alt="" style="width:52px;height:52px;border-radius:9px;object-fit:cover;flex:none"><span style="flex:1"><b>'+esc(d.title)+'</b><span>'+d.items.length+'枚</span></span><span class="chev">›</span></button>'; }).join("")+'</div>';
+    var defsA=albumDefs();
+    var cards=defsA.filter(function(d){ return d.key!=="fav"; });
+    var favD=defsA.filter(function(d){ return d.key==="fav"; })[0];
+    html='<div class="ph-alb-head">マイアルバム</div><div class="ph-alb-grid">'
+      + cards.map(function(d){ return '<button class="ph-alb" data-album="'+d.key+'"><img loading="lazy" src="'+d.items[0].src+'" alt=""><b>'+esc(d.title)+'</b><span>'+d.items.length+'</span></button>'; }).join("")+'</div>'
+      + (favD? '<div class="ph-alb-head">ユーティリティ</div><button class="ph-util" data-phtab="fav"><span class="pu-ic">'+icoF('heart',16)+'</span><b style="flex:1">お気に入り</b><span class="pu-n">'+favD.items.length+'</span><span class="chev">›</span></button>' : "");
   } else if(mode && mode.indexOf("album:")===0){ tab="albums";
     var dk=mode.slice(6); var def=albumDefs().filter(function(d){ return d.key===dk; })[0];
-    html= def? '<div class="sec-title" style="margin:14px 16px 8px;">'+esc(def.title)+'</div>'+gridOf(def.items) : gridOf(all);
+    html= def? '<div class="ph-alb-title">'+esc(def.title)+'<span>'+def.items.length+'枚</span></div>'+gridOf(def.items) : gridOf(all);
     if(def) miniSubBack=function(){ miniPhotos("albums"); };
   } else if(mode==="search"){ tab="search";
     html='<div style="padding:10px 12px 4px"><input id="phSearch" type="search" placeholder="写真を検索（名前・場面）" style="width:100%;border:none;background:#e9e9ee;border-radius:10px;padding:9px 12px;font-size:14px;outline:none"></div><div id="phResults">'+gridOf(all)+'</div>';
   } else {
-    var people=all.filter(function(x){ return x.key.indexOf("sc:")!==0; });
-    var scenes=all.filter(function(x){ return x.key.indexOf("sc:")===0; });
-    html=gridOf(people)
-      +'<div class="sec-title" style="margin:16px 16px 8px;">エピソードの場面</div>'+gridOf(scenes);
+    /* v94: the real library is one continuous date-ordered grid —
+       no branded in-grid section header. The count footer is the
+       iOS signature at the end of the roll. */
+    html=gridOf(all)+'<div class="ph-count">'+all.length+'枚の写真</div>';
   }
   html+='<div class="m-stickybar"><span data-phtab="all" class="'+(tab==="all"?"on":"")+'"><span class="ti">'+ico('image',19)+'</span>ライブラリ</span><span data-phtab="fav" class="'+(tab==="fav"?"on":"")+'"><span class="ti">'+ico('heart',19)+'</span>For You</span><span data-phtab="albums" class="'+(tab==="albums"?"on":"")+'"><span class="ti">'+ico('albums',19)+'</span>アルバム</span><span data-phtab="search" class="'+(tab==="search"?"on":"")+'"><span class="ti">'+ico('search',19)+'</span>検索</span></div>';
   body.innerHTML=html;
@@ -5661,39 +5731,78 @@ function miniPhotos(mode){
     box.querySelectorAll("[data-phv]").forEach(function(b){ b.addEventListener("click", function(){ miniPhotoView(parseInt(this.getAttribute("data-phv"),10)); }); });
   }); }
 }
+/* v94: viewer rebuilt to the iOS Photos shape — two-line date
+   head (no n/N counter, no floating heart pill), filmstrip, and a
+   bottom toolbar (share / favourite / info). The caption lives in
+   the info strip the (i) button toggles, like the real info panel. */
+var phvCapOn=true, phvSlideT=null;
+function phvStopSlide(){ if(phvSlideT){ clearInterval(phvSlideT); phvSlideT=null; } }
+function phvStartSlide(){
+  phvStopSlide();
+  if(phv.idx>=phv.list.length-1) phv.idx=0;
+  drawPhv();
+  phvSlideT=setInterval(function(){
+    if(!document.getElementById("phvImg")){ phvStopSlide(); return; }
+    if(phv.idx>=phv.list.length-1){ phvStopSlide(); return; }
+    phv.idx++; drawPhv();
+  }, 2400);
+}
+function phvToggleFav(){ var x=phv.list[phv.idx]; if(!x) return; if(!state.favs) state.favs={}; if(state.favs[x.key]) delete state.favs[x.key]; else state.favs[x.key]=1; drawPhv(); }
 function miniPhotoView(idx){
+  phvStopSlide(); phvCapOn=true;
   phv.list=photoList(); phv.idx=Math.max(0, Math.min(idx, phv.list.length-1));
   $("#miniApp").setAttribute("data-th","dark");
-  var body=$("#miniBody");
-  body.innerHTML='<div class="phv"><div class="phv-bar"><button class="bk" id="phvBack" aria-label="写真一覧へ戻る">‹</button><span class="phv-count" id="phvCount"></span><button class="phv-fav" id="phvFav" aria-label="お気に入りの切り替え"></button></div>'
+  var body=$("#miniBody"); body.style.background="#000";
+  body.innerHTML='<div class="phv"><div class="phv-bar"><button class="bk" id="phvBack" aria-label="写真一覧へ戻る">‹</button><span class="phv-date" id="phvDate"></span><button class="phv-more" id="phvMore" aria-label="その他のオプション"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button></div>'
     +'<div class="phv-stage"><img id="phvImg" alt="写真"><button class="phv-zone left" id="phvPrev" aria-label="前の写真"></button><button class="phv-zone right" id="phvNext" aria-label="次の写真"></button></div>'
-    +'<div class="phv-cap" id="phvCap"></div></div>';
+    +'<div class="phv-cap" id="phvCap"></div>'
+    +'<div class="phv-strip" id="phvStrip">'+ phv.list.map(function(x, i){ return '<button data-phs="'+i+'" aria-label="写真'+(i+1)+'"><img loading="lazy" src="'+x.src+'" alt=""></button>'; }).join("") +'</div>'
+    +'<div class="phv-tools"><button id="phvShare" aria-label="共有"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="m7.5 8 4.5-4.5L16.5 8"/><path d="M6 12H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg></button><button class="phv-fav" id="phvFav" aria-label="お気に入りの切り替え"></button><button id="phvInfo" aria-label="情報"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9.2"/><path d="M12 11.2v4.6" stroke-linecap="round"/><circle cx="12" cy="7.9" r="1.3" fill="currentColor" stroke="none"/></svg></button></div></div>';
   body.scrollTop=0;
   drawPhv();
-  miniSubBack=function(){ renderMini("photos"); };
-  $("#phvBack").addEventListener("click", function(){ renderMini("photos"); });
-  $("#phvPrev").addEventListener("click", function(){ phvGo(-1); });
-  $("#phvNext").addEventListener("click", function(){ phvGo(1); });
-  $("#phvFav").addEventListener("click", function(){ var k=phv.list[phv.idx].key; if(!state.favs) state.favs={}; if(state.favs[k]) delete state.favs[k]; else state.favs[k]=1; drawPhv(); });
+  miniSubBack=function(){ phvStopSlide(); renderMini("photos"); };
+  $("#phvBack").addEventListener("click", function(){ phvStopSlide(); renderMini("photos"); });
+  $("#phvPrev").addEventListener("click", function(){ phvStopSlide(); phvGo(-1); });
+  $("#phvNext").addEventListener("click", function(){ phvStopSlide(); phvGo(1); });
+  $("#phvFav").addEventListener("click", function(){ phvToggleFav(); });
+  $("#phvShare").addEventListener("click", function(){ toast("リンクをコピーしました"); });
+  $("#phvInfo").addEventListener("click", function(){ phvCapOn=!phvCapOn; this.classList.toggle("off", !phvCapOn); var cap=$("#phvCap"); if(cap) cap.classList.toggle("off", !phvCapOn); });
+  $("#phvMore").addEventListener("click", function(){
+    var x=phv.list[phv.idx]; var on=!!(state.favs && state.favs[x.key]);
+    openMiniSheet([
+      { icon:'<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="m7 4.8v14.4L19 12z"/></svg>', label:"スライドショー", fn:function(){ phvStartSlide(); } },
+      { icon:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>', label: on? "お気に入りから削除" : "お気に入りに追加", fn:function(){ phvToggleFav(); } }
+    ]);
+  });
+  body.querySelectorAll("[data-phs]").forEach(function(b){ b.addEventListener("click", function(){ phvStopSlide(); phv.idx=parseInt(this.getAttribute("data-phs"),10); drawPhv(); }); });
   var st=$("#phvImg"), sx=null;
   st.addEventListener("touchstart", function(e){ sx=e.touches[0].clientX; }, {passive:true});
-  st.addEventListener("touchend", function(e){ if(sx==null) return; var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>42) phvGo(dx<0? 1:-1); sx=null; }, {passive:true});
+  st.addEventListener("touchend", function(e){ if(sx==null) return; var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>42){ phvStopSlide(); phvGo(dx<0? 1:-1); } sx=null; }, {passive:true});
 }
 function phvGo(d){ var n=phv.idx+d; if(n<0 || n>=phv.list.length) return; phv.idx=n; drawPhv(); }
-function phDateLabel(x){
+function phDateParts(x){
   var h=0; var s=String(x.key||x.src||""); for(var i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0;
   var d=storyToday(); d.setDate(d.getDate()-(h%24));
   var hh=8+(Math.floor(h/24)%14), mm=Math.floor(h/336)%60;
-  return (d.getMonth()+1)+"月"+d.getDate()+"日（"+"日月火水木金土".charAt(d.getDay())+"） "+hh+":"+("0"+mm).slice(-2);
+  return { d:(d.getMonth()+1)+"月"+d.getDate()+"日（"+"日月火水木金土".charAt(d.getDay())+"）", t:hh+":"+("0"+mm).slice(-2) };
 }
+function phDateLabel(x){ var p=phDateParts(x); return p.d+" "+p.t; }
 function drawPhv(){
   var x=phv.list[phv.idx]; if(!x) return;
-  var img=$("#phvImg"); img.src=x.src; img.classList.remove("sv-in"); void img.offsetWidth; img.classList.add("sv-in");
-  $("#phvCount").textContent=phDateLabel(x)+" ・ "+(phv.idx+1)+" / "+phv.list.length;
-  $("#phvCap").textContent=x.cap;
+  var img=$("#phvImg"); if(!img) return;
+  img.src=x.src; img.classList.remove("sv-in"); void img.offsetWidth; img.classList.add("sv-in");
+  var p=phDateParts(x); var de=$("#phvDate"); if(de) de.innerHTML="<b>"+p.d+"</b><span>"+p.t+"</span>";
+  var cap=$("#phvCap"); if(cap){ cap.textContent=x.cap; cap.classList.toggle("off", !phvCapOn); }
+  var info=$("#phvInfo"); if(info) info.classList.toggle("off", !phvCapOn);
   var fav=$("#phvFav"); var on=!!(state.favs && state.favs[x.key]);
   fav.classList.toggle("on", on);
-  fav.innerHTML='<svg width="21" height="21" viewBox="0 0 24 24" fill="'+(on? "currentColor":"none")+'" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.4 5c3.4 0 5.3 3.6 3.6 6.7C19.5 16.1 12 21 12 21z"/></svg>';
+  fav.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" fill="'+(on? "currentColor":"none")+'" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+  var strip=$("#phvStrip");
+  if(strip){
+    strip.querySelectorAll("[data-phs]").forEach(function(b){ b.classList.toggle("on", parseInt(b.getAttribute("data-phs"),10)===phv.idx); });
+    var act=strip.querySelector('[data-phs="'+phv.idx+'"]');
+    if(act) strip.scrollLeft=act.offsetLeft-strip.clientWidth/2+act.clientWidth/2;
+  }
 }
 /* ============ v24: Instagram engine — one real-IG post component
    shared by the IG mini app (feed / search / reels / profile) and
@@ -5720,7 +5829,11 @@ var IGX_SVG = {
  mic:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v4"/></svg>',
  image:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>',
  music:'<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
- play:'<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m6 4 14 8-14 8z"/></svg>'
+ play:'<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m6 4 14 8-14 8z"/></svg>',
+ menu:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>',
+ gear:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+ archive:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h18V3"/><path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>',
+ pencil:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>'
 };
 /* v35: guarantee the full state.ig shape (older saves lack the
    newer fields) and re-register the player's own posts as dynamic
@@ -7795,6 +7908,32 @@ function renderIgxReels(){
    the save code in state.ig.own; igxRegOwn() re-registers it as a
    dynamic post so likes and comments work like any other post. */
 var igcSel=null;
+/* v94: generic mini-app bottom sheet. Rows: {icon, label, fn}. */
+function openMiniSheet(rows){
+  var box=$("#miniSheetRows"); if(!box) return;
+  box.innerHTML=rows.map(function(r, i){ return '<button class="msh-row" data-msh="'+i+'"><span class="mi">'+(r.icon||"")+'</span><span>'+esc(r.label)+'</span></button>'; }).join("");
+  box.querySelectorAll("[data-msh]").forEach(function(b){ b.addEventListener("click", function(){
+    var r=rows[parseInt(this.getAttribute("data-msh"),10)]; closeMiniSheet(); if(r && r.fn) r.fn();
+  }); });
+  $("#miniSheetBg").classList.add("open"); $("#miniSheet").classList.add("open");
+}
+function closeMiniSheet(){
+  var bg=$("#miniSheetBg"), sh=$("#miniSheet");
+  if(bg) bg.classList.remove("open"); if(sh) sh.classList.remove("open");
+}
+/* v94: the real IG own-profile header carries a ≡ menu, not the DM
+   paper plane (DM lives on the home header). The sheet mirrors the
+   real menu's top rows; rows that have a real screen in this app go
+   there, the rest answer with the app's usual toast language. */
+function openIgxMenu(){
+  openMiniSheet([
+    { icon:IGX_SVG.gear, label:"設定とプライバシー", fn:function(){ igxView.tab="edit"; igxView.single=null; renderIgxTab(); } },
+    { icon:IGX_SVG.archive, label:"アーカイブ", fn:function(){ toast("アーカイブした投稿はありません"); } },
+    { icon:IGX_SVG.save, label:"保存済み", fn:function(){ igxView.tab="profile"; igxView.profTab="saved"; igxView.single=null; renderIgxTab(); } },
+    { icon:IGX_SVG.pencil, label:"プロフィールを編集", fn:function(){ igxView.tab="edit"; igxView.single=null; renderIgxTab(); } },
+    { icon:IGX_SVG.share, label:"プロフィールをシェア", fn:function(){ toast("プロフィールのリンクをコピーしました"); } }
+  ]);
+}
 function openIgxCreate(){
   igEnsure(); igcSel=null;
   var grid=$("#igcGrid"); if(!grid) return;
@@ -7983,9 +8122,9 @@ function renderIgxTab(){
     var ownPosts=state.ig.own||[];
     var bio = state.ig.bio || 'DALMÉ ラップ担当\nソウル在住 / 大阪出身\nエビとサウナと釜山';
     var pt = igxView.profTab || "posts";
-    html='<div class="igx"><div class="igx-profhead"><b>nao_days</b>'+VERIFIED_SVG
+    html='<div class="igx"><div class="igx-profhead"><span class="pname"><b>nao_days</b>'+VERIFIED_SVG+'<span class="chev"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></span><span class="sp"></span>'
       + '<button class="igx-icobtn" data-igcreate="1" aria-label="新規投稿">'+IGX_SVG.create+'</button>'
-      + '<button class="igx-icobtn" data-igx="dm" aria-label="メッセージ">'+IGX_SVG.share+'</button></div>'
+      + '<button class="igx-icobtn" data-igmenu="1" aria-label="メニュー">'+IGX_SVG.menu+'</button></div>'
       + '<div class="igx-stats"><div class="igx-ring"><img src="'+NAO_ICON+'" alt="nao_daysのプロフィール写真" style="object-position:50% 22%"></div>'
       + '<div class="igx-nums"><div><b>'+(12+ownPosts.length)+'</b><span>投稿</span></div>'
       + '<button class="num" data-igfol="followers"><b>28.4万</b><span>フォロワー</span></button>'
@@ -8039,6 +8178,7 @@ function renderIgxTab(){
     body.querySelectorAll("[data-igfol]").forEach(function(b){ b.addEventListener("click", function(){ igxView.folMode=this.getAttribute("data-igfol"); igxView.tab="fol"; igxView.single=null; renderIgxTab(); }); });
     body.querySelectorAll("[data-igedit]").forEach(function(b){ b.addEventListener("click", function(){ igxView.tab="edit"; igxView.single=null; renderIgxTab(); }); });
     body.querySelectorAll("[data-igshare]").forEach(function(b){ b.addEventListener("click", function(){ toast("プロフィールのリンクをコピーしました"); }); });
+    body.querySelectorAll("[data-igmenu]").forEach(function(b){ b.addEventListener("click", function(){ openIgxMenu(); }); });
     body.querySelectorAll("[data-story]").forEach(function(b){ b.addEventListener("click", function(){ openStory(this.getAttribute("data-story")); }); });
     body.querySelectorAll("[data-igx]").forEach(function(b){ b.addEventListener("click", function(){ igxView.tab="dm"; igxView.single=null; renderIgxTab(); }); });
     wireIgxTabs(body);
@@ -8706,6 +8846,8 @@ function initPhone(){
   });
   $("#svShare").addEventListener("click", function(){ toast("シェア先は体感版ではお休み中です"); });
   var igcBk=$("#igcBack"); if(igcBk) igcBk.addEventListener("click", function(){ $("#igxCreate").classList.remove("open"); });
+  var mshBg=$("#miniSheetBg"); if(mshBg) mshBg.addEventListener("click", closeMiniSheet);
+  var mshCx=$("#miniSheetCancel"); if(mshCx) mshCx.addEventListener("click", closeMiniSheet);
   $("#svReplyOpen").addEventListener("click", function(){
     var chips=$("#svChips"); if(!chips) return;
     if(chips.classList.contains("open")){ chips.classList.remove("open"); return; }
