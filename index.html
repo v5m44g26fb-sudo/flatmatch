@@ -753,7 +753,8 @@ input[type=range]{ cursor:pointer; }
 .m-photo-grid button{ padding:0; aspect-ratio:1; overflow:hidden; border-radius:3px; }
 .m-photo-grid img{ width:100%; height:100%; object-fit:cover; object-position:50% 18%; }
 .m-cal{ background:#fff; border-radius:16px; padding:14px; margin-bottom:11px; }
-.m-cal .cm{ font-size:15px; font-weight:800; margin-bottom:9px; }
+.m-cal .cm{ font-size:15px; font-weight:800; margin-bottom:9px; display:flex; align-items:center; justify-content:space-between; }
+.cal-nav{ border:none; background:#f2f2f7; color:#007aff; width:30px; height:30px; border-radius:50%; font-size:19px; line-height:1; cursor:pointer; flex:none; }
 .m-cal .cm span{ color:#ff3b30; }
 .m-cal table{ width:100%; border-collapse:collapse; font-size:13px; text-align:center; }
 .m-cal th{ color:#8e8e93; font-size:10.5px; padding:3px 0; font-weight:700; }
@@ -3520,7 +3521,7 @@ function renderDetail(){
   var common=commonTags(p);
   var thumbs=p.photos.map(function(x,k){ return '<button data-dthumb="'+k+'" class="'+(k===idx?"on":"")+'" aria-label="写真'+(k+1)+'"><img style="object-position:'+(x.pos||"50% 20%")+'" src="'+x.src+'" alt=""></button>'; }).join("");
   $("#detailBody").innerHTML =
-    '<img class="sheet-photo" id="dPhoto" style="object-position:'+(ph.pos||"50% 20%")+'" src="'+ph.src+'" alt="'+esc(p.name)+'の写真">'
+    '<div style="position:relative"><img class="sheet-photo" id="dPhoto" style="object-position:'+(ph.pos||"50% 20%")+'" src="'+ph.src+'" alt="'+esc(p.name)+'の写真"><span id="dCount" style="position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px">'+(idx+1)+' / '+p.photos.length+'</span></div>'
    + '<p id="dCap" style="font-size:12.5px; color:var(--ink2); margin:8px 0 0; line-height:1.6;">'+esc(ph.cap)+'</p>'
    + '<div class="thumbs" style="margin-top:10px;">'+thumbs+'</div>'
    + '<h3 style="font-size:25px; margin:14px 0 2px;">'+esc(p.name)+' <span style="font-size:19px; font-weight:700;">'+p.age+'</span></h3>'
@@ -3537,6 +3538,7 @@ function renderDetail(){
       state.detailPhoto=parseInt(this.getAttribute("data-dthumb"),10);
       var np=p.photos[state.detailPhoto];
       $("#dPhoto").src=np.src; $("#dPhoto").style.objectPosition=np.pos||"50% 20%"; $("#dCap").textContent=np.cap;
+      var dcnt=$("#dCount"); if(dcnt) dcnt.textContent=(state.detailPhoto+1)+" / "+p.photos.length;
       document.querySelectorAll("[data-dthumb]").forEach(function(x){ x.classList.toggle("on", x===b); });
     });
   });
@@ -4251,7 +4253,11 @@ var NEWS_ARTS=[
  { tag:"天気・交通", title:"週末は広く晴れ　行楽日和に", meta:"本日配信 · 地域ニュース", img:null, body:"高気圧に覆われ、週末は広い範囲で晴れる見込み。日中は上着いらずの陽気になりそうだ。鉄道各社は行楽地方面の混雑を予想し、早めの移動を呼びかけている。\n\n洗濯物がよく乾く週末になりそうだ。行楽地では駐車場の混雑も予想され、公共交通機関の利用が呼びかけられている。来週前半は再び雲が広がり、気温も平年並みに落ち着く見込み。" },
  { tag:"グルメ", title:"人気パン屋の新作まとめ、大阪のベーカリー特集", meta:"地域ニュース · 2時間前", img:19, body:"焼きたての香りが漂う朝のベーカリー特集。新作クロワッサンは層の美しさが評判で、開店直後に売り切れる日もあるという。店主は「焼きたての匂いで起きてほしい」と話す。\n\n特集では、朝の焼きたてを狙うための「時間別おすすめ」も紹介。クロワッサンは8時台、食パンは9時台が焼きたての狙い目だという。地元の常連からは「朝の匂いで目が覚める」との声も。" },
  { tag:"グルメ", title:"大阪の海鮮カウンター特集、行列のできる店", meta:"地域ニュース · 5時間前", img:1, body:"カウンター越しに職人の手さばきが見える海鮮の店を特集。醤油漬けの盛り合わせは数量限定で、早い時間の来店がおすすめだという。\n\n取材した店では、醤油漬けのタレに漬け込む時間を食材ごとに変えるなど、細かな工夫が光る。店主は「カウンターは舞台。手元まで見てもらうのが、この店のやり方」と話す。" },
- { tag:"イベント", title:"映画館の週末イベント、レイトショー特集", meta:"地域ニュース · 8時間前", img:16, body:"週末のレイトショーは特集上映が目白押し。静かな客席でじっくり観たい人向けに、遅い時間の回が増えている。仕事帰りに寄れる時間帯なのも人気の理由だ。\n\n特集上映では、過去の名作を大きなスクリーンで観直す企画が人気だという。館内カフェでは上映作品にちなんだ限定ドリンクも用意され、半券提示で割引になるサービスもある。" }
+ { tag:"イベント", title:"映画館の週末イベント、レイトショー特集", meta:"地域ニュース · 8時間前", img:16, body:"週末のレイトショーは特集上映が目白押し。静かな客席でじっくり観たい人向けに、遅い時間の回が増えている。仕事帰りに寄れる時間帯なのも人気の理由だ。\n\n特集上映では、過去の名作を大きなスクリーンで観直す企画が人気だという。館内カフェでは上映作品にちなんだ限定ドリンクも用意され、半券提示で割引になるサービスもある。" },
+ { tag:"エンタメ", title:"DALMÉ、新曲のティーザー映像を公開　ラップパートが早くも話題に", meta:"本日配信 · エンタメニュース", img:null, body:"ガールズグループDALMÉが、新曲のティーザー映像を公開した。30秒ほどの短い映像ながら、ラップ担当・なおのパートが切り取られた部分がSNSで拡散され、「短いのに印象が強い」と話題になっている。所属事務所LUMENエンターテインメントは「本編ではさらに強いパートが待っている」とコメントした。\n\n新曲の音源とミュージックビデオは来週公開予定。ティーザーの再生数は公開から半日でグループ史上最速のペースで伸びているという。" },
+ { tag:"エンタメ", title:"年末の音楽特番、出演ラインナップ発表　NCT WISHら若手が集結", meta:"本日配信 · エンタメニュース", img:null, body:"年末に放送される音楽特番の出演ラインナップが発表された。NCT WISHをはじめとする若手グループが多数名を連ね、コラボステージの企画も予告されている。放送日程とタイムテーブルは後日発表される。\n\n番組側は「世代を越えたコラボを複数用意している」とし、ファンの間では組み合わせの予想が盛り上がっている。事前収録の観覧募集も始まっており、倍率は高くなりそうだ。" },
+ { tag:"地域", title:"中之島でイルミネーション点灯始まる　点灯は17時半から", meta:"地域ニュース · 3時間前", img:null, body:"大阪・中之島のイルミネーションが今年も点灯を始めた。川沿いの並木が光に包まれ、初日から多くの人で賑わっている。点灯は毎日17時半からで、週末は混雑が予想されるため、早めの時間の来場が呼びかけられている。\n\n期間中は近くのカフェで限定メニューも出るという。主催者は「川面に映る光まで含めて楽しんでほしい」と話す。点灯は来月下旬まで続く予定だ。" },
+ { tag:"グルメ", title:"釜山のカンジャンセウ専門店、日本からの観光客で賑わう", meta:"地域ニュース · 6時間前", img:null, body:"韓国・釜山の海鮮の醤油漬け「カンジャンセウ」の専門店が、日本からの観光客で賑わっている。エビの甘みとタレの深さが評判で、週末は開店前から行列ができる店もあるという。\n\n店主は「漬け込み時間は店の命」と話し、食材ごとに時間を変えるこだわりを語る。日本語メニューを用意する店も増えており、リピーターも多いそうだ。" }
 ];
 /* v32: article comments with そう思う counts + saved articles, ported
    from the Tinder version's news (.ycmt rows, renderSaved). Comments
@@ -4261,7 +4267,11 @@ var NEWS_CMTS=[
  [["洗濯日和の主婦","#E8871E","洗濯物がよく乾く週末になりそう",3]],
  [["パン屋の店主","#E8871E","紹介ありがとうございます。朝焼きは8時です",21],["朝活の記録","#B26BFF","クロワッサンの新作、並んででも食べたい",8]],
  [["海鮮好きの常連","#43A673","カウンター越しのライブ感がいいんですよね",7]],
- [["レイトショー派","#5B6B7C","特集上映の組み方、今年は攻めてます",4],["映画好きのつぶやき","#B26BFF","席が空いてたら誰か誘いたい",2]] ];
+ [["レイトショー派","#5B6B7C","特集上映の組み方、今年は攻めてます",4],["映画好きのつぶやき","#B26BFF","席が空いてたら誰か誘いたい",2]],
+ [["DALMÉ箱推し","#B26BFF","30秒でこの印象、なおのラップは本当に言葉が立つ",26],["カムバ待ち組","#43A673","ティーザーの伸び方がグループ史上最速なの納得",13]],
+ [["特番楽しみ勢","#5B8DEF","コラボステージの組み合わせ予想で一晩盛り上がった",9]],
+ [["夜景カメラ部","#5B8DEF","17時半の点灯直後が一番きれいでした",15],["大阪おでかけ記録","#E8871E","川面に映る光まで含めて最高",6]],
+ [["釜山リピーター","#43A673","この店の漬け込み時間、ほんとに絶妙なんです",11]] ];
 function miniNewsView(i){
   var a=NEWS_ARTS[i]; if(!a) return; var body=$("#miniBody");
   if(!state.newsLike) state.newsLike={}; if(!state.newsSaved) state.newsSaved=[];
@@ -4273,7 +4283,9 @@ function miniNewsView(i){
     +'<div class="newsart" style="border:1px solid #E7DFE5;border-radius:14px"><div class="n-cat">'+esc(a.tag)+'</div><h3>'+esc(a.title)+'</h3><div class="n-meta">'+esc(a.meta)+'</div>'+ a.body.split("\n\n").map(function(pp){ return '<p>'+esc(pp)+'</p>'; }).join("") +'</div>'
     +'<h3 class="ncm-head">コメント <span>'+cmts.length+'件</span></h3>'
     + cmts.map(function(cm, ci){ var key=i+":"+ci; var on=!!state.newsLike[key]; var n=cm[3]+(on? 1:0);
-      return '<div class="ncm"><div class="yh"><span class="ncm-ava"><img src="'+avaGenFor(cm[0])+'" alt=""></span> '+esc(cm[0])+'さん</div><div class="yt">'+esc(cm[2])+'</div><div class="yb"><button class="like-btn" data-nlike="'+ci+'">'+icoF('thumb',12)+' そう思う '+n+'</button><span>返信</span></div></div>'; }).join("");
+      return '<div class="ncm"><div class="yh"><span class="ncm-ava"><img src="'+avaGenFor(cm[0])+'" alt=""></span> '+esc(cm[0])+'さん</div><div class="yt">'+esc(cm[2])+'</div><div class="yb"><button class="like-btn" data-nlike="'+ci+'">'+icoF('thumb',12)+' そう思う '+n+'</button><span>返信</span></div></div>'; }).join("")
+    + (function(){ var rel=[]; for(var k2=1;k2<NEWS_ARTS.length && rel.length<2;k2++){ var j=(i+k2)%NEWS_ARTS.length; if(j!==i) rel.push(j); }
+        return rel.length? '<h3 class="ncm-head">関連記事</h3>'+ rel.map(function(j){ var ra=NEWS_ARTS[j]; return '<div class="newsrow" data-newsrel="'+j+'" style="cursor:pointer"><img src="'+sceneSrcs()[ra.img||1].src+'" alt=""><div><div class="h">'+esc(ra.title)+'</div><div class="m">'+esc(ra.meta)+'</div></div></div>'; }).join("") : ""; })();
   body.scrollTop=0;
   $("#newsBack").addEventListener("click", function(){ renderMini("news"); });
   $("#newsBm").addEventListener("click", function(){
@@ -4286,6 +4298,7 @@ function miniNewsView(i){
     if(state.newsLike[key]) delete state.newsLike[key]; else state.newsLike[key]=true;
     miniNewsView(i);
   }); });
+  body.querySelectorAll("[data-newsrel]").forEach(function(b){ b.addEventListener("click", function(){ miniNewsView(parseInt(this.getAttribute("data-newsrel"),10)); }); });
 }
 /* ---- v43: the News mini app follows the firestorm. When a flame is
    live (or its aftermath has landed), the matching BUZZ gossip article
@@ -4754,9 +4767,11 @@ function miniMusic(){
 function calEventsFor(dt){
   var y=dt.getFullYear(), mo=dt.getMonth(), dd=dt.getDate();
   var ev=[]; var dow=dt.getDay(); var idx=storyDayIdxOf(new Date(y,mo,dd));
-  if(dow===6) ev.push({t:"サウナ", s:"週末のいつものやつ"});
+  if(dow===6) ev.push({t:"サウナ", s:"19:00〜 週末のいつものやつ"});
+  if(dow===0) ev.push(idx%2===0? {t:"個人練習", s:"午前中・スタジオ予約済み"} : {t:"オフ", s:"完全オフ。買い物と昼寝の日"});
+  if(dd===1) ev.push({t:"月初ミーティング", s:"事務所・今月のスケジュール確認"});
   if(dd===25) ev.push({t:"給料日", s:"毎月の楽しみ"});
-  var IDOL_EV={1:[["ダンスレッスン","13:00〜 スタジオ・振り入れ"]],2:[["ラップレッスン","15:00〜 録音ブース"]],3:[["音楽番組の収録","午前入り・事前収録"]],4:[["DALMÉ リハーサル","13:00〜 フォーメーション確認"]],5:[["音楽番組の収録","夕方から・生放送の日"]]};
+  var IDOL_EV={1:[["ダンスレッスン","13:00〜 スタジオ・振り入れ"]],2:[["韓国語レッスン","10:00〜 会話中心"],["ラップレッスン","15:00〜 録音ブース"]],3:[["ボーカルレッスン","11:00〜 ボイトレ"],["音楽番組の収録","午前入り・事前収録"]],4:[["DALMÉ リハーサル","13:00〜 フォーメーション確認"],["衣装フィッティング","リハ後・衣装室"]],5:[["音楽番組の収録","夕方から・生放送の日"]]};
   if(IDOL_EV[dow]) IDOL_EV[dow].forEach(function(e){ ev.push({t:e[0], s:e[1]}); });
   matchedIds().forEach(function(id){ var c=state.chats[id]; if(!c) return; var nm=byId(id).name;
     if(c.matchDay===idx) ev.push({t:nm+"さんとマッチした日", s:"flatmatch"});
@@ -4769,6 +4784,7 @@ function calEventsFor(dt){
 }
 var MINI_THEMES={ photos:"flush", x:"flush", ig:"flush", news:"flush", memo:"flush", music:"white" };
 var MINI_FLUSH={ photos:1, x:1, ig:1, news:1, memo:1 };
+var calOff=0;
 function renderMini(key){
   if(key!=="music") muStopTimer();
   if(key!=="x"){ var _xcb=$("#xCompose"); if(_xcb) _xcb.style.display="none"; var _xov=$("#xCompOv"); if(_xov) _xov.classList.remove("open"); }
@@ -4780,25 +4796,27 @@ function renderMini(key){
   body.classList.toggle("flush", !!MINI_FLUSH[key]);
   if(key==="photos"){ miniPhotos("all"); }
   else if(key==="calendar"){
-    var sd=storyToday(), y=sd.getFullYear(), mo=sd.getMonth(), today=sd.getDate();
+    var _st0=storyToday(), _base=new Date(_st0.getFullYear(), _st0.getMonth()+(calOff||0), 1);
+    var sd=_base, y=sd.getFullYear(), mo=sd.getMonth(), today=(calOff? -1 : _st0.getDate());
     var first=new Date(y,mo,1).getDay(), days=new Date(y,mo+1,0).getDate(), prev=new Date(y,mo,0).getDate();
     var dows=["日","月","火","水","木","金","土"];
     function evFor(dd){ return calEventsFor(new Date(y,mo,dd)); }
     var cellsArr=[];
     for(var i=0;i<first;i++) cellsArr.push('<td class="dim">'+(prev-first+1+i)+'</td>');
-    for(var dd=1; dd<=days; dd++) cellsArr.push('<td data-calday="'+dd+'" class="'+(dd===today?"today sel":"")+'">'+dd+(evFor(dd).length? '<span class="cal-dot"></span>':"")+'</td>');
+    for(var dd=1; dd<=days; dd++) cellsArr.push('<td data-calday="'+dd+'" class="'+(dd===today?"today sel":(calOff && dd===1?"sel":""))+'">'+dd+(evFor(dd).length? '<span class="cal-dot"></span>':"")+'</td>');
     while(cellsArr.length%7) cellsArr.push('<td class="dim">'+(cellsArr.length-first-days+1)+'</td>');
     var rows=""; var all="<th>日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th>";
     for(var r=0;r<cellsArr.length;r+=7) rows+="<tr>"+cellsArr.slice(r,r+7).join("")+"</tr>";
-    html='<div class="m-cal"><div class="cm"><span>'+(mo+1)+'月</span> '+y+'年</div><table><tr>'+all+'</tr>'+rows+'</table></div>'
+    html='<div class="m-cal"><div class="cm"><button class="cal-nav" data-calnav="-1" aria-label="前の月">‹</button><span><span>'+(mo+1)+'月</span> '+y+'年</span><button class="cal-nav" data-calnav="1" aria-label="次の月">›</button></div><table><tr>'+all+'</tr>'+rows+'</table></div>'
       +'<div class="m-card" id="calDetail"></div>';
     body.innerHTML=html;
+    body.querySelectorAll("[data-calnav]").forEach(function(b){ b.addEventListener("click", function(){ calOff=(calOff||0)+parseInt(this.getAttribute("data-calnav"),10); renderMini("calendar"); }); });
     function drawCal(dd){
       var ev=evFor(dd); var dow=new Date(y,mo,dd).getDay();
       $("#calDetail").innerHTML='<h4>'+(mo+1)+'月'+dd+'日（'+dows[dow]+'）の予定</h4>'
         +(ev.length? ev.map(function(e){ return '<p><b>'+esc(e.t)+'</b> ・ '+esc(e.s)+'</p>'; }).join("") : '<p>予定は入ってないよ。</p>');
     }
-    drawCal(today);
+    drawCal(calOff? 1 : today);
     body.querySelectorAll("[data-calday]").forEach(function(td){ td.addEventListener("click", function(){
       body.querySelectorAll("[data-calday]").forEach(function(x){ x.classList.remove("sel"); });
       this.classList.add("sel"); drawCal(parseInt(this.getAttribute("data-calday"),10));
@@ -4845,7 +4863,9 @@ function renderMini(key){
       +'<div class="news-hero" data-news="0" style="cursor:pointer"><img src="'+sceneSrcs()[1].src+'" alt=""><div class="in"><span class="tag">地域</span><h3>大阪の海鮮カウンターが人気　週末は予約で満席</h3><p>醤油漬けの海鮮を求めて、開店前から行列ができる店も…</p></div></div>'
       +'<div class="newsart" data-news="1" style="cursor:pointer"><div class="n-cat">天気・交通</div><h3>週末は広く晴れ　行楽日和に</h3><div class="n-meta">本日配信 · 地域ニュース</div><p>高気圧に覆われ、週末は広い範囲で晴れる見込み。日中は上着いらずの陽気になりそうだ。</p></div>'
       +'<div class="bz-note">— 関連記事 —</div>'
-      +[["人気パン屋の新作まとめ、大阪のベーカリー特集","2時間前",19,2],["大阪の海鮮カウンター特集、行列のできる店","5時間前",1,3],["映画館の週末イベント、レイトショー特集","8時間前",16,4]].map(function(r){ return '<div class="newsrow" data-news="'+r[3]+'" style="cursor:pointer"><img src="'+sceneSrcs()[r[2]].src+'" alt=""><div><div class="h">'+r[0]+'</div><div class="m">地域ニュース · '+r[1]+'</div></div></div>'; }).join("");
+      +[["人気パン屋の新作まとめ、大阪のベーカリー特集","2時間前",19,2],["大阪の海鮮カウンター特集、行列のできる店","5時間前",1,3],["映画館の週末イベント、レイトショー特集","8時間前",16,4]].map(function(r){ return '<div class="newsrow" data-news="'+r[3]+'" style="cursor:pointer"><img src="'+sceneSrcs()[r[2]].src+'" alt=""><div><div class="h">'+r[0]+'</div><div class="m">地域ニュース · '+r[1]+'</div></div></div>'; }).join("")
+      +'<div class="bz-note">— エンタメ・新着 —</div>'
+      +[[5,2],[6,5],[7,8],[8,11]].map(function(r){ var sa=NEWS_ARTS[r[0]]; return sa? '<div class="newsrow" data-news="'+r[0]+'" style="cursor:pointer"><img src="'+sceneSrcs()[r[1]].src+'" alt=""><div><div class="h">'+esc(sa.title)+'</div><div class="m">'+esc(sa.meta)+'</div></div></div>' : ""; }).join("");
     body.innerHTML=html;
     body.querySelectorAll("[data-news]").forEach(function(el){ el.addEventListener("click", function(){ miniNewsView(parseInt(this.getAttribute("data-news"),10)); }); });
     body.querySelectorAll("[data-flamenews]").forEach(function(el){ el.addEventListener("click", function(){ miniNewsFlame(this.getAttribute("data-flamenews")); }); });
@@ -4855,7 +4875,11 @@ var MEMOS=[
   { t:"買い物リスト", w:"今日", d:"コーラ\nカフェオレ\nエビ（カンジャンセウ用）\nパン\nシャンプーの詰め替え" },
   { t:"やること", w:"昨日", d:"・次の収録の台本を確認する\n・DALMÉの振り入れ動画を見返す\n・衣装のフィッティング日を聞く" },
   { t:"韓国旅行メモ", w:"先週", d:"釜山： カンジャンセウ、オリーブヤング、スーパーでお菓子。\n移動は短めに、現地で食べ物と買い物をゆっくり。" },
-  { t:"今週のスケジュール", w:"今日", d:"・ボーカルレッスン\n・韓国語の台本確認\n・振り入れの復習\n・帰国便の時間を確認\n・メンバーには内緒の予定を確認" }
+  { t:"今週のスケジュール", w:"今日", d:"・ボーカルレッスン\n・韓国語の台本確認\n・振り入れの復習\n・帰国便の時間を確認\n・メンバーには内緒の予定を確認" },
+  { t:"韓国語フレーズ", w:"一昨日", d:"・お疲れ様でした ＝ 수고하셨습니다\n・少し待ってください ＝ 잠깐만 기다려 주세요\n・今日の収録、よろしくお願いします\n発音はユナに聞くこと" },
+  { t:"カムバ準備リスト", w:"3日前", d:"・タイトル曲、2番のラップの歌詞を直す\n・振り入れは来週から\n・コンセプト写真は3案目の衣装が好き\n・ティーザーの公開日を確認" },
+  { t:"お礼を言う人", w:"先週", d:"・差し入れのケーキ：スタッフさん全員に一言\n・振付のミカさん：お礼の連絡\n・衣装のリンさん：サイズ直しありがとう" },
+  { t:"帰国便と買い物", w:"先週", d:"・帰国便は夕方の便に変更済み\n・釜山で買う：カンジャンセウ、オリヤンのストック\n・お土産は実家分だけ" }
 ];
 function miniMemoList(){
   var body=$("#miniBody");
@@ -4974,10 +4998,16 @@ function miniPhotoView(idx){
   st.addEventListener("touchend", function(e){ if(sx==null) return; var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>42) phvGo(dx<0? 1:-1); sx=null; }, {passive:true});
 }
 function phvGo(d){ var n=phv.idx+d; if(n<0 || n>=phv.list.length) return; phv.idx=n; drawPhv(); }
+function phDateLabel(x){
+  var h=0; var s=String(x.key||x.src||""); for(var i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0;
+  var d=storyToday(); d.setDate(d.getDate()-(h%24));
+  var hh=8+(Math.floor(h/24)%14), mm=Math.floor(h/336)%60;
+  return (d.getMonth()+1)+"月"+d.getDate()+"日（"+"日月火水木金土".charAt(d.getDay())+"） "+hh+":"+("0"+mm).slice(-2);
+}
 function drawPhv(){
   var x=phv.list[phv.idx]; if(!x) return;
   var img=$("#phvImg"); img.src=x.src; img.classList.remove("sv-in"); void img.offsetWidth; img.classList.add("sv-in");
-  $("#phvCount").textContent=(phv.idx+1)+" / "+phv.list.length;
+  $("#phvCount").textContent=phDateLabel(x)+" ・ "+(phv.idx+1)+" / "+phv.list.length;
   $("#phvCap").textContent=x.cap;
   var fav=$("#phvFav"); var on=!!(state.favs && state.favs[x.key]);
   fav.classList.toggle("on", on);
@@ -6324,7 +6354,7 @@ function renderXProfile(handle){
   }
   var html='<div class="xprof">'
     +'<div class="xp-banner" style="background:'+pr.banner+'"></div>'
-    +'<div class="xp-head">'+(String(handle).replace("@","")==="nao_days"? '<span class="xp-ava" style="overflow:hidden"><img src="'+NAO_ICON+'" alt="なおのアイコン"></span><button class="xp-follow">プロフィールを編集</button>' : pr.img? '<span class="xp-ava" style="overflow:hidden"><img src="'+pr.img+'" alt=""></span><button class="xp-follow">フォロー中</button>' : '<span class="xp-ava" style="background:'+pr.color+'">'+esc(pr.name.slice(0,1))+'</span><button class="xp-follow">フォロー中</button>')+'</div>'
+    +'<div class="xp-head">'+(String(handle).replace("@","")==="nao_days"? '<span class="xp-ava" style="overflow:hidden"><img src="'+NAO_ICON+'" alt="なおのアイコン"></span><button class="xp-follow">プロフィールを編集</button>' : pr.img? '<span class="xp-ava" style="overflow:hidden"><img src="'+pr.img+'" alt=""></span><button class="xp-follow" data-xfol="'+esc(handle)+'">'+(xFolState[handle]===false? "フォローする":"フォロー中")+'</button>' : '<span class="xp-ava" style="background:'+pr.color+'">'+esc(pr.name.slice(0,1))+'</span><button class="xp-follow" data-xfol="'+esc(handle)+'">'+(xFolState[handle]===false? "フォローする":"フォロー中")+'</button>')+'</div>'
     +'<div class="xp-name">'+esc(pr.name)+(pr.verified? VERIFIED_SVG : "")+'</div>'
     +'<div class="xp-handle">'+esc(handle)+'</div>'
     +'<div class="xp-bio">'+esc(pr.bio)+'</div>'
@@ -6335,8 +6365,10 @@ function renderXProfile(handle){
     +'</div>';
   body.innerHTML=html; body.scrollTop=0;
   body.querySelectorAll("[data-xptab]").forEach(function(b){ b.addEventListener("click", function(){ phone.xprofTab=this.getAttribute("data-xptab"); renderXProfile(handle); }); });
+  body.querySelectorAll("[data-xfol]").forEach(function(b){ b.addEventListener("click", function(){ var h=this.getAttribute("data-xfol"); xFolState[h]= (xFolState[h]===false)? true : false; renderXProfile(handle); }); });
   xWireActs(body);
 }
+var xFolState={};
 
 /* ============ v32: the X mini app — ported from the Tinder version's
    X (search bar + history, timeline / trends / mentions / self tabs,
@@ -6363,8 +6395,11 @@ var X_TRENDS=[
  ["大阪・天気","週末は広く晴れ","8,214 件のポスト"],
  ["映画","レイトショー特集","1.2万 件のポスト"],
  ["パン","クロワッサン","5,632 件のポスト"],
- ["旅行","#釜山","9,870 件のポスト"]];
-var X_SUGS=["大阪グルメ","カンジャンセウ","クロワッサン","釜山","映画"];
+ ["旅行","#釜山","9,870 件のポスト"],
+ ["音楽番組","年末特番ラインナップ","3.1万 件のポスト"],
+ ["エンタメ","DALMÉ カムバック","1.5万 件のポスト"],
+ ["大阪・イベント","中之島イルミネーション","6,420 件のポスト"]];
+var X_SUGS=["大阪グルメ","カンジャンセウ","クロワッサン","釜山","映画","DALMÉ","イルミネーション"];
 var X_REPLIES={
  "@osaka_gourmet":[["海鮮好きの常連","@kaizen_love","殻を剥く時間も含めて美味しい派です","4","12","86"],["大阪グルメ速報","@osaka_gourmet","たくさんの反応ありがとうございます。週末は予約が確実です","1","3","42"]],
  "@bakery_morning":[["カフェ巡り記録","@cafe_hopping","朝の匂いだけで起きられるやつ…","2","5","64"],["パン好きの近所の人","@pan_shufu","明日の分、取り置きできますか？","0","1","18"]],
