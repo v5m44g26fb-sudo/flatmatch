@@ -672,7 +672,19 @@ input[type=range]{ cursor:pointer; }
 #homeScreen .p-wall::after{ background:linear-gradient(180deg,rgba(10,8,24,.36),rgba(10,8,24,.12) 30%,rgba(10,8,24,.18) 62%,rgba(10,8,24,.44)); }
 /* ---- lock screen ---- */
 #lockScreen{ z-index:130; display:flex; flex-direction:column; color:#fff; transition:transform .34s cubic-bezier(.22,.9,.28,1), opacity .34s cubic-bezier(.22,.9,.28,1); cursor:pointer; }
-#lockScreen.away{ transform:translateY(10px) scale(.996); opacity:0; pointer-events:none; }
+#lockScreen.away{ transform:translateY(-103%); pointer-events:none; }
+/* v98: an expanded notification group unfolds — its cards drop in
+   with a small stagger instead of popping in all at once */
+.lock-group-open .lock-notif{ animation:lkIn .34s cubic-bezier(.22,.9,.28,1) both; }
+.lock-group-open .lock-notif:nth-child(2){ animation-delay:.05s; }
+.lock-group-open .lock-notif:nth-child(3){ animation-delay:.1s; }
+.lock-group-open .lock-notif:nth-child(4){ animation-delay:.15s; }
+.lock-group-open .lock-notif:nth-child(5){ animation-delay:.2s; }
+@keyframes lkIn{ from{ opacity:0; transform:translateY(-9px) scale(.965); } }
+/* v98: the Face ID beat — the shackle swings open on its hinge
+   instead of the glyph simply swapping */
+#lockScreen.fid .lk-shackle{ transform-box:fill-box; transform-origin:0% 100%; animation:lkShackle .42s cubic-bezier(.3,1.35,.4,1) both; }
+@keyframes lkShackle{ from{ transform:rotate(0deg); } to{ transform:rotate(-27deg); } }
 #lockScreen.gone{ display:none; }
 .lock-inner{ position:relative; z-index:2; flex:1; display:flex; flex-direction:column; padding:0 18px calc(20px + env(safe-area-inset-bottom)); }
 .lock-pad{ text-align:center; margin-top:50px; margin-bottom:6px; opacity:.96; }
@@ -716,6 +728,33 @@ input[type=range]{ cursor:pointer; }
 .p-widget.sm{ flex:1; margin-bottom:0; text-align:left; color:#fff; font-family:inherit; cursor:pointer; min-height:88px; }
 .p-widget.sm .w-big{ font-size:23px; font-weight:800; line-height:1.2; margin-top:2px; }
 .p-widget.sm .w-ev{ font-size:11px; color:#e6e9f0; line-height:1.5; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+/* v98: the big home widget becomes a two-page stack, like the real
+   home screen — the flatmatch status page and a Photos memory page
+   that rotates with the story day. Tap cycles; the memory page's
+   second tap opens Photos. The small dots are the stack's page cue. */
+#hwStack{ cursor:pointer; }
+#hwPageMain, #hwPageMem{ animation:hwFade .28s ease-out; }
+@keyframes hwFade{ from{ opacity:0; transform:translateY(3px); } }
+.hw-dots{ position:absolute; right:14px; bottom:10px; display:flex; gap:5px; }
+#hwStack{ position:relative; }
+.hw-dots i{ width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.38); }
+.hw-dots i.on{ background:#fff; }
+.hw-mem-ph{ position:relative; border-radius:16px; overflow:hidden; height:86px; }
+.hw-mem-ph img{ width:100%; height:100%; object-fit:cover; display:block; }
+.hw-mem-tag{ position:absolute; left:9px; bottom:8px; font-size:10.5px; font-weight:700; color:#fff; background:rgba(0,0,0,.42); padding:2.5px 8px; border-radius:99px; backdrop-filter:blur(4px); }
+.hw-mem-cap{ display:flex; align-items:baseline; gap:8px; margin-top:8px; padding-right:30px; }
+.hw-mem-cap #hwMemCap{ font-size:13.5px; font-weight:700; }
+.hw-mem-cap .hw-mem-open{ font-size:10.5px; color:#d7dbe4; margin-left:auto; }
+/* v98: Music widget gets its artwork tile (the song's own gradient,
+   the way the Music app draws it) and a live equaliser while playing */
+.hw-mu-row{ display:flex; gap:10px; align-items:center; margin-top:6px; text-align:left; }
+.hw-mu-art{ position:relative; width:42px; height:42px; border-radius:9px; background:linear-gradient(140deg,#3a3f4a,#23262e); display:grid; place-items:center; flex:none; overflow:hidden; }
+.hw-mu-tx{ flex:1; min-width:0; }
+.hw-eq{ position:absolute; right:4px; bottom:4px; display:none; align-items:flex-end; gap:1.6px; height:10px; }
+.hw-eq.on{ display:flex; }
+.hw-eq i{ width:2.6px; background:#fff; border-radius:1px; animation:hwEq .9s ease-in-out infinite; }
+.hw-eq i:nth-child(2){ animation-delay:.25s; } .hw-eq i:nth-child(3){ animation-delay:.5s; }
+@keyframes hwEq{ 0%,100%{ height:4px; } 50%{ height:10px; } }
 @media (max-height:740px){ .p-widgetrow{ margin-bottom:10px; } .p-widget.sm{ min-height:76px; } .p-widget.sm .w-big{ font-size:20px; } }
 @media (max-height:640px){ .p-widget.sm{ min-height:66px; padding:8px 10px; } }
 .p-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:17px 12px; }
@@ -1450,6 +1489,27 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
 .igxc-replyto{ display:flex; align-items:center; gap:8px; font-size:12px; color:#737373; font-weight:700; margin:0 2px 7px; }
 .igxc-replyto button{ margin-left:auto; color:#111; font-size:12px; font-weight:700; padding:2px 4px; }
 .sv-bar{ flex:none; display:flex; align-items:center; gap:14px; padding:10px 14px calc(12px + env(safe-area-inset-bottom)); background:linear-gradient(0deg,rgba(0,0,0,.55),transparent); }
+/* v98: on her OWN story the bottom bar is the viewers row, like the
+   real app — an eye, the first viewers' faces, and the count; the
+   list itself rises as a panel inside the viewer */
+.sv-viewbar{ flex:none; display:flex; align-items:center; gap:9px; padding:12px 16px calc(14px + env(safe-area-inset-bottom)); color:#fff; font-size:13px; font-weight:600; text-align:left; background:linear-gradient(0deg,rgba(0,0,0,.55),transparent); }
+.sv-viewbar[hidden]{ display:none; }
+.sv-viewbar .sv-vava{ width:26px; height:26px; border-radius:50%; border:2px solid #000; overflow:hidden; margin-left:-12px; background:#333; }
+.sv-viewbar .sv-vava:first-child{ margin-left:0; }
+.sv-viewbar .sv-vava img{ width:100%; height:100%; object-fit:cover; display:block; }
+#svViewAvas{ display:flex; align-items:center; }
+.sv-vpanel{ position:absolute; left:0; right:0; bottom:0; max-height:58%; background:#1c1c1e; color:#fff; border-radius:18px 18px 0 0; z-index:8; display:flex; flex-direction:column; animation:xrSheetUp .3s cubic-bezier(.22,.9,.28,1); }
+.sv-vpanel[hidden]{ display:none; }
+.sv-vp-head{ display:flex; align-items:center; padding:14px 16px 10px; }
+.sv-vp-head b{ flex:1; font-size:15px; }
+.sv-vp-head button{ color:#fff; padding:4px; }
+.sv-vp-list{ overflow-y:auto; padding:0 16px calc(14px + env(safe-area-inset-bottom)); }
+.sv-vp-row{ display:flex; align-items:center; gap:11px; padding:8px 0; }
+.sv-vp-row .igx-ava{ width:40px; height:40px; }
+.sv-vp-row .nm{ flex:1; min-width:0; }
+.sv-vp-row .nm b{ display:block; font-size:13.5px; }
+.sv-vp-row .nm span{ font-size:11.5px; color:#a8a8ad; }
+.sv-vp-row .tm{ font-size:11.5px; color:#a8a8ad; }
 .sv-pill{ flex:1; text-align:left; border:1.5px solid rgba(255,255,255,.85); border-radius:999px; color:#fff; font-size:13.5px; padding:10px 14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; transition:transform .15s ease-out; }
 .sv-pill:active{ transform:scale(.96); }
 .sv-icobtn{ color:#fff; width:40px; height:40px; display:grid; place-items:center; flex:none; transition:transform .15s ease-out; }
@@ -1487,6 +1547,21 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
 .igxr-nav{ flex:none; display:flex; background:rgba(0,0,0,.92); border-top:1px solid rgba(255,255,255,.14); padding:6px 4px calc(8px + env(safe-area-inset-bottom)); }
 .igxr-nav button{ flex:1; height:44px; display:grid; place-items:center; color:#fff; transition:transform .15s ease-out; }
 .igxr-nav button:active{ transform:scale(.92); }
+/* v98: reel playback manners — a thin progress bar along the bottom
+   of the frame that fills while the reel is the visible one and
+   loops, a centre flash when a tap toggles mute, and comments that
+   rise as a bottom sheet instead of replacing the screen */
+.igxr-prog{ position:absolute; left:0; right:0; bottom:0; height:2.5px; background:rgba(255,255,255,.22); z-index:4; }
+.igxr-prog i{ display:block; height:100%; width:0%; background:#fff; }
+.igxr-flash{ position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; z-index:5; opacity:0; }
+.igxr-flash.go{ animation:xrFlash .55s ease-out; }
+.igxr-flash span{ width:76px; height:76px; border-radius:50%; background:rgba(0,0,0,.45); display:grid; place-items:center; color:#fff; }
+@keyframes xrFlash{ 0%{ opacity:0; transform:scale(.72); } 22%{ opacity:.96; } 100%{ opacity:0; transform:scale(1.06); } }
+.igxr.hold .igxr-disc{ animation-play-state:paused; }
+#igxcBg{ position:fixed; top:var(--app-t); left:var(--app-l); width:var(--app-w); height:var(--app-h); background:rgba(0,0,0,.45); z-index:101; display:none; }
+#igxcBg.open{ display:block; }
+#igxComments.sheet{ top:auto; bottom:var(--app-b); height:calc(var(--app-h)*.72); border-radius:20px 20px 0 0; z-index:102; animation:xrSheetUp .32s cubic-bezier(.22,.9,.28,1); box-shadow:0 -14px 44px rgba(0,0,0,.35); }
+@keyframes xrSheetUp{ from{ transform:translateY(46px); opacity:.3; } }
 .igx-grid .big{ grid-column:span 2; grid-row:span 2; }
 .igx-grid .rbadge{ position:absolute; top:6px; right:6px; color:#fff; filter:drop-shadow(0 1px 3px rgba(0,0,0,.5)); pointer-events:none; }
 .igx-grid .vcount{ position:absolute; left:7px; bottom:6px; color:#fff; font-size:11.5px; font-weight:700; display:flex; align-items:center; gap:3px; text-shadow:0 1px 3px rgba(0,0,0,.55); pointer-events:none; }
@@ -1790,9 +1865,15 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
   <div class="sv-stage"><img class="main" id="svImg" alt="ストーリー"><div class="sv-cap" id="svCap"></div><div class="igx-burst" id="svBurst"><svg width="88" height="88" viewBox="0 0 24 24" fill="#fff" style="filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><button class="sv-zone left" id="svPrev" aria-label="前のストーリー"></button><button class="sv-zone right" id="svNext" aria-label="次のストーリー"></button></div>
   <div class="sv-chips" id="svChips"></div>
   <div class="sv-bar" id="svBar"><button class="sv-pill" id="svReplyOpen">メッセージを送信…</button><button class="sv-icobtn" id="svHeart" aria-label="リアクションを送る"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button><button class="sv-icobtn" id="svShare" aria-label="シェア"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button></div>
+  <button class="sv-viewbar" id="svViewBar" hidden><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2.5 12S6 5.2 12 5.2 21.5 12 21.5 12 18 18.8 12 18.8 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="svViewAvas"></span><span id="svViewCount"></span></button>
+  <div class="sv-vpanel" id="svVPanel" hidden>
+    <div class="sv-vp-head"><b>視聴者</b><button id="svVClose" aria-label="視聴者リストを閉じる"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="sv-vp-list" id="svVList"></div>
+  </div>
 </div>
 
 <!-- ===== v24: IG comments screen (shared by the IG mini app + BUZZ IG) ===== -->
+<div id="igxcBg"></div>
 <div id="igxComments">
   <div class="igxc-head"><button id="igxcBack" aria-label="コメントを閉じる" style="color:#111;padding:6px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button><b>コメント</b></div>
   <div class="igxc-list" id="igxcList"></div>
@@ -1824,12 +1905,19 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
   <div class="p-island"></div>
   <div class="p-status"><span data-clock>--:--</span><span class="p-sicons"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".4"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4a10 10 0 0 1 13 0"/><path d="M4 6.8a6.4 6.4 0 0 1 8 0"/><circle cx="8" cy="9.9" r="1.2" fill="currentColor" stroke="none"/></svg><span class="p-batt">72<span class="box"><span class="fill"></span></span></span></span></div>
   <div class="home-inner">
-    <div class="p-widget">
-      <div class="w-title">FLATMATCH の様子</div>
-      <div class="w-main" id="hwMain">まずは flatmatch を開いてみて</div>
-      <div class="w-row"><span>マッチ <b id="hwMatch">0人</b></span><span>未読 <b id="hwUnread">0件</b></span><span>届いたいいね <b id="hwLikes">3件</b></span></div>
-      <div style="font-size:11px;color:#d7dbe4;margin-top:8px" id="hwFlameLabel">世間のざわつき： まだ静か</div>
-      <div class="w-meter"><i id="hwMeter"></i></div>
+    <div class="p-widget" id="hwStack" role="button" aria-label="ウィジェット">
+      <div id="hwPageMain">
+        <div class="w-title">FLATMATCH の様子</div>
+        <div class="w-main" id="hwMain">まずは flatmatch を開いてみて</div>
+        <div class="w-row"><span>マッチ <b id="hwMatch">0人</b></span><span>未読 <b id="hwUnread">0件</b></span><span>届いたいいね <b id="hwLikes">3件</b></span></div>
+        <div style="font-size:11px;color:#d7dbe4;margin-top:8px" id="hwFlameLabel">世間のざわつき： まだ静か</div>
+        <div class="w-meter"><i id="hwMeter"></i></div>
+      </div>
+      <div id="hwPageMem" hidden>
+        <div class="hw-mem-ph"><img id="hwMemImg" alt="メモリー写真"><span class="hw-mem-tag">メモリー</span></div>
+        <div class="hw-mem-cap"><span id="hwMemCap">大阪の休日</span><span class="hw-mem-open">タップで写真を開く</span></div>
+      </div>
+      <div class="hw-dots"><i class="on" id="hwDot0"></i><i id="hwDot1"></i></div>
     </div>
     <div class="p-widgetrow">
       <button class="p-widget sm" data-hwapp="calendar" aria-label="カレンダーウィジェット">
@@ -1839,8 +1927,11 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
       </button>
       <button class="p-widget sm" data-hwapp="music" aria-label="ミュージックウィジェット">
         <div class="w-title" style="color:#fc3c44">ミュージック</div>
-        <div class="w-main" id="hwMuTitle" style="font-size:13.5px;margin-top:5px">最近聴いた曲はまだない</div>
-        <div class="w-ev" id="hwMuSub">タップで開く</div>
+        <div class="hw-mu-row">
+          <span class="hw-mu-art" id="hwMuArt"><svg width="17" height="17" viewBox="0 0 24 24" fill="#fff"><path d="M9 18.6A2.6 2.6 0 1 1 6.4 16c.55 0 1.07.17 1.5.47V5.2L19 3v11.6a2.6 2.6 0 1 1-2-2.5V6.6L9 8.4v10.2z"/></svg><span class="hw-eq" id="hwEq"><i></i><i></i><i></i></span></span>
+          <span class="hw-mu-tx"><span class="w-main" id="hwMuTitle" style="font-size:13.5px;margin-top:0">最近聴いた曲はまだない</span>
+          <span class="w-ev" id="hwMuSub" style="display:block">タップで開く</span></span>
+        </div>
       </button>
     </div>
     <div class="p-grid" id="homeGrid">
@@ -3366,11 +3457,17 @@ function sfx(kind){
     if(sfxCtx.state==="suspended") sfxCtx.resume();
   }catch(e){ return; }
   sfxLast.any=now; sfxLast[kind]=now;
-  var t=sfxCtx.currentTime+0.01, V=0.12;
-  if(kind==="send"){ sfxTone(660, t, 0.09, "sine", V*0.7, 880); }
-  else if(kind==="recv"){ sfxTone(880, t, 0.10, "sine", V*0.8); sfxTone(1174, t+0.09, 0.14, "sine", V*0.6); }
-  else if(kind==="like"){ sfxTone(523, t, 0.08, "triangle", V*0.8); sfxTone(784, t+0.06, 0.12, "triangle", V*0.7); }
-  else if(kind==="match"){ [523,659,784,1046].forEach(function(f,i){ sfxTone(f, t+i*0.07, 0.16, "triangle", V*0.75); }); }
+  /* v98: retuned to the real apps' manners — iOS sounds are short,
+     soft and mostly single-event: the send is a low pop that falls
+     away (iMessage), an in-app receive is one quiet blip (no
+     two-tone doorbell), a like is a single pop, and only the match
+     keeps a (much shorter, quieter) two-note lift. Face ID unlock
+     deliberately has NO sound here, like the real phone. */
+  var t=sfxCtx.currentTime+0.01, V=0.10;
+  if(kind==="send"){ sfxTone(540, t, 0.085, "triangle", V*0.5, 320); }
+  else if(kind==="recv"){ sfxTone(690, t, 0.075, "sine", V*0.42); sfxTone(1380, t, 0.05, "sine", V*0.10); }
+  else if(kind==="like"){ sfxTone(920, t, 0.05, "triangle", V*0.45); }
+  else if(kind==="match"){ [659,988].forEach(function(f,i){ sfxTone(f, t+i*0.06, 0.11, "triangle", V*0.5); }); }
 }
 
 /* ============ CARD ============ */
@@ -4593,6 +4690,7 @@ $("#fReset").addEventListener("click", resetFilters);
 $("#vClose").addEventListener("click", closeViewer);
 $("#epClose").addEventListener("click", function(){ $("#episode").classList.remove("open"); state.ep=null; });
 $("#igxcBack").addEventListener("click", closeIgxComments);
+var _xcb=$("#igxcBg"); if(_xcb) _xcb.addEventListener("click", closeIgxComments);
 $("#vPrev").addEventListener("click", function(){ stepViewer(-1); });
 $("#vNext").addEventListener("click", function(){ stepViewer(1); });
 $("#introOk").addEventListener("click", function(){ state.introSeen=true; closeSheets(); });
@@ -4844,7 +4942,10 @@ function updatePhoneUI(){
   if((hw=$("#hwUnread"))) hw.textContent=un+"件";
   if((hw=$("#hwLikes"))) hw.textContent=pend+"件";
   if((hw=$("#hwCalDow"))){ var _sd=storyToday(); hw.textContent="日月火水木金土".charAt(_sd.getDay())+"曜日"; var _cn=$("#hwCalNum"); if(_cn) _cn.textContent=_sd.getDate()+"日"; var _ce=$("#hwCalEv"); if(_ce){ var _evs=calEventsFor(_sd); _ce.textContent= _evs.length? _evs.slice(0,2).map(function(e){ return e.t; }).join(" ・ ") : "今日の予定はなし"; } }
-  if((hw=$("#hwMuTitle"))){ var _mq=phone.music.queue[phone.music.qi]; var _ms=_mq? muSong(_mq):null; hw.textContent= _ms? _ms.t : "最近聴いた曲はまだない"; var _mu2=$("#hwMuSub"); if(_mu2) _mu2.textContent= _ms? (_ms.a+" ・ "+(phone.music.playing? "再生中":"タップで開く")) : "タップで開く"; }
+  if((hw=$("#hwMuTitle"))){ var _mq=phone.music.queue[phone.music.qi]; var _ms=_mq? muSong(_mq):null; hw.textContent= _ms? _ms.t : "最近聴いた曲はまだない"; var _mu2=$("#hwMuSub"); if(_mu2) _mu2.textContent= _ms? (_ms.a+" ・ "+(phone.music.playing? "再生中":"タップで開く")) : "タップで開く"; var _ma=$("#hwMuArt"); if(_ma && _ms && _ms.g) _ma.style.background=_ms.g; var _eq=$("#hwEq"); if(_eq) _eq.classList.toggle("on", !!phone.music.playing); }
+  /* v98: the widget stack's memory page rotates with the story day */
+  var _mi=$("#hwMemImg");
+  if(_mi){ var _mem=HW_MEM[(state.day||0)%HW_MEM.length]; if(_mi.getAttribute("src")!==_mem.src){ _mi.src=_mem.src; var _mc=$("#hwMemCap"); if(_mc) _mc.textContent=_mem.cap; } }
   var meter=$("#hwMeter"), label=$("#hwFlameLabel"), main=$("#hwMain");
   if(meter && label && main){
     if(fl.length){ var p=byId(fl[0]); var done=state.chats[fl[0]].flameDone;
@@ -4922,7 +5023,7 @@ function renderLockNotifs(){
     if(g.length===1 || phone.lockExpanded[app]){
       var h=g.map(lockNotifCard).join("");
       if(g.length>1) h+='<button class="lock-fold" data-lnfold="'+app+'">通知をたたむ</button>';
-      return h;
+      return g.length>1? '<div class="lock-group-open">'+h+'</div>' : h;
     }
     var top=lockNotifCard(g[0]).replace('data-ln="'+g[0].act+'"', 'data-lnexpand="'+app+'"');
     return '<div class="lock-stack"><div class="lock-stack-behind b2"></div><div class="lock-stack-behind b1"></div>'+top+'</div>';
@@ -4971,6 +5072,16 @@ function applyConnState(){
     el.querySelectorAll(":scope > svg").forEach(function(g){ g.style.display= air? "none":""; });
   });
 }
+/* v98: Photos memories for the home widget stack — her own daily
+   photos only, captioned the way the real Photos widget captions a
+   memory (place + occasion, never anything about the secret app) */
+var HW_MEM=[
+ { src:"assets/daily-maron.webp", cap:"大阪 ・ いつもの散歩道" },
+ { src:"assets/daily-cat.webp", cap:"猫カフェ ・ 休日の記録" },
+ { src:"assets/daily-busan.webp", cap:"釜山 ・ 屋台の夜" },
+ { src:"assets/nao-4.webp", cap:"おでかけ ・ 休日の記録" },
+ { src:"assets/sns/sns-nao-sky.webp", cap:"空の写真 ・ 移動の日" }
+];
 /* ---- layer moves ---- */
 function showHome(){ var h=$("#homeScreen"); h.classList.remove("gone","launching","enter"); void h.offsetWidth; h.classList.add("enter"); phone.layer="home"; updatePhoneUI(); }
 function launchApp(){ var h=$("#homeScreen"); h.classList.add("launching"); phone.layer="app"; if(autoSaveFound && !startHandled){ setTimeout(function(){ if(phone.layer==="app") openSheet($("#startSheet")); }, 650); } else if(!state.introSeen){ setTimeout(function(){ if(phone.layer==="app") openSheet($("#introSheet")); }, 650); } var ap=document.querySelector(".app"); if(ap){ ap.classList.remove("app-enter"); void ap.offsetWidth; ap.classList.add("app-enter"); } setTimeout(function(){ h.classList.add("gone"); h.classList.remove("launching"); },300); }
@@ -4979,11 +5090,12 @@ function unlockPhone(){ var l=$("#lockScreen"); if(!l || l.classList.contains("g
      lifts. Tapping straight through to the home screen read as a
      button, not as unlocking a phone. */
   l.classList.add("fid");
+  buzzVib(12); /* v98: Face ID's light haptic — and no sound, like the real phone */
   var pad=l.querySelector(".lock-pad");
-  if(pad) pad.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5" fill="#fff" stroke="none"/><path d="M8.2 10.5V7.6a3.8 3.8 0 0 1 7.5-.8"/></svg>';
+  if(pad) pad.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5" fill="#fff" stroke="none"/><path class="lk-shackle" d="M8.2 10.5V7.6a3.8 3.8 0 0 1 7.5-.8"/></svg>';
   phone.lockExpanded={}; phone.layer="home";
   var h=$("#homeScreen"); h.classList.remove("enter"); void h.offsetWidth; h.classList.add("enter");
-  setTimeout(function(){ l.classList.add("away"); setTimeout(function(){ l.classList.add("gone"); },360); },300);
+  setTimeout(function(){ l.classList.add("away"); setTimeout(function(){ l.classList.add("gone"); },430); },390);
   updatePhoneUI(); }
 function goHome(){
   closeSheets();
@@ -6070,6 +6182,7 @@ function igEnsure(){
   if(!state.ig.liked) state.ig.liked={}; if(!state.ig.saved) state.ig.saved={}; if(!state.ig.added) state.ig.added={};
   if(!state.ig.clikes) state.ig.clikes={}; if(!state.ig.fback) state.ig.fback={}; if(!state.ig.dm) state.ig.dm={};
   if(!state.ig.replies) state.ig.replies={}; if(!state.ig.own) state.ig.own=[];
+  if(!state.ig.actx) state.ig.actx=[]; /* v98: her posts' incoming activity (partner/member reactions) */
   return state.ig;
 }
 function igxRegOwn(){
@@ -6078,6 +6191,93 @@ function igxRegOwn(){
     var p=igxDynPost(o.id, "nao_days", o.img, o.cap, o.likes||0);
     p.loc=""; p.time=o.time||"たった今"; p.cap=o.cap; p.likes=o.likes||0; p.comments=o.comments||[];
   });
+}
+/* v98: her own posts live in the world — reactions arrive in
+   stages as the story days pass and she comes back to the app:
+   DALMÉ members first, then the man she is closest to (a like in
+   the activity panel, and a PUBLIC comment written the way a
+   fellow artist could safely leave one — the relationship stays
+   invisible), then fans, with the like count growing to idol
+   scale. Everything is written into the post entry itself
+   (day / stage are additive fields; older saves simply start at
+   stage 0). His comments are per-person, in voice, public-safe. */
+var igJustPosted=null;
+var IG_OWN_CMT1={
+ hiroto_ikumi:"ええやん、この感じ。次のステージも楽しみにしてるで",
+ sion_oh:"写真、良いですね。お疲れ様でした",
+ yushi_tokuno:"すごい…！この写真、好きです",
+ jaehee_kim:"なおさん、最高です！写真から元気もらいました！",
+ riku_maeda:"ええ写真やな。おつかれさん",
+ ryo_hirose:"写真見ました！めっちゃいいですね、さすがです",
+ sakuya_fujinaga:"いい写真。言葉にできない感じ、伝わりました" };
+var IG_OWN_CMT2={
+ hiroto_ikumi:"何回も見てまうわ。…次の現場で会えたらええな",
+ sion_oh:"何度も見返しています。…次の現場でも、よろしくお願いします",
+ yushi_tokuno:"また見に来ました。…やっぱり、好きな写真です",
+ jaehee_kim:"また見ちゃいました！なおさんの写真、いつも楽しみなんです",
+ riku_maeda:"また開いてもた。ええ写真は、何回でも見れるな",
+ ryo_hirose:"また見に来ました。リョウ、この写真ほんまに好きです",
+ sakuya_fujinaga:"また、見に来ました。…この一枚、残しておきたいです" };
+var IG_OWN_MEMBER=[["yuna_dalme","おつかれさま！この写真すき"],["sea_dalme","いいじゃん、この感じ出てる"],["mio_dalme","なおさん、かわいいです…！"]];
+var IG_OWN_FAN=[["nao_ouen_jp","なおちゃんの写真、いつも楽しみにしてます！"],["nao_rap_ouen","ラップ担当のなおさん、今日も最高です"],["busan_nao_fan","写真の雰囲気、すごく好きです"]];
+function igReactPartner(){
+  var best=null;
+  PEOPLE.forEach(function(p){
+    if(!state.matches || !state.matches[p.id]) return;
+    var c=state.chats && state.chats[p.id]; if(!c) return;
+    var h=c.heart||0;
+    if(!best || h>best.heart) best={ user:(X_HANDLE_OF[p.id]||"").slice(1), heart:h };
+  });
+  return best;
+}
+function igOwnFinal(o){ return 9000 + (xHashStr("ownf:"+o.id)%14000); }
+function igOwnReact(){
+  igEnsure();
+  var jp=igJustPosted; igJustPosted=null; /* the posting visit itself never delivers reactions */
+  var day=state.day||0;
+  var pt=igReactPartner();
+  var changed=false;
+  state.ig.own.forEach(function(o){
+    if(typeof o.day!=="number"){ o.day=day; o.stage=0; }
+    if(typeof o.stage!=="number") o.stage=0;
+    if(!o.comments) o.comments=[];
+    var age=Math.max(0, day-o.day);
+    var want= age>=2? 3 : age>=1? 2 : o.stage;
+    if(o.stage===0 && jp!==o.id) want=Math.max(want,1);
+    if(jp===o.id) want=o.stage;
+    var fin=igOwnFinal(o);
+    while(o.stage<want){
+      o.stage++; changed=true;
+      if(o.stage===1){
+        o.likes=Math.max(o.likes||0, Math.round(fin*0.10));
+        var h=xHashStr("ownm:"+o.id);
+        [0,1].forEach(function(k){ var m=IG_OWN_MEMBER[(h+k)%IG_OWN_MEMBER.length];
+          if(!o.comments.some(function(c){ return c[0]===m[0]; })) o.comments.push([m[0], m[1], 12+((h>>3)%40)]); });
+      } else if(o.stage===2){
+        o.likes=Math.max(o.likes||0, Math.round(fin*0.42));
+        if(pt && pt.heart>=10){
+          state.ig.actx.unshift({ u:pt.user, txt:"さんがあなたの投稿にいいねしました", time:"5時間前", ownImg:o.img });
+          if(pt.heart>=25 && IG_OWN_CMT1[pt.user] && !o.comments.some(function(c){ return c[0]===pt.user; }))
+            o.comments.push([pt.user, IG_OWN_CMT1[pt.user], 30+(xHashStr("ownc:"+o.id)%60)]);
+        } else {
+          var f=IG_OWN_FAN[xHashStr("ownf2:"+o.id)%IG_OWN_FAN.length];
+          if(!o.comments.some(function(c){ return c[0]===f[0]; })) o.comments.push([f[0], f[1], 8+(xHashStr("ownf3:"+o.id)%25)]);
+        }
+      } else if(o.stage===3){
+        o.likes=Math.max(o.likes||0, Math.round(fin*(1+0.02*Math.min(Math.max(0,age-2),10))));
+        if(pt && pt.heart>=70 && IG_OWN_CMT2[pt.user] && !o.comments.some(function(c){ return c[1]===IG_OWN_CMT2[pt.user]; }))
+          o.comments.push([pt.user, IG_OWN_CMT2[pt.user], 45+(xHashStr("ownc2:"+o.id)%70)]);
+        var f2=IG_OWN_FAN[(xHashStr("ownf4:"+o.id)+1)%IG_OWN_FAN.length];
+        if(!o.comments.some(function(c){ return c[0]===f2[0]; })) o.comments.push([f2[0], f2[1], 6+(xHashStr("ownf5:"+o.id)%20)]);
+      }
+    }
+    if(o.stage>=3){
+      var creep=Math.round(fin*(1+0.02*Math.min(Math.max(0,age-2),10)));
+      if((o.likes||0)<creep){ o.likes=creep; changed=true; }
+    }
+  });
+  if(state.ig.actx.length>12) state.ig.actx.length=12;
+  if(changed) igxRegOwn();
 }
 /* v25: the player's own SNS icon — a generated portrait of Nao,
    used only as her avatar in the in-world SNS apps (user-approved
@@ -7017,6 +7217,7 @@ function igxSetLiked(post, on){
   if(!state.ig) state.ig={ liked:{}, saved:{}, added:{}, clikes:{}, fback:{}, dm:{}, replies:{}, own:[], bio:null };
   if(!state.ig.fback) state.ig.fback={}; if(!state.ig.dm) state.ig.dm={};
   if(on) state.ig.liked[post.id]=true; else delete state.ig.liked[post.id];
+  if(on) sfx("like"); /* v98: one soft pop on a like, like the real app */
   document.querySelectorAll('[data-igpost="'+post.id+'"]').forEach(function(el){
     var btn=el.querySelector('[data-igact="like"]');
     if(btn){ btn.innerHTML = on? '<span class="fill-heart">'+IGX_SVG.heartFill+'</span>' : IGX_SVG.heart; if(on){ btn.classList.remove("pop"); void btn.offsetWidth; btn.classList.add("pop"); } }
@@ -7054,12 +7255,18 @@ function igxWireAll(root){
 }
 /* ---- comments screen ---- */
 var igxcReplyTo = null;
-function openIgxComments(post){
+function openIgxComments(post, asSheet){
   igxcPost = post; igxcReplyTo = null;
   renderIgxComments();
-  $("#igxComments").classList.add("open");
+  var c=$("#igxComments");
+  /* v98: from a reel, comments rise as a bottom sheet over the
+     still-playing frame, like the real app; from the feed they keep
+     the full-screen screen they have always been */
+  c.classList.toggle("sheet", !!asSheet);
+  var bg=$("#igxcBg"); if(bg) bg.classList.toggle("open", !!asSheet);
+  c.classList.add("open");
 }
-function closeIgxComments(){ $("#igxComments").classList.remove("open"); igxcPost=null; igxcReplyTo=null; }
+function closeIgxComments(){ var c=$("#igxComments"); c.classList.remove("open","sheet"); var bg=$("#igxcBg"); if(bg) bg.classList.remove("open"); igxcPost=null; igxcReplyTo=null; }
 function renderIgxComments(){
   var post = igxcPost; if(!post) return;
   var cmts = igxCommentsOf(post);
@@ -7113,6 +7320,7 @@ function igxAddComment(i){
   var post = igxcPost; if(!post) return;
   var ch = (post.choices||[])[i]; if(!ch) return;
   igEnsure();
+  sfx("send");
   if(igxcReplyTo!==null){
     /* v35: reply mode — the comment lands as a nested reply under the
        target comment, and the account may answer inside the thread */
@@ -7256,6 +7464,26 @@ function storyFrames(key){
   return st.frames.filter(function(f){ return f.day==null || f.day<=day; });
 }
 function openStory(key){ if(!STORIES[key]) return; sv.key=key; sv.idx=0; sv.frames=storyFrames(key); if(!sv.frames.length) return; $("#storyView").classList.add("open"); showStoryFrame(); }
+/* v98: who has viewed her own story — DALMÉ members and staff
+   always; each of the seven once he is matched and close enough
+   to be watching, closest first. Deterministic per story day so
+   the list never shuffles between opens. */
+function storyViewers(){
+  var day=(state.day||0);
+  var out=[];
+  var times=["たった今","9分前","24分前","41分前","1時間前","1時間前","2時間前","2時間前","3時間前"];
+  var men=[];
+  PEOPLE.forEach(function(p){
+    if(!state.matches || !state.matches[p.id]) return;
+    var c=state.chats && state.chats[p.id]; if(!c) return;
+    if((c.heart||0) >= 15) men.push({ u:(X_HANDLE_OF[p.id]||"").slice(1), heart:c.heart||0 });
+  });
+  men.sort(function(a,b){ return b.heart-a.heart; });
+  men.forEach(function(m){ out.push(m.u); });
+  ["yuna_dalme","sea_dalme","mio_dalme"].forEach(function(u){ out.push(u); });
+  ["choreo_mika","stylist_rin","jun_kairo"].forEach(function(u, i){ if((xHashStr("svw:"+day+":"+u)%3)!==0 || i===0) out.push(u); });
+  return out.map(function(u, i){ return { u:u, tm:times[Math.min(i, times.length-1)] }; });
+}
 function showStoryFrame(){
   var st=STORIES[sv.key]; if(!st){ closeStory(); return; }
   var frames=sv.frames||storyFrames(sv.key);
@@ -7267,6 +7495,21 @@ function showStoryFrame(){
      stories / highlights it hides, like the real app */
   var own = sv.key==="nao_days" || sv.key.indexOf("hl_")===0;
   $("#svBar").style.display = own? "none":"flex";
+  /* v98: her own story carries the viewers row instead of the
+     reply bar — who has seen it, with the man she is closest to
+     at the top of the list */
+  var vb=$("#svViewBar");
+  if(vb){
+    var isOwnStory = sv.key==="nao_days";
+    vb.hidden=!isOwnStory;
+    var vp=$("#svVPanel"); if(vp) vp.hidden=true;
+    if(isOwnStory){
+      var vws=storyViewers();
+      $("#svViewAvas").innerHTML=vws.slice(0,3).map(function(v){ return '<span class="sv-vava"><img src="'+igxAvaSrc(v.u)+'" alt=""></span>'; }).join("");
+      $("#svViewCount").textContent=vws.length+"人が視聴";
+      $("#svVList").innerHTML=vws.map(function(v){ return '<div class="sv-vp-row">'+igxAvaHTML(v.u)+'<span class="nm"><b>'+esc(v.u)+'</b><span>'+esc(igxAcc(v.u).name||"")+'</span></span><span class="tm">'+esc(v.tm)+'</span></div>'; }).join("");
+    }
+  }
   var pill=$("#svReplyOpen"); if(pill) pill.textContent = st.name+"さんにメッセージを送信…";
   var chips=$("#svChips"); if(chips) chips.classList.remove("open");
   if(sv.idx>=frames.length-1) markStorySeen(sv.key);
@@ -7289,6 +7532,7 @@ function svResume(){
 }
 function svSendReply(txt){
   var key=sv.key; if(!key) return;
+  sfx("send");
   if(window.IGX_DM && IGX_DM[key]){
     var d=igDmOf(key);
     d.msgs.push({ from:"me", t:txt });
@@ -7956,7 +8200,14 @@ function igDmStepThemPresent(T, d, si){
 function igDmUnread(){ var t=0; Object.keys(IGX_DM).forEach(function(u){ var d=state.ig && state.ig.dm && state.ig.dm[u]; t+= d? (d.unread||0) : (u==="choreo_mika"? 0:1); }); return t; }
 function renderIgxAct(body){
   var scs=sceneSrcs();
+  igEnsure();
+  /* v98: reactions to her own posts (state.ig.actx) lead the panel,
+     newest first, above the standing activity */
+  var dyn=(state.ig.actx||[]).map(function(r){
+    return '<div class="iga-row"><span class="iga-ava"><img src="'+igxAvaSrc(r.u)+'" alt=""></span><span style="flex:1;min-width:0"><b>'+esc(r.u)+'</b>'+esc(r.txt)+' <span class="iga-tm">'+esc(r.time)+'</span></span><img class="iga-thumb" src="'+esc(r.ownImg||"")+'" alt=""></div>';
+  }).join("");
   var html='<div class="igx"><button class="igx-back" id="igxActBack"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg>お知らせ</button>'
+    + dyn
     + IGX_ACT.map(function(r){
       var acc=igxAcc(r.u);
       var right= r.follow? '<button class="iga-fb'+(igFol(r.u)? " done":"")+'" data-igfb="'+r.u+'">'+(igFol(r.u)? "フォロー中":"フォローバック")+'</button>'
@@ -8125,6 +8376,8 @@ function renderIgxReels(){
     var song=esc(r.song||"オリジナル音源");
     return '<section class="igxr" data-igxr="'+i+'"><img class="bg" src="'+r.img+'" alt="リール動画">'
       + '<div class="shade"></div>'
+      + '<div class="igxr-flash"><span></span></div>'
+      + '<div class="igxr-prog"><i></i></div>'
       + '<div class="rhead"><b>リール</b><span>'+IGX_SVG.camera.replace('width="17" height="17"','width="24" height="24"')+'</span></div>'
       + '<div class="igx-burst">'+IGX_SVG.burst+'</div>'
       + '<div class="rail">'
@@ -8159,7 +8412,7 @@ function renderIgxReels(){
   }
   list.querySelectorAll("[data-xrlike]").forEach(function(b){ b.addEventListener("click", function(){
     var key="reel"+this.getAttribute("data-xrlike");
-    if(state.ig.liked[key]) delete state.ig.liked[key]; else state.ig.liked[key]=true;
+    if(state.ig.liked[key]) delete state.ig.liked[key]; else { state.ig.liked[key]=true; sfx("like"); }
     renderIgxReels();
   }); });
   list.querySelectorAll("[data-xrsave]").forEach(function(b){ b.addEventListener("click", function(){
@@ -8170,7 +8423,7 @@ function renderIgxReels(){
     renderIgxReels();
   }); });
   list.querySelectorAll("[data-xrcmt]").forEach(function(b){ b.addEventListener("click", function(){
-    openIgxComments(igxReelPost(parseInt(this.getAttribute("data-xrcmt"),10)));
+    openIgxComments(igxReelPost(parseInt(this.getAttribute("data-xrcmt"),10)), true);
   }); });
   list.querySelectorAll("[data-xrshare]").forEach(function(b){ b.addEventListener("click", function(){ toast("シェア先は体感版ではお休み中です"); }); });
   list.querySelectorAll("[data-xrfol]").forEach(function(b){ b.addEventListener("click", function(){
@@ -8179,19 +8432,84 @@ function renderIgxReels(){
     renderIgxReels();
   }); });
   list.querySelectorAll(".igxr").forEach(function(sec){
-    var lastTap=0;
+    var lastTap=0, muteT=null, pressT=null;
     sec.addEventListener("click", function(e){
       if(e.target.closest("button")) return;
       var now=Date.now();
       if(now-lastTap<320){
+        /* double tap: the heart burst + like, as before */
+        if(muteT){ clearTimeout(muteT); muteT=null; }
         var i=parseInt(sec.getAttribute("data-igxr"),10); var key="reel"+i;
         var burst=sec.querySelector(".igx-burst"); if(burst){ burst.classList.remove("go"); void burst.offsetWidth; burst.classList.add("go"); }
-        if(!state.ig.liked[key]){ state.ig.liked[key]=true; renderIgxReels(); }
+        if(!state.ig.liked[key]){ state.ig.liked[key]=true; sfx("like"); renderIgxReels(); }
+      } else {
+        /* v98: a single tap toggles mute, like the real app — the
+           speaker flash confirms it. The decision waits out the
+           double-tap window so the two gestures never collide */
+        muteT=setTimeout(function(){ muteT=null; xrToggleMute(sec); }, 300);
       }
       lastTap=now;
     });
+    /* v98: press and hold pauses the frame (progress + disc),
+       release resumes — the real app's hold-to-pause */
+    sec.addEventListener("pointerdown", function(e){
+      if(e.target.closest("button")) return;
+      pressT=setTimeout(function(){ pressT=null; xr.hold=true; sec.classList.add("hold"); }, 380);
+    });
+    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){ sec.addEventListener(ev, function(){
+      if(pressT){ clearTimeout(pressT); pressT=null; }
+      if(xr.hold){ xr.hold=false; sec.classList.remove("hold"); xr.t0=performance.now()-xr.elapsed; }
+    }); });
   });
+  xrStart(list);
   var ro=$("#igxReels"); if(ro) wireIgxTabs(ro);
+}
+/* v98: reel playback engine — runtime only. The visible reel's
+   progress bar fills over its own length (12–20s, fixed per reel)
+   and loops; it pauses while comments are open, while a press is
+   held, and whenever the reels surface is closed. Mute is a view
+   state and never rides the save code. */
+var xr={ idx:-1, t0:0, elapsed:0, hold:false, muted:false, raf:0, wired:false };
+var XR_SPK_ON='<svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M4 9.5v5h3.5L12 18.6V5.4L7.5 9.5H4z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg>';
+var XR_SPK_OFF='<svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M4 9.5v5h3.5L12 18.6V5.4L7.5 9.5H4z"/><path d="m16 9.5 5 5m0-5-5 5" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg>';
+function xrDur(i){ return (12 + (xHashStr("xrd:"+i)%9)) * 1000; }
+function xrToggleMute(sec){
+  xr.muted=!xr.muted;
+  var fl=sec.querySelector(".igxr-flash"); if(!fl) return;
+  fl.querySelector("span").innerHTML= xr.muted? XR_SPK_OFF : XR_SPK_ON;
+  fl.classList.remove("go"); void fl.offsetWidth; fl.classList.add("go");
+}
+function xrStart(list){
+  function activeIdx(){
+    var h=list.clientHeight||1;
+    return Math.max(0, Math.min(IGX_REELS.length-1, Math.round(list.scrollTop/h)));
+  }
+  if(!xr.wired){
+    xr.wired=true;
+    list.addEventListener("scroll", function(){
+      var i=activeIdx();
+      if(i!==xr.idx){ xr.idx=i; xr.t0=performance.now(); xr.elapsed=0; }
+    }, { passive:true });
+  }
+  var _ai=activeIdx();
+  if(_ai!==xr.idx){ xr.idx=_ai; xr.t0=performance.now(); xr.elapsed=0; }
+  if(xr.raf) return;
+  function tick(){
+    xr.raf=requestAnimationFrame(tick);
+    var ro=$("#igxReels");
+    if(!ro || !ro.classList.contains("open")){ xr.raf=0; return; }
+    var sec=list.querySelector('[data-igxr="'+xr.idx+'"]');
+    var bar=sec? sec.querySelector(".igxr-prog i") : null;
+    if(!bar) return;
+    var cmOpen=$("#igxComments") && $("#igxComments").classList.contains("open");
+    if(xr.hold || cmOpen){ xr.elapsed=Math.min(xr.elapsed, xrDur(xr.idx)); bar.style.width=(xr.elapsed/xrDur(xr.idx)*100)+"%"; return; }
+    var el=performance.now()-xr.t0;
+    if(el>=xrDur(xr.idx)){ xr.t0=performance.now(); el=0; }
+    xr.elapsed=el;
+    bar.style.width=(el/xrDur(xr.idx)*100)+"%";
+    list.querySelectorAll(".igxr-prog i").forEach(function(b){ if(b!==bar) b.style.width="0%"; });
+  }
+  xr.raf=requestAnimationFrame(tick);
 }
 /* v35: create a post — pick a photo, pick a caption, and it lands at
    the top of the feed and on her profile grid. The post itself rides
@@ -8247,8 +8565,9 @@ function renderIgcFoot(){
     var cap=caps[parseInt(this.getAttribute("data-igccap"),10)];
     var sc=NAO_PHOTO_POOL[igcSel]; if(!sc) return;
     igEnsure();
-    var entry={ id:"igx-own"+Date.now(), img:sc, cap:cap, likes:6+state.ig.own.length*3, time:"たった今", comments:[] };
+    var entry={ id:"igx-own"+Date.now(), img:sc, cap:cap, likes:6+state.ig.own.length*3, time:"たった今", comments:[], day:(state.day||0), stage:0 };
     state.ig.own.unshift(entry);
+    igJustPosted=entry.id; /* v98: reactions start arriving from the next IG visit, not instantly */
     igxRegOwn();
     $("#igxCreate").classList.remove("open");
     igxView.tab="home"; igxView.single=null;
@@ -8345,6 +8664,7 @@ var NAO_POSTS=[
 var NAO_PHOTO_POOL=["assets/nao-1.webp","assets/nao-2.webp","assets/nao-3.webp","assets/nao-4.webp","assets/sns/sns-nao-stage.webp","assets/sns/sns-nao-selfie.webp","assets/sns/sns-nao-rehearsal.webp","assets/sns/sns-nao-busan.webp","assets/sns/sns-nao-sky.webp","assets/sns/sns-nao-cola.webp","assets/sns/sns-nao-morning.webp","assets/sns/sns-nao-review.webp","assets/sns/sns-nao-nightstudio.webp"];
 function renderIgxTab(){
   var body=$("#miniBody"); if(!body) return;
+  igOwnReact(); /* v98: deliver any reactions her posts have earned since the last visit */
   var ro=$("#igxReels");
   if(ro){
     var showReels = igxView.tab==="reels" && !igxView.single;
@@ -9167,6 +9487,18 @@ function initPhone(){
   tickClock();
   document.querySelectorAll("#homeGrid .p-icon, .p-dock .p-icon").forEach(function(b){ b.addEventListener("click", function(){ openPhoneApp(this.getAttribute("data-app")); }); });
   document.querySelectorAll("[data-hwapp]").forEach(function(b){ b.addEventListener("click", function(){ openPhoneApp(this.getAttribute("data-hwapp")); }); });
+  /* v98: widget stack — a tap turns the page; on the memory page a
+     tap opens the Photos app, the way the real stack behaves */
+  var _hws=$("#hwStack");
+  if(_hws) _hws.addEventListener("click", function(e){
+    var mem=$("#hwPageMem"), main=$("#hwPageMain"); if(!mem || !main) return;
+    if(!mem.hidden && e.target.closest(".hw-mem-ph")){ openPhoneApp("photos"); return; }
+    var showMem=mem.hidden;
+    mem.hidden=!showMem; main.hidden=showMem;
+    var d0=$("#hwDot0"), d1=$("#hwDot1");
+    if(d0) d0.classList.toggle("on", !showMem);
+    if(d1) d1.classList.toggle("on", showMem);
+  });
   $("#lockScreen").addEventListener("click", function(){ unlockPhone(); });
   document.querySelectorAll(".lock-quick [data-lq]").forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation();
     if(this.getAttribute("data-lq")==="flash"){ var fl=$("#lockFlash"); if(fl){ fl.style.opacity="0.92"; setTimeout(function(){ fl.style.opacity="0"; },130); } }
@@ -9180,6 +9512,9 @@ function initPhone(){
   hb.addEventListener("pointerup", function(e){ if(hy!==null && hy-e.clientY>24){ if(phone.layer==="lock") unlockPhone(); else goHome(); } hy=null; });
   $("#miniBack").addEventListener("click", function(){ if($("#storyView").classList.contains("open")){ closeStory(); return; } if(miniSubBack){ var _sb=miniSubBack; miniSubBack=null; _sb(); subAnim(true); return; } if(phone.mini==="x" && phone.xprof){ phone.xprof=null; renderMini("x"); subAnim(true); return; } closeMini(); phone.layer="home"; });
   $("#svClose").addEventListener("click", function(){ closeStory(); });
+  /* v98: the viewers panel pauses the story while it is up */
+  var _svb=$("#svViewBar"); if(_svb) _svb.addEventListener("click", function(){ var p=$("#svVPanel"); if(p){ p.hidden=false; svPause(); } });
+  var _svc=$("#svVClose"); if(_svc) _svc.addEventListener("click", function(){ var p=$("#svVPanel"); if(p) p.hidden=true; svResume(); });
   $("#svNext").addEventListener("click", function(){ storyNext(); });
   $("#svPrev").addEventListener("click", function(){ storyPrev(); });
   /* v35: hold-to-pause on the stage, and the story reply bar */
