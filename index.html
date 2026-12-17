@@ -1553,6 +1553,144 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
 .cl-btns .cb.end:active{ transform:rotate(135deg) scale(.96); }
 @keyframes clPulse{ 0%{ box-shadow:0 0 0 0 rgba(255,255,255,.35);} 100%{ box-shadow:0 0 0 22px rgba(255,255,255,0);} }
 .lncall.ringing .cl-wrap img{ animation:clPulse 1.4s ease-out infinite; }
+/* -- v102: incoming call (full-screen, LINE's own manner) -- */
+.lninc{ position:absolute; inset:0; z-index:60; display:none; color:#fff; overflow:hidden; background:#14161c; }
+.lninc.open{ display:flex; flex-direction:column; animation:ovView .3s cubic-bezier(.22,.9,.28,1); }
+.lninc .inc-bg{ position:absolute; inset:-24px; width:calc(100% + 48px); height:calc(100% + 48px); object-fit:cover; filter:blur(26px) brightness(.5) saturate(1.1); }
+.lninc .inc-in{ position:relative; flex:1; display:flex; flex-direction:column; align-items:center; padding:calc(88px + env(safe-area-inset-top)) 24px calc(30px + env(safe-area-inset-bottom)); text-align:center; }
+.lninc .inc-app{ font-size:12.5px; font-weight:700; letter-spacing:.14em; color:rgba(255,255,255,.75); display:flex; align-items:center; gap:6px; }
+.lninc .inc-ava{ width:118px; height:118px; border-radius:50%; object-fit:cover; border:3px solid rgba(255,255,255,.4); margin-top:30px; animation:clPulse 1.5s ease-out infinite; }
+.lninc .inc-name{ font-size:27px; font-weight:800; margin-top:16px; text-shadow:0 2px 14px rgba(0,0,0,.5); }
+.lninc .inc-sub{ font-size:14px; color:rgba(255,255,255,.85); margin-top:5px; }
+.lninc .inc-btns{ margin-top:auto; width:100%; display:flex; justify-content:space-between; padding:0 26px; }
+.lninc .inc-bw{ display:flex; flex-direction:column; align-items:center; gap:7px; font-size:12px; color:#fff; }
+.lninc .inc-b{ width:66px; height:66px; border-radius:50%; border:none; cursor:pointer; color:#fff; display:grid; place-items:center; transition:transform .15s ease-out; }
+.lninc .inc-b:active{ transform:scale(.96); }
+.lninc .inc-b.dec{ background:#ff3b30; }
+.lninc .inc-b.ans{ background:#30d158; animation:incBounce 1.6s ease-in-out infinite; }
+@keyframes incBounce{ 0%,100%{ transform:translateY(0);} 12%{ transform:translateY(-7px);} 24%{ transform:translateY(0);} }
+/* -- v102: home-screen long press (quick actions + jiggle edit mode) -- */
+@keyframes jiggle{ 0%{ transform:rotate(-1.3deg);} 50%{ transform:rotate(1.3deg);} 100%{ transform:rotate(-1.3deg);} }
+#homeScreen.jiggling .p-icon .ic{ animation:jiggle .26s ease-in-out infinite; }
+#homeScreen.jiggling .p-icon:nth-child(2n) .ic{ animation-delay:-.13s; }
+#homeScreen.jiggling .p-icon:nth-child(3n) .ic{ animation-delay:-.07s; }
+#homeScreen.jiggling .p-icon{ pointer-events:none; }
+#jigDone{ position:fixed; top:calc(var(--app-t) + 56px); right:calc(var(--app-l) + 16px); z-index:127; background:rgba(250,250,252,.92); color:#111; border:none; font-family:inherit; font-weight:700; font-size:13.5px; padding:7px 16px; border-radius:999px; box-shadow:0 6px 18px rgba(0,0,0,.25); display:none; cursor:pointer; }
+#jigDone.on{ display:block; }
+#qaMenu{ position:fixed; z-index:128; width:236px; background:rgba(250,250,252,.94); backdrop-filter:blur(22px) saturate(1.6); -webkit-backdrop-filter:blur(22px) saturate(1.6); border-radius:16px; box-shadow:0 16px 40px rgba(0,0,0,.32); overflow:hidden; display:none; color:#111; }
+#qaMenu.on{ display:block; animation:qaPop .18s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes qaPop{ from{ transform:scale(.82); opacity:0;} to{ transform:scale(1); opacity:1;} }
+#qaMenu button{ display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; background:none; border:none; border-bottom:1px solid rgba(60,60,67,.12); padding:12px 15px; font-family:inherit; font-size:14.5px; color:#111; cursor:pointer; text-align:left; }
+#qaMenu button:last-child{ border-bottom:none; }
+#qaMenu button:active{ background:rgba(60,60,67,.10); }
+#qaMenu button .qi{ color:#3a3a3c; display:grid; place-items:center; flex:none; }
+#qaMenu button.dgr{ color:#ff3b30; }
+/* -- v102: IG broadcast channel -- */
+.igbc-head{ display:flex; flex-direction:column; align-items:center; gap:3px; padding:14px 18px 12px; border-bottom:1px solid #efefef; text-align:center; }
+.igbc-head img{ width:64px; height:64px; border-radius:50%; object-fit:cover; }
+.igbc-head b{ font-size:16px; display:flex; align-items:center; gap:4px; }
+.igbc-head .mem{ font-size:12.5px; color:#737373; }
+.igbc-head .bio{ font-size:13px; color:#262626; }
+.igbc-day{ text-align:center; font-size:11.5px; color:#8e8e8e; margin:14px 0 8px; font-weight:600; }
+.igbc-msg{ display:flex; gap:8px; padding:3px 14px; align-items:flex-end; }
+.igbc-msg img{ width:28px; height:28px; border-radius:50%; object-fit:cover; flex:none; }
+.igbc-bub{ background:#f2f2f2; border-radius:18px; border-bottom-left-radius:5px; padding:9px 12px; font-size:14px; line-height:1.5; max-width:76%; color:#111; white-space:pre-line; }
+.igbc-bub .ph{ display:block; width:100%; border-radius:12px; margin-bottom:7px; }
+.igbc-react{ align-self:center; flex:none; }
+.igbc-react button{ background:none; border:none; cursor:pointer; color:#c7c7cc; display:flex; align-items:center; gap:3px; font-size:11.5px; font-family:inherit; padding:4px; }
+.igbc-react button.on{ color:#ff3040; }
+.igbc-poll{ margin:4px 14px 4px 50px; max-width:76%; }
+.igbc-poll .pq{ font-size:14px; font-weight:600; margin-bottom:7px; color:#111; }
+.igbc-opt{ position:relative; display:block; width:100%; text-align:left; border:1.5px solid #dbdbdb; background:#fff; border-radius:11px; padding:9px 12px; font-family:inherit; font-size:13.5px; color:#111; cursor:pointer; margin-bottom:6px; overflow:hidden; }
+.igbc-opt .fill{ position:absolute; inset:0; background:rgba(0,149,246,.13); width:0; }
+.igbc-opt .tx{ position:relative; display:flex; justify-content:space-between; gap:8px; }
+.igbc-opt .tx .pc{ font-weight:700; color:#385898; }
+.igbc-opt.mine{ border-color:#0095f6; }
+.igbc-note{ font-size:11.5px; color:#8e8e8e; margin:2px 14px 0 50px; }
+.igd-sec{ padding:14px 16px 5px; font-size:13px; font-weight:700; color:#262626; display:flex; align-items:center; gap:6px; }
+/* -- v102 addendum: Control Center + Spotlight -- */
+#ccDim{ position:fixed; top:var(--app-t); left:var(--app-l); width:var(--app-w); height:var(--app-h); background:#000; opacity:0; pointer-events:none; z-index:140; }
+#ccOv{ position:fixed; top:var(--app-t); left:var(--app-l); width:var(--app-w); height:var(--app-h); z-index:141; background:rgba(30,30,34,.34); backdrop-filter:blur(26px) saturate(1.5); -webkit-backdrop-filter:blur(26px) saturate(1.5); display:none; }
+#ccOv.open{ display:block; animation:ccIn .28s cubic-bezier(.22,.9,.28,1); }
+@keyframes ccIn{ from{ opacity:0; transform:translateY(-14px);} to{ opacity:1; transform:none;} }
+.cc-panel{ padding:calc(64px + env(safe-area-inset-top)) 18px 0; display:flex; flex-direction:column; gap:14px; }
+.cc-row{ display:flex; gap:14px; }
+.cc-cluster{ flex:none; width:158px; height:158px; background:rgba(255,255,255,.16); border-radius:26px; display:grid; grid-template-columns:1fr 1fr; place-items:center; padding:12px; box-sizing:border-box; }
+.cc-rnd{ width:52px; height:52px; border-radius:50%; border:none; background:rgba(120,120,128,.32); color:#fff; display:grid; place-items:center; cursor:pointer; transition:transform .15s ease-out, background-color .15s ease-out; }
+.cc-rnd:active{ transform:scale(.96); }
+.cc-rnd.on{ background:#0a84ff; }
+.cc-rnd.on.air{ background:#ff9f0a; }
+.cc-rnd.dim{ opacity:.38; }
+.cc-music{ flex:1; min-width:0; height:158px; background:rgba(255,255,255,.16); border-radius:26px; padding:14px; box-sizing:border-box; color:#fff; display:flex; flex-direction:column; }
+.cc-music .cm-top{ display:flex; gap:10px; align-items:center; min-width:0; }
+.cc-music .cm-art{ width:44px; height:44px; border-radius:9px; flex:none; overflow:hidden; display:grid; place-items:center; background:rgba(255,255,255,.25); }
+.cc-music .cm-art img{ width:100%; height:100%; object-fit:cover; }
+.cc-music .cm-t{ flex:1; min-width:0; }
+.cc-music .cm-t b{ display:block; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cc-music .cm-t span{ font-size:12px; color:rgba(255,255,255,.72); display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cc-music .cm-btns{ margin-top:auto; display:flex; justify-content:space-around; align-items:center; }
+.cc-music .cm-btns button{ background:none; border:none; color:#fff; cursor:pointer; padding:6px; display:grid; place-items:center; }
+.cc-music .cm-btns button:active{ transform:scale(.92); }
+.cc-music .cm-none{ font-size:13px; color:rgba(255,255,255,.75); }
+.cc-slider{ flex:none; width:64px; height:158px; border-radius:20px; background:rgba(255,255,255,.16); position:relative; overflow:hidden; touch-action:none; cursor:pointer; }
+.cc-slider-fill{ position:absolute; left:0; right:0; bottom:0; background:#f5f5f7; height:100%; }
+.cc-slider-ic{ position:absolute; top:9px; left:0; right:0; display:grid; place-items:center; color:#8e8e93; z-index:1; }
+.cc-col{ flex:1; display:flex; flex-direction:column; gap:14px; }
+.cc-sq{ flex:1; border:none; border-radius:22px; background:rgba(255,255,255,.16); color:#fff; font-family:inherit; font-size:13px; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:10px; padding:0 16px; transition:transform .15s ease-out; }
+.cc-sq:active{ transform:scale(.97); }
+.cc-sq .cc-sq-ic{ width:34px; height:34px; border-radius:50%; background:rgba(120,120,128,.32); display:grid; place-items:center; flex:none; }
+.cc-sq.on .cc-sq-ic{ background:#fff; color:#111; }
+.cc-sq.on.focus .cc-sq-ic{ background:#5e5ce6; color:#fff; }
+.lock-quick [data-lq="flash"].on{ background:rgba(255,255,255,.92) !important; color:#111 !important; }
+#spotOv{ position:fixed; top:var(--app-t); left:var(--app-l); width:var(--app-w); height:var(--app-h); z-index:130; background:rgba(242,242,247,.82); backdrop-filter:blur(24px) saturate(1.5); -webkit-backdrop-filter:blur(24px) saturate(1.5); display:none; flex-direction:column; color:#111; }
+#spotOv.open{ display:flex; animation:ccIn .24s cubic-bezier(.22,.9,.28,1); }
+.spot-bar{ display:flex; gap:9px; align-items:center; padding:calc(56px + env(safe-area-inset-top)) 14px 8px; }
+.spot-field{ flex:1; display:flex; align-items:center; gap:6px; background:rgba(120,120,128,.16); border-radius:11px; padding:8px 10px; color:#6e6e73; min-width:0; }
+.spot-field input{ flex:1; border:none; background:none; outline:none; font-family:inherit; font-size:16px; color:#111; min-width:0; }
+#spotCancel{ background:none; border:none; color:#0a84ff; font-size:15.5px; font-family:inherit; cursor:pointer; padding:4px 2px; flex:none; }
+.spot-body{ flex:1; overflow-y:auto; padding:4px 14px calc(20px + env(safe-area-inset-bottom)); }
+.spot-sec{ font-size:13px; font-weight:700; color:#6e6e73; margin:16px 2px 7px; }
+.spot-apps{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px 6px; padding:6px 2px; }
+.spot-apps button{ background:none; border:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:4px; font-family:inherit; font-size:11px; color:#111; }
+.spot-apps button .sic{ width:52px; height:52px; border-radius:13px; overflow:hidden; display:grid; place-items:center; }
+.spot-row{ display:flex; gap:11px; align-items:center; width:100%; background:rgba(255,255,255,.75); border:none; border-bottom:1px solid rgba(60,60,67,.09); padding:9px 11px; cursor:pointer; font-family:inherit; text-align:left; color:#111; }
+.spot-row:first-of-type{ border-radius:13px 13px 0 0; }
+.spot-row img,.spot-row .st{ width:38px; height:38px; border-radius:10px; object-fit:cover; flex:none; display:grid; place-items:center; color:#fff; }
+.spot-row .sm{ flex:1; min-width:0; }
+.spot-row .sm b{ display:block; font-size:14.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.spot-row .sm span{ display:block; font-size:12.5px; color:#6e6e73; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.spot-none{ text-align:center; color:#6e6e73; font-size:13.5px; padding:26px 0; }
+/* -- v102 addendum: Photos memory movie -- */
+.ph-mem-head{ padding:14px 14px 8px; font-size:19px; font-weight:800; color:#111; }
+.ph-mem-row{ display:flex; gap:10px; overflow-x:auto; padding:2px 14px 12px; scrollbar-width:none; }
+.ph-mem-row::-webkit-scrollbar{ display:none; }
+.ph-mem{ flex:none; width:216px; height:128px; border-radius:14px; border:none; padding:0; overflow:hidden; position:relative; cursor:pointer; text-align:left; font-family:inherit; }
+.ph-mem img{ width:100%; height:100%; object-fit:cover; display:block; }
+.ph-mem::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(0,0,0,.55)); }
+.ph-mem b{ position:absolute; left:11px; bottom:9px; color:#fff; font-size:14.5px; z-index:1; text-shadow:0 1px 6px rgba(0,0,0,.5); }
+.ph-mem .pm-play{ position:absolute; right:9px; bottom:9px; z-index:1; width:26px; height:26px; border-radius:50%; background:rgba(255,255,255,.92); color:#111; display:grid; place-items:center; }
+#memMovie{ position:fixed; top:var(--app-t); left:var(--app-l); width:var(--app-w); height:var(--app-h); background:#000; z-index:108; display:none; overflow:hidden; color:#fff; }
+#memMovie.open{ display:block; animation:ovView .3s cubic-bezier(.22,.9,.28,1); }
+#memMovie .mm-bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1.05s ease; }
+#memMovie .mm-bg.on{ opacity:1; }
+#memMovie .mm-bg.kb{ animation:mmKB 4.6s ease-out both; }
+@keyframes mmKB{ from{ transform:scale(1.0);} to{ transform:scale(1.09) translate(-1.2%, -1%);} }
+#memMovie .mm-shade{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.30), transparent 30%, transparent 62%, rgba(0,0,0,.42)); pointer-events:none; }
+#memMovie .mm-title{ position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:0 30px; background:rgba(0,0,0,.28); }
+#memMovie .mm-title.on{ display:flex; }
+#memMovie .mm-t1{ font-size:31px; font-weight:800; letter-spacing:.04em; text-shadow:0 2px 18px rgba(0,0,0,.6); }
+#memMovie .mm-t2{ font-size:13.5px; margin-top:8px; color:rgba(255,255,255,.88); text-shadow:0 1px 8px rgba(0,0,0,.6); }
+#memMovie .mm-segs{ position:absolute; top:calc(12px + env(safe-area-inset-top)); left:10px; right:10px; display:flex; gap:4px; z-index:3; }
+#memMovie .mm-segs span{ flex:1; height:2.5px; border-radius:2px; background:rgba(255,255,255,.35); overflow:hidden; }
+#memMovie .mm-segs span i{ display:block; height:100%; width:0; background:#fff; }
+#memMovie .mm-x{ position:absolute; top:calc(24px + env(safe-area-inset-top)); right:12px; z-index:4; width:32px; height:32px; border-radius:50%; border:none; background:rgba(30,30,32,.55); color:#fff; display:grid; place-items:center; cursor:pointer; }
+#memMovie .mm-song{ position:absolute; left:14px; bottom:calc(18px + env(safe-area-inset-bottom)); z-index:3; font-size:12.5px; color:rgba(255,255,255,.92); display:flex; gap:6px; align-items:center; text-shadow:0 1px 6px rgba(0,0,0,.6); }
+#memMovie .mm-pause{ position:absolute; inset:0; display:none; place-items:center; z-index:3; pointer-events:none; }
+#memMovie .mm-pause.on{ display:grid; }
+#memMovie .mm-pause span{ width:74px; height:74px; border-radius:50%; background:rgba(20,20,24,.55); display:grid; place-items:center; color:#fff; }
+/* -- v102: her story-create overlay -- */
+#igStoryCreate{ position:fixed; top:var(--app-t); left:calc(var(--app-l) + max(0px, (var(--app-w) - 440px)/2)); width:min(var(--app-w),440px); height:var(--app-h); background:#fff; z-index:102; display:none; flex-direction:column; color:#111; }
+#igStoryCreate.open{ display:flex; animation:ovView .3s cubic-bezier(.22,.9,.28,1); }
 /* -- X: search bar / suggestion chips / trends / thread / compose
    (TD .x-searchbar, .sug, .trend, .thread-head, #x-compose-btn) -- */
 .xsb{ display:flex; gap:8px; padding:10px 12px 2px; }
@@ -2181,7 +2319,74 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
       </div>
     </div>
   </div>
+  <!-- v102: incoming call — full-screen, like the real LINE. His
+       photo blurred behind, answer / decline below; answering hands
+       over to the existing call screen, declining (or letting it
+       ring out) leaves the missed-call record and his follow-up. -->
+  <div class="lninc" id="lnInc" role="dialog" aria-label="着信">
+    <img class="inc-bg" id="incBg" alt="">
+    <div class="inc-in">
+      <div class="inc-app"><svg width="15" height="15" viewBox="0 0 24 24" fill="#06c755"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 4.3 3.8 7.9 8.7 8.6l-.9 3.2 4-2.7C19.3 20 22 16.2 22 11.7 22 6.9 17.5 3 12 3z"/></svg>LINE 無料通話</div>
+      <img class="inc-ava" id="incAva" alt="">
+      <div class="inc-name" id="incName">—</div>
+      <div class="inc-sub">着信中…</div>
+      <div class="inc-btns">
+        <span class="inc-bw"><button class="inc-b dec" id="incDec" aria-label="拒否"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button>拒否</span>
+        <span class="inc-bw"><button class="inc-b ans" id="incAns" aria-label="応答"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button>応答</span>
+      </div>
+    </div>
+  </div>
 </div>
+
+<!-- v102 addendum: Photos memory movie player -->
+<div id="memMovie" role="dialog" aria-label="メモリー">
+  <img class="mm-bg" id="mmBgA" alt="">
+  <img class="mm-bg" id="mmBgB" alt="">
+  <div class="mm-shade"></div>
+  <div class="mm-segs" id="mmSegs"></div>
+  <div class="mm-title" id="mmTitle"><div class="mm-t1" id="mmT1"></div><div class="mm-t2" id="mmT2"></div></div>
+  <button class="mm-x" id="mmX" aria-label="閉じる"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <div class="mm-pause" id="mmPauseIc"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><rect x="5.5" y="4.5" width="4.6" height="15" rx="1.4"/><rect x="13.9" y="4.5" width="4.6" height="15" rx="1.4"/></svg></span></div>
+  <div class="mm-song" id="mmSong"></div>
+</div>
+
+<!-- v102 addendum: brightness dim + Control Center + Spotlight -->
+<div id="ccDim"></div>
+<div id="ccOv" role="dialog" aria-label="コントロールセンター">
+  <div class="cc-panel">
+    <div class="cc-row">
+      <div class="cc-cluster">
+        <button class="cc-rnd" id="ccAir" aria-label="機内モード"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 15.5v-2l-8.5-5V3.2a1.2 1.2 0 0 0-2.4 0v5.3l-8.5 5v2l8.5-2.6v5.4l-2.3 1.7v1.5l3.5-1 3.5 1v-1.5L13 18.3v-5.4l8.5 2.6z"/></svg></button>
+        <button class="cc-rnd" id="ccCell" aria-label="モバイル通信"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="14" width="3.4" height="6" rx="1.2"/><rect x="8.2" y="10.5" width="3.4" height="9.5" rx="1.2"/><rect x="13.4" y="7" width="3.4" height="13" rx="1.2"/><rect x="18.6" y="3.5" width="3.4" height="16.5" rx="1.2"/></svg></button>
+        <button class="cc-rnd" id="ccWifi" aria-label="Wi-Fi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M2.8 9.2a15.5 15.5 0 0 1 18.4 0"/><path d="M5.9 12.9a10.5 10.5 0 0 1 12.2 0"/><path d="M9.1 16.4a5.4 5.4 0 0 1 5.8 0"/><circle cx="12" cy="19.4" r="1.5" fill="currentColor" stroke="none"/></svg></button>
+        <button class="cc-rnd" id="ccBt" aria-label="Bluetooth"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6.8 7.2 17 17.4 12 21.6V2.4L17 6.6 6.8 16.8"/></svg></button>
+      </div>
+      <div class="cc-music" id="ccMusic"></div>
+    </div>
+    <div class="cc-row">
+      <div class="cc-slider" id="ccBright" role="slider" aria-label="画面の明るさ"><div class="cc-slider-fill" id="ccBrightFill"></div><span class="cc-slider-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/></svg></span></div>
+      <div class="cc-col">
+        <button class="cc-sq" id="ccTorch"><span class="cc-sq-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5h6l-.7 5H9.7L9 2.5z"/><path d="M9.7 7.5h4.6l.5 12.2a1.6 1.6 0 0 1-1.6 1.7h-2.4a1.6 1.6 0 0 1-1.6-1.7l.5-12.2z"/></svg></span>懐中電灯</button>
+        <button class="cc-sq focus" id="ccFocus"><span class="cc-sq-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20.6 14.2A8.8 8.8 0 0 1 9.8 3.4a9.5 9.5 0 1 0 10.8 10.8z"/></svg></span>集中モード</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="spotOv" role="dialog" aria-label="検索">
+  <div class="spot-bar"><div class="spot-field"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="spotInput" placeholder="検索" autocomplete="off" aria-label="検索"></div><button id="spotCancel">キャンセル</button></div>
+  <div class="spot-body" id="spotBody"></div>
+</div>
+
+<!-- v102: her story-create overlay (photo pool + caption presets) -->
+<div id="igStoryCreate">
+  <div class="igxc-head"><button id="igscX" aria-label="ストーリー作成を閉じる" style="color:#111;padding:6px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button><b>ストーリーズに追加</b></div>
+  <div class="igc-grid" id="igscGrid"></div>
+  <div class="igc-foot" id="igscFoot"></div>
+</div>
+
+<!-- v102: home-screen long-press furniture -->
+<div id="qaMenu" role="menu" aria-label="クイックアクション"></div>
+<button id="jigDone">完了</button>
 
 <!-- v100: Dynamic Island (live activities) + LINE reaction bar -->
 <div id="dynIsland" role="button" aria-label="ライブアクティビティ"><span class="di-l" id="diL"></span><span class="di-mid" id="diMid"></span><span class="di-r" id="diR"></span></div>
@@ -5360,6 +5565,11 @@ function renderIsland(){
     kind="call"; cls="w-call"; key="call:"+call.id+":"+call.phase;
     left= cp? '<img class="di-ava" src="'+cp.photos[0].src+'" alt="">' : DI_PHONE; mid=cp? cp.realName : "";
     right='<span class="di-timer" id="diTimer">'+(call.phase==="live" && typeof lnCallFmt==="function"? lnCallFmt(call.sec) : "発信中")+'</span>';
+  } else if(typeof lnInc!=="undefined" && lnInc.active){
+    var ip=byId(lnInc.id);
+    kind="inc"; cls="w-call"; key="inc:"+lnInc.id;
+    left=DI_PHONE; mid=ip? ip.realName : "";
+    right='<span style="color:#30d158;font-weight:700;font-size:12px">着信中</span>';
   } else if(diAlert && now<diAlert.until){
     kind="alert"; cls="w-alert"; key="alert:"+diAlert.appKey+":"+diAlert.title;
     mid=diAlert.title;
@@ -5444,7 +5654,7 @@ function unlockPhone(){ var l=$("#lockScreen"); if(!l || l.classList.contains("g
   var h=$("#homeScreen"); h.classList.remove("enter"); void h.offsetWidth; h.classList.add("enter");
   setTimeout(function(){ l.classList.add("away"); setTimeout(function(){ l.classList.add("gone"); },430); },390);
   updatePhoneUI(); }
-function goHome(){
+function goHomeNow(){
   closeSheets();
   if($("#viewer").classList.contains("open")) closeViewer();
   $("#episode").classList.remove("open"); state.ep=null;
@@ -5454,13 +5664,66 @@ function goHome(){
   if(state.currentChat) closeChat();
   hidePush();
   showHome();
+  ["#lineApp","#miniApp"].forEach(function(s){ var el=$(s); if(el && el.getAnimations) el.getAnimations().forEach(function(a){ a.cancel(); }); });
+  var ap=document.querySelector(".app"); if(ap && ap.getAnimations) ap.getAnimations().forEach(function(a){ a.cancel(); });
+}
+/* ---- v102 addendum: app-launch zoom — opening from a home icon
+   grows the surface out of that icon (the independent `scale`
+   property, so it composes with the existing ovView fade instead
+   of fighting it), and going home shrinks it back into the icon
+   before the usual close runs. Only the home <-> app crossings
+   zoom; in-app routing (pushes, island, Spotlight) keeps the
+   existing animations untouched. ---- */
+var lastZoomApp=null;
+function iconRectFor(key){
+  var ic=document.querySelector('#homeGrid [data-app="'+key+'"] .ic') || document.querySelector('.p-dock [data-app="'+key+'"] .ic');
+  return ic? ic.getBoundingClientRect() : null;
+}
+function zoomOriginFor(el, key){
+  var ir=iconRectFor(key); if(!ir) return null;
+  var r=el.getBoundingClientRect(); if(!r.width) return null;
+  return { x: ((ir.left+ir.width/2)-r.left)/r.width*100, y: ((ir.top+ir.height/2)-r.top)/r.height*100, s: Math.max(0.1, ir.width/r.width) };
+}
+function appZoomIn(el, key){
+  if(!el || !el.animate) return;
+  requestAnimationFrame(function(){
+    var z=zoomOriginFor(el, key); if(!z) return;
+    el.style.transformOrigin= z.x+"% "+z.y+"%";
+    try{ el.animate([
+      { scale: String(z.s), opacity: 0.3, borderRadius: "30px" },
+      { scale: "1", opacity: 1, borderRadius: "0px" }
+    ], { duration: 300, easing: "cubic-bezier(.22,.9,.28,1)" }); }catch(e){}
+  });
+}
+function goHome(){
+  var surf=null;
+  if($("#lineApp").classList.contains("open")) surf=$("#lineApp");
+  else if($("#miniApp").classList.contains("open")) surf=$("#miniApp");
+  else if(phone.layer==="app") surf=document.querySelector(".app");
+  if(surf && lastZoomApp && !window.__zoomOutBusy && surf.animate){
+    var z=zoomOriginFor(surf, lastZoomApp);
+    if(z){
+      window.__zoomOutBusy=true;
+      surf.style.transformOrigin= z.x+"% "+z.y+"%";
+      try{ surf.animate([
+        { scale: "1", opacity: 1, borderRadius: "0px" },
+        { scale: String(z.s), opacity: 0.25, borderRadius: "30px" }
+      ], { duration: 200, easing: "cubic-bezier(.5,0,.8,.4)", fill: "forwards" }); }catch(e){}
+      setTimeout(function(){ window.__zoomOutBusy=false; goHomeNow(); }, 185);
+      return;
+    }
+  }
+  goHomeNow();
 }
 function openPhoneApp(key){
-  if(key==="flatmatch"){ launchApp(); return; }
-  if(key==="messages"){ openLineApp(); return; }
+  var fromHome= phone.layer==="home";
+  if(key==="flatmatch"){ launchApp(); if(fromHome) appZoomIn(document.querySelector(".app"), key); lastZoomApp=key; return; }
+  if(key==="messages"){ openLineApp(); if(fromHome) appZoomIn($("#lineApp"), key); lastZoomApp=key; return; }
   /* v66: the X / Instagram / news icons always open their own app —
      the flame content lives inside them now, no detour surface. */
   openMini(key);
+  if(fromHome) appZoomIn($("#miniApp"), key);
+  lastZoomApp=key;
 }
 /* ---- mini apps ---- */
 var miniCloseT=null;
@@ -5474,7 +5737,7 @@ function openMini(key){
   renderMini(key);
   $("#miniApp").classList.add("open");
 }
-function closeMini(){ closeStory(); muStopTimer(); if(typeof closeMiniSheet==="function") closeMiniSheet(); if(typeof phvStopSlide==="function") phvStopSlide(); phone.xprof=null; miniSubBack=null; var _ma=$("#miniApp"); var _wasOpen=_ma.classList.contains("open"); _ma.classList.remove("open"); if(_wasOpen){ _ma.classList.add("closing"); if(miniCloseT) clearTimeout(miniCloseT); miniCloseT=setTimeout(function(){ _ma.classList.remove("closing"); miniCloseT=null; },225); } var _ro=$("#igxReels"); if(_ro) _ro.classList.remove("open"); var _rc=$("#igxCreate"); if(_rc) _rc.classList.remove("open"); phone.mini=null; if(phone.layer==="mini") phone.layer= $("#homeScreen").classList.contains("gone")? "app":"home"; }
+function closeMini(){ closeStory(); muStopTimer(); if(typeof memClose==="function") memClose(); if(typeof closeMiniSheet==="function") closeMiniSheet(); if(typeof phvStopSlide==="function") phvStopSlide(); phone.xprof=null; miniSubBack=null; var _ma=$("#miniApp"); var _wasOpen=_ma.classList.contains("open"); _ma.classList.remove("open"); if(_wasOpen){ _ma.classList.add("closing"); if(miniCloseT) clearTimeout(miniCloseT); miniCloseT=setTimeout(function(){ _ma.classList.remove("closing"); miniCloseT=null; },225); } var _ro=$("#igxReels"); if(_ro) _ro.classList.remove("open"); var _rc=$("#igxCreate"); if(_rc) _rc.classList.remove("open"); var _sc2=$("#igStoryCreate"); if(_sc2) _sc2.classList.remove("open"); phone.mini=null; if(phone.layer==="mini") phone.layer= $("#homeScreen").classList.contains("gone")? "app":"home"; }
 function sceneSrcs(){ var out=[]; PEOPLE.forEach(function(p){ [30,60,90].forEach(function(k){ out.push({src:"assets/scenes/scene-"+p.style+k+".webp", cap:p.name+"とのエピソード（"+k+"%）の場面"}); }); });
   /* v37: the SNS photo layer joins the explore/profile pools */
   out.push({src:"assets/sns/sns-wish-group-stage.webp", cap:"音楽番組のステージ"});
@@ -6365,6 +6628,94 @@ var DAILY_PHOTOS = [
   { src:"assets/daily-busan.webp", cap:"釜山の屋台。焼きエビは外せない" }
 ];
 var phv={ list:[], idx:0 };
+/* ============ v102 addendum: Photos "Memories" — an auto-playing
+   movie, distinct from the viewer's manual slideshow: a title
+   card, crossfading photos with a slow Ken Burns drift, and a
+   Music track playing underneath. Tap pauses both the pictures
+   and the music; the X closes. If the movie started the music,
+   closing pauses it again; music she was already playing is left
+   alone. Runtime only — nothing here touches the save. ======== */
+var MEM_MOVIES=[
+ { id:"mem-osaka", title:"いつもの散歩道", sub:"大阪 ・ 日常の記録", song:"tsukiyo",
+   photos:["assets/daily-maron.webp","assets/daily-cat.webp","assets/nao-4.webp","assets/sns/sns-nao-sky.webp"] },
+ { id:"mem-busan", title:"釜山の夜", sub:"釜山 ・ 旅の記録", song:"signal",
+   photos:["assets/daily-busan.webp","assets/sns/sns-nao-busan.webp","assets/sns/sns-nao-nightstudio.webp","assets/sns/sns-nao-cola.webp"] }
+];
+var memSt=null;
+function memStopTimers(){ if(!memSt) return; memSt.timers.forEach(function(t){ clearTimeout(t); }); memSt.timers=[]; if(memSt.tick){ clearInterval(memSt.tick); memSt.tick=null; } }
+function memClose(){
+  var ov=$("#memMovie"); if(!ov || !ov.classList.contains("open")) return;
+  memStopTimers();
+  if(memSt && memSt.startedMusic && phone.music.playing) muTogglePlay();
+  memSt=null;
+  ov.classList.remove("open");
+}
+function memPlay(idx){
+  var mv=MEM_MOVIES[idx]; if(!mv) return;
+  memClose();
+  var ov=$("#memMovie"); if(!ov) return;
+  var wasPlaying= !!(phone.music && phone.music.playing);
+  memSt={ mv:mv, i:-1, paused:false, timers:[], tick:null, startedMusic:false, front:0, segStart:Date.now(), segDur:2400, pausedElapsed:0, later:null };
+  ov.classList.add("open");
+  $("#mmT1").textContent=mv.title; $("#mmT2").textContent=mv.sub;
+  $("#mmTitle").classList.add("on");
+  $("#mmSegs").innerHTML= mv.photos.map(function(){ return "<span><i></i></span>"; }).join("");
+  $("#mmSong").innerHTML="";
+  ["#mmBgA","#mmBgB"].forEach(function(s){ var im=$(s); im.classList.remove("on","kb"); im.removeAttribute("src"); });
+  var bg0=$("#mmBgA"); bg0.src=mv.photos[0]; bg0.classList.add("on");
+  var song=MU_SONGS.filter(function(s){ return s.id===mv.song; })[0];
+  if(song){
+    $("#mmSong").innerHTML= ico("music",13)+"<span>"+esc(song.t)+" ・ "+esc(song.a)+"</span>";
+    if(!wasPlaying){ muPlayQueue([song.id],0); memSt.startedMusic=true; }
+  }
+  memSt.later=function(fn, ms){ memSt.timers.push(setTimeout(fn, ms)); };
+  memSt.later(function(){ if(!memSt) return; $("#mmTitle").classList.remove("on"); memShowPhoto(0); }, 2400);
+}
+function memShowPhoto(i){
+  if(!memSt) return;
+  memSt.i=i;
+  var a=$("#mmBgA"), b=$("#mmBgB");
+  var hide= memSt.front===0? a : b, show= memSt.front===0? b : a;
+  show.src= memSt.mv.photos[i]; show.classList.remove("kb"); void show.offsetWidth; show.classList.add("kb","on");
+  hide.classList.remove("on");
+  memSt.front= memSt.front===0? 1 : 0;
+  memSt.segStart=Date.now(); memSt.segDur=3400;
+  if(memSt.tick){ clearInterval(memSt.tick); }
+  memSt.tick=setInterval(memTick, 50);
+}
+function memTick(){
+  if(!memSt) return;
+  var p= Math.min(1, (Date.now()-memSt.segStart)/memSt.segDur);
+  var fills=$("#mmSegs").querySelectorAll("span i");
+  fills.forEach(function(f, j){ f.style.width= j<memSt.i? "100%" : (j===memSt.i? (p*100)+"%" : "0"); });
+  if(p>=1){
+    clearInterval(memSt.tick); memSt.tick=null;
+    if(memSt.i>=memSt.mv.photos.length-1){ memSt.later(function(){ memClose(); }, 500); }
+    else memShowPhoto(memSt.i+1);
+  }
+}
+function memPauseToggle(){
+  if(!memSt) return;
+  if(memSt.paused){
+    memSt.paused=false; $("#mmPauseIc").classList.remove("on");
+    if(memSt.startedMusic && !phone.music.playing) muTogglePlay();
+    memSt.segStart= Date.now()-(memSt.pausedElapsed||0);
+    if(memSt.i<0){ memSt.later(function(){ if(!memSt) return; $("#mmTitle").classList.remove("on"); memShowPhoto(0); }, Math.max(60, memSt.segDur-(memSt.pausedElapsed||0))); }
+    else if(!memSt.tick){ memSt.tick=setInterval(memTick, 50); }
+  } else {
+    memSt.paused=true; memSt.pausedElapsed= Date.now()-memSt.segStart;
+    if(memSt.tick){ clearInterval(memSt.tick); memSt.tick=null; }
+    memSt.timers.forEach(function(t){ clearTimeout(t); }); memSt.timers=[];
+    if(memSt.startedMusic && phone.music.playing) muTogglePlay();
+    $("#mmPauseIc").classList.add("on");
+  }
+}
+document.addEventListener("DOMContentLoaded", function(){
+  var ov=$("#memMovie"); if(!ov) return;
+  $("#mmX").addEventListener("click", function(e){ e.stopPropagation(); memClose(); });
+  ov.addEventListener("click", function(){ memPauseToggle(); });
+});
+
 function miniPhotos(mode){
   miniSubBack=null;
   var body=$("#miniBody"); body.style.background="#fff"; var all=photoList(); var favs=state.favs||{};
@@ -6384,8 +6735,11 @@ function miniPhotos(mode){
   var html="", tab="all";
   if(mode==="fav"){ tab="fav";
     var favList=all.filter(function(x){ return favs[x.key]; });
-    html= favList.length? gridOf(favList)
-      : '<div class="ln-empty">まだお気に入りがないよ。<br>写真を開いて下のハートを押すと、ここに集まるよ。</div>';
+    /* v102 addendum: Memories live at the top of For You, like the real app */
+    var memRow='<div class="ph-mem-head">メモリー</div><div class="ph-mem-row">'
+      + MEM_MOVIES.map(function(mv, mi){ return '<button class="ph-mem" data-mem="'+mi+'"><img loading="lazy" src="'+mv.photos[0]+'" alt=""><b>'+esc(mv.title)+'</b><span class="pm-play"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>'; }).join("")+'</div>';
+    html= memRow + (favList.length? gridOf(favList)
+      : '<div class="ln-empty">まだお気に入りがないよ。<br>写真を開いて下のハートを押すと、ここに集まるよ。</div>');
   } else if(mode==="albums"){ tab="albums";
     var defsA=albumDefs();
     var cards=defsA.filter(function(d){ return d.key!=="fav"; });
@@ -6408,6 +6762,7 @@ function miniPhotos(mode){
   html+='<div class="m-stickybar"><span data-phtab="all" class="'+(tab==="all"?"on":"")+'"><span class="ti">'+ico('image',19)+'</span>ライブラリ</span><span data-phtab="fav" class="'+(tab==="fav"?"on":"")+'"><span class="ti">'+ico('heart',19)+'</span>For You</span><span data-phtab="albums" class="'+(tab==="albums"?"on":"")+'"><span class="ti">'+ico('albums',19)+'</span>アルバム</span><span data-phtab="search" class="'+(tab==="search"?"on":"")+'"><span class="ti">'+ico('search',19)+'</span>検索</span></div>';
   body.innerHTML=html;
   body.querySelectorAll("[data-phv]").forEach(function(b){ b.addEventListener("click", function(){ miniPhotoView(parseInt(this.getAttribute("data-phv"),10)); }); });
+  body.querySelectorAll("[data-mem]").forEach(function(b){ b.addEventListener("click", function(){ memPlay(parseInt(this.getAttribute("data-mem"),10)); }); });
   body.querySelectorAll("[data-phtab]").forEach(function(b){ b.addEventListener("click", function(){ miniPhotos(this.getAttribute("data-phtab")); }); });
   body.querySelectorAll("[data-album]").forEach(function(b){ b.addEventListener("click", function(){ miniPhotos("album:"+this.getAttribute("data-album")); }); });
   var si=$("#phSearch");
@@ -7936,8 +8291,67 @@ var SV_DUR = 5000;
 function storyFrames(key){
   var st=STORIES[key]; if(!st) return [];
   var day=(typeof state!=="undefined" && state)? (state.day||0) : 0;
-  return st.frames.filter(function(f){ if(f.cf && !cfUnlocked(key)) return false; return f.day==null || f.day<=day; });
+  var fr=st.frames.filter(function(f){ if(f.cf && !cfUnlocked(key)) return false; return f.day==null || f.day<=day; });
+  /* v102: frames she posted herself (state.ig.myStory, additive)
+     join her standing frame — the viewer, the seen bookkeeping and
+     the v98 viewers list all read through this one function, so a
+     posted frame behaves exactly like the standing one */
+  if(key==="nao_days" && typeof state!=="undefined" && state && state.ig && state.ig.myStory){
+    fr=fr.concat(state.ig.myStory.map(function(m){ return { src:m.src, cap:m.cap, time:"たった今", mine:true }; }));
+  }
+  return fr;
 }
+/* ---- v102: posting her own story — the tray's + on her own icon
+   opens a picker over her photo pool; a caption preset finishes
+   it, the frame lands in her tray slot, and opening it shows the
+   v98 viewers row (the closest man first). ---- */
+var igscSel=null;
+var IGSC_CAPS=["今日の記録","おつかれさまの一枚","また行きたい場所","内緒の景色","キャプションなし"];
+function openIgStoryCreate(){
+  igEnsure(); if(!state.ig.myStory) state.ig.myStory=[];
+  igscSel=null;
+  var grid=$("#igscGrid"); if(!grid) return;
+  grid.innerHTML=NAO_PHOTO_POOL.map(function(src, i){ return '<button data-igsc="'+i+'"><img loading="lazy" src="'+src+'" alt="ストーリーにする写真"><span class="igc-n"></span></button>'; }).join("");
+  renderIgscFoot();
+  $("#igStoryCreate").classList.add("open");
+  grid.querySelectorAll("[data-igsc]").forEach(function(b){ b.addEventListener("click", function(){
+    var i=parseInt(this.getAttribute("data-igsc"),10);
+    igscSel= (igscSel===i)? null : i;
+    grid.querySelectorAll("[data-igsc]").forEach(function(x){
+      var xi=parseInt(x.getAttribute("data-igsc"),10);
+      x.classList.toggle("sel", xi===igscSel);
+      var n=x.querySelector(".igc-n"); if(n) n.textContent= xi===igscSel? "1":"";
+    });
+    renderIgscFoot();
+  }); });
+}
+function renderIgscFoot(){
+  var foot=$("#igscFoot"); if(!foot) return;
+  if(igscSel===null){ foot.innerHTML='<p class="igxc-done">写真を1枚選ぶと、キャプションを選んで投稿できます</p>'; return; }
+  foot.innerHTML='<p class="lab" style="font-size:11px;color:#737373;font-weight:700;margin:0 2px 7px">キャプションを選ぶ</p><div class="igxc-chips">'
+    + IGSC_CAPS.map(function(c, i){ return '<button data-igsccap="'+i+'">'+esc(c)+'</button>'; }).join("") + '</div>';
+  foot.querySelectorAll("[data-igsccap]").forEach(function(b){ b.addEventListener("click", function(){
+    var cap=IGSC_CAPS[parseInt(this.getAttribute("data-igsccap"),10)];
+    igEnsure(); if(!state.ig.myStory) state.ig.myStory=[];
+    state.ig.myStory.push({ src:NAO_PHOTO_POOL[igscSel], cap:(cap==="キャプションなし"? "" : cap), day:(state.day||0) });
+    $("#igStoryCreate").classList.remove("open");
+    toast("ストーリーズに投稿しました");
+    if(igxView.tab==="home" || igxView.tab==="profile") renderIgxTab();
+    /* land on the frame she just posted — the viewers row is the payoff */
+    openStory("nao_days");
+    var fr=storyFrames("nao_days");
+    if(fr.length>1){ sv.idx=fr.length-1; sv.frames=fr; showStoryFrame(); }
+  }); });
+}
+(function(){
+  var mb=$("#miniBody");
+  if(mb) mb.addEventListener("click", function(e){
+    var t=e.target;
+    var plus=(t && t.closest)? t.closest('.igx-story[data-story="nao_days"] .plus') : null;
+    if(plus){ e.preventDefault(); e.stopPropagation(); openIgStoryCreate(); }
+  }, true);
+  var xb=$("#igscX"); if(xb) xb.addEventListener("click", function(){ $("#igStoryCreate").classList.remove("open"); });
+})();
 function openStory(key){ if(!STORIES[key]) return; sv.key=key; sv.idx=0; sv.frames=storyFrames(key); if(!sv.frames.length) return; $("#storyView").classList.add("open"); showStoryFrame(); }
 /* v98: who has viewed her own story — DALMÉ members and staff
    always; each of the seven once he is matched and close enough
@@ -8763,9 +9177,94 @@ function igWireNotes(body){
     openMiniSheet(rows2);
   }); });
 }
+/* ---- v102: DALMÉ official broadcast channel — the one-way
+   channel real idol accounts run: admin posts, polls she can
+   actually vote in (the bars move), heart reactions, and new
+   drops gated by the story day so the channel lives on the same
+   clock as the comeback. Her votes/reactions ride the save in
+   state.ig.bcast (additive; old saves start untouched). ---- */
+var BC_POSTS=[
+ { day:0, items:[
+   { t:"DALMÉ公式ブロードキャストチャンネル、開設しました\nカムバックまでの裏側と、ここだけの先行情報を届けます", likes:1824 },
+   { poll:{ q:"『シグナル』で一番聴いてほしいところは？", opts:[["サビのユニゾン",4126],["ラップの入り",6893],["間奏のダンスブレイク",2981]] } } ] },
+ { day:3, items:[
+   { t:"リハーサル3日目。フォーメーション、今日やっと全員の呼吸が合いました", likes:2417 } ] },
+ { day:8, items:[
+   { img:"assets/sns/sns-nao-rehearsal.webp", t:"練習室から。あと少しで見せられます", likes:3208 } ] },
+ { day:10, items:[
+   { t:"『シグナル』本番当日。このあと生放送です\n画面の前で見守っててください", likes:5236 },
+   { poll:{ q:"今日のステージ衣装、どっちがよかった？", opts:[["白×デニム",5312],["ネイビーのセットアップ",4766]] } } ] },
+ { day:15, items:[
+   { t:"音楽番組1位、ありがとうございました\nトロフィーはメンバー全員で回して抱きしめました", likes:8941 } ] },
+ { day:16, items:[
+   { poll:{ q:"次のカムバックで聴きたいのは？", opts:[["バラード",3314],["ヒップホップ強め",6027],["ダンスナンバー",4483]] } } ] } ];
+function igBcastState(){ igEnsure(); if(!state.ig.bcast) state.ig.bcast={ v:{}, r:{} }; return state.ig.bcast; }
+function bcItems(){
+  var day=(state.day||0), out=[];
+  BC_POSTS.forEach(function(g, gi){ if(day>=g.day) g.items.forEach(function(it, ii){ out.push({ id:"bc"+gi+"_"+ii, day:g.day, it:it }); }); });
+  return out;
+}
+function bcPreview(){
+  var items=bcItems(); if(!items.length) return "チャンネルを開設しました";
+  var it=items[items.length-1].it;
+  return it.poll? "投票："+it.poll.q : it.t.split("\n")[0];
+}
+function bcDayLabel(day){
+  var d=storyBase(); d.setDate(d.getDate()+day);
+  return (d.getMonth()+1)+"月"+d.getDate()+"日";
+}
+function bcFmtN(n){ return n>=10000? (Math.round(n/1000)/10)+"万" : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function renderIgxBcast(body){
+  var B=igBcastState();
+  var items=bcItems();
+  var heartSvg='<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+  var ava=igxAvaSrc("dalme_official");
+  var html='<div class="igx"><button class="igx-back" id="igbcBack"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg>チャンネル</button>'
+    + '<div class="igbc-head"><img src="'+ava+'" alt=""><b>DALMÉ 公式チャンネル '+VERIFIED_SVG+'</b><span class="mem">12.6万人のメンバー</span><span class="bio">カムバックの裏側と先行情報は、ここだけ</span></div>';
+  var lastDay=-1;
+  items.forEach(function(en){
+    if(en.day!==lastDay){ lastDay=en.day; html+='<div class="igbc-day">'+bcDayLabel(en.day)+'</div>'; }
+    var it=en.it;
+    if(it.poll){
+      var tot=0; it.poll.opts.forEach(function(o){ tot+=o[1]; });
+      var mine=B.v[en.id]; if(mine!=null) tot+=1;
+      html+='<div class="igbc-msg"><img src="'+ava+'" alt=""><div class="igbc-bub">'+esc(it.poll.q)+'</div></div>'
+        + '<div class="igbc-poll">'
+        + it.poll.opts.map(function(o, oi){
+            var cnt=o[1]+(mine===oi? 1:0);
+            var pc= tot? Math.round(cnt/tot*100) : 0;
+            return '<button class="igbc-opt'+(mine===oi? " mine":"")+'" data-bcvote="'+en.id+':'+oi+'">'
+              + (mine!=null? '<span class="fill" style="width:'+pc+'%"></span>' : "")
+              + '<span class="tx"><span>'+esc(o[0])+'</span>'+(mine!=null? '<span class="pc">'+pc+'%</span>' : "")+'</span></button>';
+          }).join("")
+        + '<div class="igbc-note" style="margin-left:0">'+bcFmtN(tot)+'票'+(mine!=null? " ・ 投票済み":" ・ タップで投票")+'</div></div>';
+    } else {
+      var on=!!B.r[en.id];
+      var cnt=it.likes+(on? 1:0);
+      html+='<div class="igbc-msg"><img src="'+ava+'" alt=""><div class="igbc-bub">'
+        + (it.img? '<img class="ph" src="'+it.img+'" alt="">' : "")
+        + esc(it.t)+'</div>'
+        + '<span class="igbc-react"><button data-bcreact="'+en.id+'" class="'+(on? "on":"")+'" aria-label="リアクション">'+heartSvg+'<span>'+bcFmtN(cnt)+'</span></button></span></div>';
+    }
+  });
+  html+='<p class="igbc-note" style="text-align:center;margin:16px 14px 20px">ブロードキャストチャンネルでは返信できません</p></div>';
+  body.innerHTML=html; body.scrollTop=body.scrollHeight;
+  $("#igbcBack").addEventListener("click", function(){ igxView.tab="dm"; renderIgxTab(); });
+  body.querySelectorAll("[data-bcvote]").forEach(function(b){ b.addEventListener("click", function(){
+    var parts=this.getAttribute("data-bcvote").split(":"); var id=parts[0], oi=parseInt(parts[1],10);
+    var BB=igBcastState(); BB.v[id]=oi; buzzVib(8); renderIgxBcast(body);
+  }); });
+  body.querySelectorAll("[data-bcreact]").forEach(function(b){ b.addEventListener("click", function(){
+    var id=this.getAttribute("data-bcreact"); var BB=igBcastState();
+    if(BB.r[id]) delete BB.r[id]; else { BB.r[id]=1; sfx("like"); }
+    renderIgxBcast(body);
+  }); });
+}
 function renderIgxDmList(body){
   var html='<div class="igx"><button class="igx-back" id="igxDmBack"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg>nao_days</button>'
     + igNotesHTML() /* v100: Notes sit over the thread list, like the real DM tab */
+    + '<div class="igd-sec"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>ブロードキャストチャンネル</div>'
+    + '<button class="igd-row" data-igbcast="1"><span class="iga-ava"><img src="'+igxAvaSrc("dalme_official")+'" alt=""></span><span style="flex:1;min-width:0"><span class="nm">DALMÉ 公式チャンネル</span><div class="pv">'+esc(bcPreview())+'</div></span></button>'
     + Object.keys(IGX_DM).map(function(u){
       var acc=igxAcc(u); var d=igDmOf(u); var T=IGX_DM[u];
       var lastM= d.msgs.length? d.msgs[d.msgs.length-1] : null;
@@ -8774,6 +9273,7 @@ function renderIgxDmList(body){
     }).join("") + '</div>';
   body.innerHTML=html; body.scrollTop=0;
   $("#igxDmBack").addEventListener("click", function(){ igxView.tab="home"; renderIgxTab(); });
+  var bcb=body.querySelector("[data-igbcast]"); if(bcb) bcb.addEventListener("click", function(){ igxView.tab="bcast"; renderIgxTab(); });
   igWireNotes(body);
   body.querySelectorAll("[data-igdm]").forEach(function(b){ b.addEventListener("click", function(){ igxView.dmUser=this.getAttribute("data-igdm"); igxView.tab="dmth"; renderIgxTab(); }); });
 }
@@ -9277,6 +9777,7 @@ function renderIgxTab(){
   else if(igxView.tab==="act"){ renderIgxAct(body); return; }
   else if(igxView.tab==="dm"){ renderIgxDmList(body); return; }
   else if(igxView.tab==="dmth"){ renderIgxDmThread(body); return; }
+  else if(igxView.tab==="bcast"){ renderIgxBcast(body); return; }
   else if(igxView.tab==="fol"){ renderIgxFol(body); return; }
   else if(igxView.tab==="edit"){ renderIgxEdit(body); return; }
   else { /* profile */
@@ -9381,7 +9882,7 @@ function openLineApp(){
   $("#lineApp").classList.add("open");
   updatePhoneUI();
 }
-function closeLineApp(){ if(typeof lnCallEnd==="function") lnCallEnd(); var lp=$("#lnProf"); if(lp) lp.classList.remove("open"); var _la=$("#lineApp"); var _lWas=_la.classList.contains("open"); _la.classList.remove("open"); if(_lWas){ _la.classList.add("closing"); if(lineCloseT) clearTimeout(lineCloseT); lineCloseT=setTimeout(function(){ _la.classList.remove("closing"); lineCloseT=null; },225); } lnCurrent=null; lnBusy=false; $("#lnTyping").classList.remove("on"); $("#lnChoices").classList.remove("on"); lnPanels(null); $("#lnRoom").classList.remove("open"); $("#lnListWrap").style.display="flex"; if(phone.layer==="line") phone.layer="home"; updatePhoneUI(); }
+function closeLineApp(){ if(typeof lnInc!=="undefined" && lnInc.active && typeof lnIncFinish==="function") lnIncFinish(false); /* v102: leaving mid-ring counts as a missed call */ if(typeof lnCallEnd==="function") lnCallEnd(); var lp=$("#lnProf"); if(lp) lp.classList.remove("open"); var _la=$("#lineApp"); var _lWas=_la.classList.contains("open"); _la.classList.remove("open"); if(_lWas){ _la.classList.add("closing"); if(lineCloseT) clearTimeout(lineCloseT); lineCloseT=setTimeout(function(){ _la.classList.remove("closing"); lineCloseT=null; },225); } lnCurrent=null; lnBusy=false; $("#lnTyping").classList.remove("on"); $("#lnChoices").classList.remove("on"); lnPanels(null); $("#lnRoom").classList.remove("open"); $("#lnListWrap").style.display="flex"; if(phone.layer==="line") phone.layer="home"; updatePhoneUI(); }
 function maybeLineEvents(id){
   var c=state.chats[id]; if(!c || !lineUnlocked(c)) return;
   var L=lineOf(c); var p=byId(id); var T=LINETALK[p.style]; if(!T) return;
@@ -9953,6 +10454,7 @@ function openLineRoom(id){
   lnCurrent=id; lnLastId=id; L.unread=0;
   lnSeen[id]=L.msgs.length; /* history opens still; only fresh arrivals animate */
   maybeLineEvents(id);
+  if(typeof maybeLnInc==="function") maybeLnInc(id); /* v102: his one incoming call, once the 90% night is behind them */
   $("#lnListWrap").style.display="none";
   $("#lnRoom").classList.add("open");
   renderLineRoom(); updatePhoneUI();
@@ -10067,7 +10569,7 @@ var LN_CALL_LINES={
  ryo:["声、聞けました！ 嬉しいです","映画の続き、今度は隣で話したいです"],
  sakuya:["…声が聞けて、嬉しいです","今日の言葉、ノートに書いておきます"] };
 function lnCallFmt(s){ return (s<10? "0":"")+Math.floor(s/60)+":"+(s%60<10? "0":"")+(s%60); }
-function lnCallStart(id){
+function lnCallStart(id, liveNow){
   var p=byId(id); if(!p || lnCall.phase!=="idle") return;
   var ov=$("#lnCall"); if(!ov) return;
   lnCall.id=id; lnCall.sec=0; lnCall.phase="ringing"; lnCall.minimized=false;
@@ -10078,9 +10580,9 @@ function lnCallStart(id){
   $("#clMute").classList.remove("off"); $("#clSpk").classList.remove("off"); var _cv=$("#clVid"); if(_cv) _cv.classList.add("off");
   ov.classList.add("open"); ov.classList.add("ringing");
   renderIsland(); /* v100: the call takes the island */
-  var lines=LN_CALL_LINES[p.style]||LN_CALL_LINES.hiroto;
-  lnCall.t1=setTimeout(function(){
-    if(lnCall.phase!=="ringing") return;
+  var lines=lnCall.lines||LN_CALL_LINES[p.style]||LN_CALL_LINES.hiroto;
+  lnCall.lines=null;
+  var beginLive=function(){
     lnCall.phase="live"; ov.classList.remove("ringing");
     $("#clState").textContent="通話中 00:00"; $("#clSub").textContent=lines[0]; sfx("recv");
     renderIsland();
@@ -10090,6 +10592,13 @@ function lnCallStart(id){
       renderIsland(); /* v100: island timer, updated in place */
       if(lnCall.sec===25) $("#clSub").textContent=lines[1]||lines[0];
     },1000);
+  };
+  /* v102: answering his incoming call skips the outgoing ring —
+     the call screen opens already live, with his late-night lines */
+  if(liveNow){ beginLive(); return; }
+  lnCall.t1=setTimeout(function(){
+    if(lnCall.phase!=="ringing") return;
+    beginLive();
   }, 1600);
 }
 function lnCallEnd(){
@@ -10132,6 +10641,102 @@ function lnCallEnd(){
     this.classList.toggle("off", !on);
     if(on) sfx("recv");
   });
+})();
+
+/* ---- v102: incoming call — once his 90% episode is behind them,
+   the next quiet visit to his LINE room brings his call instead of
+   a message: full-screen, ringing, in his own late-night voice.
+   Answering hands over to the call screen (already live, with the
+   IN lines); declining or letting it ring out leaves the real
+   LINE traces — a 不在着信 record in the room, then his follow-up
+   messages a little later. One time per partner; the flag is the
+   additive L.callInDone, so old saves simply have not had it yet. */
+var LN_INCALL={
+ hiroto:{ open:["…起こした？ 声、聞きたくなってん","寝る前の最後は、俺の声がええやろ"], miss:["出えへんかったな","…寝てたらごめん。声聞きたかっただけや"] },
+ sion:{ open:["…起こしましたか。声が、聞きたくて","もう少しだけ、起きてていいですか"], miss:["出ませんでしたね","…夜分に、すみません。声が聞きたかっただけです"] },
+ yushi:{ open:["…起きてた？ 声、聞きたくて","もう少しだけ、話したいな"], miss:["出なかったね","…寝てたかな。ごめん、声聞きたかっただけ"] },
+ jaehee:{ open:["起きてましたか！ 声聞きたくなっちゃって","もうちょっとだけ、話せますか"], miss:["あれ、出ませんでしたね","寝てました？ ごめん、声聞きたかったんです"] },
+ riku:{ open:["…起きてたか。声、聞きたくて","寝る前、ちょっとだけな"], miss:["出んかったな","寝てたか。…声、聞きたかっただけや"] },
+ ryo:{ open:["起きてました？ リョウ、声聞きたくて","もう少し、話せますか"], miss:["あれ、電話出なかったですね","…寝てましたか。リョウ、声聞きたかっただけです"] },
+ sakuya:{ open:["…声、聞きたくて","少しだけ、起きててください"], miss:["出なかったですね","…寝てたなら、ごめんなさい。声が聞きたかっただけです"] } };
+var lnInc={ id:null, active:false, ringT:null, toneT:null, vibT:null };
+function lnRingStart(){
+  lnRingStop();
+  var ring=function(){
+    buzzVib(160);
+    if(state.sound===false) return;
+    try{
+      if(!sfxCtx) sfxCtx=new (window.AudioContext||window.webkitAudioContext)();
+      if(sfxCtx.state==="suspended") sfxCtx.resume();
+      var t=sfxCtx.currentTime+0.01;
+      sfxTone(1046, t, 0.30, "sine", 0.045); sfxTone(1318, t+0.34, 0.30, "sine", 0.045);
+    }catch(e){}
+  };
+  ring();
+  lnInc.toneT=setInterval(ring, 2600);
+}
+function lnRingStop(){
+  if(lnInc.toneT){ clearInterval(lnInc.toneT); lnInc.toneT=null; }
+}
+function lnIncFire(id){
+  var p=byId(id); if(!p || lnInc.active || lnCall.phase!=="idle") return;
+  var c=state.chats[id]; if(!c) return;
+  var L=lineOf(c); var D=LN_INCALL[p.style]; if(!D) return;
+  lnInc.active=true; lnInc.id=id; L.callInDone=true;
+  $("#incBg").src=p.photos[0].src; $("#incAva").src=p.photos[0].src;
+  $("#incName").textContent=p.realName;
+  $("#lnInc").classList.add("open");
+  lnRingStart();
+  renderIsland();
+  lnInc.ringT=setTimeout(function(){ lnIncFinish(false); }, 20000);
+}
+function lnIncFinish(answered){
+  if(!lnInc.active) return;
+  var id=lnInc.id; lnInc.active=false; lnInc.id=null;
+  if(lnInc.ringT){ clearTimeout(lnInc.ringT); lnInc.ringT=null; }
+  lnRingStop();
+  $("#lnInc").classList.remove("open");
+  renderIsland();
+  var p=byId(id); var c=state.chats[id]; if(!p || !c) return;
+  var L=lineOf(c); var D=LN_INCALL[p.style]; if(!D) return;
+  if(answered){
+    lnCall.lines=D.open;
+    lnCallStart(id, true);
+    return;
+  }
+  /* declined / rang out: the missed-call record lands in the room,
+     and his follow-up follows a little later, like the real thing */
+  L.msgs.push({from:"sys", text:"不在着信", time:nowTime()});
+  L.last="不在着信"; L.lastTime="今"; touchL(L);
+  if(lnCurrent===id) renderLineRoom(); else L.unread=(L.unread||0)+1;
+  renderLineList(); updatePhoneUI();
+  setTimeout(function(){
+    if(!state.chats[id]) return;
+    if(lnCurrent===id && $("#lineApp").classList.contains("open") && !lnBusy && lnCall.phase==="idle"){
+      lnDeliver(D.miss.slice(), function(){ if(lnCurrent===id) lnShowChoices(); });
+    } else {
+      D.miss.forEach(function(t){ L.msgs.push({from:"them", text:t, time:nowTime()}); });
+      L.last=D.miss[D.miss.length-1]; L.lastTime="今"; L.unread=(L.unread||0)+D.miss.length; touchL(L);
+      renderLineList(); updatePhoneUI();
+    }
+  }, 5000);
+}
+function maybeLnInc(id){
+  var c=state.chats[id]; if(!c || !c.ep90done) return;
+  var L=lineOf(c);
+  if(L.callInDone || lnInc.active || lnCall.phase!=="idle" || lnBusy) return;
+  if(pendingEventKey(id)) return; /* the hold model wins: no call while an event waits */
+  setTimeout(function(){
+    if(lnCurrent!==id || !$("#lineApp").classList.contains("open")) return;
+    if(lnInc.active || lnCall.phase!=="idle" || lnBusy) return;
+    if(pendingEventKey(id)) return;
+    if($("#episode").classList.contains("open")) return;
+    lnIncFire(id);
+  }, 2800);
+}
+(function(){
+  var ab=$("#incAns"); if(ab) ab.addEventListener("click", function(){ lnIncFinish(true); });
+  var db=$("#incDec"); if(db) db.addEventListener("click", function(){ lnIncFinish(false); });
 })();
 
 /* ---- v22: LINE media engine — the + panel actually sends.
@@ -10229,6 +10834,74 @@ function initPhone(){
   window.__phoneInit=true;
   tickClock();
   document.querySelectorAll("#homeGrid .p-icon, .p-dock .p-icon").forEach(function(b){ b.addEventListener("click", function(){ openPhoneApp(this.getAttribute("data-app")); }); });
+  /* ---- v102: home-screen long press, the real iOS manner — hold
+     an icon for its quick-action menu (only actions that mean
+     something for that app), and ホーム画面を編集 drops every icon
+     into the jiggle, ended by the 完了 pill or a tap on empty
+     wallpaper. A fired long press swallows the tap that ends it,
+     so nothing ever launches by accident. ---- */
+  var QA_ACTIONS={
+    flatmatch:[["マッチを開く","heart",function(){ launchApp(); switchView("matches"); }]],
+    messages:[["トークを開く","chat",function(){ openLineApp(); }]],
+    x:[["投稿する","send",function(){ openMini("x"); setTimeout(function(){ var cbs=document.querySelectorAll(".xcompose"); cbs.forEach(function(c){ c.click(); }); },380); }],
+       ["検索を開く","search",function(){ openMini("x"); }]],
+    ig:[["投稿を作成","image",function(){ openMini("ig"); setTimeout(function(){ openIgxCreate(); },380); }],
+        ["DMを開く","chat",function(){ openMini("ig"); setTimeout(function(){ igxView.tab="dm"; renderIgxTab(); },380); }]],
+    news:[["ニュースを開く","news",function(){ openMini("news"); }]],
+    photos:[["お気に入りを開く","heart",function(){ openMini("photos"); setTimeout(function(){ var fb=document.querySelector('[data-phtab="fav"]'); if(fb) fb.click(); },380); }]],
+    calendar:[["カレンダーを開く","check",function(){ openMini("calendar"); }]],
+    memo:[["メモを開く","menu",function(){ openMini("memo"); }]],
+    music:[["再生／一時停止","music",function(){ muTogglePlay(); }],
+           ["次の曲へ","send",function(){ muAdvance(1); }]],
+    settings:[["設定を開く","gear",function(){ openMini("settings"); }]] };
+  var homeLP={ timer:null, fired:false };
+  function qaClose(){ var m=$("#qaMenu"); if(m) m.classList.remove("on"); }
+  function jiggleStart(){ qaClose(); var hs=$("#homeScreen"); if(hs) hs.classList.add("jiggling"); var d=$("#jigDone"); if(d) d.classList.add("on"); buzzVib(10); }
+  function jiggleStop(){ var hs=$("#homeScreen"); if(hs) hs.classList.remove("jiggling"); var d=$("#jigDone"); if(d) d.classList.remove("on"); }
+  function qaOpen(btn){
+    var app=btn.getAttribute("data-app");
+    var items=(QA_ACTIONS[app]||[]).map(function(a){ return { label:a[0], icon:a[1], fn:a[2] }; });
+    items.push({ label:"ホーム画面を編集", icon:"menu", fn:function(){ jiggleStart(); } });
+    var m=$("#qaMenu"); if(!m) return;
+    m.innerHTML=items.map(function(it, i){ return '<button data-qa="'+i+'"><span>'+esc(it.label)+'</span><span class="qi">'+ico(it.icon,17)+'</span></button>'; }).join("");
+    var r=btn.getBoundingClientRect();
+    var mw=236, mh=items.length*49+2;
+    var x=Math.min(Math.max(8, r.left+r.width/2-mw/2), window.innerWidth-mw-8);
+    var y=r.bottom+8; if(y+mh>window.innerHeight-8) y=Math.max(8, r.top-mh-8);
+    m.style.left=x+"px"; m.style.top=y+"px";
+    m.classList.add("on"); buzzVib(12);
+    m.querySelectorAll("[data-qa]").forEach(function(b){ b.addEventListener("click", function(){
+      var it=items[parseInt(this.getAttribute("data-qa"),10)]; qaClose(); if(it && it.fn) it.fn();
+    }); });
+  }
+  document.querySelectorAll("#homeGrid .p-icon, .p-dock .p-icon").forEach(function(b){
+    b.addEventListener("pointerdown", function(e){
+      if($("#homeScreen").classList.contains("jiggling")) return;
+      homeLP.fired=false; homeLP.sx=e.clientX; homeLP.sy=e.clientY;
+      if(homeLP.timer) clearTimeout(homeLP.timer);
+      var btn=b;
+      homeLP.timer=setTimeout(function(){ homeLP.fired=true; qaOpen(btn); }, 520);
+    });
+    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){ b.addEventListener(ev, function(){ if(homeLP.timer){ clearTimeout(homeLP.timer); homeLP.timer=null; } }); });
+    b.addEventListener("pointermove", function(e){ /* a drag is not a hold — moving off the icon cancels the press (the Spotlight/CC gesture trackers own drags) */
+      if(homeLP.timer && homeLP.sx!=null && (Math.abs(e.clientX-homeLP.sx)>12 || Math.abs(e.clientY-homeLP.sy)>12)){ clearTimeout(homeLP.timer); homeLP.timer=null; } });
+    b.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+  });
+  document.addEventListener("click", function(e){
+    if(homeLP.fired){
+      homeLP.fired=false;
+      /* only the tap that ends the hold is swallowed, and that tap
+         always lands on the icon itself — menu taps stay live */
+      if(e.target && e.target.closest && e.target.closest(".p-icon")){ e.stopPropagation(); e.preventDefault(); }
+    }
+  }, true);
+  document.addEventListener("pointerdown", function(e){
+    var m=$("#qaMenu");
+    if(m && m.classList.contains("on") && !(e.target.closest && (e.target.closest("#qaMenu") || e.target.closest(".p-icon")))) qaClose();
+    var hs=$("#homeScreen");
+    if(hs && hs.classList.contains("jiggling") && e.target.closest && e.target.closest("#homeScreen") && !e.target.closest("#jigDone")) jiggleStop();
+  }, true);
+  var jd=$("#jigDone"); if(jd) jd.addEventListener("click", function(e){ e.stopPropagation(); jiggleStop(); });
   document.querySelectorAll("[data-hwapp]").forEach(function(b){ b.addEventListener("click", function(){ openPhoneApp(this.getAttribute("data-hwapp")); }); });
   /* v98: widget stack — a tap turns the page; on the memory page a
      tap opens the Photos app, the way the real stack behaves */
@@ -10244,7 +10917,7 @@ function initPhone(){
   });
   $("#lockScreen").addEventListener("click", function(){ unlockPhone(); });
   document.querySelectorAll(".lock-quick [data-lq]").forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation();
-    if(this.getAttribute("data-lq")==="flash"){ var fl=$("#lockFlash"); if(fl){ fl.style.opacity="0.92"; setTimeout(function(){ fl.style.opacity="0"; },130); } }
+    if(this.getAttribute("data-lq")==="flash"){ if(typeof setTorch==="function") setTorch(!window.__torchOn); }
     /* the camera quick button stays as a visual prop of the lock
        screen (as on a real iPhone) but there is no camera app on
        this phone since v21 — tapping it intentionally does nothing */
@@ -10359,6 +11032,7 @@ function initPhone(){
       else { openLineApp(); if(ov) ov.classList.add("open"); lnCall.minimized=false; }
       return;
     }
+    if(kind==="inc"){ openLineApp(); return; }
     if(kind==="music"){
       var go=function(){ openMini("music"); if(typeof muGo==="function") muGo({k:"now"}); };
       if(phone.layer==="lock"){ unlockPhone(); setTimeout(go, 480); } else go();
@@ -10374,6 +11048,182 @@ function initPhone(){
   phone.prevUnread=totalUnread(); phone.prevFlame=flameIds().length;
   updatePhoneUI();
 }
+
+/* ============ v102 addendum: Control Center + Spotlight ============
+   Control Center drops from the status-bar strip on any screen
+   (the lock screen included — its trailing unlock click is
+   swallowed once, so the unlock mechanism itself is untouched).
+   What is wired is wired for real: airplane mode is the very same
+   state.setAir the Settings toggle and the push gates read;
+   brightness drives a black veil over the whole phone; the torch
+   is one state shared with the lock-screen button; the music
+   tile drives the real player. Wi-Fi / Bluetooth / cellular /
+   Focus are state display only, like the brief allows.
+   Spotlight drops from a downward drag on the home screen's open
+   areas and searches across people, LINE and flatmatch messages,
+   memos, songs and IG/X posts; a result lands in the owning app. */
+var ccWifi=true, ccBt=true, ccFocus=false, ccBrightV=1;
+window.__torchOn=false;
+function setTorch(on){
+  window.__torchOn=!!on;
+  var fl=$("#lockFlash"); if(fl) fl.style.opacity= on? "0.92":"0";
+  var ct=$("#ccTorch"); if(ct) ct.classList.toggle("on", !!on);
+  var lb=document.querySelector('.lock-quick [data-lq="flash"]'); if(lb) lb.classList.toggle("on", !!on);
+  buzzVib(10);
+}
+function ccApplyBright(){
+  var dim=$("#ccDim"); if(dim) dim.style.opacity= ((1-ccBrightV)*0.62).toFixed(2);
+  var fill=$("#ccBrightFill"); if(fill) fill.style.height= Math.round(ccBrightV*100)+"%";
+}
+function renderCC(){
+  var air=!!state.setAir;
+  var a=$("#ccAir"); if(a) a.classList.toggle("on", air), a.classList.toggle("air", air);
+  var w=$("#ccWifi"); if(w){ w.classList.toggle("on", ccWifi && !air); w.classList.toggle("dim", air); }
+  var bt=$("#ccBt"); if(bt){ bt.classList.toggle("on", ccBt && !air); bt.classList.toggle("dim", air); }
+  var ce=$("#ccCell"); if(ce){ ce.classList.toggle("on", !air); ce.classList.toggle("dim", air); }
+  var f=$("#ccFocus"); if(f) f.classList.toggle("on", ccFocus);
+  var ct=$("#ccTorch"); if(ct) ct.classList.toggle("on", !!window.__torchOn);
+  var box=$("#ccMusic"); if(!box) return;
+  var s=(typeof muCurSong==="function")? muCurSong() : null;
+  var playing=!!(phone.music && phone.music.playing);
+  var art= s? (s.img? '<img src="'+s.img+'" alt="">' : '<span style="width:100%;height:100%;display:grid;place-items:center;background:'+(s.g||"linear-gradient(140deg,#868e96,#495057)")+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M9 18.6A2.6 2.6 0 1 1 6.4 16c.55 0 1.07.17 1.5.47V5.2L19 3v11.6a2.6 2.6 0 1 1-2-2.5V6.6L9 8.4v10.2z"/></svg></span>') : "";
+  box.innerHTML='<div class="cm-top"><span class="cm-art">'+art+'</span><span class="cm-t">'
+    + (s? '<b>'+esc(s.t)+'</b><span>'+esc(s.a)+'</span>' : '<span class="cm-none">再生中ではありません</span>')
+    + '</span></div><div class="cm-btns">'
+    + '<button id="ccPrev" aria-label="前へ"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M7 6h2.4v12H7zM19 6.8v10.4c0 .8-.9 1.3-1.6.9L9.6 13a1.05 1.05 0 0 1 0-1.8l7.8-5.3c.7-.5 1.6 0 1.6.9z"/></svg></button>'
+    + '<button id="ccPlay" aria-label="再生／一時停止">'+(playing? '<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><rect x="5.5" y="4.5" width="4.6" height="15" rx="1.4"/><rect x="13.9" y="4.5" width="4.6" height="15" rx="1.4"/></svg>' : '<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.03 1.03 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14z"/></svg>')+'</button>'
+    + '<button id="ccNext" aria-label="次へ"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M14.6 6H17v12h-2.4zM5 6.8v10.4c0 .8.9 1.3 1.6.9l7.8-5.1a1.05 1.05 0 0 0 0-1.8L6.6 5.9C5.9 5.4 5 5.9 5 6.8z"/></svg></button>'
+    + '</div>';
+  var pp=$("#ccPlay"); if(pp) pp.addEventListener("click", function(e){ e.stopPropagation(); muTogglePlay(); setTimeout(renderCC, 60); });
+  var pv=$("#ccPrev"); if(pv) pv.addEventListener("click", function(e){ e.stopPropagation(); muAdvance(-1); setTimeout(renderCC, 60); });
+  var nx=$("#ccNext"); if(nx) nx.addEventListener("click", function(e){ e.stopPropagation(); muAdvance(1); setTimeout(renderCC, 60); });
+}
+var ccOpenFlag=false, spotOpenFlag=false, ccSuppressUntil=0;
+function openCC(){ if(ccOpenFlag) return; ccOpenFlag=true; renderCC(); $("#ccOv").classList.add("open"); }
+function closeCC(){ if(!ccOpenFlag) return; ccOpenFlag=false; $("#ccOv").classList.remove("open"); }
+function spotClose(){ if(!spotOpenFlag) return; spotOpenFlag=false; $("#spotOv").classList.remove("open"); var i=$("#spotInput"); if(i) i.blur(); }
+function spotGoPerson(id){
+  spotClose();
+  var c=state.chats[id];
+  if(c && c.dateSent){ openLineApp(); openLineRoom(id); }
+  else if(state.matches[id]){ launchApp(); openChat(id); }
+  else launchApp();
+}
+function spotRender(){
+  var body=$("#spotBody"); if(!body) return;
+  var q=($("#spotInput").value||"").trim();
+  if(!q){
+    var apps=[["flatmatch","flatmatch"],["messages","LINE"],["x","X"],["ig","Instagram"],["news","ニュース"],["photos","写真"],["calendar","カレンダー"],["memo","メモ"],["music","ミュージック"],["settings","設定"]];
+    body.innerHTML='<div class="spot-sec">アプリの提案</div><div class="spot-apps">'
+      + apps.map(function(a){ return '<button data-spotapp="'+a[0]+'"><span class="sic"></span>'+a[1]+'</button>'; }).join("") + '</div>';
+    body.querySelectorAll(".spot-apps button").forEach(function(b, i){
+      var sic=b.querySelector(".sic"); var src=document.querySelector('#homeGrid [data-app="'+apps[i][0]+'"] .ic') || document.querySelector('.p-dock [data-app="'+apps[i][0]+'"] .ic');
+      if(src){ var cl=src.cloneNode(true); cl.style.width="52px"; cl.style.height="52px"; cl.style.borderRadius="13px"; sic.replaceWith(cl); }
+      b.addEventListener("click", function(){ spotClose(); openPhoneApp(apps[i][0]); });
+    });
+    return;
+  }
+  var out=[];
+  PEOPLE.forEach(function(p){
+    if(p.realName.indexOf(q)>=0 || p.name.indexOf(q)>=0)
+      out.push({ sec:"連絡先", title:p.realName, sub:p.job, img:p.photos[0].src, fn:function(){ spotGoPerson(p.id); } });
+  });
+  PEOPLE.forEach(function(p){
+    var c=state.chats[p.id]; if(!c) return;
+    if(c.dateSent){ var L=lineOf(c); L.msgs.forEach(function(m){ if(m.text && m.text.indexOf(q)>=0) out.push({ sec:"LINE", title:p.realName, sub:m.text, img:p.photos[0].src, fn:function(){ spotClose(); openLineApp(); openLineRoom(p.id); } }); }); }
+    (c.msgs||[]).forEach(function(m){ if(m.text && m.text.indexOf(q)>=0) out.push({ sec:"flatmatch", title:p.realName, sub:m.text, img:p.photos[0].src, fn:function(){ spotClose(); launchApp(); openChat(p.id); } }); });
+  });
+  MEMOS.forEach(function(m, i){
+    if((m.t+" "+m.d).indexOf(q)>=0) out.push({ sec:"メモ", title:m.t, sub:m.d.split("\n")[0].replace(/^・/,""), fn:function(){ spotClose(); openMini("memo"); setTimeout(function(){ var b=document.querySelector('[data-memo="'+i+'"]'); if(b) b.click(); }, 400); } });
+  });
+  MU_SONGS.forEach(function(s){
+    if((s.t+" "+s.a).indexOf(q)>=0) out.push({ sec:"ミュージック", title:s.t, sub:s.a, img:s.img, g:s.g, fn:function(){ spotClose(); openMini("music"); muPlayQueue([s.id], 0); } });
+  });
+  IGX_POSTS.forEach(function(p2){
+    if(p2.cap && p2.cap.indexOf(q)>=0) out.push({ sec:"Instagram", title:p2.user, sub:p2.cap, img:p2.img, fn:function(){ spotClose(); openMini("ig"); igxView.single=p2.id; igxView.tab="home"; renderIgxTab(); } });
+  });
+  if(typeof X_FEED!=="undefined") X_FEED.forEach(function(x){ if(x[2] && x[2].indexOf(q)>=0) out.push({ sec:"X", title:x[0], sub:x[2], fn:function(){ spotClose(); openMini("x"); } }); });
+  if(typeof X_IDOL!=="undefined") X_IDOL.forEach(function(x){ if(x.t && x.t.indexOf(q)>=0) out.push({ sec:"X", title:x.n, sub:x.t, fn:function(){ spotClose(); openMini("x"); } }); });
+  out=out.slice(0, 30);
+  if(!out.length){ body.innerHTML='<div class="spot-none">「'+esc(q)+'」の結果はありません</div>'; return; }
+  var lastSec="", html="";
+  out.forEach(function(r, i){
+    if(r.sec!==lastSec){ lastSec=r.sec; html+='<div class="spot-sec">'+esc(r.sec)+'</div>'; }
+    html+='<button class="spot-row" data-spot="'+i+'">'
+      + (r.img? '<img src="'+r.img+'" alt="">' : '<span class="st" style="background:'+(r.g||"linear-gradient(140deg,#868e96,#495057)")+'">'+ico('music',17)+'</span>')
+      + '<span class="sm"><b>'+esc(r.title)+'</b><span>'+esc(r.sub||"")+'</span></span></button>';
+  });
+  body.innerHTML=html;
+  body.querySelectorAll("[data-spot]").forEach(function(b){ b.addEventListener("click", function(){ var r=out[parseInt(this.getAttribute("data-spot"),10)]; if(r && r.fn) r.fn(); }); });
+}
+function openSpot(){
+  if(spotOpenFlag) return; spotOpenFlag=true;
+  $("#spotOv").classList.add("open");
+  spotRender();
+  var i=$("#spotInput"); if(i){ i.value=""; setTimeout(function(){ try{ i.focus({ preventScroll:true }); }catch(e){} }, 60); }
+}
+(function(){
+  var air=$("#ccAir"); if(air) air.addEventListener("click", function(){ state.setAir=!state.setAir; applyConnState(); renderLockNotifs(); renderCC(); toast(state.setAir? "機内モードをオンにしました":"機内モードをオフにしました"); });
+  var w=$("#ccWifi"); if(w) w.addEventListener("click", function(){ if(state.setAir){ toast("機内モード中は使えません"); return; } ccWifi=!ccWifi; renderCC(); });
+  var bt=$("#ccBt"); if(bt) bt.addEventListener("click", function(){ if(state.setAir){ toast("機内モード中は使えません"); return; } ccBt=!ccBt; renderCC(); });
+  var ce=$("#ccCell"); if(ce) ce.addEventListener("click", function(){ if(state.setAir) toast("機内モード中は使えません"); });
+  var tc=$("#ccTorch"); if(tc) tc.addEventListener("click", function(){ setTorch(!window.__torchOn); renderCC(); });
+  var fc=$("#ccFocus"); if(fc) fc.addEventListener("click", function(){ ccFocus=!ccFocus; renderCC(); });
+  var br=$("#ccBright");
+  if(br){
+    var drag=null;
+    var setFromEvent=function(e){ var r=br.getBoundingClientRect(); var v=(r.bottom-e.clientY)/r.height; ccBrightV=Math.min(1, Math.max(0.35, v)); ccApplyBright(); };
+    br.addEventListener("pointerdown", function(e){ drag=true; setFromEvent(e); e.preventDefault(); });
+    br.addEventListener("pointermove", function(e){ if(drag) setFromEvent(e); });
+    ["pointerup","pointercancel","pointerleave"].forEach(function(ev){ br.addEventListener(ev, function(){ drag=null; }); });
+  }
+  var ov=$("#ccOv");
+  if(ov){
+    var oy=null;
+    ov.addEventListener("pointerdown", function(e){ /* the swipe-up-to-close only starts on the backdrop/panel itself — drags that begin on the brightness slider or a tile are theirs */
+      oy= (e.target===ov || e.target.classList.contains("cc-panel") || e.target.classList.contains("cc-row"))? e.clientY : null; });
+    ov.addEventListener("pointermove", function(e){ if(oy!==null && oy-e.clientY>52){ closeCC(); oy=null; } });
+    ov.addEventListener("pointerup", function(){ oy=null; });
+    ov.addEventListener("click", function(e){ if(e.target===ov) closeCC(); });
+  }
+  var sc=$("#spotCancel"); if(sc) sc.addEventListener("click", spotClose);
+  var si=$("#spotInput"); if(si) si.addEventListener("input", spotRender);
+  var so=$("#spotOv");
+  if(so){
+    var sy=null;
+    so.addEventListener("pointerdown", function(e){ sy= (e.target.closest && e.target.closest(".spot-bar"))? e.clientY : null; });
+    so.addEventListener("pointermove", function(e){ if(sy!==null && sy-e.clientY>56){ spotClose(); sy=null; } });
+    so.addEventListener("pointerup", function(){ sy=null; });
+  }
+  /* the two pull gestures: down from the status strip opens the
+     Control Center anywhere; down across the home screen's open
+     areas opens Spotlight. One trailing click is swallowed when a
+     gesture fires, so the lock screen never unlocks by accident. */
+  var gY=null, gFromTop=false, gHome=false, gT=0;
+  document.addEventListener("pointerdown", function(e){
+    if(ccOpenFlag || spotOpenFlag){ gY=null; return; }
+    var ls=$("#lockScreen"); var top= ls? ls.getBoundingClientRect().top : 0;
+    gY=e.clientY; gT=Date.now(); gFromTop= (e.clientY-top)<48 && !(e.target.closest && e.target.closest("#dynIsland"));
+    gHome= phone.layer==="home" && !!(e.target.closest && e.target.closest("#homeScreen"))
+      && !(e.target.closest(".p-icon") || e.target.closest(".p-dock") || e.target.closest("#hwStack") || e.target.closest("#qaMenu") || e.target.closest("#jigDone"))
+      && !$("#homeScreen").classList.contains("jiggling");
+  }, true);
+  document.addEventListener("pointermove", function(e){
+    if(gY===null) return;
+    if(Date.now()-gT>2000){ gY=null; return; } /* a pull starts at once; a stale press is not a gesture */
+    var dy=e.clientY-gY;
+    if(gFromTop && dy>56){ gY=null; ccSuppressUntil=Date.now()+500; openCC(); return; }
+    if(gHome && dy>56){ gY=null; ccSuppressUntil=Date.now()+500; openSpot(); return; }
+    if(dy<-24 || Math.abs(dy)>90){ gY=null; }
+  }, true);
+  document.addEventListener("pointerup", function(){ gY=null; }, true);
+  document.addEventListener("pointercancel", function(){ gY=null; }, true);
+  document.addEventListener("click", function(e){
+    if(Date.now()<ccSuppressUntil){ ccSuppressUntil=0; e.stopPropagation(); e.preventDefault(); }
+  }, true);
+  var hb2=$("#homeBar"); if(hb2) hb2.addEventListener("click", function(){ closeCC(); spotClose(); });
+  ccApplyBright();
+})();
 
 /* boot: restore the autosave if there is one. A corrupt or outdated
    payload never blocks the page — it is dropped and the game starts
