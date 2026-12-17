@@ -198,7 +198,7 @@ img{ -webkit-user-drag:none; }
 .chatroom.open{ animation:roomIn .24s cubic-bezier(.3,.9,.35,1); }
 @keyframes roomIn{ from{ opacity:.4; transform:translateX(26px);} to{opacity:1; transform:none;} }
 .chatroom.open{ display:flex;}
-.cr-head{ display:flex; align-items:center; gap:9px; padding:8px 10px; background:var(--surface); border-bottom:1px solid var(--line);}
+.cr-head{ display:flex; align-items:center; gap:9px; padding:44px 10px 8px; background:var(--surface); border-bottom:1px solid var(--line);}
 .cr-head img.ava{ width:42px;height:42px;border-radius:50%; object-fit:cover; flex:none; object-position:50% 15%; }
 .cr-head .who{ flex:1; min-width:0;}
 .cr-head .who b{ font-size:15.5px; display:block; line-height:1.25;}
@@ -528,7 +528,7 @@ img{ -webkit-user-drag:none; }
 .newsrow .m{ font-size:11px; color:#8A7680; margin-top:3px; font-weight:700; }
 .episode{ position:fixed; top:var(--app-t); left:var(--app-l); width:var(--app-w); height:var(--app-h); background:#171014; z-index:98; display:none; flex-direction:column; color:#FFF4F0; }
 .episode.open{ display:flex; }
-.episode .ep-head{ display:flex; align-items:center; gap:10px; padding:10px 14px; }
+.episode .ep-head{ display:flex; align-items:center; gap:10px; padding:44px 14px 10px; }
 .episode .ep-head b{ flex:1; font-size:15px; }
 .episode .ep-head span{ font-size:12px; opacity:.7; font-weight:700; }
 .episode .ep-img{ width:100%; height:34%; object-fit:cover; object-position:50% 20%; flex:none; animation:imgIn .35s ease; }
@@ -1473,7 +1473,7 @@ button.igx-story:active,.match-circle:active{ transform:scale(.96); }
 .mu-sbar{ display:flex; gap:6px; align-items:center; background:#f2f2f7; border-radius:10px; padding:8px 10px; color:#8e8e93; margin-bottom:8px; }
 .mu-sbar input{ flex:1; border:none; background:transparent; outline:none; font:inherit; font-size:14.5px; color:#1c1c1e; min-width:0; }
 .mu-tabs{ display:flex; border-top:1px solid #eeeef0; }
-.mu-tabs button{ flex:1; padding:6px 0 calc(7px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; align-items:center; gap:1px; color:#aeaeb2; font-size:10px; font-weight:600; transition:transform .15s ease-out; }
+.mu-tabs button{ flex:1; padding:6px 0 calc(17px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; align-items:center; gap:1px; color:#aeaeb2; font-size:10px; font-weight:600; transition:transform .15s ease-out; }
 .mu-tabs button:active{ transform:scale(.92); }
 .mu-tabs button.on{ color:#fa2d48; }
 .mu-now{ animation:muUp .38s cubic-bezier(.22,.9,.28,1); padding:2px 22px 10px; }
@@ -2515,9 +2515,11 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
       <button data-lnplus="スタンプ"><span class="pi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.2c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><circle cx="9" cy="9.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="15" cy="9.5" r="1.15" fill="currentColor" stroke="none"/></svg></span>スタンプ</button>
       <button data-lnplus="ファイル"><span class="pi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></span>ファイル</button>
       <button data-lnplus="位置情報"><span class="pi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-6.8-5.8-6.8-10.6a6.8 6.8 0 0 1 13.6 0c0 4.8-6.8 10.6-6.8 10.6z"/><circle cx="12" cy="10.6" r="2.5"/></svg></span>位置情報</button>
+      <button data-lnplus="曲"><span class="pi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>曲を送る</button>
     </div>
     <div class="ln-panel" id="lnAlbum"><p class="lp-head">あなたのアルバム — 送る写真を選んでね</p><div class="ln-album" id="lnAlbumGrid"></div></div>
     <div class="ln-panel" id="lnStamps"><p class="lp-head">スタンプ</p><div class="ln-stamps" id="lnStampGrid"></div></div>
+    <div class="ln-panel" id="lnSongs"><p class="lp-head">曲を送る — DALMÉの曲から選んでね</p><div class="ln-songlist" id="lnSongList"></div></div>
     <div class="ln-input"><button class="plus" id="lnPlusBtn" aria-label="その他">＋</button><span class="field" id="lnField">メッセージを入力</span><span class="send"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21.85 12.6a.9.9 0 0 0 0-1.66L3.4 3.6a.9.9 0 0 0-1.4.9L2 9.1c0 .5.37.93.87 1L17 12 2.87 13.9c-.5.07-.87.5-.87 1l.01 4.6c0 .72.73 1.2 1.39.9z"/></svg></span></div>
   </div>
   <!-- v32: contact profile page, ported from the Tinder version's LINE
@@ -4453,9 +4455,10 @@ function renderMatches(){
   else listIds.sort(function(a,b){ var ca=state.chats[a], cb=state.chats[b];
     var ua=(ca && ca.unread>0)?1:0, ub=(cb && cb.unread>0)?1:0; if(ua!==ub) return ub-ua;
     return ((cb&&cb.seq)||0)-((ca&&ca.seq)||0); });
-  if(state.matchQuery) listIds=listIds.filter(function(id){ var p=byId(id); return p.name.indexOf(state.matchQuery)>=0 || p.full.indexOf(state.matchQuery)>=0; });
+  if(state.matchQuery) listIds=listIds.filter(function(id){ var p=byId(id); if(p.name.indexOf(state.matchQuery)>=0 || p.full.indexOf(state.matchQuery)>=0) return true; var c=state.chats[id]; return !!(c && c.msgs && c.msgs.some(function(m){ return m.text && m.text.indexOf(state.matchQuery)>=0; })); });
   list.innerHTML = listIds.length? listIds.map(function(id){ var p=byId(id); var c=state.chats[id];
     var last = c.msgs.length? c.msgs[c.msgs.length-1].text : "マッチしました。挨拶してみよう";
+    if(state.matchQuery){ for(var qi=c.msgs.length-1; qi>=0; qi--){ if(c.msgs[qi].text && c.msgs[qi].text.indexOf(state.matchQuery)>=0){ last=c.msgs[qi].text; break; } } }
     var heart = Math.min(100, c.heart);
     return '<button class="chat-row" data-open="'+id+'"><img loading="lazy" decoding="async" class="ava" src="'+p.photos[0].src+'" alt="'+esc(p.name)+'">'
     +'<span class="mid"><span class="r1"><b>'+esc(p.name)+'、'+p.age+'</b><time>'+esc(chatWhen(c))+'</time></span><p class="'+(c.unread>0?"unread-p":"")+'">'+esc(last)+'</p>'
@@ -12081,6 +12084,281 @@ try{
 }
 renderStack(); renderMatches(); renderStats(); updateNavBadge(); updateCounts();
 initPhone();
+</script>
+<style>
+/* ==== overhaul: LINE song / IG share cards, song picker, pins ==== */
+.ln-songcard,.ln-igcard{ display:flex; align-items:center; gap:10px; background:#fff; border:none; border-radius:14px; padding:10px 12px; min-width:216px; max-width:250px; text-align:left; font-family:inherit; cursor:pointer; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+.ln-songcard:active,.ln-igcard:active{ background:#f2f2f5; }
+.ln-songcard .art{ flex:none; width:44px; height:44px; border-radius:9px; display:grid; place-items:center; color:#fff; overflow:hidden; }
+.ln-songcard .art img{ width:100%; height:100%; object-fit:cover; display:block; }
+.ln-songcard .art svg{ width:20px; height:20px; }
+.ln-songcard .tt,.ln-igcard .tt{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+.ln-songcard .tt b{ font-size:13.5px; color:#111; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ln-songcard .tt span{ font-size:11.5px; color:#8e8e93; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ln-songcard .pl{ flex:none; width:26px; height:26px; border-radius:50%; background:#06c755; color:#fff; display:grid; place-items:center; }
+.ln-igcard .th{ flex:none; width:44px; height:44px; border-radius:9px; object-fit:cover; display:block; }
+.ln-igcard .ig-h{ display:flex; align-items:center; gap:4px; font-size:10.5px; font-weight:700; color:#8e8e93; letter-spacing:.02em; }
+.ln-igcard .tt b{ font-size:13px; color:#111; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ln-igcard .cap{ font-size:11.5px; color:#636366; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ln-msg.me .ln-songcard,.ln-msg.me .ln-igcard{ border-bottom-right-radius:4px; }
+.ln-msg.him .ln-songcard,.ln-msg.him .ln-igcard{ border-bottom-left-radius:4px; }
+.ln-songlist{ display:flex; flex-direction:column; gap:6px; max-height:264px; overflow-y:auto; }
+.ln-songrow{ display:flex; align-items:center; gap:10px; background:#fff; border:1px solid #e5e5ea; border-radius:12px; padding:8px 10px; font-family:inherit; cursor:pointer; text-align:left; }
+.ln-songrow:active{ background:#eef7ee; }
+.ln-songrow .art{ flex:none; width:38px; height:38px; border-radius:8px; display:grid; place-items:center; color:#fff; overflow:hidden; }
+.ln-songrow .art img{ width:100%; height:100%; object-fit:cover; display:block; }
+.ln-songrow .art svg{ width:17px; height:17px; }
+.ln-songrow .tt{ flex:1; min-width:0; display:flex; flex-direction:column; }
+.ln-songrow .tt b{ font-size:13.5px; color:#111; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ln-songrow .tt span{ font-size:11.5px; color:#8e8e93; }
+.ln-songrow .dur{ flex:none; font-size:11.5px; color:#aeaeb2; }
+.ln-pinmark{ display:inline-grid; place-items:center; vertical-align:-2px; margin-right:4px; color:#06c755; }
+.ln-pinmark svg{ display:block; }
+.chat-pinmark{ display:inline-grid; place-items:center; vertical-align:-2px; margin-right:3px; color:#ff5a76; }
+.chat-pinmark svg{ display:block; }
+@keyframes igFocusFlash{ 0%{ box-shadow:0 0 0 3px rgba(6,199,85,.0);} 25%{ box-shadow:0 0 0 3px rgba(6,199,85,.85);} 100%{ box-shadow:0 0 0 3px rgba(6,199,85,0);} }
+.ig-focus-flash{ animation:igFocusFlash 1.15s ease-in-out 2; }
+</style>
+<script>
+/* ================================================================
+   OVERHAUL (pillar 1): app-real conversation furniture —
+   his stamps / his song card / his IG-post share card in LINE,
+   her song sending from the + panel, and talk-list pinning on
+   both lists. Everything here is additive: new message kinds are
+   rendered by wrapping lnMsgHTML, new beats ride the same
+   room-entry release pattern as maybeLineEvents, and pin state
+   lives in additive state fields (state.lnPin / state.chatPin).
+   ================================================================ */
+var LN_HIS_STAMP={ hiroto:"dog", sion:"coffee", yushi:"cat", jaehee:"mic", riku:"moon", ryo:"sparkle", sakuya:"bread" };
+var LN_HIS_SONG={
+ hiroto:{ line:"なおに聞かせたいやつ、送るな", song:"cola" },
+ sion:{ line:"聞いてほしい曲です。…なおさんに", song:"ode" },
+ yushi:{ line:"この曲聞くと、なおさん思い出すんです", song:"likeadream" },
+ jaehee:{ line:"なおさん！ この曲、絶対聞いてください！", song:"feelbeat" },
+ riku:{ line:"聞いてみて。なおのこと考えながら選んだ", song:"weown" },
+ ryo:{ line:"リョウの好きな曲、なおさんにも聞いてほしいです", song:"supermajor" },
+ sakuya:{ line:"この曲、渡したかったんです", song:"crush" } };
+var LN_HIS_IG={
+ hiroto:{ line:"今日のやつ、上げた。…なおが見てくれたら、それでええ", post:"igp-hiroto-stage" },
+ sion:{ line:"今日の投稿です。見てくれたら、嬉しいです", post:"igp-sion-stage" },
+ yushi:{ line:"練習の写真、上げました。見てください", post:"igp-yushi-practice" },
+ jaehee:{ line:"楽屋の写真上げました！ なおさん、見ました？", post:"igp-jaehee-backstage" },
+ riku:{ line:"ステージのやつ上げた。見といて", post:"igp-riku-stage" },
+ ryo:{ line:"練習の写真、上げました。なおさんに見てほしくて", post:"igp-ryo-practice" },
+ sakuya:{ line:"ステージの写真です。…見てください", post:"igp-sakuya-stage" } };
+var LN_SONG_REPLY={
+ hiroto:["お、曲送ってくれたんや","その曲、なおの声で聞きたいわ。…近くでな"],
+ sion:["曲、ありがとうございます","…なおさんの声が入った曲を、隣で聞くのが夢です"],
+ yushi:["送ってくれてありがとう","この曲のなおさん、思い浮かべながら聞きます"],
+ jaehee:["曲きた！ ありがとうございます！","なおさんのラップのとこ、耳に残って離れないんです！"],
+ riku:["お、送ってくれたんや","その曲、なおの声が一番ええとこ知ってるで"],
+ ryo:["曲、ありがとうございます！","なおさんの声、いつか一番近くで聞きたいです"],
+ sakuya:["曲、届きました","…なおさんの声、言葉に残しておきます"] };
+function muSongById(id){ for(var i=0;i<MU_SONGS.length;i++) if(MU_SONGS[i].id===id) return MU_SONGS[i]; return null; }
+function lnSongCardInner(m){
+  var s=muSongById(m.song); if(!s) return '<span class="ln-bub">♪ 曲を共有しました</span>';
+  var art= s.img? '<span class="art"><img src="'+s.img+'" alt=""></span>' : '<span class="art" style="background:'+(s.g||"linear-gradient(140deg,#868e96,#495057)")+'">'+MU_SVG.note+'</span>';
+  return '<button class="ln-songcard" data-lnsong="'+s.id+'">'+art+'<span class="tt"><b>'+esc(s.t)+'</b><span>'+esc(s.a)+'</span></span><span class="pl"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4L19 12z"/></svg></span></button>';
+}
+function lnIgCardInner(m){
+  var post=(typeof igxFindPost==="function")? igxFindPost(m.igshare) : null;
+  if(!post) return '<span class="ln-bub">Instagramの投稿を共有しました</span>';
+  var acc=igxAcc(post.user);
+  var cap=(post.cap||"").slice(0,42);
+  return '<button class="ln-igcard" data-lnigshare="'+post.id+'"><img class="th" loading="lazy" src="'+post.img+'" alt=""><span class="tt"><span class="ig-h"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram</span><b>'+esc(acc.name)+'</b><span class="cap">'+esc(cap)+'</span></span></button>';
+}
+/* wrap lnMsgHTML: two new message kinds, same row scaffolding */
+var _lnMsgHTML0=lnMsgHTML;
+lnMsgHTML=function(m, p, isNew, o){
+  if(!m || (m.song==null && !m.igshare) || m.from==="sys") return _lnMsgHTML0(m, p, isNew, o);
+  o=o||{};
+  var inner= (m.song!=null)? lnSongCardInner(m) : lnIgCardInner(m);
+  var nw= isNew? " new":"";
+  var tm= o.hideTime? "" : esc(m.time||"");
+  if(m.from==="me") return '<div class="ln-msg me'+nw+'"><span class="ln-meta">'+(m.read? "既読"+(tm? "<br>":""):"")+tm+'</span><span class="ln-mwrap">'+inner+(m.react? lnReactHTML(m):"")+'</span></div>';
+  var ava= o.cont? '<img class="ava" style="visibility:hidden" src="'+p.photos[0].src+'" alt="">' : '<img class="ava" loading="lazy" src="'+p.photos[0].src+'" alt="">';
+  var who= o.cont? "" : '<div class="who">'+esc(p.name)+'</div>';
+  return '<div class="ln-msg him'+nw+(o.cont? " cont":"")+'">'+ava+'<span>'+who+'<span class="ln-himwrap" data-lnmsg="'+(o.idx!=null? o.idx:"")+'">'+inner+(m.myReact? lnMyReactHTML(m):"")+'</span></span><span class="ln-meta">'+tm+'</span></div>';
+};
+/* wrap renderLineRoom: wire card taps after every render */
+var _renderLineRoom0=renderLineRoom;
+renderLineRoom=function(){
+  _renderLineRoom0();
+  var sc=$("#lnScroll"); if(!sc) return;
+  sc.querySelectorAll("[data-lnsong]").forEach(function(b){ b.addEventListener("click", function(){
+    var sid=this.getAttribute("data-lnsong");
+    if(typeof closeLineApp==="function") closeLineApp();
+    openMini("music"); muPlayQueue([sid], 0);
+  }); });
+  sc.querySelectorAll("[data-lnigshare]").forEach(function(b){ b.addEventListener("click", function(){
+    lnFocusIgPost(this.getAttribute("data-lnigshare"));
+  }); });
+};
+function lnFocusIgPost(pid){
+  if(typeof closeLineApp==="function") closeLineApp();
+  openMini("ig");
+  if(typeof igxView!=="undefined" && igxView.tab!=="home"){ igxView.tab="home"; if(typeof renderIgxTab==="function") renderIgxTab(); }
+  var tries=0;
+  (function hunt(){
+    var el=document.querySelector('[data-igpost="'+pid+'"]');
+    if(el){ el.scrollIntoView({block:"center", behavior:"smooth"}); el.classList.remove("ig-focus-flash"); void el.offsetWidth; el.classList.add("ig-focus-flash"); return; }
+    if(++tries<24) setTimeout(hunt, 180);
+  })();
+}
+/* ---- her song sending: + panel "曲" ---- */
+var _lnPanels0=lnPanels;
+lnPanels=function(which){
+  _lnPanels0(which);
+  var s=$("#lnSongs"); if(s) s.classList.toggle("on", which==="#lnSongs");
+};
+function lnBuildSongs(){
+  var g=$("#lnSongList"); if(!g || g.childNodes.length) return;
+  var songs=MU_SONGS.filter(function(s){ return s.a==="DALMÉ"; });
+  g.innerHTML= songs.map(function(s){
+    var art= s.img? '<span class="art"><img src="'+s.img+'" alt=""></span>' : '<span class="art" style="background:'+(s.g||"linear-gradient(140deg,#868e96,#495057)")+'">'+MU_SVG.note+'</span>';
+    var dur= s.dur? Math.floor(s.dur/60)+":"+("0"+(s.dur%60)).slice(-2) : "";
+    return '<button class="ln-songrow" data-lnsong-send="'+s.id+'">'+art+'<span class="tt"><b>'+esc(s.t)+'</b><span>'+esc(s.a)+'</span></span><span class="dur">'+dur+'</span></button>';
+  }).join("");
+  g.querySelectorAll("[data-lnsong-send]").forEach(function(b){ b.addEventListener("click", function(){ lnSendMedia("song", this.getAttribute("data-lnsong-send")); }); });
+}
+var _lnPlusAction0=lnPlusAction;
+lnPlusAction=function(kind){
+  if(kind==="曲"){ lnBuildSongs(); lnPanels($("#lnSongs").classList.contains("on")? null : "#lnSongs"); return; }
+  return _lnPlusAction0(kind);
+};
+var _lnSendMedia0=lnSendMedia;
+lnSendMedia=function(kind, val){
+  if(kind!=="song") return _lnSendMedia0(kind, val);
+  var id=lnCurrent; if(!id || lnBusy) return;
+  var p=byId(id); var c=state.chats[id]; var L=lineOf(c);
+  var s=muSongById(val); if(!s) return;
+  lnPanels(null); $("#lnChoices").classList.remove("on");
+  L.msgs.push({from:"me", song:val, time:nowTime(), read:false, d:(state.day||0)});
+  L.last="♪ "+s.t; L.lastTime="今"; touchL(L);
+  sfx("send");
+  renderLineRoom();
+  var pool=LN_SONG_REPLY[p.style]||[]; if(!pool.length){ lnShowChoices(); return; }
+  var at=L.sgAt||0; L.sgAt=at+1;
+  var lines=[pool[at%pool.length]];
+  if(pool.length>1 && at%2===1) lines.push(pool[(at+1)%pool.length]);
+  lnDeliver(lines, function(){
+    L.msgs.forEach(function(m){ if(m.from==="me") m.read=true; });
+    if(lnCurrent===id) renderLineRoom();
+    lnShowChoices();
+  });
+};
+/* ---- his special deliveries: stamp / IG share / song share ---- */
+function maybeLnSpecials(id){
+  var c=state.chats[id]; if(!c || !lineUnlocked(c)) return;
+  if(state.ep || lnBusy) return;
+  if(typeof pendingEventKey==="function" && pendingEventKey(id)) return;
+  if(c.flameReady && !c.flameDone) return;
+  var L=lineOf(c); if(!L.msgs.length) return;
+  var p=byId(id); if(!p) return;
+  var msgs=null, preview="";
+  if(c.ep90done && !L.spSong && LN_HIS_SONG[p.style]){
+    var HS=LN_HIS_SONG[p.style]; var s=muSongById(HS.song);
+    if(s){ L.spSong=true; msgs=[{from:"them", text:HS.line, time:nowTime(), d:(state.day||0)}, {from:"them", song:HS.song, time:nowTime(), d:(state.day||0)}]; preview="♪ "+s.t; }
+  }
+  if(!msgs && c.ep60done && !L.spIg && LN_HIS_IG[p.style]){
+    var HI=LN_HIS_IG[p.style];
+    var HIP=(typeof igxFindPost==="function")? igxFindPost(HI.post) : null;
+    if(HIP && (HIP.day==null || HIP.day<=(state.day||0))){ L.spIg=true; msgs=[{from:"them", text:HI.line, time:nowTime(), d:(state.day||0)}, {from:"them", igshare:HI.post, time:nowTime(), d:(state.day||0)}]; preview=HI.line; }
+  }
+  if(!msgs && L.started && (c.heart||0)>=25 && !L.spStamp && LN_HIS_STAMP[p.style]){
+    L.spStamp=true; msgs=[{from:"them", stamp:LN_HIS_STAMP[p.style], time:nowTime(), d:(state.day||0)}]; preview="スタンプ";
+  }
+  if(!msgs) return;
+  msgs.forEach(function(m){ L.msgs.push(m); });
+  L.last=preview; L.lastTime="今"; touchL(L);
+  var lnOpen=$("#lineApp") && $("#lineApp").classList.contains("open");
+  if(lnCurrent===id && lnOpen){ renderLineRoom(); sfx("recv"); }
+  else { L.unread+=msgs.length; if(lnOpen) renderLineList(); if(typeof updatePhoneUI==="function") updatePhoneUI();
+    if(typeof phonePush==="function"){ phonePush("line", p.name, preview, null); phone.pushPerson=id; } }
+  renderLineList();
+}
+var _maybeLineEvents0=maybeLineEvents;
+maybeLineEvents=function(id){ _maybeLineEvents0(id); maybeLnSpecials(id); };
+/* ---- pinning: LINE list (menu toggle + pinned-first) ---- */
+if(!state.lnPin) state.lnPin={};
+if(!state.chatPin) state.chatPin={};
+var LN_PIN_SVG='<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.5 3.5 20.5 9.5l-2.1 2.1-1.9-.6-3.4 3.4.4 3.2-1.6 1.6-3-4.4-4.4 3-1.6-1.6 1.6-3 3.4-3.4-.6-1.9z" transform="rotate(45 12 12)"/></svg>';
+function lnPinValRefresh(){
+  var v=$("#lnMenuPinVal"); if(!v) return;
+  v.textContent= (lnCurrent && state.lnPin[lnCurrent])? "オン" : "オフ";
+}
+(function(){
+  var sheet=$("#lnMenuSheet"); if(!sheet) return;
+  var done=$("#lnMenuDone");
+  var btn=document.createElement("button");
+  btn.className="ln-mrow"; btn.id="lnMenuPin";
+  btn.innerHTML='<span class="sw" style="background:#e8f8ee;display:grid;place-items:center;color:#05a847"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.5 3.5 20.5 9.5l-2.1 2.1-1.9-.6-3.4 3.4.4 3.2-1.6 1.6-3-4.4-4.4 3-1.6-1.6 1.6-3 3.4-3.4-.6-1.9z" transform="rotate(45 12 12)"/></svg></span>ピン留め<span class="val" id="lnMenuPinVal">オフ</span><span class="chev">›</span>';
+  sheet.insertBefore(btn, done);
+  btn.addEventListener("click", function(){
+    if(!lnCurrent) return;
+    var on=!state.lnPin[lnCurrent];
+    if(on) state.lnPin[lnCurrent]=true; else delete state.lnPin[lnCurrent];
+    lnPinValRefresh();
+    toast(on? "トークをピン留めしたよ" : "ピン留めを外したよ");
+    renderLineList();
+  });
+})();
+var _openLnMenu0=openLnMenu;
+openLnMenu=function(){ _openLnMenu0(); lnPinValRefresh(); };
+var _renderLineList0=renderLineList;
+renderLineList=function(){
+  _renderLineList0();
+  if(lnTab!=="talks") return;
+  var body=$("#lnBody"); if(!body) return;
+  var rows=[].slice.call(body.querySelectorAll("[data-lnroom]"));
+  if(!rows.length) return;
+  var pinned=rows.filter(function(r){ return state.lnPin[r.getAttribute("data-lnroom")]; });
+  if(!pinned.length) return;
+  pinned.forEach(function(r){
+    var nm=r.querySelector(".nm");
+    if(nm && !nm.querySelector(".ln-pinmark")){ var sp=document.createElement("span"); sp.className="ln-pinmark"; sp.innerHTML=LN_PIN_SVG; nm.insertBefore(sp, nm.firstChild); }
+  });
+  var rest=rows.filter(function(r){ return pinned.indexOf(r)<0; });
+  pinned.concat(rest).forEach(function(r){ body.appendChild(r); });
+};
+/* ---- pinning: flatmatch talk list (long-press toggles) ---- */
+var _renderMatches0=renderMatches;
+renderMatches=function(){
+  _renderMatches0();
+  var list=$("#chatList"); if(!list) return;
+  var rows=[].slice.call(list.querySelectorAll("[data-open]"));
+  if(!rows.length) return;
+  var pinned=rows.filter(function(r){ return state.chatPin[r.getAttribute("data-open")]; });
+  if(!pinned.length) return;
+  pinned.forEach(function(r){
+    var b=r.querySelector(".r1 b");
+    if(b && !b.querySelector(".chat-pinmark")){ var sp=document.createElement("span"); sp.className="chat-pinmark"; sp.innerHTML=LN_PIN_SVG; b.insertBefore(sp, b.firstChild); }
+  });
+  var rest=rows.filter(function(r){ return pinned.indexOf(r)<0; });
+  pinned.concat(rest).forEach(function(r){ list.appendChild(r); });
+};
+(function(){
+  var list=$("#chatList"); if(!list) return;
+  var timer=null, sx=0, sy=0, firedFor=null;
+  list.addEventListener("pointerdown", function(e){
+    var row=e.target.closest("[data-open]"); if(!row) return;
+    sx=e.clientX; sy=e.clientY;
+    timer=setTimeout(function(){
+      timer=null; firedFor=row.getAttribute("data-open");
+      if(typeof buzzVib==="function") buzzVib(12);
+      var on=!state.chatPin[firedFor];
+      if(on) state.chatPin[firedFor]=true; else delete state.chatPin[firedFor];
+      toast(on? "トークをピン留めしたよ" : "ピン留めを外したよ");
+      renderMatches();
+    }, 520);
+  });
+  list.addEventListener("pointermove", function(e){ if(timer && (Math.abs(e.clientX-sx)>10 || Math.abs(e.clientY-sy)>10)){ clearTimeout(timer); timer=null; } });
+  ["pointerup","pointercancel","pointerleave"].forEach(function(ev){ list.addEventListener(ev, function(){ if(timer){ clearTimeout(timer); timer=null; } }); });
+  list.addEventListener("click", function(e){
+    if(firedFor){ var r=e.target.closest("[data-open]"); if(r && r.getAttribute("data-open")===firedFor){ e.stopPropagation(); e.preventDefault(); firedFor=null; } }
+  }, true);
+  list.addEventListener("contextmenu", function(e){ if(e.target.closest("[data-open]")) e.preventDefault(); });
+})();
 </script>
 </body>
 </html>
