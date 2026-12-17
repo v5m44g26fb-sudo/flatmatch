@@ -1912,6 +1912,139 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
 .flush .ncm{ padding-left:16px; padding-right:16px; }
 .flush .ncm-head{ margin-left:16px; margin-right:16px; }
 .flush .m-card{ margin:0; border-radius:0; box-shadow:none; padding:14px 16px; }
+/* ============ v103: IG LIVE viewer — full-screen, modelled on the
+   story viewer: the host's still breathes (slow Ken Burns), fan
+   comments stream up the lower left, hearts float up the right,
+   and her own cheers join the stream under an anonymous label so
+   no fan can ever tell the idol in the audience is her. ======== */
+#igLive{ position:fixed; top:var(--app-t); left:calc(var(--app-l) + max(0px, (var(--app-w) - 440px)/2)); width:min(var(--app-w),440px); height:var(--app-h); background:#000; z-index:101; display:none; flex-direction:column; overflow:hidden; color:#fff; font-family:-apple-system,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; }
+#igLive.open{ display:flex; }
+.igl-bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 20%; animation:iglKb 26s ease-in-out infinite alternate; }
+@keyframes iglKb{ from{ transform:scale(1.02) translateY(0); } to{ transform:scale(1.13) translateY(-1.6%); } }
+.igl-shade{ position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.42),transparent 26%,transparent 52%,rgba(0,0,0,.55)); pointer-events:none; }
+.igl-top{ position:relative; display:flex; align-items:center; gap:8px; padding:calc(10px + var(--sat, 0px)) 12px 0; }
+.igl-host{ display:flex; align-items:center; gap:8px; min-width:0; flex:1; }
+.igl-host img{ width:34px; height:34px; border-radius:50%; object-fit:cover; border:1.5px solid rgba(255,255,255,.85); flex:none; }
+.igl-host .hn{ min-width:0; }
+.igl-host .hn b{ display:block; font-size:13.5px; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.igl-host .hn span{ display:block; font-size:11px; color:rgba(255,255,255,.82); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.igl-live{ flex:none; background:linear-gradient(90deg,#ff2e63,#ff7a18); font-size:11px; font-weight:800; letter-spacing:.06em; padding:3.5px 8px; border-radius:5px; }
+.igl-view{ flex:none; background:rgba(0,0,0,.45); font-size:11.5px; font-weight:600; padding:3.5px 8px; border-radius:5px; display:flex; align-items:center; gap:4.5px; }
+.igl-x{ flex:none; background:none; border:none; color:#fff; cursor:pointer; padding:4px; display:grid; place-items:center; }
+.igl-pin{ position:relative; margin:12px 12px 0; background:rgba(0,0,0,.42); border-radius:12px; padding:9px 12px; font-size:12.5px; line-height:1.5; display:flex; gap:8px; max-width:86%; }
+.igl-pin .tag{ flex:none; font-size:10px; font-weight:800; color:#ffd166; letter-spacing:.05em; padding-top:2px; }
+.igl-cmts{ position:relative; flex:1; min-height:0; display:flex; flex-direction:column; justify-content:flex-end; gap:7px; padding:0 12px 10px; overflow:hidden; -webkit-mask-image:linear-gradient(180deg,transparent,#000 30%); mask-image:linear-gradient(180deg,transparent,#000 30%); pointer-events:none; }
+.igl-cmt{ display:flex; gap:7px; align-items:flex-start; font-size:13px; line-height:1.45; max-width:82%; animation:iglIn .38s cubic-bezier(.2,.9,.3,1); text-shadow:0 1px 3px rgba(0,0,0,.45); }
+.igl-cmt img{ width:26px; height:26px; border-radius:50%; object-fit:cover; flex:none; margin-top:1px; }
+.igl-cmt b{ font-weight:700; margin-right:6px; }
+.igl-cmt.host b{ color:#ffd166; }
+.igl-cmt.mine{ background:rgba(255,255,255,.16); border-radius:12px; padding:6px 10px 6px 8px; }
+.igl-cmt.mine b{ color:#aee3ff; }
+@keyframes iglIn{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
+.igl-hearts{ position:absolute; right:6px; bottom:118px; width:56px; height:300px; pointer-events:none; overflow:visible; }
+.igl-heart{ position:absolute; bottom:0; animation:iglRise 2.8s ease-out forwards; opacity:0; }
+@keyframes iglRise{ 0%{ opacity:0; transform:translateY(0) scale(.6) rotate(0deg); } 12%{ opacity:.95; } 100%{ opacity:0; transform:translateY(-268px) scale(1.05) rotate(9deg); } }
+.igl-bar{ position:relative; display:flex; align-items:center; gap:8px; padding:8px 12px calc(12px + var(--sab, 0px)); }
+.igl-chips{ display:flex; gap:7px; flex:1; min-width:0; overflow-x:auto; scrollbar-width:none; }
+.igl-chips::-webkit-scrollbar{ display:none; }
+.igl-chips button{ flex:none; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); color:#fff; font:inherit; font-size:12.5px; font-weight:600; padding:8px 13px; border-radius:999px; cursor:pointer; }
+.igl-chips button:active{ transform:scale(.96); }
+.igl-hbtn{ flex:none; width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.16); color:#fff; display:grid; place-items:center; cursor:pointer; }
+.igl-hbtn:active{ transform:scale(.92); }
+.igl-anon{ position:relative; padding:0 14px 4px; font-size:10.5px; color:rgba(255,255,255,.66); }
+.igl-end{ position:absolute; inset:0; background:rgba(8,8,12,.9); display:none; flex-direction:column; align-items:center; justify-content:center; gap:9px; padding:30px; text-align:center; z-index:3; }
+.igl-end.open{ display:flex; }
+.igl-end img{ width:74px; height:74px; border-radius:50%; object-fit:cover; border:2px solid rgba(255,255,255,.5); }
+.igl-end b{ font-size:19px; }
+.igl-end p{ font-size:13px; color:rgba(255,255,255,.78); line-height:1.65; margin:0; }
+.igl-end button{ margin-top:10px; background:#fff; color:#111; border:none; font:inherit; font-weight:700; font-size:14px; padding:11px 34px; border-radius:999px; cursor:pointer; }
+/* story tray LIVE treatment + the on-air banner row in the feed */
+.igx-ring.live{ background:conic-gradient(from 210deg,#ff2e63,#ff7a18,#ff2e63); }
+.igx-ring .livebadge{ position:absolute; left:50%; bottom:-7px; transform:translateX(-50%); background:linear-gradient(90deg,#ff2e63,#ff7a18); color:#fff; font-size:8.5px; font-weight:800; letter-spacing:.07em; padding:2px 6px; border-radius:4px; border:1.5px solid #fff; line-height:1.2; }
+.igx-livebar{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:linear-gradient(90deg,rgba(255,46,99,.1),rgba(255,122,24,.1)); border:none; border-top:1px solid #f3e3e8; border-bottom:1px solid #f3e3e8; padding:10px 14px; font-family:inherit; cursor:pointer; color:#111; }
+.igx-livebar img{ width:38px; height:38px; border-radius:50%; object-fit:cover; flex:none; }
+.igx-livebar .tx{ flex:1; min-width:0; }
+.igx-livebar .tx b{ display:block; font-size:13.5px; }
+.igx-livebar .tx span{ display:block; font-size:12px; color:#666; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.igx-livebar .lv{ flex:none; background:linear-gradient(90deg,#ff2e63,#ff7a18); color:#fff; font-size:10.5px; font-weight:800; letter-spacing:.06em; padding:3.5px 8px; border-radius:5px; }
+.igx-livebar .vw{ flex:none; font-size:12px; color:#888; font-weight:600; }
+/* ============ v103: Photos shared album — member comments under
+   the caption in the viewer, the add-photo sheet, member row ===== */
+.phv-cap .phv-by{ display:flex; align-items:center; gap:7px; margin-bottom:7px; font-size:12px; color:rgba(255,255,255,.85); }
+.phv-cap .phv-by img{ width:22px; height:22px; border-radius:50%; object-fit:cover; }
+.phv-cap .phv-by b{ color:#fff; }
+.phv-cmts{ margin-top:9px; border-top:1px solid rgba(255,255,255,.18); padding-top:8px; display:flex; flex-direction:column; gap:7px; }
+.phv-cmt{ display:flex; gap:7px; align-items:flex-start; font-size:12.5px; line-height:1.45; color:rgba(255,255,255,.92); }
+.phv-cmt img{ width:22px; height:22px; border-radius:50%; object-fit:cover; flex:none; }
+.phv-cmt b{ color:#fff; margin-right:5px; }
+.ph-shared-note{ display:flex; align-items:center; gap:8px; padding:12px 14px 2px; font-size:12px; color:#777; }
+.ph-shared-note .avs{ display:flex; }
+.ph-shared-note .avs img{ width:24px; height:24px; border-radius:50%; object-fit:cover; border:2px solid #fff; margin-left:-7px; }
+.ph-shared-note .avs img:first-child{ margin-left:0; }
+.ph-people{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px 10px; padding:2px 16px 10px; }
+.ph-person{ background:none; border:none; font-family:inherit; cursor:pointer; display:flex; flex-direction:column; align-items:center; padding:0; transition:transform .15s ease-out; }
+.ph-person:active{ transform:scale(.96); }
+.ph-person img{ width:62px; height:62px; border-radius:50%; object-fit:cover; object-position:50% 22%; display:block; }
+.ph-person b{ font-size:12.5px; font-weight:600; color:#111; margin-top:6px; }
+.ph-person span{ font-size:11px; color:#8e8e93; font-variant-numeric:tabular-nums; }
+.ph-phead{ display:flex; flex-direction:column; align-items:center; padding:20px 16px 14px; }
+.ph-phead img{ width:88px; height:88px; border-radius:50%; object-fit:cover; object-position:50% 22%; }
+.ph-phead b{ font-size:20px; font-weight:800; color:#111; margin-top:10px; }
+.ph-phead span{ font-size:13px; color:#8e8e93; margin-top:2px; }
+#lockWpEdit{ position:absolute; inset:0; z-index:145; display:none; color:#fff; font-family:inherit; }
+#lockWpEdit.open{ display:block; }
+.lwe-preview{ position:absolute; inset:0; background:#1a2340 50% 50%/cover no-repeat; }
+.lwe-preview::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,8,24,.30),rgba(10,8,24,0) 30%,rgba(10,8,24,0) 55%,rgba(10,8,24,.45)); }
+.lwe-clock{ position:absolute; top:86px; left:0; right:0; text-align:center; z-index:1; }
+.lwe-date{ font-size:19px; font-weight:600; text-shadow:0 1px 12px rgba(0,0,0,.35); }
+.lwe-time{ font-size:76px; font-weight:700; line-height:1.04; letter-spacing:-.5px; text-shadow:0 2px 18px rgba(0,0,0,.3); }
+.lwe-top{ position:absolute; top:52px; left:0; right:0; display:flex; align-items:center; justify-content:space-between; padding:0 18px; z-index:2; }
+.lwe-top span{ font-size:15px; font-weight:700; text-shadow:0 1px 8px rgba(0,0,0,.4); }
+.lwe-top button{ background:rgba(28,28,34,.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:none; color:#fff; font:inherit; font-size:14.5px; font-weight:600; padding:8px 15px; border-radius:999px; cursor:pointer; }
+.lwe-top button:active{ transform:scale(.96); }
+.lwe-top #lweDone{ color:#ffd60a; }
+.lwe-bottom{ position:absolute; left:0; right:0; bottom:0; padding:10px 0 30px; z-index:2; background:linear-gradient(180deg,rgba(10,8,24,0),rgba(10,8,24,.42) 38%); }
+.lwe-hint{ text-align:center; font-size:12px; color:rgba(255,255,255,.85); padding:0 20px 10px; text-shadow:0 1px 6px rgba(0,0,0,.4); }
+.lwe-row{ display:flex; gap:12px; overflow-x:auto; padding:2px 18px 4px; scrollbar-width:none; }
+.lwe-row::-webkit-scrollbar{ display:none; }
+.lwe-th{ flex:0 0 auto; width:64px; background:none; border:none; font-family:inherit; cursor:pointer; display:flex; flex-direction:column; align-items:center; padding:0; }
+.lwe-th img{ width:64px; height:104px; object-fit:cover; border-radius:14px; display:block; outline:1px solid rgba(255,255,255,.25); outline-offset:-1px; }
+.lwe-th.on img{ outline:3px solid #ffd60a; outline-offset:0; }
+.lwe-th span{ font-size:10.5px; color:#fff; margin-top:5px; text-shadow:0 1px 5px rgba(0,0,0,.5); white-space:nowrap; }
+.ph-addbtn{ display:flex; align-items:center; justify-content:center; gap:6px; margin:12px 14px 4px; width:calc(100% - 28px); background:#f2f2f7; border:none; border-radius:12px; padding:12px; font:inherit; font-size:14px; font-weight:700; color:#0095f6; cursor:pointer; }
+.ph-addbtn:active{ transform:scale(.98); }
+#phAdd{ position:fixed; top:var(--app-t); left:calc(var(--app-l) + max(0px, (var(--app-w) - 440px)/2)); width:min(var(--app-w),440px); height:var(--app-h); background:#fff; z-index:103; display:none; flex-direction:column; font-family:-apple-system,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; }
+#phAdd.open{ display:flex; }
+#phAdd .igc-grid{ flex:1; overflow-y:auto; }
+/* ============ v103: LINE call SharePlay — listen together. The
+   panel rides inside the call overlay; the Music player stays the
+   single source of truth, the call screen only mirrors it. ====== */
+.cl-sharebtn.on{ background:#06c755; color:#fff; }
+.cl-share{ position:absolute; left:12px; right:12px; bottom:118px; background:rgba(22,24,32,.92); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border-radius:20px; padding:14px 14px 10px; z-index:5; box-shadow:0 14px 34px rgba(0,0,0,.4); }
+.cl-share[hidden]{ display:none; }
+.cls-head{ display:flex; align-items:center; margin-bottom:8px; }
+.cls-head b{ flex:1; font-size:14.5px; }
+.cls-head span{ font-size:11px; color:rgba(255,255,255,.6); margin-right:8px; }
+.cls-head button{ background:rgba(255,255,255,.14); border:none; color:#fff; width:26px; height:26px; border-radius:50%; cursor:pointer; display:grid; place-items:center; }
+.cls-row{ display:flex; align-items:center; gap:10px; width:100%; background:none; border:none; border-bottom:1px solid rgba(255,255,255,.08); color:#fff; font:inherit; text-align:left; padding:9px 2px; cursor:pointer; }
+.cls-row:last-child{ border-bottom:none; }
+.cls-row .art{ width:38px; height:38px; border-radius:8px; flex:none; display:grid; place-items:center; overflow:hidden; }
+.cls-row .art img{ width:100%; height:100%; object-fit:cover; }
+.cls-row .tt{ flex:1; min-width:0; }
+.cls-row .tt b{ display:block; font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cls-row .tt span{ display:block; font-size:11.5px; color:rgba(255,255,255,.6); }
+.cls-row .dur{ font-size:11.5px; color:rgba(255,255,255,.55); }
+.cls-now{ margin-top:10px; background:rgba(255,255,255,.09); border-radius:14px; padding:10px 12px; }
+.cls-now .r1{ display:flex; align-items:center; gap:9px; }
+.cls-now .art{ width:34px; height:34px; border-radius:7px; flex:none; display:grid; place-items:center; overflow:hidden; }
+.cls-now .art img{ width:100%; height:100%; object-fit:cover; }
+.cls-now .tt{ flex:1; min-width:0; }
+.cls-now .tt b{ display:block; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cls-now .tt span{ display:block; font-size:11px; color:rgba(255,255,255,.6); }
+.cls-now button{ background:none; border:none; color:#fff; cursor:pointer; display:grid; place-items:center; padding:4px; }
+.cls-prog{ height:3.5px; background:rgba(255,255,255,.22); border-radius:99px; margin-top:9px; overflow:hidden; }
+.cls-prog i{ display:block; height:100%; background:#fff; border-radius:99px; width:0; }
+.cls-times{ display:flex; justify-content:space-between; font-size:10.5px; color:rgba(255,255,255,.55); margin-top:4px; }
 </style>
 </head>
 <body>
@@ -2158,6 +2291,32 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
   </div>
 </div>
 
+<!-- ===== v103: IG LIVE viewer ===== -->
+<div id="igLive" role="dialog" aria-label="ライブ配信">
+  <img class="igl-bg" id="iglBg" alt="">
+  <div class="igl-shade"></div>
+  <div class="igl-top">
+    <span class="igl-host"><img id="iglAva" alt=""><span class="hn"><b id="iglName">—</b><span id="iglTitle">—</span></span></span>
+    <span class="igl-live">LIVE</span>
+    <span class="igl-view"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 12S6 5.2 12 5.2 21.5 12 21.5 12 18 18.8 12 18.8 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="iglViewN">0</span></span>
+    <button class="igl-x" id="iglX" aria-label="ライブを閉じる"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="igl-pin" id="iglPin" hidden><span class="tag">固定</span><span id="iglPinTx"></span></div>
+  <div class="igl-cmts" id="iglCmts"></div>
+  <div class="igl-hearts" id="iglHearts"></div>
+  <div class="igl-bar">
+    <div class="igl-chips" id="iglChips"></div>
+    <button class="igl-hbtn" id="iglHeartBtn" aria-label="ハートを送る"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+  </div>
+  <div class="igl-anon">匿名で視聴中 — あなたの名前は表示されません</div>
+  <div class="igl-end" id="iglEnd">
+    <img id="iglEndAva" alt="">
+    <b>配信は終了しました</b>
+    <p id="iglEndTx"></p>
+    <button id="iglEndBtn">閉じる</button>
+  </div>
+</div>
+
 <!-- ===== v24: IG comments screen (shared by the IG mini app + BUZZ IG) ===== -->
 <div id="igxcBg"></div>
 <div id="igxComments">
@@ -2255,6 +2414,15 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
   <div id="lockFlash"></div>
 </div>
 
+<!-- ===== v103: lock-screen wallpaper customise (long-press the lock screen) ===== -->
+<div id="lockWpEdit" aria-hidden="true">
+  <div class="lwe-preview" id="lwePreview">
+    <div class="lwe-clock"><div class="lwe-date" data-lockdate>—</div><div class="lwe-time" data-clock>--:--</div></div>
+  </div>
+  <div class="lwe-top"><button id="lweCancel">キャンセル</button><span>壁紙をカスタマイズ</span><button id="lweDone">完了</button></div>
+  <div class="lwe-bottom"><div class="lwe-hint">タップでプレビューが切り替わります。「完了」でこの壁紙になります</div><div class="lwe-row" id="lweRow"></div></div>
+</div>
+
 <div class="p-layer" id="miniApp">
   <div class="mini-head">
     <div class="p-status dark"><span data-clock>--:--</span><span class="p-sicons"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".4"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4a10 10 0 0 1 13 0"/><path d="M4 6.8a6.4 6.4 0 0 1 8 0"/><circle cx="8" cy="9.9" r="1.2" fill="currentColor" stroke="none"/></svg><span class="p-batt">72<span class="box"><span class="fill"></span></span></span></span></div>
@@ -2303,6 +2471,17 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
        (.call-wrap values; icons are SVG per this app's no-emoji rule) -->
   <div class="lncall" id="lnCall" role="dialog" aria-label="無料通話">
     <div class="cl-pip" id="clPip"><img id="clPipImg" alt="自分のカメラ"></div>
+    <!-- v103: SharePlay-style panel — pick a song and it plays for
+         both of them; the Music player stays the source of truth -->
+    <div class="cl-share" id="clShareP" hidden>
+      <div class="cls-head"><b>一緒に聴く</b><span>同じ曲を、同じ時間に</span><button id="clShareX" aria-label="閉じる"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+      <div id="clShareList"></div>
+      <div class="cls-now" id="clShareNow" hidden>
+        <div class="r1"><span class="art" id="clsArt"></span><span class="tt"><b id="clsTitle">—</b><span id="clsArtist">—</span></span><button id="clsPlay" aria-label="再生・一時停止"></button><button id="clsStop" aria-label="一緒に聴くをやめる"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+        <div class="cls-prog"><i id="clsProgFill"></i></div>
+        <div class="cls-times"><span id="clsPos">0:00</span><span id="clsDur">0:00</span></div>
+      </div>
+    </div>
     <div class="cl-wrap">
       <img id="clImg" alt="">
       <div class="cl-name" id="clName">—</div>
@@ -2314,6 +2493,7 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
           <span class="cl-bw"><button class="cb" id="clMute" aria-label="ミュート"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg></button>ミュート</span>
           <span class="cl-bw"><button class="cb off" id="clVid" aria-label="ビデオ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="2.5"/><path d="M15 10.8 22 7v10l-7-3.8"/></svg></button>ビデオ</span>
           <span class="cl-bw"><button class="cb" id="clSpk" aria-label="スピーカー"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9 9 0 0 1 0 13.2"/></svg></button>スピーカー</span>
+          <span class="cl-bw"><button class="cb cl-sharebtn" id="clShare" aria-label="一緒に聴く"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18.6A2.6 2.6 0 1 1 6.4 16c.55 0 1.07.17 1.5.47V5.2L19 3v11.6a2.6 2.6 0 1 1-2-2.5V6.6L9 8.4v10.2z"/></svg></button>一緒に聴く</span>
         </div>
         <button class="cb end" id="clEnd" aria-label="通話を終了"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></button>
       </div>
@@ -2375,6 +2555,13 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
 <div id="spotOv" role="dialog" aria-label="検索">
   <div class="spot-bar"><div class="spot-field"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="spotInput" placeholder="検索" autocomplete="off" aria-label="検索"></div><button id="spotCancel">キャンセル</button></div>
   <div class="spot-body" id="spotBody"></div>
+</div>
+
+<!-- v103: Photos shared-album add sheet (her photo pool) -->
+<div id="phAdd">
+  <div class="igxc-head"><button id="phAddX" aria-label="閉じる" style="color:#111;padding:6px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button><b>共有アルバムに追加</b></div>
+  <div class="igc-grid" id="phAddGrid"></div>
+  <div class="igc-foot"><p class="igxc-done">写真をタップすると、そのまま共有アルバムに追加されます</p></div>
 </div>
 
 <!-- v102: her story-create overlay (photo pool + caption presets) -->
@@ -3721,6 +3908,11 @@ function lineWhen(L){ if(!L || !L.msgs || !L.msgs.length) return ""; if(L.lastDa
 function touchC(c){ if(!c) return; state.seq=(state.seq||0)+1; c.seq=state.seq; c.lastDay=state.day||0; }
 function touchL(L){ if(!L) return; state.seq=(state.seq||0)+1; L.seq=state.seq; L.lastDay=state.day||0; }
 function advanceStory(n){ if(n>0) state.day=(state.day||0)+n; }
+/* v103: when the story clock moves, an IG live whose day has just
+   arrived announces itself with a push — the same banner the real
+   app drops when someone you follow goes on air. */
+var _advanceStory103=advanceStory;
+advanceStory=function(n){ _advanceStory103(n); if(n>0) setTimeout(function(){ try{ igLiveNotifyCheck(); }catch(e){} }, 900); };
 function daySepText(n){ return n===1? "—— 翌日 ——" : "—— "+n+"日後 ——"; }
 if(!state.day0) state.day0=isoOf(new Date());
 function $(s){ return document.querySelector(s); }
@@ -4997,7 +5189,7 @@ function resetFilters(){
 
 /* ============ SAVE CODE ============ */
 function buildSaveCode(){
-  var d={ v:1, deck:state.deck, filteredOut:state.filteredOut, history:state.history, matches:state.matches, chats:state.chats, totalLikes:state.totalLikes, totalPass:state.totalPass, likedOnce:state.likedOnce, passedOnce:state.passedOnce, superLeft:state.superLeft, rewindLeft:state.rewindLeft, boostLeft:state.boostLeft, photoIdx:state.photoIdx, storySeen:state.storySeen, favs:state.favs, sound:state.sound, setAir:!!state.setAir, setNotif:state.setNotif!==false, setVib:state.setVib!==false, day:state.day, day0:state.day0, seq:state.seq, introSeen:!!state.introSeen, xOwn:state.xOwn, xAct:state.xAct||{}, newsLike:state.newsLike, newsSaved:state.newsSaved, ig:state.ig, muFav:state.muFav||{} };
+  var d={ v:1, deck:state.deck, filteredOut:state.filteredOut, history:state.history, matches:state.matches, chats:state.chats, totalLikes:state.totalLikes, totalPass:state.totalPass, likedOnce:state.likedOnce, passedOnce:state.passedOnce, superLeft:state.superLeft, rewindLeft:state.rewindLeft, boostLeft:state.boostLeft, photoIdx:state.photoIdx, storySeen:state.storySeen, favs:state.favs, sound:state.sound, setAir:!!state.setAir, setNotif:state.setNotif!==false, setVib:state.setVib!==false, day:state.day, day0:state.day0, seq:state.seq, introSeen:!!state.introSeen, xOwn:state.xOwn, xAct:state.xAct||{}, newsLike:state.newsLike, newsSaved:state.newsSaved, ig:state.ig, muFav:state.muFav||{}, phShared:state.phShared||[], lockWp:state.lockWp||null };
   return btoa(unescape(encodeURIComponent(JSON.stringify(d))));
 }
 function applySaveCode(code){
@@ -5020,6 +5212,9 @@ function applySaveCode(code){
   if(!state.ig.liked) state.ig.liked={}; if(!state.ig.saved) state.ig.saved={}; if(!state.ig.added) state.ig.added={}; if(!state.ig.clikes) state.ig.clikes={}; if(!state.ig.fback) state.ig.fback={}; if(!state.ig.dm) state.ig.dm={};
   if(!state.ig.replies) state.ig.replies={}; if(!state.ig.own) state.ig.own=[]; if(state.ig.bio===undefined) state.ig.bio=null;
   state.muFav=d.muFav||{};
+  state.phShared=d.phShared||[]; /* v103: her additions to the DALMÉ shared album (additive; old codes start empty) */
+  state.lockWp=d.lockWp||null; /* v103: chosen lock-screen wallpaper (additive; old codes keep the default) */
+  if(typeof applyLockWp==="function") applyLockWp();
   /* v88: held lines belong to the progress that queued them — a
      manually loaded code starts with an empty hold queue, while the
      boot-time autosave restore (same progress) keeps it */
@@ -5527,9 +5722,9 @@ function phonePush(appKey, title, body, buzzId){
   if(state.setAir || state.setNotif===false) return; /* v44: airplane / notifications off */
   buzzVib(25);
   var b=$("#pushBanner"); if(!b) return;
-  $("#pushApp").textContent= appKey==="news"? "ニュース" : appKey==="x"? "X" : appKey==="line"? "LINE" : "flatmatch";
+  $("#pushApp").textContent= appKey==="news"? "ニュース" : appKey==="x"? "X" : appKey==="line"? "LINE" : appKey==="ig"? "Instagram" : "flatmatch";
   $("#pushTitle").textContent=title; $("#pushBody").textContent=body;
-  var ic=$("#pushIc"); ic.innerHTML=""; ic.appendChild(cloneIcon(appKey==="news"?"news":appKey==="x"?"x":appKey==="line"?"messages":"flatmatch",38));
+  var ic=$("#pushIc"); ic.innerHTML=""; ic.appendChild(cloneIcon(appKey==="news"?"news":appKey==="x"?"x":appKey==="line"?"messages":appKey==="ig"?"ig":"flatmatch",38));
   phone.pushTarget=buzzId||null; phone.pushApp=appKey; phone.pushPerson=null;
   b.classList.add("in");
   islandAlert(appKey, title); /* v100: the island stretches as the banner drops */
@@ -5612,6 +5807,7 @@ function routePush(){
   if(phone.pushApp==="line" && phone.pushPerson){ var pp=phone.pushPerson; openLineApp(); if(state.chats[pp] && state.chats[pp].dateSent) openLineRoom(pp); }
   else if(phone.pushTarget){ openFlameApp(phone.pushApp==="ig"? "ig" : phone.pushApp==="news"? "news" : "x", phone.pushTarget); }
   else if(phone.pushApp==="line"){ openLineApp(); }
+  else if(phone.pushApp==="ig"){ var lk=phone.pushLive; phone.pushLive=null; openMini("ig"); if(lk) setTimeout(function(){ igLiveOpen(lk); }, 450); }
   else if(phone.pushApp==="flatmatch"){ launchApp(); switchView("matches"); }
 }
 
@@ -6617,6 +6813,18 @@ function photoList(){
   PEOPLE.forEach(function(p){ var S=SLEEPING[p.id]; var c=state.chats[p.id]; if(S && c && c.route) out.push({src:S.src, cap:S.cap, key:"sl:"+p.id}); });
   sceneSrcs().forEach(function(sc,i){ out.push({src:sc.src, cap:sc.cap, key:"sc:"+i}); });
   DAILY_PHOTOS.forEach(function(d,i){ out.push({src:d.src, cap:d.cap, key:"dy:"+i}); });
+  /* v103: the DALMÉ shared album — members add photos as the story
+     days pass; her own additions ride state.phShared (additive) */
+  SHARED_PHOTOS.forEach(function(s,i){ if((state.day||0)>=s.day) out.push({src:s.src, cap:s.cap, key:"sh:"+i, by:s.by, comments:s.comments, faces:s.faces}); });
+  (state.phShared||[]).forEach(function(s,i){ out.push({src:s.src, cap:s.cap||"なおが追加した写真", key:"shx:"+i, by:"nao_days", comments:[]}); });
+  /* v103: DALMÉ members' own photos — the source rows for the
+     People album's member classification */
+  [ ["yuna_dalme","assets/sns/sns-yuna-story.webp","ユナのストーリーから"],
+    ["sea_dalme","assets/sns/sns-sea-story.webp","セアのストーリーから"],
+    ["sea_dalme","assets/sns/sns-sea-night.webp","セアの夜の記録"],
+    ["mio_dalme","assets/sns/sns-mio-story.webp","ミオのストーリーから"],
+    ["mio_dalme","assets/sns/sns-mio-bakery.webp","ミオとパン屋さん"],
+    ["mio_dalme","assets/sns/sns-mio-karaoke.webp","ミオのカラオケ"] ].forEach(function(m,i){ out.push({src:m[1], cap:m[2], key:"dm:"+m[0]+":"+i, by:m[0], faces:[m[0]]}); });
   return out;
 }
 /* ============ v96: daily-life photos — the camera roll's everyday
@@ -6627,6 +6835,86 @@ var DAILY_PHOTOS = [
   { src:"assets/daily-cat.webp", cap:"猫カフェの看板猫。ラテより先に目が合った" },
   { src:"assets/daily-busan.webp", cap:"釜山の屋台。焼きエビは外せない" }
 ];
+/* ============ v103: DALMÉ shared album — one album the four of
+   them actually share. Members drop photos in as the story days
+   pass (day-gated, like everything else in this world), each with
+   the little comment thread the real shared albums grow, and she
+   can add her own from her photo pool. ======================== */
+var SHARED_PHOTOS=[
+ { src:"assets/sns/shared-dalme.webp", by:"yuna_dalme", day:2, cap:"4人で撮れた、貴重なオフショット", faces:["yuna_dalme","sea_dalme","mio_dalme","nao_days"],
+   comments:[["sea_dalme","この日ほんと楽しかった"],["mio_dalme","なおさん、真ん中で笑ってますね"]] },
+ { src:"assets/sns/shared-sea.webp", by:"sea_dalme", day:6, cap:"ダンスブレイク、ここまで来た", faces:["sea_dalme"],
+   comments:[["yuna_dalme","おつかれさま。無理しないでね"],["nao_days","セアのダンス、今日もキレてた"]] },
+ { src:"assets/sns/shared-mio.webp", by:"mio_dalme", day:11, cap:"差し入れのパン、確保しました", faces:["mio_dalme"],
+   comments:[["nao_days","ありがとう、助かる…！"],["yuna_dalme","ミオ、いつもありがとう"]] } ];
+function openPhAdd(){
+  var grid=$("#phAddGrid"); if(!grid) return;
+  grid.innerHTML=NAO_PHOTO_POOL.map(function(src, i){ return '<button data-phadd="'+i+'"><img loading="lazy" src="'+src+'" alt="追加する写真"></button>'; }).join("");
+  $("#phAdd").classList.add("open");
+  grid.querySelectorAll("[data-phadd]").forEach(function(b){ b.addEventListener("click", function(){
+    var src=NAO_PHOTO_POOL[parseInt(this.getAttribute("data-phadd"),10)];
+    if(!state.phShared) state.phShared=[];
+    if(state.phShared.some(function(s){ return s.src===src; })){ toast("その写真はもうアルバムにあるよ"); return; }
+    state.phShared.push({ src:src, cap:"なおが追加した写真" });
+    $("#phAdd").classList.remove("open");
+    toast("共有アルバムに追加しました");
+    miniPhotos("album:shared");
+  }); });
+}
+(function(){ var xb=$("#phAddX"); if(xb) xb.addEventListener("click", function(){ $("#phAdd").classList.remove("open"); }); })();
+/* ============ v103: lock-screen wallpaper customise — long-press
+   the lock screen (like the real thing) and pick from the wallpaper
+   candidates that were made for this phone. The choice rides the
+   save (state.lockWp, additive). Only the lock layer's own .p-wall
+   is restyled; the home screen keeps its wallpaper, and the shell's
+   sizing / unlock mechanics are untouched — a long-press simply
+   swallows the one unlock click that follows it. ============ */
+var LOCK_WPS=[
+ { src:"assets/wallpaper-lock.webp", name:"デフォルト" },
+ { src:"assets/wallpaper-candidates/new-lock1-nao-celeb.webp", name:"彼女" },
+ { src:"assets/wallpaper-candidates/new-lock2-secret-couple.webp", name:"二人の秘密" },
+ { src:"assets/wallpaper-candidates/new-lock3-hiroto-rooftop.webp", name:"屋上の彼" },
+ { src:"assets/wallpaper-candidates/cand1-night-ferris.webp", name:"観覧車" },
+ { src:"assets/wallpaper-candidates/cand2-dusk-rooftop.webp", name:"夕景" },
+ { src:"assets/wallpaper-candidates/cand3-river-night.webp", name:"川辺の夜" },
+ { src:"assets/wallpaper-candidates/new-home1-cafe-drinks.webp", name:"カフェ" },
+ { src:"assets/wallpaper-candidates/prev-lock-hiroto-rooftop.webp", name:"以前の彼" } ];
+var lweSel=null, lweApplied="__none__";
+function applyLockWp(){
+  var w=document.querySelector("#lockScreen .p-wall"); if(!w) return;
+  var src=(typeof state!=="undefined" && state.lockWp) || "";
+  if(src===lweApplied) return; lweApplied=src;
+  w.style.backgroundImage= src? 'url("'+src+'")' : "";
+}
+function renderLockWpEdit(){
+  var pv=$("#lwePreview"); if(pv) pv.style.backgroundImage='url("'+lweSel+'")';
+  var row=$("#lweRow"); if(!row) return;
+  row.innerHTML=LOCK_WPS.map(function(w){ return '<button class="lwe-th'+(w.src===lweSel? " on":"")+'" data-lwe="'+w.src+'"><img loading="lazy" src="'+w.src+'" alt=""><span>'+w.name+'</span></button>'; }).join("");
+  row.querySelectorAll("[data-lwe]").forEach(function(b){ b.addEventListener("click", function(){ lweSel=this.getAttribute("data-lwe"); renderLockWpEdit(); }); });
+}
+function openLockWpEdit(){
+  lweSel=(typeof state!=="undefined" && state.lockWp) || "assets/wallpaper-lock.webp";
+  renderLockWpEdit();
+  var el=$("#lockWpEdit"); if(el){ el.classList.add("open"); el.setAttribute("aria-hidden","false"); }
+}
+function closeLockWpEdit(){ var el=$("#lockWpEdit"); if(el){ el.classList.remove("open"); el.setAttribute("aria-hidden","true"); } }
+(function(){
+  var cb=$("#lweCancel"); if(cb) cb.addEventListener("click", closeLockWpEdit);
+  var db=$("#lweDone"); if(db) db.addEventListener("click", function(){
+    state.lockWp= (lweSel && lweSel!=="assets/wallpaper-lock.webp")? lweSel : null;
+    applyLockWp(); closeLockWpEdit(); updatePhoneUI(); toast("ロック画面の壁紙を変更しました");
+  });
+  var ls=$("#lockScreen"); if(!ls) return;
+  var t=null, sx=0, sy=0;
+  ls.addEventListener("pointerdown", function(e){
+    sx=e.clientX; sy=e.clientY;
+    if(t) clearTimeout(t);
+    t=setTimeout(function(){ t=null; window.__lockWpHold=true; openLockWpEdit(); setTimeout(function(){ window.__lockWpHold=false; }, 500); }, 620);
+  });
+  ["pointerup","pointercancel"].forEach(function(ev){ ls.addEventListener(ev, function(){ if(t){ clearTimeout(t); t=null; } }); });
+  ls.addEventListener("pointermove", function(e){ if(t && (Math.abs(e.clientX-sx)>12 || Math.abs(e.clientY-sy)>12)){ clearTimeout(t); t=null; } });
+  window.addEventListener("load", function(){ applyLockWp(); });
+})();
 var phv={ list:[], idx:0 };
 /* ============ v102 addendum: Photos "Memories" — an auto-playing
    movie, distinct from the viewer's manual slideshow: a title
@@ -6729,7 +7017,21 @@ function miniPhotos(mode){
     defs.push({key:"sl", title:"寝顔", items:all.filter(function(x){ return x.key.indexOf("sl:")===0; })});
     defs.push({key:"scenes", title:"エピソードの場面", items:all.filter(function(x){ return x.key.indexOf("sc:")===0; })});
     defs.push({key:"daily", title:"日常の記録", items:all.filter(function(x){ return x.key.indexOf("dy:")===0; })});
+    defs.push({key:"shared", title:"DALMÉ 共有アルバム", items:all.filter(function(x){ return x.key.indexOf("sh:")===0 || x.key.indexOf("shx:")===0; })});
     defs.push({key:"fav", title:"お気に入り", items:all.filter(function(x){ return favs[x.key]; })});
+    return defs.filter(function(d){ return d.items.length; });
+  }
+  /* v103: People — the iOS person classification, built purely from
+     the tags the photo rows already carry (ph:<id>, ts:/sl: unlocks,
+     the shared album's faces list, the members' own rows). No face
+     recognition is faked; the data was always labelled. */
+  function peopleDefs(){
+    var defs=[];
+    PEOPLE.forEach(function(p){ defs.push({ key:"person:"+p.id, name:p.realName, face:p.photos[0].src, items:all.filter(function(x){ return x.key.indexOf("ph:"+p.id+":")===0 || x.key==="ts:"+p.id || x.key==="sl:"+p.id; }) }); });
+    defs.push({ key:"person:nao", name:"なお", face:"assets/nao-1.webp", items:all.filter(function(x){ return x.key.indexOf("ph:nao:")===0 || x.key.indexOf("shx:")===0 || (x.faces && x.faces.indexOf("nao_days")>=0); }) });
+    [ ["yuna_dalme","ユナ","assets/ava/face-yuna.webp"], ["sea_dalme","セア","assets/ava/face-sea.webp"], ["mio_dalme","ミオ","assets/ava/face-mio.webp"] ].forEach(function(m){
+      defs.push({ key:"person:"+m[0], name:m[1], face:m[2], items:all.filter(function(x){ return x.by===m[0] || x.key.indexOf("dm:"+m[0]+":")===0 || (x.faces && x.faces.indexOf(m[0])>=0); }) });
+    });
     return defs.filter(function(d){ return d.items.length; });
   }
   var html="", tab="all";
@@ -6746,11 +7048,23 @@ function miniPhotos(mode){
     var favD=defsA.filter(function(d){ return d.key==="fav"; })[0];
     html='<div class="ph-alb-head">マイアルバム</div><div class="ph-alb-grid">'
       + cards.map(function(d){ return '<button class="ph-alb" data-album="'+d.key+'"><img loading="lazy" src="'+d.items[0].src+'" alt=""><b>'+esc(d.title)+'</b><span>'+d.items.length+'</span></button>'; }).join("")+'</div>'
+      + '<div class="ph-alb-head">ピープル</div><div class="ph-people">'
+      + peopleDefs().map(function(d){ return '<button class="ph-person" data-person="'+d.key+'"><img loading="lazy" src="'+d.face+'" alt=""><b>'+esc(d.name)+'</b><span>'+d.items.length+'</span></button>'; }).join("")+'</div>'
       + (favD? '<div class="ph-alb-head">ユーティリティ</div><button class="ph-util" data-phtab="fav"><span class="pu-ic">'+icoF('heart',16)+'</span><b style="flex:1">お気に入り</b><span class="pu-n">'+favD.items.length+'</span><span class="chev">›</span></button>' : "");
   } else if(mode && mode.indexOf("album:")===0){ tab="albums";
     var dk=mode.slice(6); var def=albumDefs().filter(function(d){ return d.key===dk; })[0];
     html= def? '<div class="ph-alb-title">'+esc(def.title)+'<span>'+def.items.length+'枚</span></div>'+gridOf(def.items) : gridOf(all);
+    if(def && dk==="shared"){
+      html='<div class="ph-alb-title">'+esc(def.title)+'<span>'+def.items.length+'枚</span></div>'
+        + '<div class="ph-shared-note"><span class="avs">'+["yuna_dalme","sea_dalme","mio_dalme","nao_days"].map(function(u){ return '<img src="'+igxAvaSrc(u)+'" alt="">'; }).join("")+'</span><span>ユナ・セア・ミオとの共有アルバム。日が進むと、メンバーが写真を足していきます</span></div>'
+        + gridOf(def.items)
+        + '<button class="ph-addbtn" id="phAddOpen">＋ 写真を追加</button>';
+    }
     if(def){ miniSubBack=function(){ miniPhotos("albums"); }; subAnim(); }
+  } else if(mode && mode.indexOf("person:")===0){ tab="albums";
+    var pd=peopleDefs().filter(function(d){ return d.key===mode; })[0];
+    html= pd? '<div class="ph-phead"><img src="'+pd.face+'" alt=""><b>'+esc(pd.name)+'</b><span>'+pd.items.length+'枚</span></div>'+gridOf(pd.items) : gridOf(all);
+    if(pd){ miniSubBack=function(){ miniPhotos("albums"); }; subAnim(); }
   } else if(mode==="search"){ tab="search";
     html='<div style="padding:10px 12px 4px"><input id="phSearch" type="search" placeholder="写真を検索（名前・場面）" style="width:100%;border:none;background:#e9e9ee;border-radius:10px;padding:9px 12px;font-size:14px;outline:none"></div><div id="phResults">'+gridOf(all)+'</div>';
   } else {
@@ -6765,6 +7079,8 @@ function miniPhotos(mode){
   body.querySelectorAll("[data-mem]").forEach(function(b){ b.addEventListener("click", function(){ memPlay(parseInt(this.getAttribute("data-mem"),10)); }); });
   body.querySelectorAll("[data-phtab]").forEach(function(b){ b.addEventListener("click", function(){ miniPhotos(this.getAttribute("data-phtab")); }); });
   body.querySelectorAll("[data-album]").forEach(function(b){ b.addEventListener("click", function(){ miniPhotos("album:"+this.getAttribute("data-album")); }); });
+  body.querySelectorAll("[data-person]").forEach(function(b){ b.addEventListener("click", function(){ miniPhotos(this.getAttribute("data-person")); }); });
+  var pab=$("#phAddOpen"); if(pab) pab.addEventListener("click", openPhAdd);
   var si=$("#phSearch");
   if(si){ si.addEventListener("input", function(){
     var q=this.value.trim(); var res=q? all.filter(function(x){ return x.cap.indexOf(q)>=0; }) : all;
@@ -6913,7 +7229,17 @@ function drawPhv(){
   var img=$("#phvImg"); if(!img) return;
   img.src=x.src; img.classList.remove("sv-in"); void img.offsetWidth; img.classList.add("sv-in");
   var p=phDateParts(x); var de=$("#phvDate"); if(de) de.innerHTML="<b>"+p.d+"</b><span>"+p.t+"</span>";
-  var cap=$("#phvCap"); if(cap){ cap.textContent=x.cap; cap.classList.toggle("off", !phvCapOn); }
+  var cap=$("#phvCap");
+  if(cap){
+    /* v103: shared-album photos carry who added them and the little
+       comment thread under the caption, like the real shared albums */
+    if(x.by){
+      cap.innerHTML= (x.comments && x.comments.length? '<span class="phv-by"><img src="'+igxAvaSrc(x.by)+'" alt=""><span><b>'+esc(x.by)+'</b> が追加</span></span>' : "")
+        + '<span>'+esc(x.cap)+'</span>'
+        + ((x.comments && x.comments.length)? '<span class="phv-cmts">'+x.comments.map(function(cm){ return '<span class="phv-cmt"><img src="'+igxAvaSrc(cm[0])+'" alt=""><span><b>'+esc(cm[0])+'</b>'+esc(cm[1])+'</span></span>'; }).join("")+'</span>' : "");
+    } else cap.textContent=x.cap;
+    cap.classList.toggle("off", !phvCapOn);
+  }
   var info=$("#phvInfo"); if(info) info.classList.toggle("off", !phvCapOn);
   var fav=$("#phvFav"); var on=!!(state.favs && state.favs[x.key]);
   fav.classList.toggle("on", on);
@@ -6966,6 +7292,7 @@ function igEnsure(){
   if(!state.ig.replies) state.ig.replies={}; if(!state.ig.own) state.ig.own=[];
   if(!state.ig.actx) state.ig.actx=[]; /* v98: her posts' incoming activity (partner/member reactions) */
   if(state.ig.note===undefined) state.ig.note=null; /* v100: her IG Note (additive) */
+  if(!state.ig.live) state.ig.live={}; /* v103: per-live {notif, ended, hearts} (additive) */
   return state.ig;
 }
 function igxRegOwn(){
@@ -9260,6 +9587,160 @@ function renderIgxBcast(body){
     renderIgxBcast(body);
   }); });
 }
+/* ---- v103: IG LIVE — at set story days, an account goes on air.
+   The tray ring turns into a LIVE badge, a banner row joins the
+   feed, and a push announces the start when the story day arrives.
+   The viewer is a living surface over the host's still: fan
+   comments stream, hearts float, the host answers the room — and
+   she watches anonymously, so her cheers land under a guest label
+   and no fan can ever place her in the audience. When the stream
+   ends it stays behind as a feed post, like the real archive. --- */
+var IG_LIVES=[
+ { key:"live-dalme", user:"dalme_official", host:"DALMÉ 公式", day:10, dur:95, base:86400,
+   title:"『シグナル』本番直前 — 控え室から", img:"assets/sns/sns-dalme-story.webp",
+   pin:"本番直前、少しだけ配信します。応援コメント、待ってます",
+   lines:[[6,"みなさん、来てくれてありがとうございます"],[30,"今日のステージ、4人で全力でいきます"],[58,"コメント、全部読んでます。ありがとう"],[82,"そろそろ本番です。画面の前で見守っててください"]],
+   fanX:[["dalme_fan_jp","本番がんばってください！"],["nao_ouen_jp","シグナル楽しみです！"],["dalme_kr_home","오늘 무대 최고로 기대돼요"]],
+   chips:["応援してます！","本番がんばって！","シグナル楽しみです"],
+   archCap:"『シグナル』本番直前ライブのアーカイブ。控え室から、少しだけ配信しました" },
+ { key:"live-jaehee", user:"jaehee_kim", host:"ジェヒ", day:13, dur:90, base:52100,
+   title:"スタジオから、作業の合間に", img:"assets/sns/sns-jaehee-live.webp",
+   pin:"作業の合間、少しだけ。リクエストはコメントでどうぞ",
+   lines:[[5,"来てくれてありがとうございます！"],[26,"今、曲の仕上げをしてます。少しだけ聴かせたいくらいです"],[52,"からあげの話は…今日は我慢します"],[76,"そろそろ戻ります。来てくれて嬉しかったです"]],
+   fanX:[["gachi_love_j","ジェヒくん、作業がんばって！"],["wish_ouen","声聞けるの嬉しいです"],["wish_kr_home","항상 응원해요"]],
+   chips:["応援してます！","新曲楽しみです","声、聞かせて"],
+   archCap:"スタジオからのゲリラライブ、アーカイブです。来てくれてありがとうございました" },
+ { key:"live-yuna", user:"yuna_dalme", host:"ユナ", day:16, dur:90, base:39800,
+   title:"ユナの夜ライブ — 質問に答えます", img:"assets/sns/sns-yuna-live.webp",
+   pin:"質問はコメントで。答えられる範囲で答えます",
+   lines:[[5,"こんばんは、ユナです。来てくれてありがとう"],[28,"なおのラップですか？ …本番がいちばん伝わると思います"],[55,"次のカムバックも、楽しみにしていてください"],[78,"今日はここまでにします。おやすみなさい"]],
+   fanX:[["dalme_fan_jp","ユナさん、質問いいですか"],["nao_rap_ouen","なおさんのラップ、最高でした"],["busan_nao_fan","夜ライブ嬉しいです"]],
+   chips:["応援してます！","質問あります","今日も素敵です"],
+   archCap:"ユナの夜ライブ、アーカイブ。質問、たくさんありがとうございました" } ];
+var IGL_FANS=[["wish_ouen","かっこいい！"],["nao_ouen_jp","応援してます！"],["wish_mom_jp","今日も素敵です"],["nao_rap_ouen","待ってました！"],["wish_kr_home","최고예요!"],["busan_nao_fan","雰囲気、すごく好きです"],["wish_new2026","はじめまして、応援してます"],["stage_cam_jp","画質いいですね"],["dalme_fan_jp","大好きです"],["wish_hako2","コメント読んでくれて嬉しい"]];
+function igLiveState(){ igEnsure(); if(!state.ig.live) state.ig.live={}; return state.ig.live; }
+function igLiveDef(key){ for(var i=0;i<IG_LIVES.length;i++) if(IG_LIVES[i].key===key) return IG_LIVES[i]; return null; }
+function igLiveActive(lv){ var S=igLiveState(); return lv && (state.day||0)>=lv.day && !(S[lv.key] && S[lv.key].ended); }
+function igLiveForUser(user){ for(var i=0;i<IG_LIVES.length;i++) if(IG_LIVES[i].user===user && igLiveActive(IG_LIVES[i])) return IG_LIVES[i]; return null; }
+function igLiveViewers(lv, el){ var grow=1+Math.min(0.55, el/lv.dur*0.55); var jit=1+0.03*Math.sin(el*0.7)+0.02*Math.sin(el*2.3); return Math.round(lv.base*grow*jit); }
+function igLiveBarHTML(){
+  var act=IG_LIVES.filter(igLiveActive); if(!act.length) return "";
+  var lv=act[0];
+  return '<button class="igx-livebar" data-livebar="'+lv.key+'"><img src="'+igxAvaSrc(lv.user)+'" alt=""><span class="tx"><b>'+esc(lv.host)+'がライブ配信中</b><span>'+esc(lv.title)+'</span></span><span class="lv">LIVE</span><span class="vw">'+igxFmt(igLiveViewers(lv, 20))+'人</span></button>';
+}
+function igLiveArchPost(lv){
+  var p=igxDynPost("arch-"+lv.key, lv.user, lv.img, lv.archCap, Math.round(lv.base*2.6));
+  p.time="ライブ配信"; p.loc="";
+  p.comments=[[ "wish_ouen","ライブ見てました！",18 ],[ "nao_ouen_jp","アーカイブ残してくれて嬉しい",9 ]];
+  return p;
+}
+function igLiveArchHTML(){
+  var S=igLiveState();
+  return IG_LIVES.filter(function(lv){ return S[lv.key] && S[lv.key].ended; }).map(function(lv, i){ return igxPostHTML(igLiveArchPost(lv), i+1); }).join("");
+}
+function igLiveNotifyCheck(){
+  var S=igLiveState(); var day=state.day||0; var latest=null;
+  IG_LIVES.forEach(function(lv){
+    if(day>=lv.day && !(S[lv.key] && S[lv.key].ended) && !(S[lv.key] && S[lv.key].notif)){
+      if(!S[lv.key]) S[lv.key]={};
+      S[lv.key].notif=1; latest=lv;
+    }
+  });
+  if(latest){ phonePush("ig", latest.host+"がライブ配信を開始", latest.title); phone.pushLive=latest.key; }
+}
+var igl=null;
+function igLiveOpen(key){
+  var lv=igLiveDef(key); if(!lv || !igLiveActive(lv)) return;
+  igLiveClose(true);
+  var ov=$("#igLive"); if(!ov) return;
+  igl={ lv:lv, t0:Date.now(), tick:null, fanAt:1.2, fanI:xHashStr("igl:"+key)%7, hostI:0, hearts:0, fanHeartAt:2, ended:false };
+  $("#iglBg").src=lv.img;
+  $("#iglAva").src=igxAvaSrc(lv.user);
+  $("#iglName").textContent=lv.user;
+  $("#iglTitle").textContent=lv.title;
+  var pin=$("#iglPin"); pin.hidden=!lv.pin; $("#iglPinTx").textContent=lv.pin||"";
+  $("#iglCmts").innerHTML="";
+  $("#iglHearts").innerHTML="";
+  $("#iglEnd").classList.remove("open");
+  $("#iglChips").innerHTML= lv.chips.map(function(c, i){ return '<button data-iglchip="'+i+'">'+esc(c)+'</button>'; }).join("");
+  $("#iglChips").querySelectorAll("[data-iglchip]").forEach(function(b){ b.addEventListener("click", function(){
+    var c=lv.chips[parseInt(this.getAttribute("data-iglchip"),10)];
+    iglPostCmt("あなた（匿名）", c, true, false);
+    iglHeartBurst(2);
+  }); });
+  ov.classList.add("open");
+  iglPostCmt(lv.user, lv.lines[0][1], false, true);
+  igl.hostI=1;
+  igl.tick=setInterval(iglTick, 400);
+  iglTick();
+}
+function iglElapsed(){ return igl? (Date.now()-igl.t0)/1000 : 0; }
+function iglTick(){
+  if(!igl) return;
+  var el=iglElapsed(), lv=igl.lv;
+  $("#iglViewN").textContent=igxFmt(igLiveViewers(lv, el));
+  while(igl.hostI<lv.lines.length && lv.lines[igl.hostI][0]<=el){ iglPostCmt(lv.user, lv.lines[igl.hostI][1], false, true); igl.hostI++; }
+  while(igl.fanAt<=el){
+    var pool=IGL_FANS.concat(lv.fanX||[]);
+    var c=pool[(igl.fanI*5+Math.floor(el))%pool.length]; igl.fanI++;
+    iglPostCmt(c[0], c[1], false, false);
+    igl.fanAt+= 2 + ((igl.fanI*37)%16)/10;
+  }
+  while(igl.fanHeartAt<=el){ iglSpawnHeart(false); igl.fanHeartAt+= 1.1 + ((Math.floor(el*3)%10)/9); }
+  if(el>=lv.dur) igLiveFinish();
+}
+function iglPostCmt(user, text, mine, host){
+  var box=$("#iglCmts"); if(!box) return;
+  var d=document.createElement("div");
+  d.className="igl-cmt"+(mine? " mine":"")+(host? " host":"");
+  d.innerHTML='<img src="'+igxAvaSrc(user==="\u3042\u306a\u305f\uff08\u533f\u540d\uff09"? "wish_ouen" : user)+'" alt=""><span><b>'+esc(user)+'</b>'+esc(text)+'</span>';
+  box.appendChild(d);
+  while(box.children.length>13) box.removeChild(box.firstChild);
+}
+function iglSpawnHeart(mine){
+  var box=$("#iglHearts"); if(!box) return;
+  var s=document.createElement("span");
+  s.className="igl-heart";
+  var sz= mine? 24+Math.random()*8 : 17+Math.random()*9;
+  s.style.left=(Math.random()*26)+"px";
+  s.style.color= mine? "#ff5c8a" : ["#ff2e63","#ff7a18","#ffd166","#ff5c8a"][Math.floor(Math.random()*4)];
+  s.innerHTML='<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+  box.appendChild(s);
+  if(igl) igl.hearts++;
+  setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); }, 2900);
+}
+function iglHeartBurst(n){ for(var i=0;i<n;i++) (function(k){ setTimeout(function(){ iglSpawnHeart(true); }, k*110); })(i); }
+function igLiveFinish(){
+  if(!igl || igl.ended) return;
+  igl.ended=true;
+  var lv=igl.lv, S=igLiveState();
+  if(!S[lv.key]) S[lv.key]={};
+  S[lv.key].ended=1; S[lv.key].hearts=igl.hearts;
+  if(igl.tick){ clearInterval(igl.tick); igl.tick=null; }
+  igLiveArchPost(lv);
+  $("#iglEndAva").src=igxAvaSrc(lv.user);
+  $("#iglEndTx").innerHTML="視聴者 "+igxFmt(igLiveViewers(lv, lv.dur))+" 人 ・ ハート "+igxFmt(igl.hearts+Math.round(lv.base/90))+" 個<br>配信はアーカイブとして、フィードに残りました";
+  $("#iglEnd").classList.add("open");
+  sfx("recv");
+}
+function igLiveClose(silent){
+  if(igl && !igl.ended && iglElapsed()>=igl.lv.dur*0.5){
+    var S=igLiveState(); if(!S[igl.lv.key]) S[igl.lv.key]={};
+    S[igl.lv.key].ended=1; S[igl.lv.key].hearts=igl.hearts;
+    igLiveArchPost(igl.lv);
+    if(!silent) setTimeout(function(){ toast("ライブは終了し、アーカイブが残りました"); }, 60);
+  }
+  if(igl && igl.tick){ clearInterval(igl.tick); }
+  igl=null;
+  var ov=$("#igLive"); if(ov) ov.classList.remove("open");
+  if(phone.mini==="ig" && typeof renderIgxTab==="function" && igxView.tab==="home") renderIgxTab();
+}
+(function(){
+  var hb=$("#iglHeartBtn"); if(hb) hb.addEventListener("click", function(){ if(igl){ iglHeartBurst(3); buzzVib(6); } });
+  var xb=$("#iglX"); if(xb) xb.addEventListener("click", function(){ igLiveClose(false); });
+  var eb=$("#iglEndBtn"); if(eb) eb.addEventListener("click", function(){ igLiveClose(false); });
+})();
+
 function renderIgxDmList(body){
   var html='<div class="igx"><button class="igx-back" id="igxDmBack"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg>nao_days</button>'
     + igNotesHTML() /* v100: Notes sit over the thread list, like the real DM tab */
@@ -9742,10 +10223,12 @@ function renderIgxTab(){
       + '<button class="igx-icobtn" data-igx="dm" aria-label="メッセージ">'+IGX_SVG.share+(igDmUnread()? '<span class="cnt">'+igDmUnread()+'</span>' : "")+'</button></div>'
       + '<div class="igx-stories">'
       + '<button class="igx-story" data-story="nao_days"><div class="igx-ring plain"><img src="'+NAO_ICON+'" alt="" style="object-position:50% 22%"><span class="plus">+</span></div><p>nao_days</p></button>'
-      + storyList().map(function(k){ var st=STORIES[k]; var seen=storySeenAll(k); var cf=!seen && storyHasCF(k); return '<button class="igx-story" data-story="'+k+'"><div class="igx-ring'+(seen? " seen":cf? " cf":"")+'"><img src="'+storyAvaSrc(k)+'" alt=""></div><p>'+esc(st.name)+'</p></button>'; }).join("")
+      + storyList().map(function(k){ var st=STORIES[k]; var lv=igLiveForUser(k); if(lv) return '<button class="igx-story" data-live="'+lv.key+'"><div class="igx-ring live"><img src="'+storyAvaSrc(k)+'" alt=""><span class="livebadge">LIVE</span></div><p>'+esc(st.name)+'</p></button>'; var seen=storySeenAll(k); var cf=!seen && storyHasCF(k); return '<button class="igx-story" data-story="'+k+'"><div class="igx-ring'+(seen? " seen":cf? " cf":"")+'"><img src="'+storyAvaSrc(k)+'" alt=""></div><p>'+esc(st.name)+'</p></button>'; }).join("")
       + '</div>'
+      + igLiveBarHTML()
       + (function(){ var _fid=null; try{ _fid=flameTargetId(); }catch(e){} var _fp=_fid? igxFlamePost(_fid) : null; return _fp? igxPostHTML(_fp, 0) : ""; })()
       + (igEnsure().own||[]).map(function(o, i){ var op=igxFindPost(o.id); return op? igxPostHTML(op, i) : ""; }).join("")
+      + igLiveArchHTML()
       + igxVisiblePosts().map(function(p, i){ return igxPostHTML(p, i+2); }).join("")
       + '</div>' + igxTabbarHTML();
   }
@@ -9851,6 +10334,8 @@ function renderIgxTab(){
   }
   body.innerHTML=html; body.scrollTop=0;
   body.querySelectorAll("[data-story]").forEach(function(b){ b.addEventListener("click", function(){ openStory(this.getAttribute("data-story")); }); });
+  body.querySelectorAll("[data-live]").forEach(function(b){ b.addEventListener("click", function(){ igLiveOpen(this.getAttribute("data-live")); }); });
+  body.querySelectorAll("[data-livebar]").forEach(function(b){ b.addEventListener("click", function(){ igLiveOpen(this.getAttribute("data-livebar")); }); });
   body.querySelectorAll("[data-igx]").forEach(function(b){ b.addEventListener("click", function(){ igxView.tab= this.getAttribute("data-igx")==="dm"? "dm" : "act"; igxView.single=null; renderIgxTab(); }); });
   igxWireAll(body);
   wireIgxTabs(body);
@@ -10579,6 +11064,7 @@ function lnCallStart(id, liveNow){
   $("#clState").textContent="発信中…"; $("#clSub").textContent="";
   $("#clMute").classList.remove("off"); $("#clSpk").classList.remove("off"); var _cv=$("#clVid"); if(_cv) _cv.classList.add("off");
   ov.classList.add("open"); ov.classList.add("ringing");
+  var _shp=$("#clShareP"); if(_shp) _shp.hidden=true; var _shb=$("#clShare"); if(_shb) _shb.classList.remove("on"); clShare.on=false; clShare.reacted=false; /* v103: a fresh call starts with no shared song */
   renderIsland(); /* v100: the call takes the island */
   var lines=lnCall.lines||LN_CALL_LINES[p.style]||LN_CALL_LINES.hiroto;
   lnCall.lines=null;
@@ -10590,6 +11076,7 @@ function lnCallStart(id, liveNow){
       lnCall.sec++;
       $("#clState").textContent="通話中 "+lnCallFmt(lnCall.sec);
       renderIsland(); /* v100: island timer, updated in place */
+      clShareTick(); /* v103: the shared song's progress rides the same tick */
       if(lnCall.sec===25) $("#clSub").textContent=lines[1]||lines[0];
     },1000);
   };
@@ -10607,6 +11094,7 @@ function lnCallEnd(){
   if(lnCall.t1){ clearTimeout(lnCall.t1); lnCall.t1=null; }
   if(lnCall.timer){ clearInterval(lnCall.timer); lnCall.timer=null; }
   lnCall.phase="idle"; lnCall.id=null; lnCall.sec=0; lnCall.minimized=false;
+  var _shp2=$("#clShareP"); if(_shp2) _shp2.hidden=true; var _shb2=$("#clShare"); if(_shb2) _shb2.classList.remove("on"); clShare.on=false; /* v103: the session UI goes with the call; the song itself keeps playing in Music, like the real thing */
   var ov=$("#lnCall"); if(ov){ ov.classList.remove("open"); ov.classList.remove("ringing"); ov.classList.remove("video"); }
   renderIsland();
   if(wasLive && dur>=1 && id && state.chats[id]){
@@ -10640,6 +11128,77 @@ function lnCallEnd(){
     var on=ov.classList.toggle("video");
     this.classList.toggle("off", !on);
     if(on) sfx("recv");
+  });
+})();
+
+/* ---- v103: SharePlay-style co-listening — during a call she can
+   start a song "for both of them": it plays through the real Music
+   player (the single source of truth), the call screen mirrors the
+   title / artwork / progress and can pause it, and a few seconds
+   in he reacts in his own voice on the call's subtitle line. The
+   Dynamic Island keeps the call (its priority already wins), so
+   nothing fights. Runtime only — no save fields. ---- */
+var CL_SHARE_LINES={
+ hiroto:"一緒に聴けてる？ …この曲、なおに聴かせたかってん",
+ sion:"聞こえていますか。…同じ曲を、同じ時間に",
+ yushi:"聴けてます…！ 同じ曲、嬉しいです",
+ jaehee:"聞こえてますか！ 一緒に聴けるの、いいですね！",
+ riku:"聞こえるか。…悪くないやろ、この曲",
+ ryo:"聞こえてます？ リョウも一緒に聴いてます！",
+ sakuya:"…聞こえています。同じ曲、同じ時間" };
+var clShare={ on:false, songId:null, reacted:false };
+function clShareArt(s){
+  if(s.img) return '<img src="'+s.img+'" alt="">';
+  return '<span style="display:grid;place-items:center;width:100%;height:100%;background:'+(s.g||"linear-gradient(140deg,#868e96,#495057)")+'"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M9 18.6A2.6 2.6 0 1 1 6.4 16c.55 0 1.07.17 1.5.47V5.2L19 3v11.6a2.6 2.6 0 1 1-2-2.5V6.6L9 8.4v10.2z"/></svg></span>';
+}
+function clShareRenderList(){
+  var box=$("#clShareList"); if(!box) return;
+  var songs=MU_SONGS.filter(function(s){ return s.a==="DALMÉ"; }).slice(0,5);
+  box.innerHTML= songs.map(function(s){ return '<button class="cls-row" data-clsong="'+s.id+'"><span class="art">'+clShareArt(s)+'</span><span class="tt"><b>'+esc(s.t)+'</b><span>'+esc(s.a)+'</span></span><span class="dur">'+muFmt(s.dur)+'</span></button>'; }).join("");
+  box.querySelectorAll("[data-clsong]").forEach(function(b){ b.addEventListener("click", function(){ clSharePlay(this.getAttribute("data-clsong")); }); });
+}
+function clSharePlay(id){
+  var s=muSong(id); if(!s) return;
+  muPlayQueue([id], 0);
+  clShare.on=true; clShare.songId=id;
+  var now=$("#clShareNow"); if(now) now.hidden=false;
+  clShareTick();
+  if(!clShare.reacted && lnCall.phase==="live"){
+    clShare.reacted=true;
+    setTimeout(function(){
+      if(lnCall.phase!=="live" || !clShare.on) return;
+      var p=byId(lnCall.id); if(!p) return;
+      var sub=$("#clSub"); if(sub) sub.textContent=CL_SHARE_LINES[p.style]||"";
+    }, 2800);
+  }
+}
+function clShareTick(){
+  if(!clShare.on) return;
+  var s=muCurSong(); if(!s) return;
+  var t=$("#clsTitle"); if(!t) return;
+  t.textContent=s.t;
+  $("#clsArtist").textContent=s.a+" ・ 一緒に聴いています";
+  $("#clsArt").innerHTML=clShareArt(s);
+  var f=$("#clsProgFill"); if(f) f.style.width= Math.min(100, (phone.music.pos/s.dur)*100)+"%";
+  $("#clsPos").textContent=muFmt(phone.music.pos);
+  $("#clsDur").textContent=muFmt(s.dur);
+  $("#clsPlay").innerHTML= phone.music.playing? MU_SVG.pauseS : MU_SVG.playS;
+}
+(function(){
+  var btn=$("#clShare"); if(!btn) return;
+  btn.addEventListener("click", function(){
+    var p=$("#clShareP"); if(!p) return;
+    var willOpen=p.hidden;
+    if(willOpen) clShareRenderList();
+    p.hidden=!willOpen;
+    btn.classList.toggle("on", willOpen);
+    if(willOpen) clShareTick();
+  });
+  var xb=$("#clShareX"); if(xb) xb.addEventListener("click", function(){ var p=$("#clShareP"); if(p) p.hidden=true; btn.classList.remove("on"); });
+  var pb=$("#clsPlay"); if(pb) pb.addEventListener("click", function(){ muTogglePlay(); clShareTick(); });
+  var sb=$("#clsStop"); if(sb) sb.addEventListener("click", function(){
+    if(phone.music.playing) muTogglePlay();
+    clShare.on=false; var now=$("#clShareNow"); if(now) now.hidden=true;
   });
 })();
 
@@ -10915,7 +11474,7 @@ function initPhone(){
     if(d0) d0.classList.toggle("on", !showMem);
     if(d1) d1.classList.toggle("on", showMem);
   });
-  $("#lockScreen").addEventListener("click", function(){ unlockPhone(); });
+  $("#lockScreen").addEventListener("click", function(){ if(window.__lockWpHold) return; unlockPhone(); });
   document.querySelectorAll(".lock-quick [data-lq]").forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation();
     if(this.getAttribute("data-lq")==="flash"){ if(typeof setTorch==="function") setTorch(!window.__torchOn); }
     /* the camera quick button stays as a visual prop of the lock
