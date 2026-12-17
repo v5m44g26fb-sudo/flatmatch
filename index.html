@@ -400,6 +400,15 @@ img{ -webkit-user-drag:none; }
 .igx-ph img{ width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
 .igx-burst{ position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; opacity:0; }
 .igx-burst.go{ animation:igxburst .5s ease-out; }
+/* v104: Live Photo posts — LIVE pill at the media's top-right and
+   the same slow replay motion as the Photos viewer while held.
+   The img keeps its own long-press wiring (igxWirePost); the OS
+   callout is suppressed so a hold reads as a hold, not a menu. */
+.igx-livebadge{ position:absolute; top:10px; right:10px; z-index:3; display:inline-flex; align-items:center; gap:5px; background:rgba(20,20,24,.55); color:#fff; font-size:10.5px; font-weight:700; letter-spacing:.08em; padding:4px 9px 4px 7px; border-radius:999px; pointer-events:none; backdrop-filter:blur(6px); }
+.igx-livebadge.playing{ background:rgba(255,255,255,.92); color:#111; }
+.igx-ph img.live-on{ animation:phvLiveMove 3.2s ease-in-out infinite alternate; }
+.igx-ph img.live-on.lp-pan{ animation-name:phvLivePan; }
+.igx-ph img{ -webkit-touch-callout:none; }
 @keyframes igxburst{ 0%{ opacity:0; transform:scale(.4); } 25%{ opacity:1; } 55%{ opacity:1; transform:scale(1.08); } 100%{ opacity:0; transform:scale(1.15) translateY(-8px); } }
 .igx-acts{ display:flex; align-items:center; gap:4px; padding:6px 8px 0; }
 .igx-act{ width:40px; height:40px; display:grid; place-items:center; color:#111; transition:transform .15s ease-out; }
@@ -969,6 +978,45 @@ button.igx-story{ background:none; font-family:inherit; cursor:pointer; }
 .ln-rtitle{ font-size:15.5px; font-weight:800; }
 .ln-scroll{ flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:14px 12px 10px; display:flex; flex-direction:column; gap:9px; }
 .ln-scroll::-webkit-scrollbar{ width:0 }
+/* v104: per-room talk wallpapers — the real LINE lets every room
+   carry its own background. Presets are pure CSS (flat colours and
+   generated patterns, no image assets); a photo wallpaper rides an
+   inline background-image on top of the photo variant. The choice
+   is stored per room (state.lnWp) — his rooms and the official
+   accounts' rooms are independent, like the real app. */
+.ln-room[data-wp="white"], .ln-offroom[data-wp="white"]{ background:#ffffff; }
+.ln-room[data-wp="cream"], .ln-offroom[data-wp="cream"]{ background:#f7f0dd; }
+.ln-room[data-wp="sakura"], .ln-offroom[data-wp="sakura"]{ background:#f9e2e9; }
+.ln-room[data-wp="mint"], .ln-offroom[data-wp="mint"]{ background:#dcf2ea; }
+.ln-room[data-wp="navy"], .ln-offroom[data-wp="navy"]{ background:#2c3a56; }
+.ln-room[data-wp="dots"], .ln-offroom[data-wp="dots"]{ background-color:#edf3fa; background-image:radial-gradient(rgba(91,132,182,.30) 1.6px, transparent 1.8px); background-size:22px 22px; }
+.ln-room[data-wp="stripe"], .ln-offroom[data-wp="stripe"]{ background-color:#f4f0e6; background-image:repeating-linear-gradient(45deg, rgba(163,132,92,.15) 0 10px, rgba(163,132,92,0) 10px 20px); }
+.ln-room[data-wp="grid"], .ln-offroom[data-wp="grid"]{ background-color:#edf5ec; background-image:linear-gradient(rgba(96,144,96,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(96,144,96,.18) 1px, transparent 1px); background-size:26px 26px; }
+.ln-room[data-wp="photo"], .ln-offroom[data-wp="photo"]{ background-size:cover; background-position:center; }
+.ln-offroom{ min-height:100%; box-sizing:border-box; padding:6px 0 20px; background:#8ba6c9; }
+.ln-offroom .ln-offtime{ color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.35); }
+.ln-offroom[data-wp="white"] .ln-offtime, .ln-offroom[data-wp="cream"] .ln-offtime, .ln-offroom[data-wp="sakura"] .ln-offtime, .ln-offroom[data-wp="mint"] .ln-offtime, .ln-offroom[data-wp="dots"] .ln-offtime, .ln-offroom[data-wp="stripe"] .ln-offtime, .ln-offroom[data-wp="grid"] .ln-offtime{ color:#8e8e93; text-shadow:none; }
+/* v104: room menu + wallpaper picker sheets (inside the LINE app) */
+.ln-sheetbg{ position:absolute; inset:0; background:rgba(0,0,0,.38); z-index:47; opacity:0; pointer-events:none; transition:opacity .22s ease-out; }
+.ln-sheetbg.open{ opacity:1; pointer-events:auto; }
+.ln-sheet{ position:absolute; left:0; right:0; bottom:0; z-index:48; background:#fff; border-radius:18px 18px 0 0; transform:translateY(106%); transition:transform .27s cubic-bezier(.32,.9,.35,1); max-height:84%; display:flex; flex-direction:column; box-shadow:0 -6px 28px rgba(0,0,0,.18); }
+.ln-sheet.open{ transform:none; }
+.ln-sheet .grab{ width:38px; height:4.5px; border-radius:3px; background:#d9d9de; margin:9px auto 2px; flex:none; }
+.ln-sheet h3{ margin:0; padding:8px 18px 4px; font-size:16px; font-weight:800; }
+.ln-sheet .sub{ padding:0 18px 8px; font-size:12px; color:#8e8e93; }
+.ln-mrow{ display:flex; align-items:center; gap:12px; width:100%; padding:14px 18px; background:none; border:none; border-top:1px solid #f0f0f3; font-family:inherit; font-size:14.5px; font-weight:600; color:#1c1c1e; cursor:pointer; text-align:left; }
+.ln-mrow:active{ background:#f5f5f8; }
+.ln-mrow .sw{ width:34px; height:34px; border-radius:9px; flex:none; outline:1px solid rgba(0,0,0,.1); outline-offset:-1px; background-size:cover; background-position:center; }
+.ln-mrow .chev{ margin-left:auto; color:#c7c7cc; font-size:17px; }
+.ln-mrow .val{ margin-left:auto; font-size:12.5px; color:#8e8e93; font-weight:600; }
+.ln-wpgrid{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px 12px; padding:8px 18px 4px; overflow-y:auto; }
+.ln-wpgrid .wp{ display:flex; flex-direction:column; align-items:center; gap:6px; background:none; border:none; font-family:inherit; cursor:pointer; padding:0; }
+.ln-wpgrid .wp .th{ width:100%; aspect-ratio:9/13; border-radius:10px; outline:1px solid rgba(0,0,0,.1); outline-offset:-1px; background-size:cover; background-position:center; position:relative; }
+.ln-wpgrid .wp.on .th{ box-shadow:0 0 0 2.5px #06c755; }
+.ln-wpgrid .wp span{ font-size:11px; font-weight:600; color:#3a3a3c; }
+.ln-wpsec{ padding:12px 18px 0; font-size:12px; font-weight:700; color:#8e8e93; }
+.ln-sheet .done{ margin:12px 18px calc(14px + env(safe-area-inset-bottom)); background:#06c755; color:#fff; border:none; border-radius:12px; padding:13px; font-family:inherit; font-size:15px; font-weight:800; cursor:pointer; flex:none; }
+.ln-sheet .done:active{ transform:scale(.98); }
 .ln-day{ align-self:center; background:rgba(0,0,0,.22); color:#fff; font-size:11px; border-radius:11px; padding:3px 11px; }
 .ln-sys{ align-self:center; background:rgba(0,0,0,.16); color:#fff; font-size:11px; border-radius:11px; padding:3px 11px; text-align:center; max-width:88%; line-height:1.5; }
 .ln-msg{ display:flex; gap:7px; max-width:84%; }
@@ -1157,6 +1205,17 @@ button.igx-story{ background:none; font-family:inherit; cursor:pointer; }
 .phv-bar,.phv-cap,.phv-strip,.phv-tools{ transition:opacity .25s ease-out; }
 .phv-zoomhint{ position:absolute; left:50%; bottom:14px; transform:translateX(-50%); background:rgba(20,20,24,.62); color:#fff; font-size:11px; font-weight:600; padding:5px 12px; border-radius:999px; pointer-events:none; opacity:0; transition:opacity .3s ease-out; white-space:nowrap; z-index:3; }
 .phv-zoomhint.on{ opacity:1; }
+/* v104: Live Photos — a LIVE pill at the viewer's top-right; while
+   the photo is held, the still breathes (a slow push-in / drift,
+   the way the real Live Photo replays its moment). The badge swaps
+   to a "playing" state so the hold reads as intentional. */
+.phv-live{ position:absolute; top:12px; right:12px; z-index:4; display:none; align-items:center; gap:5px; background:rgba(20,20,24,.55); color:#fff; font-size:10.5px; font-weight:700; letter-spacing:.08em; padding:4px 9px 4px 7px; border-radius:999px; pointer-events:none; backdrop-filter:blur(6px); }
+.phv-live.on{ display:inline-flex; }
+.phv-live.playing{ background:rgba(255,255,255,.92); color:#111; }
+.phv-stage img.live-on{ animation:phvLiveMove 3.2s ease-in-out infinite alternate; }
+.phv-stage img.live-on.lp-pan{ animation-name:phvLivePan; }
+@keyframes phvLiveMove{ from{ transform:scale(1.03) translate(0,0); } to{ transform:scale(1.13) translate(-1.4%,-1.8%); } }
+@keyframes phvLivePan{ from{ transform:scale(1.1) translate(1.6%,0.4%); } to{ transform:scale(1.1) translate(-1.6%,-0.6%); } }
 /* ---- v100: LINE long-press reactions (her side) + video call ---- */
 .ln-msg .ln-mwrap{ position:relative; display:inline-block; }
 .ln-himwrap{ position:relative; display:inline-block; }
@@ -2447,7 +2506,7 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
     </div>
   </div>
   <div class="ln-room" id="lnRoom">
-    <div class="ln-rhead"><button class="ln-back" id="lnRoomBack" aria-label="トーク一覧へ戻る">‹</button><button id="lnProfBtn" style="display:flex;gap:8px;align-items:center;background:none;border:none;cursor:pointer;text-align:left;padding:0;font-family:inherit;min-width:0"><img class="ava" id="lnRoomAva" width="32" height="32" alt="" style="width:32px;height:32px"><span style="min-width:0"><span class="ln-rtitle" id="lnRoomName" style="display:block">—</span><span id="lnRoomSub" style="font-size:10.5px;color:#5b7a9e;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px"></span></span></button><span class="ln-head-ic"><span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><button id="lnCallBtn" aria-label="無料通話" style="background:none;border:none;cursor:pointer;padding:0;color:inherit;display:flex"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></button><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></span></div>
+    <div class="ln-rhead"><button class="ln-back" id="lnRoomBack" aria-label="トーク一覧へ戻る">‹</button><button id="lnProfBtn" style="display:flex;gap:8px;align-items:center;background:none;border:none;cursor:pointer;text-align:left;padding:0;font-family:inherit;min-width:0"><img class="ava" id="lnRoomAva" width="32" height="32" alt="" style="width:32px;height:32px"><span style="min-width:0"><span class="ln-rtitle" id="lnRoomName" style="display:block">—</span><span id="lnRoomSub" style="font-size:10.5px;color:#5b7a9e;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px"></span></span></button><span class="ln-head-ic"><span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><button id="lnCallBtn" aria-label="無料通話" style="background:none;border:none;cursor:pointer;padding:0;color:inherit;display:flex"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></button><button id="lnMenuBtn" aria-label="トークメニュー" style="background:none;border:none;cursor:pointer;padding:0;color:inherit;display:flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></span></div>
     <div class="ln-scroll" id="lnScroll"></div>
     <div class="ln-typing" id="lnTyping"><i></i><i></i><i></i></div>
     <div class="ln-choices" id="lnChoices"></div>
@@ -2467,6 +2526,27 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
   <div class="lnp" id="lnProf" role="dialog" aria-label="プロフィール"></div>
   <!-- v99: full-screen view of a location card he sent -->
   <div class="lnplace" id="lnPlace" role="dialog" aria-label="位置情報"></div>
+  <!-- v104: room menu + per-room wallpaper picker sheets -->
+  <div class="ln-sheetbg" id="lnSheetBg"></div>
+  <div class="ln-sheet" id="lnMenuSheet" role="dialog" aria-label="トーク設定">
+    <span class="grab"></span>
+    <h3 id="lnMenuTitle">トーク設定</h3>
+    <div class="sub">このトークだけの設定です</div>
+    <button class="ln-mrow" id="lnMenuWp"><span class="sw" id="lnMenuWpSw"></span>背景<span class="val" id="lnMenuWpVal"></span><span class="chev">›</span></button>
+    <button class="ln-mrow" id="lnMenuPhoto"><span class="sw" style="background:#eef6ee;display:grid;place-items:center;color:#05a847"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>写真を送る<span class="chev">›</span></button>
+    <button class="ln-mrow" id="lnMenuCall"><span class="sw" style="background:#e8f8ee;display:grid;place-items:center;color:#05a847"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>無料通話<span class="chev">›</span></button>
+    <button class="done" id="lnMenuDone">閉じる</button>
+  </div>
+  <div class="ln-sheet" id="lnWpSheet" role="dialog" aria-label="背景の変更">
+    <span class="grab"></span>
+    <h3>背景</h3>
+    <div class="sub" id="lnWpSub">このトークの背景を選んでね</div>
+    <div class="ln-wpsec">デザイン</div>
+    <div class="ln-wpgrid" id="lnWpPresets"></div>
+    <div class="ln-wpsec">写真から選ぶ</div>
+    <div class="ln-wpgrid" id="lnWpPhotos"></div>
+    <button class="done" id="lnWpDone">完了</button>
+  </div>
   <!-- v32: free-call screen, ported from the Tinder version's call view
        (.call-wrap values; icons are SVG per this app's no-emoji rule) -->
   <div class="lncall" id="lnCall" role="dialog" aria-label="無料通話">
@@ -5189,7 +5269,7 @@ function resetFilters(){
 
 /* ============ SAVE CODE ============ */
 function buildSaveCode(){
-  var d={ v:1, deck:state.deck, filteredOut:state.filteredOut, history:state.history, matches:state.matches, chats:state.chats, totalLikes:state.totalLikes, totalPass:state.totalPass, likedOnce:state.likedOnce, passedOnce:state.passedOnce, superLeft:state.superLeft, rewindLeft:state.rewindLeft, boostLeft:state.boostLeft, photoIdx:state.photoIdx, storySeen:state.storySeen, favs:state.favs, sound:state.sound, setAir:!!state.setAir, setNotif:state.setNotif!==false, setVib:state.setVib!==false, day:state.day, day0:state.day0, seq:state.seq, introSeen:!!state.introSeen, xOwn:state.xOwn, xAct:state.xAct||{}, newsLike:state.newsLike, newsSaved:state.newsSaved, ig:state.ig, muFav:state.muFav||{}, phShared:state.phShared||[], lockWp:state.lockWp||null };
+  var d={ v:1, deck:state.deck, filteredOut:state.filteredOut, history:state.history, matches:state.matches, chats:state.chats, totalLikes:state.totalLikes, totalPass:state.totalPass, likedOnce:state.likedOnce, passedOnce:state.passedOnce, superLeft:state.superLeft, rewindLeft:state.rewindLeft, boostLeft:state.boostLeft, photoIdx:state.photoIdx, storySeen:state.storySeen, favs:state.favs, sound:state.sound, setAir:!!state.setAir, setNotif:state.setNotif!==false, setVib:state.setVib!==false, day:state.day, day0:state.day0, seq:state.seq, introSeen:!!state.introSeen, xOwn:state.xOwn, xAct:state.xAct||{}, newsLike:state.newsLike, newsSaved:state.newsSaved, ig:state.ig, muFav:state.muFav||{}, phShared:state.phShared||[], lockWp:state.lockWp||null, lnWp:state.lnWp||null };
   return btoa(unescape(encodeURIComponent(JSON.stringify(d))));
 }
 function applySaveCode(code){
@@ -5214,6 +5294,7 @@ function applySaveCode(code){
   state.muFav=d.muFav||{};
   state.phShared=d.phShared||[]; /* v103: her additions to the DALMÉ shared album (additive; old codes start empty) */
   state.lockWp=d.lockWp||null; /* v103: chosen lock-screen wallpaper (additive; old codes keep the default) */
+  state.lnWp=d.lnWp||null; /* v104: per-room LINE wallpapers (additive; old codes start all-default) */
   if(typeof applyLockWp==="function") applyLockWp();
   /* v88: held lines belong to the progress that queued them — a
      manually loaded code starts with an empty hold queue, while the
@@ -6805,6 +6886,26 @@ var SLEEPING = {
   ryo:{ src:"assets/sns/sleep-ryo.webp", cap:"リョウの寝顔。カフェで、スケッチの途中にうたた寝してた" },
   sakuya:{ src:"assets/sns/sleep-sakuya.webp", cap:"サクヤの寝顔。朝のパン屋で、クロワッサンの袋の横で落ちてた" }
 };
+/* ============ v104: Live Photos — only the stills whose moment
+   actually moves: Maron mid-walk, the cat café's resident, steam
+   over a Busan stall, and the stage cuts where the lights breathe.
+   Portraits and posed selfies stay still, like the real camera
+   roll where most shots are not Live. The motion style is per
+   photo: "zoom" pushes in slowly, "pan" drifts across the frame.
+   Shared by the Photos viewer and IG posts (single-image only —
+   a carousel is already busy being swiped). ================== */
+var LIVE_PHOTOS={
+  "assets/daily-maron.webp":"pan",
+  "assets/daily-cat.webp":"zoom",
+  "assets/daily-busan.webp":"zoom",
+  "assets/nao-1.webp":"zoom",
+  "assets/sns/sns-nao-stage.webp":"zoom",
+  "assets/sns/sns-sion-stage.webp":"pan",
+  "assets/sns/sns-sakuya-stage.webp":"zoom",
+  "assets/sns/sns-wish-group-stage.webp":"pan"
+};
+var LIVE_SVG='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="7.6" stroke-dasharray="3.6 3.2"/></svg>';
+function livePhotoStyle(src){ return (src && LIVE_PHOTOS[src]) || null; }
 function photoList(){
   var out=[];
   PEOPLE.forEach(function(p){ p.photos.forEach(function(ph,i){ out.push({src:ph.src, cap:ph.cap||(p.name+"の写真"), key:"ph:"+p.id+":"+i}); }); });
@@ -7112,7 +7213,7 @@ function miniPhotoView(idx){
   $("#miniApp").setAttribute("data-th","dark");
   var body=$("#miniBody"); body.style.background="#000";
   body.innerHTML='<div class="phv"><div class="phv-bar"><button class="bk" id="phvBack" aria-label="写真一覧へ戻る">‹</button><span class="phv-date" id="phvDate"></span><button class="phv-more" id="phvMore" aria-label="その他のオプション"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button></div>'
-    +'<div class="phv-stage" id="phvStage"><img id="phvImg" alt="写真" draggable="false"><button class="phv-zone left" id="phvPrev" aria-label="前の写真"></button><button class="phv-zone right" id="phvNext" aria-label="次の写真"></button><span class="phv-zoomhint" id="phvZoomHint">ピンチ／ダブルタップで拡大</span></div>'
+    +'<div class="phv-stage" id="phvStage"><img id="phvImg" alt="写真" draggable="false"><button class="phv-zone left" id="phvPrev" aria-label="前の写真"></button><button class="phv-zone right" id="phvNext" aria-label="次の写真"></button><span class="phv-live" id="phvLive">'+LIVE_SVG+'LIVE</span><span class="phv-zoomhint" id="phvZoomHint">ピンチ／ダブルタップで拡大</span></div>'
     +'<div class="phv-cap" id="phvCap"></div>'
     +'<div class="phv-strip" id="phvStrip">'+ phv.list.map(function(x, i){ return '<button data-phs="'+i+'" aria-label="写真'+(i+1)+'"><img loading="lazy" src="'+x.src+'" alt=""></button>'; }).join("") +'</div>'
     +'<div class="phv-tools"><button id="phvShare" aria-label="共有"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="m7.5 8 4.5-4.5L16.5 8"/><path d="M6 12H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg></button><button class="phv-fav" id="phvFav" aria-label="お気に入りの切り替え"></button><button id="phvInfo" aria-label="情報"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9.2"/><path d="M12 11.2v4.6" stroke-linecap="round"/><circle cx="12" cy="7.9" r="1.3" fill="currentColor" stroke="none"/></svg></button></div></div>';
@@ -7136,8 +7237,46 @@ function miniPhotoView(idx){
   body.querySelectorAll("[data-phs]").forEach(function(b){ b.addEventListener("click", function(){ phvStopSlide(); phv.idx=parseInt(this.getAttribute("data-phs"),10); drawPhv(); }); });
   phvResetZoom();
   phvWireZoom($("#phvStage")); /* v100: pinch / double-tap / pan / swipe */
+  phvWireLive($("#phvStage")); /* v104: hold a Live Photo and it moves */
   var _zh=$("#phvZoomHint");
   if(_zh){ _zh.classList.add("on"); setTimeout(function(){ _zh.classList.remove("on"); }, 2400); }
+}
+/* ---- v104: Live Photo hold-to-play in the viewer. A still press
+   (no drag, no pinch, not zoomed) past ~380ms starts the replay;
+   lifting the finger stops it. It rides alongside phvWireZoom's
+   pointer set without preventDefault, and swallows the zone click
+   that follows a hold so a long press never turns the page. ---- */
+function phvWireLive(stage){
+  if(!stage || stage._phvLiveWired) return;
+  stage._phvLiveWired=true;
+  var t=null, sx=0, sy=0, playing=false;
+  function cur(){ return phv.list && phv.list[phv.idx]; }
+  function stop(){
+    if(t){ clearTimeout(t); t=null; }
+    if(playing){
+      playing=false;
+      var img=$("#phvImg"); if(img) img.classList.remove("live-on","lp-pan");
+      var b=$("#phvLive"); if(b) b.classList.remove("playing");
+      phvSuppressClick=Date.now()+350;
+    }
+  }
+  stage.addEventListener("pointerdown", function(e){
+    var x=cur(); if(!x || !livePhotoStyle(x.src)) return;
+    if(phvZoom.scale>1.02) return;
+    sx=e.clientX; sy=e.clientY;
+    t=setTimeout(function(){
+      t=null;
+      var img=$("#phvImg"); if(!img) return;
+      playing=true;
+      img.classList.add("live-on"); if(livePhotoStyle(x.src)==="pan") img.classList.add("lp-pan");
+      var b=$("#phvLive"); if(b) b.classList.add("playing");
+    }, 380);
+  });
+  stage.addEventListener("pointermove", function(e){
+    if(t && (Math.abs(e.clientX-sx)>14 || Math.abs(e.clientY-sy)>14)){ clearTimeout(t); t=null; }
+  });
+  stage.addEventListener("pointerup", stop);
+  stage.addEventListener("pointercancel", stop);
 }
 
 /* ---- v100: Photos viewer zoom — pinch, double-tap and pan on the
@@ -7227,7 +7366,8 @@ function drawPhv(){
   var x=phv.list[phv.idx]; if(!x) return;
   if(typeof phvResetZoom==="function") phvResetZoom(); /* v100: a new photo starts at 1x */
   var img=$("#phvImg"); if(!img) return;
-  img.src=x.src; img.classList.remove("sv-in"); void img.offsetWidth; img.classList.add("sv-in");
+  img.src=x.src; img.classList.remove("sv-in","live-on","lp-pan"); void img.offsetWidth; img.classList.add("sv-in");
+  var lvb=$("#phvLive"); if(lvb){ lvb.classList.toggle("on", !!livePhotoStyle(x.src)); lvb.classList.remove("playing"); }
   var p=phDateParts(x); var de=$("#phvDate"); if(de) de.innerHTML="<b>"+p.d+"</b><span>"+p.t+"</span>";
   var cap=$("#phvCap");
   if(cap){
@@ -8304,7 +8444,8 @@ function igxMediaHTML(post){
       + '</div><span class="igx-count">1/'+post.imgs.length+'</span>'+burst+'</div>'
       + '<div class="igx-dots">'+post.imgs.map(function(_, i){ return '<i class="'+(i===0? "on":"")+'"></i>'; }).join("")+'</div>';
   }
-  return '<div class="igx-ph" data-igact="dbl"><img src="'+post.img+'" alt="'+esc(post.user)+'の投稿写真" loading="lazy">'+burst+'</div>';
+  var lv=livePhotoStyle(post.img);
+  return '<div class="igx-ph" data-igact="dbl"><img src="'+post.img+'" alt="'+esc(post.user)+'の投稿写真" loading="lazy">'+(lv? '<span class="igx-livebadge">'+LIVE_SVG+'LIVE</span>' : '')+burst+'</div>';
 }
 function igxPostHTML(post, delay){
   var acc = igxAcc(post.user);
@@ -8351,6 +8492,27 @@ function igxSetLiked(post, on){
 function igxWirePost(root, post){
   var el = root.querySelector('[data-igpost="'+post.id+'"]'); if(!el) return;
   igxWireTr(el);
+  /* v104: a Live Photo post replays its moment while held — same
+     still-press rule as the Photos viewer; a drag (scroll) or a
+     quick tap never starts it, and the double-tap like is untouched */
+  var lvStyle=livePhotoStyle(post.img);
+  if(lvStyle && !(post.imgs && post.imgs.length>1)){
+    var phEl=el.querySelector(".igx-ph"), phImg=el.querySelector(".igx-ph img"), phBadge=el.querySelector(".igx-livebadge");
+    if(phEl && phImg){
+      var lt=null, lsx=0, lsy=0, lPlaying=false;
+      var lStop=function(){
+        if(lt){ clearTimeout(lt); lt=null; }
+        if(lPlaying){ lPlaying=false; phImg.classList.remove("live-on","lp-pan"); if(phBadge) phBadge.classList.remove("playing"); }
+      };
+      phEl.addEventListener("pointerdown", function(e){
+        lsx=e.clientX; lsy=e.clientY;
+        lt=setTimeout(function(){ lt=null; lPlaying=true; phImg.classList.add("live-on"); if(lvStyle==="pan") phImg.classList.add("lp-pan"); if(phBadge) phBadge.classList.add("playing"); }, 380);
+      });
+      phEl.addEventListener("pointermove", function(e){ if(lt && (Math.abs(e.clientX-lsx)>14 || Math.abs(e.clientY-lsy)>14)){ clearTimeout(lt); lt=null; } });
+      phEl.addEventListener("pointerup", lStop);
+      phEl.addEventListener("pointercancel", lStop);
+    }
+  }
   var lastTap = 0;
   el.querySelector('[data-igact="dbl"]').addEventListener("click", function(){
     var now = Date.now();
@@ -9616,7 +9778,21 @@ var IG_LIVES=[
    lines:[[5,"こんばんは、ユナです。来てくれてありがとう"],[28,"なおのラップですか？ …本番がいちばん伝わると思います"],[55,"次のカムバックも、楽しみにしていてください"],[78,"今日はここまでにします。おやすみなさい"]],
    fanX:[["dalme_fan_jp","ユナさん、質問いいですか"],["nao_rap_ouen","なおさんのラップ、最高でした"],["busan_nao_fan","夜ライブ嬉しいです"]],
    chips:["応援してます！","質問あります","今日も素敵です"],
-   archCap:"ユナの夜ライブ、アーカイブ。質問、たくさんありがとうございました" } ];
+   archCap:"ユナの夜ライブ、アーカイブ。質問、たくさんありがとうございました" },
+ /* v104: the one hosted live by one of the seven men. Hiroto is the
+   natural pick — a solo act whose whole axis is fan meetings, small
+   rooms and talk streams, so a late-night talk live from his sofa
+   (Maron asleep behind him) is what his account would actually do.
+   She watches as one anonymous fan among a small, warm room: his
+   lines face the fans only, and nothing in them can place her. */
+ { key:"live-hiroto", user:"hiroto_ikumi", host:"ヒロト", day:18, dur:100, base:8400,
+   title:"夜のトーク配信 — 眠れない人、集合",
+   img:"assets/sns/photo-hiroto-maron.webp",
+   pin:"眠れない人向け、ゆるいトーク配信です。コメントどうぞ",
+   lines:[[6,"来てくれてありがとう。今日はゆるくいくで"],[30,"マロン？ 後ろで寝てるわ。静かにしたってな"],[55,"リクエスト読むで。…お、懐かしい曲"],[80,"そろそろ終わるわ。来てくれた人、ありがとうな"]],
+   fanX:[["hiroto_ouen_jp","待ってました！"],["maron_fan_jp","マロンくん、映ってますか？"],["hiroto_hiroto_jp","声聞けるだけで元気出ます"]],
+   chips:["待ってました！","声、聞けて嬉しい","マロンも見たい"],
+   archCap:"夜のトーク配信のアーカイブ。来てくれてありがとうございました" } ];
 var IGL_FANS=[["wish_ouen","かっこいい！"],["nao_ouen_jp","応援してます！"],["wish_mom_jp","今日も素敵です"],["nao_rap_ouen","待ってました！"],["wish_kr_home","최고예요!"],["busan_nao_fan","雰囲気、すごく好きです"],["wish_new2026","はじめまして、応援してます"],["stage_cam_jp","画質いいですね"],["dalme_fan_jp","大好きです"],["wish_hako2","コメント読んでくれて嬉しい"]];
 function igLiveState(){ igEnsure(); if(!state.ig.live) state.ig.live={}; return state.ig.live; }
 function igLiveDef(key){ for(var i=0;i<IG_LIVES.length;i++) if(IG_LIVES[i].key===key) return IG_LIVES[i]; return null; }
@@ -10367,7 +10543,7 @@ function openLineApp(){
   $("#lineApp").classList.add("open");
   updatePhoneUI();
 }
-function closeLineApp(){ if(typeof lnInc!=="undefined" && lnInc.active && typeof lnIncFinish==="function") lnIncFinish(false); /* v102: leaving mid-ring counts as a missed call */ if(typeof lnCallEnd==="function") lnCallEnd(); var lp=$("#lnProf"); if(lp) lp.classList.remove("open"); var _la=$("#lineApp"); var _lWas=_la.classList.contains("open"); _la.classList.remove("open"); if(_lWas){ _la.classList.add("closing"); if(lineCloseT) clearTimeout(lineCloseT); lineCloseT=setTimeout(function(){ _la.classList.remove("closing"); lineCloseT=null; },225); } lnCurrent=null; lnBusy=false; $("#lnTyping").classList.remove("on"); $("#lnChoices").classList.remove("on"); lnPanels(null); $("#lnRoom").classList.remove("open"); $("#lnListWrap").style.display="flex"; if(phone.layer==="line") phone.layer="home"; updatePhoneUI(); }
+function closeLineApp(){ if(typeof lnInc!=="undefined" && lnInc.active && typeof lnIncFinish==="function") lnIncFinish(false); /* v102: leaving mid-ring counts as a missed call */ if(typeof lnCallEnd==="function") lnCallEnd(); if(typeof lnSheetClose==="function") lnSheetClose(); /* v104 */ var lp=$("#lnProf"); if(lp) lp.classList.remove("open"); var _la=$("#lineApp"); var _lWas=_la.classList.contains("open"); _la.classList.remove("open"); if(_lWas){ _la.classList.add("closing"); if(lineCloseT) clearTimeout(lineCloseT); lineCloseT=setTimeout(function(){ _la.classList.remove("closing"); lineCloseT=null; },225); } lnCurrent=null; lnBusy=false; $("#lnTyping").classList.remove("on"); $("#lnChoices").classList.remove("on"); lnPanels(null); $("#lnRoom").classList.remove("open"); $("#lnListWrap").style.display="flex"; if(phone.layer==="line") phone.layer="home"; updatePhoneUI(); }
 function maybeLineEvents(id){
   var c=state.chats[id]; if(!c || !lineUnlocked(c)) return;
   var L=lineOf(c); var p=byId(id); var T=LINETALK[p.style]; if(!T) return;
@@ -10405,6 +10581,104 @@ var LN_OFFICIAL={
    {d:10, t:"【お知らせ】DALMÉ『シグナル』ショーケースは本日19時から配信です", time:"15:00"},
    {d:13, t:"【お知らせ】年末特番のリハーサルのため、31日は通常スケジュールを変更します", time:"09:00"} ]}
 };
+/* ============ v104: per-room LINE wallpapers — chosen from the
+   room's own menu, applied to that room only, and kept in the
+   save (state.lnWp, additive). Presets are pure CSS; a photo
+   wallpaper is one of her own photos laid full-bleed, the way
+   the real app lets a talk wear a photo. Official accounts get
+   the same treatment under their own keys ("off:<key>"). ====== */
+var LN_WP_PRESETS=[
+  { id:"default", name:"デフォルト" },
+  { id:"white", name:"ホワイト" },
+  { id:"cream", name:"クリーム" },
+  { id:"sakura", name:"さくら" },
+  { id:"mint", name:"ミント" },
+  { id:"navy", name:"ネイビー" },
+  { id:"dots", name:"ドット" },
+  { id:"stripe", name:"ストライプ" },
+  { id:"grid", name:"チェック" }
+];
+function lnWpMap(){ if(!state.lnWp) state.lnWp={}; return state.lnWp; }
+function lnWpOf(key){ return lnWpMap()[key] || "default"; }
+function lnWpName(v){
+  if(v.indexOf("photo:")===0) return "写真";
+  for(var i=0;i<LN_WP_PRESETS.length;i++) if(LN_WP_PRESETS[i].id===v) return LN_WP_PRESETS[i].name;
+  return "デフォルト";
+}
+function lnWpPaint(el, v){
+  if(!el) return;
+  if(v.indexOf("photo:")===0){ el.setAttribute("data-wp","photo"); el.style.backgroundImage='url("'+v.slice(6)+'")'; }
+  else { el.setAttribute("data-wp", v); el.style.backgroundImage=""; }
+}
+/* the presets' literal styles, mirrored once for the picker
+   thumbnails (the rooms themselves paint via [data-wp] classes) */
+var LN_WP_THUMB={
+  default:"background:#8ba6c9", white:"background:#ffffff", cream:"background:#f7f0dd",
+  sakura:"background:#f9e2e9", mint:"background:#dcf2ea", navy:"background:#2c3a56",
+  dots:"background-color:#edf3fa;background-image:radial-gradient(rgba(91,132,182,.30) 1.6px, transparent 1.8px);background-size:22px 22px",
+  stripe:"background-color:#f4f0e6;background-image:repeating-linear-gradient(45deg, rgba(163,132,92,.15) 0 10px, rgba(163,132,92,0) 10px 20px)",
+  grid:"background-color:#edf5ec;background-image:linear-gradient(rgba(96,144,96,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(96,144,96,.18) 1px, transparent 1px);background-size:26px 26px"
+};
+function applyLnWp(){
+  var r=$("#lnRoom"); if(!r || !lnCurrent) return;
+  lnWpPaint(r, lnWpOf(lnCurrent));
+}
+var lnWpTarget=null; /* room key the open picker is editing */
+function lnSheetOpen(id){
+  $("#lnSheetBg").classList.add("open");
+  var s=$(id); if(s) s.classList.add("open");
+}
+function lnSheetClose(){
+  $("#lnSheetBg").classList.remove("open");
+  ["#lnMenuSheet","#lnWpSheet"].forEach(function(id){ var s=$(id); if(s) s.classList.remove("open"); });
+  lnWpTarget=null;
+}
+function lnWpApplyToTarget(v){
+  if(!lnWpTarget) return;
+  lnWpMap()[lnWpTarget]=v;
+  if(lnWpTarget.indexOf("off:")===0){
+    var w=document.querySelector(".ln-offroom"); if(w) lnWpPaint(w, v);
+  } else if(lnCurrent===lnWpTarget){
+    applyLnWp();
+    var sw=$("#lnMenuWpSw"); if(sw) sw.setAttribute("style", v.indexOf("photo:")===0? 'background-image:url("'+v.slice(6)+'")' : (LN_WP_THUMB[v]||""));
+    var val=$("#lnMenuWpVal"); if(val) val.textContent=lnWpName(v);
+  }
+  renderLnWpPicker();
+  if(typeof updatePhoneUI==="function") updatePhoneUI();
+}
+function renderLnWpPicker(){
+  if(!lnWpTarget) return;
+  var cur=lnWpOf(lnWpTarget);
+  var pg=$("#lnWpPresets");
+  pg.innerHTML=LN_WP_PRESETS.map(function(p){
+    return '<button class="wp'+(cur===p.id? " on":"")+'" data-lnwp="'+p.id+'"><span class="th" style="'+LN_WP_THUMB[p.id]+'"></span><span>'+p.name+'</span></button>';
+  }).join("");
+  var photos=NAO_PHOTO_POOL.concat(DAILY_PHOTOS.map(function(d){ return d.src; }));
+  var ph=$("#lnWpPhotos");
+  ph.innerHTML=photos.map(function(src){
+    var v="photo:"+src;
+    return '<button class="wp'+(cur===v? " on":"")+'" data-lnwp="'+v+'"><span class="th" style="background-image:url(&quot;'+src+'&quot;)"></span><span>写真</span></button>';
+  }).join("");
+  ["#lnWpPresets","#lnWpPhotos"].forEach(function(id){
+    $(id).querySelectorAll("[data-lnwp]").forEach(function(b){ b.addEventListener("click", function(){ lnWpApplyToTarget(this.getAttribute("data-lnwp")); }); });
+  });
+}
+function openLnWpPicker(key){
+  lnWpTarget=key;
+  var sub=$("#lnWpSub");
+  if(sub) sub.textContent= (key.indexOf("off:")===0? LN_OFFICIAL[key.slice(4)].name : byId(key).name) + " のトーク背景";
+  renderLnWpPicker();
+  lnSheetOpen("#lnWpSheet");
+}
+function openLnMenu(){
+  if(!lnCurrent) return;
+  var p=byId(lnCurrent);
+  $("#lnMenuTitle").textContent="トーク設定";
+  var v=lnWpOf(lnCurrent);
+  var sw=$("#lnMenuWpSw"); if(sw) sw.setAttribute("style", v.indexOf("photo:")===0? 'background-image:url("'+v.slice(6)+'")' : (LN_WP_THUMB[v]||""));
+  var val=$("#lnMenuWpVal"); if(val) val.textContent=lnWpName(v);
+  lnSheetOpen("#lnMenuSheet");
+}
 function lnOfficialView(key){
   var A=LN_OFFICIAL[key]; if(!A) return;
   lnCurrent=null;
@@ -10412,15 +10686,19 @@ function lnOfficialView(key){
   var day=(state.day||0);
   var vis=A.msgs.filter(function(m){ return day>=m.d; });
   var body=$("#lnBody");
-  var html='<button class="back" id="lnOffBack" style="color:#06c755;font-size:14.5px;font-weight:600;padding:10px 14px 2px">‹ 友だち</button>';
+  var html='<div style="display:flex;align-items:center;justify-content:space-between"><button class="back" id="lnOffBack" style="color:#06c755;font-size:14.5px;font-weight:600;padding:10px 14px 2px">‹ 友だち</button><button id="lnOffWp" style="color:#06c755;font-size:13.5px;font-weight:600;padding:10px 14px 2px;background:none;border:none;cursor:pointer;font-family:inherit">背景</button></div>';
   html+='<div style="display:flex;flex-direction:column;align-items:center;padding:14px 0 6px"><img src="'+A.img+'" alt="" style="width:64px;height:64px;border-radius:50%;outline:1px solid rgba(0,0,0,.1);outline-offset:-1px"><div style="font-weight:700;font-size:16px;margin-top:8px">'+esc(A.name)+'</div><div style="font-size:12px;color:#8e8e93">公式アカウント</div></div>';
+  var wv=lnWpOf("off:"+key);
+  html+='<div class="ln-offroom" data-wp="'+(wv.indexOf("photo:")===0? "photo":wv)+'"'+(wv.indexOf("photo:")===0? ' style="background-image:url(&quot;'+wv.slice(6)+'&quot;)"' : '')+'>';
   if(!vis.length) html+='<div class="ln-empty">まだ配信がないよ。</div>';
   html+= vis.map(function(m){
-    return '<div style="display:flex;gap:8px;padding:8px 14px;align-items:flex-end"><img src="'+A.img+'" alt="" style="width:34px;height:34px;border-radius:50%;flex:none"><div style="background:#fff;border-radius:16px;padding:9px 12px;font-size:14px;line-height:1.55;max-width:75%">'+esc(m.t)+'</div><span style="font-size:10.5px;color:#8e8e93;flex:none">'+relDayLabel(m.d)+' '+m.time+'</span></div>';
+    return '<div style="display:flex;gap:8px;padding:8px 14px;align-items:flex-end"><img src="'+A.img+'" alt="" style="width:34px;height:34px;border-radius:50%;flex:none"><div style="background:#fff;border-radius:16px;padding:9px 12px;font-size:14px;line-height:1.55;max-width:75%">'+esc(m.t)+'</div><span class="ln-offtime" style="font-size:10.5px;flex:none">'+relDayLabel(m.d)+' '+m.time+'</span></div>';
   }).join("");
+  html+='</div>';
   body.innerHTML=html;
   body.scrollTop=0;
   $("#lnOffBack").addEventListener("click", function(){ renderLineList(); });
+  $("#lnOffWp").addEventListener("click", function(){ openLnWpPicker("off:"+key); });
 }
 function renderLineList(){
   document.querySelectorAll("[data-lntab]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-lntab")===lnTab); });
@@ -10676,6 +10954,7 @@ function renderLineRoom(){
   var html= parts.length? parts.join("") : '<div class="ln-day">'+storyDateLabel()+'</div>';
   html+=lnCardsHTML(id);
   lnSeen[id]=L.msgs.length;
+  applyLnWp(); /* v104: this room's own wallpaper */
   var sc=$("#lnScroll"); sc.innerHTML=html; sc.scrollTop=sc.scrollHeight;
   sc.querySelectorAll("[data-lnep]").forEach(function(b){ b.addEventListener("click", function(){ var k=this.getAttribute("data-lnep"); openEpisode(k==="d2"? "d2" : parseInt(k,10), id); }); });
   sc.querySelectorAll("[data-lnafter]").forEach(function(b){ b.addEventListener("click", function(){ var k=this.getAttribute("data-lnafter"); if(k==="flame" && !state.chats[id].flameReady){ igniteFlame(id); return; } openAfter(k, id); }); });
@@ -10952,6 +11231,7 @@ function openLineRoom(id){
   } else if(!lnBusy) lnShowChoices();
 }
 function closeLineRoom(){
+  if(typeof lnSheetClose==="function") lnSheetClose(); /* v104: no sheet outlives its room */
   lnCurrent=null; lnBusy=false;
   $("#lnTyping").classList.remove("on"); $("#lnChoices").classList.remove("on"); lnPanels(null);
   $("#lnRoom").classList.remove("open");
@@ -11517,6 +11797,14 @@ function initPhone(){
   var lnGearEl=$("#lnGear");
   if(lnGearEl) lnGearEl.addEventListener("click", function(){ closeLineApp(); openPhoneApp("settings"); });
   $("#lnRoomBack").addEventListener("click", function(){ closeLineRoom(); });
+  /* v104: room menu (wallpaper / photo / call) + wallpaper picker */
+  var _mb=$("#lnMenuBtn"); if(_mb) _mb.addEventListener("click", function(){ openLnMenu(); });
+  var _bg=$("#lnSheetBg"); if(_bg) _bg.addEventListener("click", function(){ lnSheetClose(); });
+  var _mw=$("#lnMenuWp"); if(_mw) _mw.addEventListener("click", function(){ if(lnCurrent){ lnSheetClose(); setTimeout(function(){ openLnWpPicker(lnCurrent); }, 60); } });
+  var _md=$("#lnMenuDone"); if(_md) _md.addEventListener("click", function(){ lnSheetClose(); });
+  var _wd=$("#lnWpDone"); if(_wd) _wd.addEventListener("click", function(){ lnSheetClose(); });
+  var _mp=$("#lnMenuPhoto"); if(_mp) _mp.addEventListener("click", function(){ lnSheetClose(); lnBuildAlbum(); lnPanels($("#lnAlbum").classList.contains("on")? null : "#lnAlbum"); });
+  var _mc=$("#lnMenuCall"); if(_mc) _mc.addEventListener("click", function(){ lnSheetClose(); var cb=$("#lnCallBtn"); if(cb) cb.click(); });
   document.querySelectorAll("[data-lntab]").forEach(function(b){ b.addEventListener("click", function(){ var t=this.getAttribute("data-lntab"); if(t==="news"){ closeLineApp(); openPhoneApp("news"); return; } lnTab=t; renderLineList(); }); });
   $("#lnPlusBtn").addEventListener("click", function(){ lnPanels($("#lnPlus").classList.contains("on")? null : "#lnPlus"); });
   document.querySelectorAll("[data-lnplus]").forEach(function(b){ b.addEventListener("click", function(){ lnPlusAction(this.getAttribute("data-lnplus")); }); });
