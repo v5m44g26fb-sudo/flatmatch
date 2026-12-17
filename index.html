@@ -695,6 +695,13 @@ input[type=range]{ cursor:pointer; }
 #homeScreen.gone{ display:none; }
 #homeScreen.launching{ opacity:0; pointer-events:none; }
 @keyframes ovView{ from{ opacity:0; transform:translateY(10px) scale(.996);} to{opacity:1; transform:none;} }
+@keyframes ovOut{ from{ opacity:1; transform:none;} to{ opacity:0; transform:translateY(14px) scale(.996);} }
+#miniApp.closing{ display:flex; animation:ovOut .21s ease-in both; }
+#lineApp.closing{ display:flex; animation:ovOut .21s ease-in both; }
+@keyframes subPush{ from{ opacity:.3; transform:translateX(24px);} to{ opacity:1; transform:none;} }
+@keyframes subPop{ from{ opacity:.3; transform:translateX(-18px);} to{ opacity:1; transform:none;} }
+#miniBody.subpush > *{ animation:subPush .26s cubic-bezier(.22,.9,.28,1); }
+#miniBody.subpop > *{ animation:subPop .24s cubic-bezier(.22,.9,.28,1); }
 #homeScreen.enter{ animation:ovView .34s cubic-bezier(.22,.9,.28,1); }
 .app.app-enter{ animation:ovView .34s cubic-bezier(.22,.9,.28,1); }
 .home-inner{ position:relative; z-index:2; flex:1; display:flex; flex-direction:column; padding:12px 20px calc(14px + env(safe-area-inset-bottom)); min-height:0; }
@@ -895,7 +902,7 @@ button.igx-story{ background:none; font-family:inherit; cursor:pointer; }
 .ln-tab-badge.on{ display:inline-flex; }
 /* room */
 .ln-room{ flex:1; display:none; flex-direction:column; min-height:0; background:#8ba6c9; }
-.ln-room.open{ display:flex; }
+.ln-room.open{ display:flex; animation:roomIn .26s cubic-bezier(.3,.9,.35,1); }
 .ln-rhead{ display:flex; align-items:center; gap:4px; padding:6px 12px 8px; background:#fff; flex:none; border-bottom:1px solid #e5e5ea; }
 .ln-rtitle{ font-size:15.5px; font-weight:800; }
 .ln-scroll{ flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:14px 12px 10px; display:flex; flex-direction:column; gap:9px; }
@@ -4799,14 +4806,18 @@ function openPhoneApp(key){
   openMini(key);
 }
 /* ---- mini apps ---- */
+var miniCloseT=null;
+function subAnim(back){ var b=$("#miniBody"); if(!b) return; b.classList.remove("subpush","subpop"); void b.offsetWidth; b.classList.add(back? "subpop":"subpush"); }
 function openMini(key){
+  if(miniCloseT){ clearTimeout(miniCloseT); miniCloseT=null; }
+  $("#miniApp").classList.remove("closing");
   phone.mini=key; phone.layer="mini";
   $("#miniTitle").textContent=MINI_TITLES[key]||"アプリ";
   $("#miniSub").textContent="";
   renderMini(key);
   $("#miniApp").classList.add("open");
 }
-function closeMini(){ closeStory(); muStopTimer(); if(typeof closeMiniSheet==="function") closeMiniSheet(); if(typeof phvStopSlide==="function") phvStopSlide(); phone.xprof=null; miniSubBack=null; $("#miniApp").classList.remove("open"); var _ro=$("#igxReels"); if(_ro) _ro.classList.remove("open"); var _rc=$("#igxCreate"); if(_rc) _rc.classList.remove("open"); phone.mini=null; if(phone.layer==="mini") phone.layer= $("#homeScreen").classList.contains("gone")? "app":"home"; }
+function closeMini(){ closeStory(); muStopTimer(); if(typeof closeMiniSheet==="function") closeMiniSheet(); if(typeof phvStopSlide==="function") phvStopSlide(); phone.xprof=null; miniSubBack=null; var _ma=$("#miniApp"); var _wasOpen=_ma.classList.contains("open"); _ma.classList.remove("open"); if(_wasOpen){ _ma.classList.add("closing"); if(miniCloseT) clearTimeout(miniCloseT); miniCloseT=setTimeout(function(){ _ma.classList.remove("closing"); miniCloseT=null; },225); } var _ro=$("#igxReels"); if(_ro) _ro.classList.remove("open"); var _rc=$("#igxCreate"); if(_rc) _rc.classList.remove("open"); phone.mini=null; if(phone.layer==="mini") phone.layer= $("#homeScreen").classList.contains("gone")? "app":"home"; }
 function sceneSrcs(){ var out=[]; PEOPLE.forEach(function(p){ [30,60,90].forEach(function(k){ out.push({src:"assets/scenes/scene-"+p.style+k+".webp", cap:p.name+"とのエピソード（"+k+"%）の場面"}); }); });
   /* v37: the SNS photo layer joins the explore/profile pools */
   out.push({src:"assets/sns/sns-wish-group-stage.webp", cap:"音楽番組のステージ"});
@@ -4993,6 +5004,7 @@ function miniNewsView(i){
         return rel.length? '<h3 class="ncm-head">関連記事</h3>'+ rel.map(function(j){ var ra=NEWS_ARTS[j]; return '<div class="newsrow" data-newsrel="'+j+'" style="cursor:pointer"><img src="'+sceneSrcs()[ra.img||1].src+'" alt=""><div><div class="h">'+esc(ra.title)+'</div><div class="m">'+esc(ra.meta)+'</div></div></div>'; }).join("") : ""; })();
   body.scrollTop=0;
   miniSubBack=function(){ renderMini("news"); };
+  subAnim();
   $("#newsBm").addEventListener("click", function(){
     var ix=state.newsSaved.indexOf(i);
     if(ix>=0) state.newsSaved.splice(ix,1); else state.newsSaved.push(i);
@@ -5039,6 +5051,7 @@ function miniNewsFlame(id){
       return '<div class="ncm"><div class="yh"><span class="ncm-ava"><img src="'+avaGenFor(cm[0])+'" alt=""></span> '+esc(cm[0])+'さん</div><div class="yt">'+esc(cm[2])+'</div><div class="yb"><button class="like-btn" data-fnlike="'+ci+'">'+icoF('thumb',12)+' そう思う '+n+'</button><span>返信</span></div></div>'; }).join("");
   body.scrollTop=0;
   miniSubBack=function(){ renderMini("news"); };
+  subAnim();
   var _ntb=$("#newsToX"); if(_ntb) _ntb.addEventListener("click", function(){ openFlameApp("x", id); });
   body.querySelectorAll("[data-fnlike]").forEach(function(b){ b.addEventListener("click", function(){
     var key="fz:"+id+":"+this.getAttribute("data-fnlike");
@@ -5622,6 +5635,7 @@ function miniMemoList(){
     var m=MEMOS[i]; if(!m) return;
     body.innerHTML='<div class="m-card"><h4>'+esc(m.t)+'</h4><p style="white-space:pre-line">'+esc(m.d)+'</p><p style="color:#8e8e93;font-size:11.5px;margin-top:9px">'+m.w+'に編集</p></div>';
     miniSubBack=function(){ miniMemoList(); };
+    subAnim();
   }
   function draw(q){
     var list=MEMOS.map(function(m,i){ return i; }).filter(function(i){ return !q || (MEMOS[i].t+" "+MEMOS[i].d).indexOf(q)>=0; });
@@ -5709,7 +5723,7 @@ function miniPhotos(mode){
   } else if(mode && mode.indexOf("album:")===0){ tab="albums";
     var dk=mode.slice(6); var def=albumDefs().filter(function(d){ return d.key===dk; })[0];
     html= def? '<div class="ph-alb-title">'+esc(def.title)+'<span>'+def.items.length+'枚</span></div>'+gridOf(def.items) : gridOf(all);
-    if(def) miniSubBack=function(){ miniPhotos("albums"); };
+    if(def){ miniSubBack=function(){ miniPhotos("albums"); }; subAnim(); }
   } else if(mode==="search"){ tab="search";
     html='<div style="padding:10px 12px 4px"><input id="phSearch" type="search" placeholder="写真を検索（名前・場面）" style="width:100%;border:none;background:#e9e9ee;border-radius:10px;padding:9px 12px;font-size:14px;outline:none"></div><div id="phResults">'+gridOf(all)+'</div>';
   } else {
@@ -5761,6 +5775,7 @@ function miniPhotoView(idx){
   body.scrollTop=0;
   drawPhv();
   miniSubBack=function(){ phvStopSlide(); renderMini("photos"); };
+  subAnim();
   $("#phvBack").addEventListener("click", function(){ phvStopSlide(); renderMini("photos"); });
   $("#phvPrev").addEventListener("click", function(){ phvStopSlide(); phvGo(-1); });
   $("#phvNext").addEventListener("click", function(){ phvStopSlide(); phvGo(1); });
@@ -7189,7 +7204,7 @@ var XPROFILES={
 };
 function renderXProfile(handle){
   var pr=XPROFILES[String(handle).replace("@","")]; if(!pr) return;
-  if(phone.xprof!==handle){ phone.xprof=handle; phone.xprofTab="post"; }
+  if(phone.xprof!==handle){ phone.xprof=handle; phone.xprofTab="post"; var _xnew=true; }
   var tab=phone.xprofTab||"post";
   var body=$("#miniBody"); if(!body) return;
   var mine=xFeedAll().filter(function(pt){ return pt[1]===handle; });
@@ -7234,6 +7249,7 @@ function renderXProfile(handle){
     + tabBody
     +'</div>';
   body.innerHTML=html; body.scrollTop=0;
+  if(_xnew) subAnim();
   body.style.paddingBottom="96px";
   body.querySelectorAll("[data-xptab]").forEach(function(b){ b.addEventListener("click", function(){ phone.xprofTab=this.getAttribute("data-xptab"); renderXProfile(handle); }); });
   body.querySelectorAll("[data-xfol]").forEach(function(b){ b.addEventListener("click", function(){ var h=this.getAttribute("data-xfol"); xFolState[h]= (xFolState[h]===false)? true : false; renderXProfile(handle); }); });
@@ -7426,7 +7442,8 @@ function renderXMini(){
       + '<div class="xth-rlabel">返信</div>'
       + '<div class="xth-list">' + rp.map(function(r,i){ return bzPostHTML(r, i+1, "x"); }).join("") + '</div></div>';
     body.innerHTML=html; body.scrollTop=0;
-    $("#xThBack").addEventListener("click", function(){ xThreadPost=null; renderXMini(); });
+    subAnim();
+    $("#xThBack").addEventListener("click", function(){ xThreadPost=null; renderXMini(); subAnim(true); });
     xWireHead(body); xWireActs(body);
     xComposeBtn(false);
     xTabBar("home");
@@ -8207,14 +8224,17 @@ var lnTab="talks", lnCurrent=null, lnBusy=false, lnLastId=null;
 function lineOf(c){ if(!c.line) c.line={ msgs:[], step:0, loopAt:0, loopPreAt:-1, unread:0, started:false, worryDone:false, afterDone:false, parDone:false, last:"", lastTime:"" }; return c.line; }
 function lineUnlocked(c){ return !!(c && c.dateSent); }
 function lineUnreadTotal(){ var t=0; matchedIds().forEach(function(id){ var c=state.chats[id]; if(c && c.line) t+=c.line.unread||0; }); return t; }
+var lineCloseT=null;
 function openLineApp(){
+  if(lineCloseT){ clearTimeout(lineCloseT); lineCloseT=null; }
+  $("#lineApp").classList.remove("closing");
   phone.layer="line";
   matchedIds().forEach(function(id){ maybeLineEvents(id); });
   renderLineList();
   $("#lineApp").classList.add("open");
   updatePhoneUI();
 }
-function closeLineApp(){ if(typeof lnCallEnd==="function") lnCallEnd(); var lp=$("#lnProf"); if(lp) lp.classList.remove("open"); $("#lineApp").classList.remove("open"); lnCurrent=null; lnBusy=false; $("#lnTyping").classList.remove("on"); $("#lnChoices").classList.remove("on"); lnPanels(null); $("#lnRoom").classList.remove("open"); $("#lnListWrap").style.display="flex"; if(phone.layer==="line") phone.layer="home"; updatePhoneUI(); }
+function closeLineApp(){ if(typeof lnCallEnd==="function") lnCallEnd(); var lp=$("#lnProf"); if(lp) lp.classList.remove("open"); var _la=$("#lineApp"); var _lWas=_la.classList.contains("open"); _la.classList.remove("open"); if(_lWas){ _la.classList.add("closing"); if(lineCloseT) clearTimeout(lineCloseT); lineCloseT=setTimeout(function(){ _la.classList.remove("closing"); lineCloseT=null; },225); } lnCurrent=null; lnBusy=false; $("#lnTyping").classList.remove("on"); $("#lnChoices").classList.remove("on"); lnPanels(null); $("#lnRoom").classList.remove("open"); $("#lnListWrap").style.display="flex"; if(phone.layer==="line") phone.layer="home"; updatePhoneUI(); }
 function maybeLineEvents(id){
   var c=state.chats[id]; if(!c || !lineUnlocked(c)) return;
   var L=lineOf(c); var p=byId(id); var T=LINETALK[p.style]; if(!T) return;
@@ -8830,7 +8850,7 @@ function initPhone(){
   var hb=$("#homeBar"), hy=null;
   hb.addEventListener("pointerdown", function(e){ hy=e.clientY; });
   hb.addEventListener("pointerup", function(e){ if(hy!==null && hy-e.clientY>24){ if(phone.layer==="lock") unlockPhone(); else goHome(); } hy=null; });
-  $("#miniBack").addEventListener("click", function(){ if($("#storyView").classList.contains("open")){ closeStory(); return; } if(miniSubBack){ var _sb=miniSubBack; miniSubBack=null; _sb(); return; } if(phone.mini==="x" && phone.xprof){ phone.xprof=null; renderMini("x"); return; } closeMini(); phone.layer="home"; });
+  $("#miniBack").addEventListener("click", function(){ if($("#storyView").classList.contains("open")){ closeStory(); return; } if(miniSubBack){ var _sb=miniSubBack; miniSubBack=null; _sb(); subAnim(true); return; } if(phone.mini==="x" && phone.xprof){ phone.xprof=null; renderMini("x"); subAnim(true); return; } closeMini(); phone.layer="home"; });
   $("#svClose").addEventListener("click", function(){ closeStory(); });
   $("#svNext").addEventListener("click", function(){ storyNext(); });
   $("#svPrev").addEventListener("click", function(){ storyPrev(); });
