@@ -660,6 +660,52 @@ input[type=range]{ cursor:pointer; }
 .p-status.dark .p-batt .box{ border-color:rgba(0,0,0,.4); }
 .p-status.dark .p-batt .fill{ background:#1c1c1e; }
 .p-island{ position:absolute; top:10px; left:50%; transform:translateX(-50%); width:112px; height:30px; background:#000; border-radius:20px; z-index:5; }
+/* v100: Dynamic Island — one global capsule over every layer. It
+   idles as the plain black pill and expands into a Live Activity
+   (call / voice-message playback / music) with the content the real
+   island carries; tapping it returns to the owning app. */
+#dynIsland{ position:fixed; top:calc(var(--app-t) + 10px); left:calc(var(--app-l) + var(--app-w)/2); transform:translateX(-50%); width:112px; height:30px; background:#000; border-radius:20px; z-index:132; border:none; padding:0; color:#fff; display:flex; align-items:center; justify-content:space-between; gap:6px; overflow:hidden; cursor:pointer; transition:width .38s cubic-bezier(.32,1.25,.4,1), height .38s cubic-bezier(.32,1.25,.4,1), border-radius .38s cubic-bezier(.32,1.25,.4,1), padding .38s cubic-bezier(.32,1.25,.4,1); font-family:inherit; -webkit-tap-highlight-color:transparent; }
+#dynIsland.exp{ width:min(calc(var(--app-w) - 84px), 336px); height:40px; border-radius:24px; padding:0 12px; }
+#dynIsland .di-l{ display:flex; align-items:center; gap:7px; min-width:0; opacity:0; transition:opacity .16s ease; }
+#dynIsland .di-r{ display:flex; align-items:center; gap:5px; font-size:13px; font-weight:600; color:#30d158; flex:none; font-variant-numeric:tabular-nums; opacity:0; transition:opacity .16s ease; }
+#dynIsland.exp .di-l, #dynIsland.exp .di-r{ opacity:1; }
+#dynIsland .di-r.wht{ color:#fff; }
+#dynIsland .di-ava{ width:24px; height:24px; border-radius:50%; object-fit:cover; flex:none; }
+#dynIsland .di-art{ width:24px; height:24px; border-radius:6px; flex:none; display:grid; place-items:center; color:#fff; overflow:hidden; }
+#dynIsland .di-art img{ width:100%; height:100%; object-fit:cover; }
+#dynIsland .di-name{ font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#dynIsland .di-eq{ display:inline-flex; align-items:flex-end; gap:2px; height:14px; }
+#dynIsland .di-eq i{ width:3px; background:#30d158; border-radius:1px; animation:diEq .8s ease-in-out infinite; }
+#dynIsland .di-eq i:nth-child(2){ animation-delay:.22s; }
+#dynIsland .di-eq i:nth-child(3){ animation-delay:.45s; }
+#dynIsland .di-eq i:nth-child(4){ animation-delay:.12s; }
+@keyframes diEq{ 0%,100%{ height:5px; } 50%{ height:13px; } }
+#dynIsland .di-wave{ display:inline-flex; align-items:center; gap:1.6px; height:16px; }
+#dynIsland .di-wave i{ width:2.6px; background:#fff; border-radius:1px; opacity:.3; }
+#dynIsland .di-wave i.on{ opacity:1; }
+/* v100: lock-screen widget row under the clock — the next calendar
+   event and the now-playing track, the way the real lock screen
+   carries them. Sits between the clock and the notifications. */
+.lock-widgets{ display:flex; gap:8px; justify-content:center; margin-top:12px; min-height:26px; }
+.lw-pill{ display:inline-flex; align-items:center; gap:5px; background:rgba(28,28,32,.45); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); padding:5px 11px; border-radius:999px; font-size:11.5px; font-weight:600; color:#fff; max-width:64%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.08); }
+.lw-pill span{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.lw-pill svg{ flex:none; }
+/* v100: episode duo still — swapped in at the peak scene */
+.episode .ep-img.duo-in{ animation:duoIn .55s ease; }
+@keyframes duoIn{ from{ opacity:.2; transform:scale(1.045); } to{ opacity:1; transform:scale(1); } }
+/* v100: IG carousel posts — swipeable track, counter chip, dots */
+.igx-car{ position:relative; }
+.igx-track{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.igx-track::-webkit-scrollbar{ display:none; }
+.igx-track img{ width:100%; flex:none; scroll-snap-align:start; aspect-ratio:4/3; object-fit:cover; display:block; }
+.igx-count{ position:absolute; top:10px; right:10px; background:rgba(0,0,0,.65); color:#fff; font-size:11px; font-weight:600; padding:3px 8px; border-radius:999px; pointer-events:none; }
+.igx-dots{ display:flex; gap:4px; justify-content:center; padding:7px 0 0; }
+.igx-dots i{ width:6px; height:6px; border-radius:50%; background:#c7c7cc; transition:background .15s; }
+.igx-dots i.on{ background:#0095f6; }
+.igx-car-ic{ position:absolute; top:6px; right:6px; color:#fff; filter:drop-shadow(0 1px 2px rgba(0,0,0,.55)); pointer-events:none; }
+#igcGrid button{ position:relative; }
+#igcGrid .igc-n{ position:absolute; top:5px; right:5px; min-width:19px; height:19px; border-radius:50%; background:#0095f6; color:#fff; font-size:11px; font-weight:700; display:none; place-items:center; padding:0 4px; box-sizing:border-box; }
+#igcGrid button.sel .igc-n{ display:grid; }
 /* wallpaper: generated photo portrait (the player herself, night skyline,
    black dress) — the same image is trimmed differently on the home screen
    (zoomed toward the lower half) so the two screens share one world.
@@ -1947,8 +1993,7 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
 <!-- ===== v17: iPhone shell (lock / home / mini apps / push / home bar) ===== -->
 <div class="p-layer" id="homeScreen">
   <div class="p-wall" role="img" aria-label="夕景のポートレート壁紙"></div>
-  <div class="p-island"></div>
-  <div class="p-status"><span data-clock>--:--</span><span class="p-sicons"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".4"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4a10 10 0 0 1 13 0"/><path d="M4 6.8a6.4 6.4 0 0 1 8 0"/><circle cx="8" cy="9.9" r="1.2" fill="currentColor" stroke="none"/></svg><span class="p-batt">72<span class="box"><span class="fill"></span></span></span></span></div>
+    <div class="p-status"><span data-clock>--:--</span><span class="p-sicons"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".4"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4a10 10 0 0 1 13 0"/><path d="M4 6.8a6.4 6.4 0 0 1 8 0"/><circle cx="8" cy="9.9" r="1.2" fill="currentColor" stroke="none"/></svg><span class="p-batt">72<span class="box"><span class="fill"></span></span></span></span></div>
   <div class="home-inner">
     <div class="p-widget" id="hwStack" role="button" aria-label="ウィジェット">
       <div id="hwPageMain">
@@ -1999,12 +2044,12 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
 
 <div class="p-layer" id="lockScreen">
   <div class="p-wall" role="img" aria-label="夕景のポートレート壁紙"></div>
-  <div class="p-island"></div>
-  <div class="p-status"><span data-clock style="visibility:hidden">--:--</span><span class="p-sicons"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".4"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4a10 10 0 0 1 13 0"/><path d="M4 6.8a6.4 6.4 0 0 1 8 0"/><circle cx="8" cy="9.9" r="1.2" fill="currentColor" stroke="none"/></svg><span class="p-batt">72<span class="box"><span class="fill"></span></span></span></span></div>
+    <div class="p-status"><span data-clock style="visibility:hidden">--:--</span><span class="p-sicons"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".4"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4a10 10 0 0 1 13 0"/><path d="M4 6.8a6.4 6.4 0 0 1 8 0"/><circle cx="8" cy="9.9" r="1.2" fill="currentColor" stroke="none"/></svg><span class="p-batt">72<span class="box"><span class="fill"></span></span></span></span></div>
   <div class="lock-inner">
     <div class="lock-pad"><svg width="17" height="17" viewBox="0 0 24 24"><path fill="#fff" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg></div>
     <div class="lock-date" data-lockdate>—</div>
     <div class="lock-time" data-clock>--:--</div>
+    <div class="lock-widgets" id="lockWidgets"></div>
     <div class="lock-notifs" id="lockNotifs"></div>
     <div class="lock-np" id="lockNP" style="display:none"></div>
     <div class="lock-quick">
@@ -2014,6 +2059,7 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
   </div>
   <div id="lockFlash"></div>
 </div>
+<button id="dynIsland" aria-label="進行中のアクティビティ"></button>
 
 <div class="p-layer" id="miniApp">
   <div class="mini-head">
@@ -2111,7 +2157,8 @@ var PEOPLE = [
     {src:"assets/hiroto-1.webp", pos:"50% 0%", cap:"レッスン終わりのスタジオで。笑ってる写真が一番自分らしいと思う"},
     {src:"assets/hiroto-2.webp", pos:"50% 5%", cap:"大阪の屋台。食べ歩きは任せて。食う量には自信あるで"},
     {src:"assets/hiroto-3.webp", pos:"50% 0%", cap:"ステージの上。踊ってる時だけは、ちょっと別人"},
-    {src:"assets/hiroto-4.webp", pos:"50% 0%", cap:"休みの日はマロンとゴロゴロ。コーラ片手に、だいたいこんな感じ"}],
+    {src:"assets/hiroto-4.webp", pos:"50% 0%", cap:"休みの日はマロンとゴロゴロ。コーラ片手に、だいたいこんな感じ"},
+    {src:"assets/hiroto-5.webp", pos:"50% 0%", cap:"レッスン終わり、鏡の前で。キャップ後ろかぶりは気合いの印やで"}],
   one:"マロンとコーラが相棒です",
   bio:"ひろです。歌とダンスの仕事をしてます。レッスンと収録とライブが中心の生活。\n普段は短文になりがちやけど、気になった人にはちゃんと向き合うタイプ。実家暮らしで、犬のマロンがいます。飲み物はコーラとコーヒー。\nまずは軽く話そ。…でも、気になったらすぐ誘う方やから、そのつもりで。",
   tags:["ダンス","歌","ライブ","犬好き","コーラ","コーヒー"],
@@ -2125,7 +2172,8 @@ var PEOPLE = [
     {src:"assets/sion-1.webp", pos:"50% 5%", cap:"オフの日にカフェで。落ち着いた雰囲気が好きです"},
     {src:"assets/sion-2.webp", pos:"50% 0%", cap:"楽屋でコーヒーを淹れた朝。ラテアートは任せてください"},
     {src:"assets/sion-3.webp", pos:"50% 5%", cap:"休みの日はドライブ。海沿いを走るのが好きです"},
-    {src:"assets/sion-4.webp", pos:"50% 0%", cap:"朝の海沿いをドライブ。コーヒー片手に、静かな時間です"}],
+    {src:"assets/sion-4.webp", pos:"50% 0%", cap:"朝の海沿いをドライブ。コーヒー片手に、静かな時間です"},
+    {src:"assets/sion-5.webp", pos:"50% 0%", cap:"夕方の桟橋。甘いコーヒー片手に、海を見てました"}],
   one:"甘いコーヒーが、燃料です",
   bio:"ㅇㅅㅇです。NCT WISHで歌っています。\n大人数より、少人数でじっくり話す方が好きです。聞き役は得意な方。オフはドライブで海へ。コーヒーは甘いシロップ入り、甘いもの全般も好きです。\n無理に盛り上げたりしません。自然体で。…気になった人には、最初から真面目に向き合います。",
   tags:["落ち着いてる","聞き上手","まとめ役","ドライブ","海","誠実"],
@@ -2139,7 +2187,8 @@ var PEOPLE = [
     {src:"assets/yushi-1.webp", pos:"50% 10%", cap:"猫と。…この写真が一番落ち着きます"},
     {src:"assets/yushi-2.webp", pos:"50% 10%", cap:"静かな場所が好きです。楽屋の隅とか"},
     {src:"assets/yushi-3.webp", pos:"50% 0%", cap:"自撮りは慣れてないです…セルカ、練習中です"},
-    {src:"assets/yushi-4.webp", pos:"50% 5%", cap:"本屋の隅が落ち着きます。…静かな場所、また一つ増えました"}],
+    {src:"assets/yushi-4.webp", pos:"50% 5%", cap:"本屋の隅が落ち着きます。…静かな場所、また一つ増えました"},
+    {src:"assets/yushi-5.webp", pos:"50% 5%", cap:"夜のコンビニ。激辛カップ麺、今日も完食しました"}],
   one:"激辛は、汗かいても完食",
   bio:"ゆうです。NCT WISHでダンスと歌をしています。\n普段は口数が少なく、最初は短文になりがちです。でも興味ある話だと急に早口になります。猫とゲームと静かな場所が好き。激辛ラーメンは汗をかきながら完食します。\nまずはメッセージからお願いします。…でも、声を聞きたくなる日は、きっとすぐ来ます。",
   tags:["人見知り","ダンス","猫好き","ゲーム","静か","激辛好き"],
@@ -2153,7 +2202,8 @@ var PEOPLE = [
     {src:"assets/jaehee-1.webp", pos:"50% 18%", cap:"レッスンスタジオで！歌ってる時が一番楽しいです"},
     {src:"assets/jaehee-2.webp", pos:"50% 10%", cap:"カラオケは本気です。十八番あります"},
     {src:"assets/jaehee-3.webp", pos:"50% 0%", cap:"食べるのも大好き。キムチチムは僕の元気の源です"},
-    {src:"assets/jaehee-4.webp", pos:"50% 0%", cap:"公園でからあげ弁当！外で食べると倍おいしい気がします"}],
+    {src:"assets/jaehee-4.webp", pos:"50% 0%", cap:"公園でからあげ弁当！外で食べると倍おいしい気がします"},
+    {src:"assets/jaehee-5.webp", pos:"50% 0%", cap:"夜市の屋台！焼きたての串が一番です！"}],
   one:"みんなの笑顔がエネルギー！",
   bio:"ㅈㅎです！NCT WISHで歌を歌っています。レッスンとレコーディングの日々です。\n明るい性格だと言われます。相手を笑わせられたら、その日は勝ち。返信はマメな方で、スタンプより文章派。\nオフは美味しいものを食べに行くか、友達とカラオケ。キムチチムが一番好きです。\n…話し始めたら、すぐ会いたくなると思います",
   tags:["明るい","歌が上手い","ステージ","カラオケ","ごはん好き","キムチチム"],
@@ -2167,7 +2217,8 @@ var PEOPLE = [
     {src:"assets/riku-1.webp", pos:"50% 8%", cap:"衣装合わせの日に。仕事の服は、気合い入るわ"},
     {src:"assets/riku-2.webp", pos:"50% 12%", cap:"映画館でパンフレット熟読中。アニメ映画は外せへん"},
     {src:"assets/riku-3.webp", pos:"50% 10%", cap:"スタジオ。ラップしてる時が一番素かも"},
-    {src:"assets/riku-4.webp", pos:"50% 12%", cap:"レコード屋で盤探し。こういう時間が一番落ち着く"}],
+    {src:"assets/riku-4.webp", pos:"50% 12%", cap:"レコード屋で盤探し。こういう時間が一番落ち着く"},
+    {src:"assets/riku-5.webp", pos:"50% 8%", cap:"川沿いのベンチ。イヤホンと和菓子があれば十分や"}],
   one:"映画のあとは和菓子",
   bio:"ㄹㅋです。NCT WISHでラップをしています。\n思ったことは割とすぐ言います。遠回しなのは苦手。音楽とアニメ・映画が好きで、オフは映画館かスタジオ。服はラクなのが一番。甘いものは和菓子派で、団子とグミは常備。\nラリーが長すぎるより、早めに会って話したい派。合うかどうかは、話してみたら分かると思う。",
   tags:["ストレート","ラップ","ステージ","和菓子好き","アニメ","フッ軽"],
@@ -2181,7 +2232,8 @@ var PEOPLE = [
     {src:"assets/ryo-1.webp", pos:"50% 10%", cap:"撮影の合間に撮ってもらいました。映画と絵が好きです"},
     {src:"assets/ryo-2.webp", pos:"50% 5%", cap:"映画は一人でも行くし、誰かと感想言い合うのも好き"},
     {src:"assets/ryo-3.webp", pos:"50% 5%", cap:"仕事で韓国に行った時の。次はプライベートでも行きたいです"},
-    {src:"assets/ryo-4.webp", pos:"50% 0%", cap:"絵を描いてる時が一番素かも。仕上げたやつ、いつか見せたいです"}],
+    {src:"assets/ryo-4.webp", pos:"50% 0%", cap:"絵を描いてる時が一番素かも。仕上げたやつ、いつか見せたいです"},
+    {src:"assets/ryo-5.webp", pos:"50% 5%", cap:"カフェのマンゴーパフェ。果物は裏切らないです"}],
   one:"リョウの休日は映画三昧",
   bio:"りょです。NCT WISHで歌をしています。\n年下ですが、年上への憧れが強いです。頼れる人、尊敬できる人に惹かれます。オフは映画を観たり絵を描いたり。果物と甘いものが好きで、特にマンゴーと抹茶。きのこだけは苦手です。\n返信は仕事の合間になりますが、早めを心がけてます。…年下扱いだけじゃ、終わりたくないです",
   tags:["年下","明るい","歌","映画","お絵描き","マンゴー好き"],
@@ -2195,7 +2247,8 @@ var PEOPLE = [
     {src:"assets/sakuya-1.webp", pos:"50% 0%", cap:"オフの日のパン屋さんで。焼きたての匂いがする時間が好きです"},
     {src:"assets/sakuya-2.webp", pos:"50% 10%", cap:"朝のパン屋さん。パンが並ぶ瞬間が一番好きです"},
     {src:"assets/sakuya-3.webp", pos:"50% 12%", cap:"静かなカフェで言葉を書く時間も好きです"},
-    {src:"assets/sakuya-4.webp", pos:"50% 0%", cap:"公園のベンチで、買いたてのパン。朝の光と焼きたての匂いが好きです"}],
+    {src:"assets/sakuya-4.webp", pos:"50% 0%", cap:"公園のベンチで、買いたてのパン。朝の光と焼きたての匂いが好きです"},
+    {src:"assets/sakuya-5.webp", pos:"50% 0%", cap:"公園でピクニック。パンはバスケットいっぱいに"}],
   one:"朝はクロワッサン派です",
   bio:"さくです。19歳。NCT WISHで歌とラップをしています。\n好きなものは、パンと、静かな時間と、面白い言葉。仕事の合間のパン屋さん巡りが楽しみで、焼きたての匂いに弱いです。\n少し不思議だと言われることもありますが、本人は普通のつもりです。\nゆっくり言葉を交わせる人と出会えたら嬉しいです。…言葉は、選んで渡すものだと思っています",
   tags:["パン","末っ子","言葉が丁寧","不思議な感性","静か","チーズケーキ"],
@@ -2336,6 +2389,20 @@ var STAGE = {"hiroto":{"1":["休みの日はだいたい美味いもん探しか
    work's inner side. Scenes: ["n"]=narration, ["t"]=their line.
    The player's own lines only ever appear as choices. */
 var EPISODES = {"hiroto":{"60":{"choices":[{"heart":5,"label":"「ほんまに美味しい！」と伝える","me":"ほんまに美味しい！","reply":"やろ？ この顔近くで見たくて店選んだねん。次も隣の席や"},{"heart":4,"label":"「帰りたくないな」と言う","me":"私も帰りたくない。もっと近くにいたい、ヒロト","reply":"もう少しこの道歩こ。俺も離れたくないねん"}],"img":1,"scenes":[["n","約束の日。駅前の海鮮の店で、ひろが先に着いて待っていた。店の前で、何度も髪を触っている。"],["t","来たな。待ってる間ずっとソワソワしてた。近くで見るなお、やっぱええ"],["n","カウンターの隣同士の席。ひろが慣れた手つきでカンジャンセウの殻を剥いて、なおの皿に置いた。指先が、皿の縁で触れた——どっちも気づいていて、どっちも離さなかった。"],["t","自分でやらんでええ、今日は食う専門でおって。全部剥いたる、口元見てるからな"],["t","やっぱ直接やな。声も顔もこの距離も、目離されへん"],["n","帰り道、駅まで送ると言って、ひろがいつもよりゆっくり歩いた。肩が触れるか触れないかの距離で、ずっと。触れるたび、どちらも離れなかった。"],["t","今日さ、帰すの惜しいわ。"]],"title":"エピソード：エビの店"},"90":{"choices":[{"heart":5,"label":"「見えてたんや」と返す","me":"見えてたんや。…私だけ、見てたんやね","reply":"当たり前やん、一番に探した。次も来てな、俺のやからな"},{"heart":5,"label":"「重くないよ」と伝える","me":"重くないよ","reply":"ほんまに？ よかった、その言葉ずっと持っとく"}],"img":2,"scenes":[["n","ライブ終わりの夜。ひろから、いつもより短いメッセージが届いた。"],["t","ステージで一瞬頭真っ白なった。客席のなお見て戻ってきた"],["t","弱いとこ見せるんは、なおだけや"],["t","…なあ、なお。なおのこと俺だけ見てたいって思ったら、重い？"],["n","しばらく「入力中…」が点いては消え、点いては消えた。"],["t","客席のなお、一番に探したで"]],"title":"エピソード：ライブのあと"}},"sion":{"60":{"choices":[{"heart":5,"label":"ラテアートを褒める","me":"ハート、綺麗だよ。…隣で飲むね","reply":"練習した甲斐がありました。なおさんに淹れる一杯だけ、特別です"},{"heart":4,"label":"「名残惜しいの、私も」と言う","me":"名残惜しいの、私も。もっと近くにいたい、シオン","reply":"その言葉、帰り道ずっと抱えて帰ります。離れたくないです"}],"img":0,"scenes":[["n","約束の日。路地裏の小さなカフェで、ㅇㅅㅇが窓側の、隣同士で座れる席を取って待っていた。少し緊張した顔で。視線は、入口と時計の間を行ったり来たりしていた。"],["t","来てくれてありがとうございます。今日は、僕に淹れさせてください。"],["n","店主に頼んで、カウンターで自分で淹れた一杯。カップには、少しだけ歪んだハートのラテアート。運ぶ手が、ほんの少し震えていた。渡す時、指先が一瞬だけ触れた。"],["t","実は、今日のために何度も練習したんです。笑わないでくださいね。"],["n","帰り道。ㅇㅅㅇが、自然に車道側へ回った。歩幅は、なおに合わせたまま。手が、触れるか触れないかの距離で揺れていた。触れそうになるたび、どちらも歩幅を緩めた。"],["t","今日は帰したくないです。もう少し、隣にいたいです"]],"title":"エピソード：静かなカフェ"},"90":{"choices":[{"heart":5,"label":"「楽しみにしてる」と返す","me":"楽しみにしてる。…直接、聞く日を","reply":"はい。練習しておきます。日本語で、まっすぐに言えるように。なおさんに伝える言葉、ですから。"},{"heart":4,"label":"「私も、言いたいことあるよ」と言う","me":"私も、言いたいことあるよ。…近くで言いたいこと","reply":"言い合う日にしましょう、二人だけの日。その日まで逃げません"}],"img":2,"scenes":[["n","収録終わりの夜更け。ㅇㅅㅇから、短いメッセージが届いた。"],["t","帰り道、なおさんのこと考えていました。ステージの姿が離れなくて"],["t","言いたいことがあります。文字じゃなく、声で直接言いたいです"],["t","좋아、あ、いえ。感情が先に来ると、日本語が追いつかなくて"],["t","逃げないで聞いてください。目を逸らさないでください"]],"title":"エピソード：収録の帰り道"}},"yushi":{"60":{"choices":[{"heart":5,"label":"「猫に嫉妬したんや」と笑う","me":"猫に嫉妬したんや。…膝も隣も、ユウシの場所だよ","reply":"しました。猫にも譲りたくないです。わがままですか。言ってくれて嬉しいです"},{"heart":4,"label":"「私も、帰りたくないな」と言う","me":"私も、帰りたくないな。…肩、触れたまま歩こ","reply":"本当ですか。じゃあ、もう少しだけ歩きましょう。隣にいられる時間を延ばしたいです"}],"img":0,"scenes":[["n","約束の日。猫カフェの前で、ゆうが少し緊張した顔で待っていた。手には、入店の案内を握ったまま。"],["t","来てくれてありがとうございます。今日は入ります。なおさんが隣なら平気です"],["n","店内。猫が一匹、なおの膝に乗って眠った。ゆうは少し離れて座っていたが、猫を見るふりをして、少しずつ距離を詰めた。最後は、肩が触れる距離だった。"],["t","猫、懐いてますね。僕より落ち着いてる。少し嫉妬します。なおさんの膝は僕の場所なのに"],["n","帰り道、夕方の光。ゆうが、いつもより遅い歩幅で歩いた。"],["t","今日はありがとうございました。帰したくないです。肩の感触、まだ残ってます"]],"title":"エピソード：猫のいるカフェ"},"90":{"choices":[{"heart":5,"label":"「見てたよ」と伝える","me":"見てたよ。格好よかった。…汗も、目が離せなかった","reply":"ありがとうございます。なおさんに見せるため、みたいな気持ちでした。目を離さないでください"},{"heart":5,"label":"「最初に報告、私なんや」と返す","me":"最初に報告、私なんや。…これからも、私にだけね","reply":"はい、決めてました。嬉しいことも悔しいことも、最初はなおさんにだけです"}],"img":2,"scenes":[["n","本番の日。開演前、ゆうから短いメッセージが届いた。"],["t","もうすぐ本番です"],["t","客席、探します。汗も息も、全部見てください"],["t","終わったら最初に報告します、約束です。汗かいた顔のまま、なおさんに"],["n","終演後。少し間があって、メッセージが届いた。"],["t","終わりました。約束、守れました。客席のなおさん、見つけましたよ"]],"title":"エピソード：ステージの前"}},"jaehee":{"60":{"choices":[{"heart":5,"label":"デュエットを楽しむ","me":"デュエット、息ぴったりやったね。…また重ねたい","reply":"ぴったり、でした！　声が重なる感じ、忘れられません。　また、重ねたいです。　何度でも、重ねたいです。"},{"heart":4,"label":"「キムチチム、美味しかった」と伝える","me":"キムチチム、美味しかった。…隣で食べるの、よかった","reply":"よかったです！次は、なおさんの好きなエビの店も連れていきます！"}],"img":2,"scenes":[["n","約束の日。ㅈㅎが、店の前で待っていた。少し緊張した笑顔で、何度も店の看板を見上げている。"],["t","来てくれてありがとうございます！キムチチム、とろとろのやつ予約してあります！"],["n","小さな店の、隣同士の席。ㅈㅎがキムチチムを取り分けて、なおの皿に置いた。辛さを確認する目が、優しい。肩が触れる距離だった。"],["t","辛さ、大丈夫ですか？無理しないでくださいね、僕はなおさんに合わせます。口元、見てますから！"],["t","次はカラオケ行きましょう！デュエット練習してあるんです、二人きりの個室で声重ねましょう！"],["n","カラオケの個室。二人きり。ㅈㅎがマイクを渡す手が、少し震えた。"],["t","声、重ねましょう。近くで聞くのは初めてです。息が合うか試したいです！"]],"title":"エピソード：キムチチムとカラオケ"},"90":{"choices":[{"heart":5,"label":"「私も、ジェヒが好きだよ」と伝える","me":"私も、ジェヒが好きだよ。…近くに来て","reply":"本当ですか！今の言葉、胸にしまっておきます。離しません、近くに行きます！"},{"heart":5,"label":"「韓国語の方が先に出たね」と笑う","me":"韓国語の方が先に出たね。…直接、聞かせて","reply":"バレましたか！감정이 먼저 오면 한국말이 나와요. 意味は直接会った日に、耳元で言います！"}],"img":0,"scenes":[["n","夜。ㅈㅎから、音声メッセージが届いた。"],["t","聞いてください。　今日の歌は、なおさんのためです。　近くで歌ったつもりで、録りました！"],["t","あ、最後に言いたいことが。　日本語が、出てこなくて！"],["t","진짜 좋아해요. あ、これは歌の最後の言葉です！　意味は今度、直接会った日に言います！"],["t","逃げないで聞いてくださいね。近くで、目を見て言います！"]],"title":"エピソード：本気の歌"}},"riku":{"60":{"title":"エピソード：劇場版デート","img":1,"scenes":[["n","約束の日。映画館のロビーで、ㄹㅋが少し早めに着いて待っていた。ポップコーンは、もう買ってある。"],["t","よ、なお。席は端取った。暗い中、二人きりみたいなもんや"],["n","上映中。画面では劇場版が進むが、ㄹㅋの視線は、時々こちらを向いていた。肘掛けの上で、手が近い。触れるか触れないかの距離で、止まっていた。"],["t","なあ、映画どころやなかった。隣のなおばっかり見てた"],["t","手、近いな。どかす気ない。なおもどかすな"],["n","帰り道、夜の駅前。ㄹㅋが、少しだけゆっくり歩いた。"],["t","今日はありがとな。内容より、隣で笑うなおの顔が残ってる"]],"choices":[{"label":"「私も、隣が気になった」と言う","me":"私も、隣が気になった。…手も、近かったね","reply":"ほんま？おそろいやな。次も隣取る。離れん席な","heart":5},{"label":"「手、どかさなくていいよ」と言う","me":"手、どかさなくていいよ。…触れてもいいよ","reply":"言われると思ってた。嘘や、思ってへんかった。この距離、覚えたわ。次も使う","heart":5},{"label":"映画の感想を言い合う","me":"映画、面白かったね。…帰り道、感想言い合お","reply":"面白かった。感想は帰り道で言い合お。長くなるで","heart":4}]},"90":{"title":"エピソード：できたての音源","img":2,"scenes":[["n","夜。ㄹㅋから、完成したての音源ファイルが届いた。"],["t","できた。最初に聞くのは、なおやって決めてたやつ。車の中で聞かせるやつ、な。"],["t","最後のフレーズ、なおにしか分からん。気づいたら逃がさんで"],["t","この曲は車の中や。なおの反応、目の前で見たいねん"]],"choices":[{"label":"「フレーズ、気づいたよ」と返す","me":"最後のフレーズ、気づいたよ。…責任、取るね","reply":"気づいたか。その意味、二人だけや。他に言うな","heart":5},{"label":"「車の中で聞かせて」と言う","me":"車の中で聞かせて。…二人きりで","reply":"聞かせる。約束や。二人きりの車内で、なおだけに。楽しみにしとけ。","heart":4}]}},"ryo":{"60":{"choices":[{"heart":5,"label":"「感想戦、始めよ」と言う","me":"感想戦、始めよ。…帰り道まで言い合お","reply":"始めましょう！リョウ、負けませんよ。帰り道が終わるまで、言い合うんですから。"},{"heart":5,"label":"「隣が気になった」と伝える","me":"隣の席、気になった。…手も、近かったね","reply":"リョウも、です。画面より、隣のなおさんが気になって。手の置き場に、困りました。"}],"img":1,"scenes":[["n","約束の日。映画館の前で、りょが少し緊張した顔で待っていた。チケットを、二人分握っている。"],["t","来てくれてありがとうございます！席は隣同士です。リョウの隣は、なおさんだけの席です"],["n","上映中。暗い中で、りょの視線が時々こちらを向く。ポップコーンを渡す手が、少し震えた。手が、触れるか触れないかの距離で止まった。"],["t","感想戦は帰り道で。今は隣のなおさんが気になって、画面が入ってきません"],["n","帰り道、夜の道。りょが、少しだけゆっくり歩いた。"],["t","今日はありがとうございました。感想、まだ言い足りないです。帰り道も全部使います"]],"title":"エピソード：映画のあと"},"90":{"choices":[{"heart":5,"label":"「見てるよ」と伝える","me":"見てるよ、リョウ。…近くで見てる","reply":"ありがとうございます。隣に立つ日まで見ててください。立つだけじゃ、終わらせません"},{"heart":5,"label":"「年下扱い、してないよ」と言う","me":"年下扱い、してないよ。…対等に見てる","reply":"本当ですか。嬉しいです。じゃあ、対等な気持ちで、隣に立たせてください。"}],"img":0,"scenes":[["n","夜。りょから、いつもより長いメッセージが届いた。"],["t","あの、言いたいことがあります"],["t","年下だからって、軽く見ないでください。リョウは本気です"],["t","なおさんの隣にふさわしい人になります。見ててください"]],"title":"エピソード：年下の本音"}},"sakuya":{"60":{"choices":[{"heart":5,"label":"「クロワッサン、美味しい」と伝える","me":"クロワッサン、美味しい。…半分こ、しよ","reply":"よかったです。渡す時の顔が見たくて、朝早くから並びました"},{"heart":4,"label":"「帰りたくないな」と言う","me":"帰りたくないな。…もっと隣にいたい","reply":"僕もです。じゃあもう一軒。…帰す理由、まだ作りたくないので"}],"img":0,"scenes":[["n","朝。約束のパン屋の前で、さくが待っていた。紙袋を一つ、抱えている。"],["t","おはようございます。焼きたて買っておきました。最初の一つはなおさんに"],["n","店先のベンチ。クロワッサンを半分に分けて、渡してくれた。層がほどける音が、小さく聞こえた。指先が、ほんの少し触れた。"],["t","分け合う朝、特別ですね。この時間はなおさんとだけ。指先、触れましたね"],["t","次は二軒目。肩が触れる距離のコース、考えてあります"],["n","帰り道、朝の光。さくが、少しだけゆっくり歩いた。"],["t","今日はありがとうございました。帰したくないです"]],"title":"エピソード：朝のパン屋巡り"},"90":{"choices":[{"heart":5,"label":"「渡す日、待ってる」と伝える","me":"渡す日、待ってる。…近くで渡して","reply":"待っていてください。直接渡します"},{"heart":5,"label":"「私も、言いたいことあるよ」と言う","me":"私も、言いたいことあるよ。…近くで言いたいこと","reply":"おそろいですね。言い合う日にしましょう。その日まで逃げません"}],"img":2,"scenes":[["n","夜。さくから、ノートの写真が届いた。今日のページ。"],["t","ノート、今日のページ書きました。大事な言葉が増えました"],["t","渡す日が近づいてます。直接渡します。目の前で、逃がさない距離で"],["t","その日は言葉だけじゃ足りない分も全部言います。逃げないでください"]],"title":"エピソード：言葉のノート"}}};
+/* v100: duo stills — at each person's single peak scene the
+   episode's header image crossfades to a two-shot of the two of
+   them (faces in, checked against the v93 reference spec). Only
+   the in-person peaks carry one; message-only episodes keep their
+   scenery stills. at = the scene index that triggers the swap. */
+var EP_DUO = {
+  hiroto:{ "60":{ src:"assets/scenes/duo-hiroto60.webp", at:2 }, "90":{ src:"assets/scenes/duo-hiroto90.webp", at:5 } },
+  sion:{ "60":{ src:"assets/scenes/duo-sion60.webp", at:2 } },
+  yushi:{ "60":{ src:"assets/scenes/duo-yushi60.webp", at:2 }, "90":{ src:"assets/scenes/duo-yushi90.webp", at:5 } },
+  jaehee:{ "60":{ src:"assets/scenes/duo-jaehee60.webp", at:5 } },
+  riku:{ "60":{ src:"assets/scenes/duo-riku60.webp", at:2 }, "d2":{ src:"assets/scenes/duo-riku-d2.webp", at:4 } },
+  ryo:{ "60":{ src:"assets/scenes/duo-ryo60.webp", at:2 } },
+  sakuya:{ "60":{ src:"assets/scenes/duo-sakuya60.webp", at:2 } }
+};
 var EP30 = {"hiroto":{"title":"エピソード：レッスンの合間","img":0,"imgSrc":"assets/scenes/scene-hiroto30.webp","scenes":[["n","レッスンの合間。ひろから、短いメッセージが届いた。"],["t","休憩中や。なおの顔見たくなった、顔だけやないけどな"],["t","直接会いたい。文字やと足りん、近くで見たいねん"]],"choices":[{"label":"「私も会いたい」と返す","me":"私も会いたい。…近くで会いたい","reply":"ほんま？ 近々決めよ、近くで見る日。楽しみ増えたわ","heart":4},{"label":"「レッスン、頑張って」と言う","me":"レッスン、頑張って","reply":"ありがとな。終わったら真っ先に連絡する、声聞かせてな","heart":5}]},"sion":{"title":"エピソード：朝の一杯","img":1,"imgSrc":"assets/scenes/scene-sion30.webp","scenes":[["n","朝。ㅇㅅㅇから、ラテアートの写真が届いた。"],["t","朝の一杯です。淹れたい相手の口元を想像しながら、練習中です"],["t","淹れたい相手が決まっているので上達が早いです。近くで飲む顔が見たくて"]],"choices":[{"label":"「上手くなってる」と褒める","me":"上手くなってる。…私のために、練習してくれてたんや","reply":"なおさんに淹れる日までに完成させます。最初の一杯は譲りません","heart":5},{"label":"「朝から丁寧やね」と言う","me":"朝から丁寧やね。…私のこと、考えてくれてた？","reply":"なおさんの顔が浮かぶと、手が丁寧になります","heart":4}]},"yushi":{"title":"エピソード：帰り道の猫","img":0,"imgSrc":"assets/scenes/scene-yushi30.webp","scenes":[["n","夕方。ゆうから、猫の写真が届いた。"],["t","帰り道の猫です。隣で一緒に見たいです。猫より、隣のなおさんを見たいですけど"],["t","今度、一緒に会いに行きましょう。二人で。隣を歩く帰り道も含めて"]],"choices":[{"label":"「行こ」と返す","me":"行こ。…隣、歩いて","reply":"はい、約束です。肩が触れる距離で歩きましょう","heart":4},{"label":"「猫、可愛いね」と言う","me":"猫、可愛いね。…ユウシの隣で見たい","reply":"可愛いです。でも隣で見るなおさんの方に、目が行きます","heart":5}]},"jaehee":{"title":"エピソード：ボイトレ帰り","img":0,"imgSrc":"assets/scenes/scene-jaehee30.webp","scenes":[["n","夕方。ㅈㅎから、メッセージが届いた。"],["t","ボイトレ、終わりました！なおさんに聞かせる声、仕上がってます！"],["t","なおさんに聞かせたい歌、増えてます。　直接、聞いてほしいです。　個室で、近くで！"]],"choices":[{"label":"「直接、聞きたいな」と返す","me":"直接、聞きたいな。…個室で、二人きりで","reply":"本当ですか！じゃあ約束です！二人きりの場所で、近くで聞かせます！","heart":5},{"label":"「おつかれさま」と言う","me":"おつかれさま。…声、聞かせて","reply":"ありがとうございます！なおさんの言葉で疲れが飛びます。今夜、声聞きたくてかけます","heart":4}]},"riku":{"title":"エピソード：今年の劇場版","img":1,"imgSrc":"assets/scenes/scene-riku30.webp","scenes":[["n","夕方。ㄹㅋから、映画館のポスター写真が届いた。"],["t","劇場版、もうすぐや。一人で行く気は、もうない"],["t","隣、空けとく。手が届く席や。触れても知らんで"]],"choices":[{"label":"「行く。隣の席で」と返す","me":"行く。隣の席で。…近い席で","reply":"決まりやな。楽しみにしとけ。俺もやけどな。暗い中、隣やで。","heart":5},{"label":"「楽しみにしてる」と言う","me":"楽しみにしてる。…隣の席も","reply":"俺もや。暗い中で隣におる感じ、今から想像してるわ。","heart":4}]},"ryo":{"title":"エピソード：描きかけ","img":0,"imgSrc":"assets/scenes/scene-ryo30.webp","scenes":[["n","夕方。りょから、スケッチブックの写真が届いた。描きかけの横顔。"],["t","描きかけです。モデルはまだ内緒。近くで見すぎた人の横顔です"],["t","完成したら、最初に見せるのは、なおさんです。約束、です。近くで、見てください"]],"choices":[{"label":"「楽しみにしてる」と返す","me":"楽しみにしてる。…最初に見せてね","reply":"待っててください！リョウの本気、見せます。最初に見るのは、なおさんだけ。","heart":5},{"label":"「モデル、当てていい？」と聞く","me":"モデル、当てていい？…私じゃないよね","reply":"当ててみてください。正解は、まだ言えません。バレたら、顔が見られなくなりそうで。","heart":4}]},"sakuya":{"title":"エピソード：焼きたての朝","img":1,"imgSrc":"assets/scenes/scene-sakuya30.webp","scenes":[["n","朝。さくから、焼きたてのパンの写真が届いた。"],["t","焼きたてです。匂いまで届けたいくらい。分け合う時は、指先が触れる距離で"],["t","今度、隣で分け合いましょう。約束です"]],"choices":[{"label":"「分け合いたい」と返す","me":"分け合いたい。…隣で、半分こ","reply":"約束です。隣同士で分け合う朝。寝起きの顔、見られる日です","heart":5},{"label":"「美味しそう」と言う","me":"美味しそう。…サクヤと分け合いたい","reply":"美味しいです。でも本命は、隣で分け合う朝です。半分こしましょう","heart":4}]}};
 Object.keys(EP30).forEach(function(k){ if(EPISODES[k]) EPISODES[k][30]=EP30[k]; });
 var EPD2 = {"hiroto":{"choices":[{"heart":5,"label":"「なんで？」と聞く","me":"なんで？","reply":"一回目は勢い。今日は欲しいって思われたくて来た。効いた？"},{"heart":4,"label":"たこ焼きのお礼を言う","me":"たこ焼き、ほんまに美味しかった。…隣も、近かったし","reply":"次は俺しか知らん店に連れてく。二人だけの場所、増やそな"}],"img":1,"scenes":[["n","二度目の約束の日。待ち合わせ場所に、ひろが少し早めに着いて待っていた。なおを見つけると、目が真っ先に笑った。"],["t","今日は行きつけ案内の日や。ついてきて、離れるなよ"],["n","商店街の小さなたこ焼き屋。店主が「彼女か」と茶化すと、ひろが珍しく否定しなかった。耳だけ、少し赤かった。なおの隣に立つ位置は、一回目より近かった。"],["t","否定せんかったん気づいた？ わざとや、訂正する気なかった"],["t","一回目より、今日の方が緊張したわ。"]],"title":"エピソード：行きつけ案内"},"sion":{"choices":[{"heart":5,"label":"メモのことを聞く","me":"メモしてるの？…声のトーンまで？","reply":"忘れたくないんです、なおさんのこと全部。声も笑う顔も、忘れるのが怖いくらい"},{"heart":4,"label":"歩幅のことを言う","me":"歩幅、合わせてくれてるね。…手も、近いね","reply":"気づきましたか。隣の時間、延ばしたくて歩幅落としていました"}],"img":0,"scenes":[["n","二度目の約束の日。駅前で待っていたㅇㅅㅇが、小さく手を挙げた。視線は、真っ先になおを探していた。"],["t","今日は二軒目へ。少し歩きますが、隣を歩きたいだけです"],["n","川沿いの、席数の少ないカフェ。隣同士の席。注文は、好みを覚えてくれていて、全部お任せできた。"],["t","なおさんの好み、メモしてあります。好きなものも笑う時も、声のトーンまで"],["t","今日も帰したくないです。この気持ち、言葉にしたいです"]],"title":"エピソード：二軒目のカフェ"},"yushi":{"choices":[{"heart":5,"label":"「嫌じゃないよ」と伝える","me":"嫌じゃないよ。…もっと近くても","reply":"本当ですか。じゃあこの距離、覚えておきます。なおさん専用の距離です"},{"heart":4,"label":"猫の話をする","me":"猫、あくびしてたね。…私も、隣だと力が抜ける","reply":"してました。なおさんの隣だと力が抜けるんです。なおさんの隣だけです"}],"img":0,"scenes":[["n","二度目の約束の日。待ち合わせの駅前で、ゆうが少し早めに着いて、猫の写真を見返していた。"],["t","この前の猫、また会えました。今日はなおさんと、狭いベンチに二人で座りたくて"],["n","公園のベンチ。塀の上の猫が、二人の前でゆっくりとあくびをした。ベンチの幅は、二人で座ると少し狭いくらい。膝が、触れるか触れないかの距離。"],["t","近いですね。嫌じゃないですか。僕は、もっと近くても。……膝、触れてます"],["t","今日はありがとうございました。帰り道が短く感じます。延ばしたくて遅く歩きました"]],"title":"エピソード：夕方の公園"},"jaehee":{"choices":[{"heart":5,"label":"「剥くの上手くなってる」と褒める","me":"剥くの、上手くなってる。…その手つき、好きだよ","reply":"本当ですか！練習した甲斐がありました！なおさんのためだけの手つきです、見ててください！"},{"heart":4,"label":"「私も帰りたくないな」と言う","me":"私も帰りたくないな。…もっと歩こ","reply":"本当ですか！じゃあ、もう少しだけ歩きましょう！隣にいられる時間を延ばしたいです"}],"img":1,"scenes":[["n","二度目の約束の日。ㅈㅎが、なおの好きなエビの店の前で待っていた。"],["t","今日は、なおさんの好きな店です！エビ、覚えてましたよ！"],["n","店内、隣同士の席。ㅈㅎがカンジャンセウの殻を剥いて、なおの皿に置いた。手つきは、練習したように丁寧。指先が、皿の縁で触れた。"],["t","練習、しました。　なおさんのために剥く手です。　他の誰のためでも、ないです。　指先、見ててください！"],["t","今日はありがとうございました！帰り道、もっと長ければいいのに。帰したくないです"]],"title":"エピソード：なおさんの好きな店"},"riku":{"title":"エピソード：レコードと川沿い","img":3,"scenes":[["n","二度目の約束の日。待ち合わせの駅前で、ㄹㅋがレコード袋を抱えて待っていた。"],["t","よ、なお。今日は俺についてこい。離れるなよ"],["n","川沿いの道。二人で歩く幅は、少し狭いくらい。ㄹㅋが、自然に車道側へ回った。肩が、触れる距離で並んでいた。"],["t","この道、夕方が一番ええねん。なおと歩きたかった。隣を、歩きたかったねん。"],["n","スタジオの前。ㄹㅋが、完成に近い音源をスマホで少しだけ聞かせた。イヤホンは、二人で片方ずつ。顔が、近い距離だった。"],["t","どう？なおにしか聞かせてへん音やで。最初に聞くのは、いつもなおや。"]],"choices":[{"label":"「片方ずつのイヤホン、近いね」と言う","me":"イヤホン分け合うの、近いね。…嫌じゃないよ","reply":"近いやろ。嫌そうには見えへんけどな","heart":5},{"label":"「音源、楽しみにしてる」と伝える","me":"音源、楽しみにしてる。…車の中で聞かせて","reply":"待っとけ。完成したら、車の中で聞かせる。二人きりでな。近い距離でな。","heart":4}]},"ryo":{"choices":[{"heart":5,"label":"「大事にするね」と伝える","me":"大事にするね。…私のために描いてくれた絵だもん","reply":"ありがとうございます。リョウの本気、受け取ってくれて嬉しいです。"},{"heart":4,"label":"「モデル、私だったんや」と言う","me":"モデル、私だったんや。…ずっと見ててくれたんやね","reply":"はい。ずっと、なおさんでした。描くたび、思い出してたんです。近くに感じたくて。"}],"img":3,"scenes":[["n","二度目の約束の日。待ち合わせの駅前で、りょがスケッチブックを抱えて待っていた。"],["t","来てくれてありがとうございます。約束の絵、持ってきました。"],["n","公園のベンチ。りょが、完成した絵を見せた。横顔は、なおによく似ていた。ベンチの距離は、一度目より近かった。"],["t","モデル、バレましたか。最初からなおさんです。描くたび、近くに感じたくて描いてました"],["t","今日は、ありがとうございました。次のページも、描きます。なおさんの、ページです。"]],"title":"エピソード：約束の絵"},"sakuya":{"choices":[{"heart":5,"label":"「星、つけてくれるんや」と言う","me":"星、つけてくれるんや。…大事にしてくれてるね","reply":"特別な日の印です。なおさんとの日は全部星つきにしたいくらい。一日一日、大事に書きます"},{"heart":4,"label":"「次のコースも楽しみ」と伝える","me":"次のコースも楽しみ。…隣を歩くやつ","reply":"考えておきます。肩が触れるコースを"}],"img":3,"scenes":[["n","二度目の約束の日。朝のパン屋の前で、さくが待っていた。コースのメモを、手に握っている。"],["t","おはようございます。今日のコース、肩が触れる距離で考えてきました"],["n","二軒目、三軒目。さくが、パンを選ぶ目が真剣だった。分け合うたび、ベンチで隣同士に座った。肩が、触れる距離だった。"],["t","分け合う朝、二度目ですね。この時間は、なおさんとだけです"],["t","今日はありがとうございました。コースに星つけます"]],"title":"エピソード：パン屋巡りのコース"}};
@@ -2954,6 +3021,8 @@ function openEpisode(key, hostId){
   var id=hostId || state.currentChat; if(!id) return;
   var p=byId(id); var ep=EPISODES[p.style] && EPISODES[p.style][key]; if(!ep) return;
   state.ep={ id:id, key:key, idx:0, ep:ep, host: hostId? "line":"app" };
+  var _duo=(typeof EP_DUO!=="undefined" && EP_DUO[p.style])? EP_DUO[p.style][String(key)] : null;
+  if(_duo) state.ep.duo=_duo;
   $("#epTitle").textContent=ep.title;
   if(ep.imgSrc){ $("#epImg").src=ep.imgSrc; $("#epImg").style.objectPosition="50% 50%"; } else { $("#epImg").src=p.photos[ep.img||0].src; $("#epImg").style.objectPosition=p.photos[ep.img||0].pos||"50% 20%"; }
   $("#epBody").innerHTML="";
@@ -3300,6 +3369,11 @@ function stepEpisode(){
     if(sc[0]==="n"){ d.className="ep-narr"; d.textContent=sc[1]; }
     else { d.className="ep-line"; d.textContent=sc[1]; }
     body.appendChild(d); body.scrollTop=body.scrollHeight;
+    if(st.duo && !st.duoShown && (st.idx-1)===st.duo.at){
+      st.duoShown=true;
+      var _ei=$("#epImg"); _ei.src=st.duo.src; _ei.style.objectPosition="50% 50%";
+      _ei.classList.remove("duo-in"); void _ei.offsetWidth; _ei.classList.add("duo-in");
+    }
     $("#epProg").textContent=st.idx+" / "+ep.scenes.length;
     $("#epFoot").innerHTML='<button class="btn-primary" id="epNext" style="width:100%;">'+(st.idx<ep.scenes.length?"次へ":"選択肢へ")+'</button>';
     $("#epNext").addEventListener("click", stepEpisode);
@@ -5140,6 +5214,83 @@ function renderLockNP(){
   var cu=$("#lockNPCur"); if(cu) cu.textContent=muFmt(m.pos);
   var rm=$("#lockNPRem"); if(rm) rm.textContent="-"+muFmt(Math.max(0,s.dur-m.pos));
 }
+/* v100: Dynamic Island + lock-screen widgets. The island is a
+   single fixed capsule above every layer (the per-layer static
+   pills are gone). It idles as the plain black pill; while a LINE
+   call is live, a voice message is playing, or Music is playing
+   it expands into the matching Live Activity — his face and the
+   call time, the voice waveform and its progress, the track and
+   an equaliser — and tapping it returns to the owning app. The
+   lock-screen widget row (next calendar event / now playing) is
+   refreshed by the same slow tick; both are signature-cached so
+   idle ticks cost nothing. Runtime only — nothing is saved. */
+var DI_PHONE_SVG='<svg width="15" height="15" viewBox="0 0 24 24" fill="#30d158"><path d="M6.6 3h3l1.5 4.5-2.1 1.6a12.5 12.5 0 0 0 5.9 5.9l1.6-2.1L21 14.4v3a2.1 2.1 0 0 1-2.3 2.1C10.4 18.9 5.1 13.6 4.5 5.3A2.1 2.1 0 0 1 6.6 3z"/></svg>';
+var DI_NOTE_SVG='<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18.6A2.6 2.6 0 1 1 6.4 16c.55 0 1.07.17 1.5.47V5.2L19 3v11.6a2.6 2.6 0 1 1-2-2.5V6.6L9 8.4v10.2z"/></svg>';
+var LW_CAL_SVG='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+var diSig="";
+function diMode(){
+  if(typeof lnCall!=="undefined" && lnCall.phase!=="idle" && lnCall.id) return "call";
+  if(typeof vbPlay!=="undefined" && vbPlay.el && vbPlay.timer) return "voice";
+  if(typeof phone!=="undefined" && phone.music && phone.music.playing && typeof muCurSong==="function" && muCurSong()) return "music";
+  return "";
+}
+function updateIsland(){
+  var el=document.getElementById("dynIsland"); if(!el) return;
+  var mode=diMode(), sig="", html="";
+  if(mode==="call"){
+    var p=byId(lnCall.id); if(!p){ mode=""; }
+    else {
+      sig="call:"+lnCall.phase+":"+lnCall.sec;
+      html='<span class="di-l"><img class="di-ava" src="'+p.photos[0].src+'" alt=""><span class="di-name">'+esc(p.realName)+'</span></span>'
+        + '<span class="di-r">'+DI_PHONE_SVG+(lnCall.phase==="ringing"? "発信中" : lnCallFmt(lnCall.sec))+'</span>';
+    }
+  } else if(mode==="voice"){
+    var sec=vbPlay.sec||5, frac=Math.min(1,(vbPlay.ms||0)/(sec*1000));
+    sig="voice:"+Math.floor((vbPlay.ms||0)/120)+":"+sec;
+    var bars=""; for(var i=0;i<14;i++){ var bh=4+((i*37)%10); bars+='<i style="height:'+bh+'px" class="'+(i<Math.floor(frac*14)? "on":"")+'"></i>'; }
+    html='<span class="di-l"><span class="di-wave">'+bars+'</span><span class="di-name">ボイスメッセージ</span></span>'
+      + '<span class="di-r wht">'+vbFmt(Math.min(sec,(vbPlay.ms||0)/1000))+' / '+vbFmt(sec)+'</span>';
+  } else if(mode==="music"){
+    var s=muCurSong();
+    sig="music:"+phone.music.qi+":"+(s? s.t:"");
+    var art= s && s.img? '<img src="'+s.img+'" alt="">' : DI_NOTE_SVG;
+    html='<span class="di-l"><span class="di-art" style="background:'+((s && s.g) || "linear-gradient(140deg,#fc5c7d,#6a82fb)")+'">'+art+'</span><span class="di-name">'+esc(s? s.t : "")+'</span></span>'
+      + '<span class="di-r"><span class="di-eq"><i></i><i></i><i></i><i></i></span></span>';
+  }
+  if(sig!==diSig){
+    diSig=sig;
+    if(mode){ el.innerHTML=html; el.classList.add("exp"); }
+    else { el.classList.remove("exp"); el.innerHTML=""; }
+  }
+}
+var lwSig="";
+function updateLockWidgets(){
+  var box=document.getElementById("lockWidgets"); if(!box) return;
+  var pills="";
+  try{
+    var evs=calEventsFor(storyToday());
+    if(evs && evs.length) pills+='<span class="lw-pill">'+LW_CAL_SVG+'<span>'+esc(evs[0].t)+'</span></span>';
+  }catch(e){}
+  var s=(typeof muCurSong==="function")? muCurSong() : null;
+  if(s && typeof phone!=="undefined" && phone.music && (phone.music.playing || phone.music.pos>0)){
+    pills+='<span class="lw-pill">'+DI_NOTE_SVG+'<span>'+esc(s.t)+'</span></span>';
+  }
+  if(pills!==lwSig){ lwSig=pills; box.innerHTML=pills; }
+}
+setInterval(function(){ updateIsland(); updateLockWidgets(); }, 300);
+document.addEventListener("DOMContentLoaded", function(){
+  var el=document.getElementById("dynIsland"); if(!el) return;
+  el.addEventListener("click", function(){
+    var l=document.getElementById("lockScreen");
+    if(l && !l.classList.contains("gone")){ unlockPhone(); return; }
+    var mode=diMode();
+    if(mode==="call"){ openLineApp(); }
+    else if(mode==="music"){ openPhoneApp("music"); }
+    else if(mode==="voice" && typeof vbPlay!=="undefined" && vbPlay.el){
+      if(vbPlay.el.closest("#lineApp")) openLineApp(); else launchApp();
+    }
+  });
+});
 function routeLockAction(act){
   var parts=String(act).split(":"), kind=parts[0], id=parts[1];
   setTimeout(function(){
@@ -6297,6 +6448,7 @@ function igxRegOwn(){
   if(!state.ig || !state.ig.own) return;
   state.ig.own.forEach(function(o){
     var p=igxDynPost(o.id, "nao_days", o.img, o.cap, o.likes||0);
+    if(o.imgs && o.imgs.length>1) p.imgs=o.imgs;
     p.loc=""; p.time=o.time||"たった今"; p.cap=o.cap; p.likes=o.likes||0; p.comments=o.comments||[];
   });
 }
@@ -6511,7 +6663,7 @@ var IGX_POSTS = [
    capJa:"収録の合間！ からあげとゼロコーラで充電完了です。午後も笑顔でいきます",
    comments:[["ryo_hirose","リョウの分は…聞くだけ無駄だったか",623],["riku_maeda","その組み合わせ、最強やな",388],["wish_kr_gram","가라아게 먹고 싶어졌어요",231,"からあげ食べたくなりました"],["wish_kr_gram","가라아게랑 제로콜라 조합은 못 참지 ㅋㅋ",274,"からあげとゼロコーラの組み合わせは我慢できない ㅋㅋ"]],
    choices:[ {me:"充電の仕方が豪快ですね", reply:["jaehee_kim","먹으면 움직일 수 있는 타입이에요","食べたら動けるタイプなんです"]}, {me:"ゼロコーラ、私も好きです", reply:["jaehee_kim","동지네요! 이건 양보 못 하는 조합이에요","仲間ですね！ これは譲れない組み合わせです"]} ] },
- { id:"igp-riku-stage", user:"riku_maeda", loc:"音楽番組ステージ", img:"assets/sns/sns-riku-stage.webp", likes:52147, time:"7時間前", day:0, ago:"7時間前",
+ { id:"igp-riku-stage", user:"riku_maeda", loc:"音楽番組ステージ", img:"assets/sns/sns-riku-stage.webp", imgs:["assets/sns/sns-riku-stage.webp","assets/sns/sns-riku-selfie.webp"], likes:52147, time:"7時間前", day:0, ago:"7時間前",
    cap:"今日のラップ、自分でも手応えあった。ステージの熱は嘘つかへん",
    comments:[["sion_oh","인트로, 완벽했어",764,"入り、完璧だった"],["wish_daily","紫の照明と相性良すぎました",291],["wish_global_fan","that intro gave me chills",187]],
    choices:[ {me:"ラップ、痺れました", reply:["riku_maeda","ほんま？ その言葉で明日も頑張れるわ"]}, {me:"ステージの写真、迫力あります", reply:["riku_maeda","撮ってくれた人に感謝やね"]} ] },
@@ -6531,7 +6683,7 @@ var IGX_POSTS = [
    cap:"クロワッサンは「層の本」。チーズケーキは「静かなケーキ」。今日の言葉と、朝の収穫です",
    comments:[["ryo_hirose","層の本、読んでみたい",356],["mio_dalme","「層の本」って表現、私も使いたいです",187]],
    choices:[ {me:"「層の本」、好きな表現です", reply:["sakuya_fujinaga","伝わりましたか。…嬉しいです"]}, {me:"チーズケーキも正解でしたか", reply:["sakuya_fujinaga","静かに、でも確実に美味しいケーキでした"]} ] },
- { id:"igp-hiroto-stage", user:"hiroto_ikumi", loc:"音楽番組ステージ", img:"assets/sns/sns-hiroto-stage.webp", likes:29486, time:"6時間前", day:1, ago:"6時間前",
+ { id:"igp-hiroto-stage", user:"hiroto_ikumi", loc:"音楽番組ステージ", img:"assets/sns/sns-hiroto-stage.webp", imgs:["assets/sns/sns-hiroto-stage.webp","assets/sns/sns-hiroto-backstage.webp","assets/sns/sns-hiroto-selfie.webp"], likes:29486, time:"6時間前", day:1, ago:"6時間前",
    cap:"本番終わり。足の裏の熱が、今日も正直でした",
    comments:[["sakuya_fujinaga","ダンスブレイク、鳥肌でした",428],["wish_daily","ソロの存在感、すごかったです",176],["wish_global_fan","his stage presence is on another level",154]],
    choices:[ {me:"ダンス、圧巻でした", reply:["hiroto_ikumi","…ありがとう。見ててくれたんやな"]}, {me:"足の裏が熱い、って表現いいですね", reply:["hiroto_ikumi","ほんまに熱いねん。嘘ちゃうで"]} ] },
@@ -7290,6 +7442,19 @@ function igxWireTr(scope){
     });
   });
 }
+/* v100: a post with imgs[] renders as a real carousel — a
+   swipeable snap track, a 1/N counter chip and dots under the
+   photo. Single-photo posts keep the original markup. */
+function igxMediaHTML(post){
+  var burst='<div class="igx-burst">'+IGX_SVG.burst+'</div>';
+  if(post.imgs && post.imgs.length>1){
+    return '<div class="igx-ph igx-car" data-igact="dbl"><div class="igx-track">'
+      + post.imgs.map(function(s){ return '<img src="'+s+'" alt="'+esc(post.user)+'の投稿写真" loading="lazy">'; }).join("")
+      + '</div><span class="igx-count">1/'+post.imgs.length+'</span>'+burst+'</div>'
+      + '<div class="igx-dots">'+post.imgs.map(function(_, i){ return '<i class="'+(i===0? "on":"")+'"></i>'; }).join("")+'</div>';
+  }
+  return '<div class="igx-ph" data-igact="dbl"><img src="'+post.img+'" alt="'+esc(post.user)+'の投稿写真" loading="lazy">'+burst+'</div>';
+}
 function igxPostHTML(post, delay){
   var acc = igxAcc(post.user);
   var liked = !!(state.ig && state.ig.liked[post.id]);
@@ -7300,7 +7465,7 @@ function igxPostHTML(post, delay){
     + '<div class="igx-phead"><span class="igx-ring-s">'+igxAvaHTML(post.user)+'</span>'
     + '<div class="igx-pname"><b>'+esc(post.user)+'</b>'+(post.loc? '<span>'+esc(post.loc)+'</span>' : '')+'</div>'
     + '<span class="igx-more">'+IGX_SVG.more+'</span></div>'
-    + '<div class="igx-ph" data-igact="dbl"><img src="'+post.img+'" alt="'+esc(post.user)+'の投稿写真" loading="lazy"><div class="igx-burst">'+IGX_SVG.burst+'</div></div>'
+    + igxMediaHTML(post)
     + '<div class="igx-acts"><button class="igx-act" data-igact="like" aria-label="いいね">'+(liked? '<span class="fill-heart">'+IGX_SVG.heartFill+'</span>' : IGX_SVG.heart)+'</button>'
     + '<button class="igx-act" data-igact="cmt" aria-label="コメント">'+IGX_SVG.cmt+'</button>'
     + '<button class="igx-act" data-igact="share" aria-label="シェア">'+IGX_SVG.share+'</button>'
@@ -7344,6 +7509,15 @@ function igxWirePost(root, post){
     }
     lastTap = now;
   });
+  var trk=el.querySelector(".igx-track");
+  if(trk && post.imgs){
+    var cnt=el.querySelector(".igx-count"), dts=el.querySelectorAll(".igx-dots i");
+    trk.addEventListener("scroll", function(){
+      var i=Math.max(0, Math.min(post.imgs.length-1, Math.round(trk.scrollLeft/Math.max(1, trk.clientWidth))));
+      if(cnt) cnt.textContent=(i+1)+"/"+post.imgs.length;
+      dts.forEach(function(d, j){ d.classList.toggle("on", j===i); });
+    }, {passive:true});
+  }
   el.querySelector('[data-igact="like"]').addEventListener("click", function(){ igxSetLiked(post, !state.ig.liked[post.id]); });
   el.querySelector('[data-igact="save"]').addEventListener("click", function(){
     var on = !state.ig.saved[post.id];
@@ -8623,7 +8797,7 @@ function xrStart(list){
    the top of the feed and on her profile grid. The post itself rides
    the save code in state.ig.own; igxRegOwn() re-registers it as a
    dynamic post so likes and comments work like any other post. */
-var igcSel=null;
+var igcSel=null; var igcSelArr=[]; /* v100: multi-pick (up to 3) for carousel posts */
 /* v94: generic mini-app bottom sheet. Rows: {icon, label, fn}. */
 function openMiniSheet(rows){
   var box=$("#miniSheetRows"); if(!box) return;
@@ -8651,29 +8825,38 @@ function openIgxMenu(){
   ]);
 }
 function openIgxCreate(){
-  igEnsure(); igcSel=null;
+  igEnsure(); igcSel=null; igcSelArr=[];
   var grid=$("#igcGrid"); if(!grid) return;
-  grid.innerHTML = NAO_PHOTO_POOL.map(function(src, i){ return '<button data-igc="'+i+'"><img loading="lazy" src="'+src+'" alt="投稿する写真"></button>'; }).join("");
+  grid.innerHTML = NAO_PHOTO_POOL.map(function(src, i){ return '<button data-igc="'+i+'"><img loading="lazy" src="'+src+'" alt="投稿する写真"><span class="igc-n"></span></button>'; }).join("");
   renderIgcFoot();
   $("#igxCreate").classList.add("open");
   grid.querySelectorAll("[data-igc]").forEach(function(b){ b.addEventListener("click", function(){
-    igcSel=parseInt(this.getAttribute("data-igc"),10);
-    grid.querySelectorAll("button").forEach(function(x){ x.classList.remove("sel"); });
-    this.classList.add("sel");
+    var i=parseInt(this.getAttribute("data-igc"),10);
+    var at=igcSelArr.indexOf(i);
+    if(at>=0) igcSelArr.splice(at,1);
+    else if(igcSelArr.length<3) igcSelArr.push(i);
+    else { toast("選べるのは3枚までだよ"); return; }
+    grid.querySelectorAll("[data-igc]").forEach(function(x){
+      var xi=parseInt(x.getAttribute("data-igc"),10), pos=igcSelArr.indexOf(xi);
+      x.classList.toggle("sel", pos>=0);
+      var n=x.querySelector(".igc-n"); if(n) n.textContent= pos>=0? String(pos+1) : "";
+    });
     renderIgcFoot();
   }); });
 }
 function renderIgcFoot(){
   var foot=$("#igcFoot"); if(!foot) return;
-  if(igcSel===null){ foot.innerHTML='<p class="igxc-done">写真を選ぶと、キャプションを選べます</p>'; return; }
+  if(!igcSelArr.length){ foot.innerHTML='<p class="igxc-done">写真を選ぶと、キャプションを選べます（2〜3枚選ぶとカルーセル投稿になります）</p>'; return; }
   var caps=["今日の記録","おでかけ日和","また行きたい場所"];
   foot.innerHTML='<p class="lab" style="font-size:11px;color:#737373;font-weight:700;margin:0 2px 7px">キャプションを選ぶ</p><div class="igxc-chips">'
     + caps.map(function(c, i){ return '<button data-igccap="'+i+'">'+esc(c)+'</button>'; }).join("") + '</div>';
   foot.querySelectorAll("[data-igccap]").forEach(function(b){ b.addEventListener("click", function(){
     var cap=caps[parseInt(this.getAttribute("data-igccap"),10)];
-    var sc=NAO_PHOTO_POOL[igcSel]; if(!sc) return;
+    var scs=igcSelArr.map(function(i){ return NAO_PHOTO_POOL[i]; });
+    if(!scs.length) return;
     igEnsure();
-    var entry={ id:"igx-own"+Date.now(), img:sc, cap:cap, likes:6+state.ig.own.length*3, time:"たった今", comments:[], day:(state.day||0), stage:0 };
+    var entry={ id:"igx-own"+Date.now(), img:scs[0], cap:cap, likes:6+state.ig.own.length*3, time:"たった今", comments:[], day:(state.day||0), stage:0 };
+    if(scs.length>1) entry.imgs=scs;
     state.ig.own.unshift(entry);
     igJustPosted=entry.id; /* v98: reactions start arriving from the next IG visit, not instantly */
     igxRegOwn();
@@ -8754,7 +8937,7 @@ function renderIgxEdit(body){
    so no photo matched its text). Post ids (igx-me<i>) and the like
    counts are unchanged, so saved likes/comments stay attached. */
 var NAO_POSTS=[
- { img:"assets/sns/sns-nao-stage.webp", cap:"収録の日のステージ。今日の入り、決まった気がする" },
+ { img:"assets/sns/sns-nao-stage.webp", imgs:["assets/sns/sns-nao-stage.webp","assets/sns/sns-nao-backstage2.webp","assets/sns/sns-nao-rehearsal.webp"], cap:"収録の日のステージ。今日の入り、決まった気がする" },
  { img:"assets/sns/sns-nao-selfie.webp", cap:"楽屋でのオフショット。出番前がいちばん緊張する" },
  { img:"assets/nao-3.webp", cap:"練習室。フロー詰めの途中、マイクが一番落ち着く" },
  { img:"assets/nao-4.webp", cap:"オフのソウル。カフェオレで充電中" },
@@ -8873,14 +9056,15 @@ function renderIgxTab(){
         : '<div class="igx-empty">保存した投稿はまだありません。<br>投稿の右下のブックマークから保存できます。</div>';
     } else {
       html += '<div class="igx-grid">'
-        + ownPosts.map(function(o){ return '<button data-igown="'+o.id+'"><img loading="lazy" src="'+o.img+'" alt="nao_daysの投稿"></button>'; }).join("")
-        + scs2.map(function(sc, i){ return '<button data-igprof="'+i+'"><img loading="lazy" src="'+sc.img+'" alt="nao_daysの投稿"></button>'; }).join("") +'</div>';
+        + ownPosts.map(function(o){ return '<button data-igown="'+o.id+'"><img loading="lazy" src="'+o.img+'" alt="nao_daysの投稿">'+(o.imgs? '<span class="igx-car-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3.5 6.5h13a1 1 0 0 1 1 1v13h-13a1 1 0 0 1-1-1v-13z" opacity=".5"/><rect x="6.5" y="3.5" width="14" height="14" rx="2"/></svg></span>' : '')+'</button>'; }).join("")
+        + scs2.map(function(sc, i){ return '<button data-igprof="'+i+'"><img loading="lazy" src="'+sc.img+'" alt="nao_daysの投稿">'+(sc.imgs? '<span class="igx-car-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3.5 6.5h13a1 1 0 0 1 1 1v13h-13a1 1 0 0 1-1-1v-13z" opacity=".5"/><rect x="6.5" y="3.5" width="14" height="14" rx="2"/></svg></span>' : '')+'</button>'; }).join("") +'</div>';
     }
     html += '</div>' + igxTabbarHTML();
     body.innerHTML=html; body.scrollTop=0;
     body.querySelectorAll("[data-igprof]").forEach(function(b){ b.addEventListener("click", function(){
       var i=parseInt(this.getAttribute("data-igprof"),10);
-      igxDynPost("igx-me"+i, "nao_days", scs2[i].img, scs2[i].cap, 48+i*13);
+      var _mp=igxDynPost("igx-me"+i, "nao_days", scs2[i].img, scs2[i].cap, 48+i*13);
+      if(_mp && scs2[i].imgs) _mp.imgs=scs2[i].imgs;
       igxView.single="igx-me"+i; renderIgxTab();
     }); });
     body.querySelectorAll("[data-igown]").forEach(function(b){ b.addEventListener("click", function(){
