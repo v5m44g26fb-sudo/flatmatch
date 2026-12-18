@@ -363,7 +363,7 @@ img{ -webkit-user-drag:none; }
 @keyframes pairR{ from{ opacity:0; transform:translateX(30px) scale(.82) rotate(6deg);} to{opacity:1; transform:none;} }
 @keyframes pairC{ from{ opacity:0; transform:scale(.3);} to{opacity:1; transform:scale(1);} }
 #lockScreen.fid .lock-pad{ animation:fidPop .32s ease-out; }
-@keyframes fidPop{ 0%{ transform:scale(1);} 40%{ transform:scale(1.3);} 100%{ transform:scale(1);} }
+@keyframes fidPop{ 0%{ transform:scale(1);} 40%{ transform:scale(1.16);} 100%{ transform:scale(1);} }
 /* ---- IG v24: real-Instagram rebuild (shared by the IG mini app and
    the BUZZ Instagram tab). Full-bleed posts on white, hairline
    separators, SVG action row, measured against the real app and the
@@ -672,8 +672,11 @@ input[type=range]{ cursor:pointer; }
 /* v100: lock-screen widget row under the clock — the next calendar
    event and the now-playing track, the way the real lock screen
    carries them. Sits between the clock and the notifications. */
-.lock-widgets{ display:flex; gap:8px; justify-content:center; margin-top:12px; min-height:26px; }
-.lw-pill{ display:inline-flex; align-items:center; gap:5px; background:rgba(28,28,32,.45); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); padding:5px 11px; border-radius:999px; font-size:11.5px; font-weight:600; color:#fff; max-width:64%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.08); }
+/* v120: the widget row sits between the date and the clock, where
+   iOS 16+ puts it — not under the time */
+.lock-widgets{ display:flex; gap:8px; justify-content:center; margin-top:9px; min-height:30px; }
+.lock-widgets:empty{ margin-top:0; min-height:0; }
+.lw-pill{ display:inline-flex; align-items:center; gap:5px; background:rgba(38,38,44,.40); -webkit-backdrop-filter:blur(16px) saturate(1.5); backdrop-filter:blur(16px) saturate(1.5); padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:600; color:#fff; max-width:64%; box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12); }
 .lw-pill span{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .lw-pill svg{ flex:none; }
 /* v100: episode duo still — swapped in at the peak scene */
@@ -699,7 +702,10 @@ input[type=range]{ cursor:pointer; }
    (new-lock1-nao-celeb.webp); the previous Hiroto rooftop portrait is
    kept there as prev-lock-hiroto-rooftop.webp. */
 .p-wall{ position:absolute; inset:0; background:#1a2340 url("assets/wallpaper-lock.webp") 50% 50%/cover no-repeat; }
-.p-wall::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,8,24,.26),rgba(10,8,24,0) 26%,rgba(10,8,24,0) 62%,rgba(10,8,24,.30)); }
+/* v120: the lock wallpaper gets a real-iOS shade — a deeper cap over
+   the clock zone so the time never fights the city lights behind it,
+   and a proper floor shade for the quick buttons / home indicator */
+.p-wall::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(8,6,20,.44),rgba(8,6,20,.16) 22%,rgba(8,6,20,0) 40%,rgba(8,6,20,0) 58%,rgba(8,6,20,.48)); }
 #homeScreen .p-wall{ background-size:111% auto; background-position:50% 92%; }
 #homeScreen .p-wall::after{ background:linear-gradient(180deg,rgba(10,8,24,.36),rgba(10,8,24,.12) 30%,rgba(10,8,24,.18) 62%,rgba(10,8,24,.44)); }
 /* ---- lock screen ---- */
@@ -718,22 +724,30 @@ input[type=range]{ cursor:pointer; }
 #lockScreen.fid .lk-shackle{ transform-box:fill-box; transform-origin:0% 100%; animation:lkShackle .42s cubic-bezier(.3,1.35,.4,1) both; }
 @keyframes lkShackle{ from{ transform:rotate(0deg); } to{ transform:rotate(-27deg); } }
 #lockScreen.gone{ display:none; }
-.lock-inner{ position:relative; z-index:2; flex:1; display:flex; flex-direction:column; padding:0 18px calc(20px + env(safe-area-inset-bottom)); }
-.lock-pad{ text-align:center; margin-top:50px; margin-bottom:6px; opacity:.96; }
-.lock-date{ text-align:center; font-size:17px; font-weight:600; text-shadow:0 1px 6px rgba(0,0,0,.35); }
-.lock-time{ text-align:center; font-size:90px; font-weight:700; letter-spacing:-1px; line-height:1.02; text-shadow:0 2px 14px rgba(0,0,0,.28); font-variant-numeric:tabular-nums; }
-.lock-notifs{ margin-top:26px; display:flex; flex-direction:column; gap:8px; }
-.lock-notif{ display:flex; gap:10px; background:rgba(30,30,34,.52); backdrop-filter:blur(22px) saturate(1.6); -webkit-backdrop-filter:blur(22px) saturate(1.6); border-radius:26px; padding:12px 14px; text-align:left; color:#fff; width:100%; border:none; box-shadow:0 10px 28px rgba(0,0,0,.22); animation:lockIn .4s ease-out both; }
+.lock-inner{ position:relative; z-index:2; flex:1; display:flex; flex-direction:column; padding:0 10px calc(24px + env(safe-area-inset-bottom)); }
+.lock-pad{ text-align:center; margin-top:46px; margin-bottom:7px; opacity:.98; }
+.lock-date{ text-align:center; font-size:17px; font-weight:600; letter-spacing:.01em; text-shadow:0 1px 6px rgba(0,0,0,.30); }
+.lock-time{ text-align:center; font-size:90px; font-weight:700; letter-spacing:-1.5px; line-height:1; text-shadow:0 1px 12px rgba(0,0,0,.20); font-variant-numeric:tabular-nums; }
+.lock-notifs{ margin-top:16px; display:flex; flex-direction:column; gap:8px; }
+/* v120: notification material matched to the real lock screen —
+   a lighter frosted blur with a hairline sheen instead of the heavy
+   drop shadow that made the cards look pasted on, and real type
+   sizes (15pt title/body, 12.5pt header) */
+.lock-notif{ display:flex; gap:10px; background:rgba(34,34,40,.47); backdrop-filter:blur(28px) saturate(1.7); -webkit-backdrop-filter:blur(28px) saturate(1.7); border-radius:26px; padding:13px 15px; text-align:left; color:#fff; width:100%; border:none; box-shadow:0 3px 14px rgba(0,0,0,.14), inset 0 0 0 .5px rgba(255,255,255,.10), inset 0 1px 0 rgba(255,255,255,.05); animation:lockIn .4s ease-out both; }
 .lock-notifs>*:nth-child(2){ animation-delay:.1s } .lock-notifs>*:nth-child(3){ animation-delay:.2s }
 @keyframes lockIn{ from{ opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;} }
-.lock-notif .ln-ic{ width:38px; height:38px; border-radius:10px; flex:none; display:grid; place-items:center; overflow:hidden; }
-.lock-notif .lkn-head{ display:flex; justify-content:space-between; gap:8px; font-size:11.5px; color:rgba(255,255,255,.55); letter-spacing:.02em; }
+.lock-notif .ln-ic{ width:38px; height:38px; border-radius:9px; flex:none; display:grid; place-items:center; overflow:hidden; }
+.lock-notif .lkn-head{ display:flex; justify-content:space-between; gap:8px; font-size:12.5px; color:rgba(255,255,255,.62); letter-spacing:.02em; }
 .lock-notif .lkn-head span:last-child{ flex:none; }
-.lock-notif .lkn-title{ font-size:14.5px; font-weight:600; margin-top:2px; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.lock-notif .lkn-body{ font-size:13.5px; color:rgba(255,255,255,.85); line-height:1.4; margin-top:1px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-.lock-quick{ display:flex; justify-content:space-between; padding:0 44px; margin-top:auto; margin-bottom:2px; }
+.lock-notif .lkn-title{ font-size:15px; font-weight:600; margin-top:2px; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.lock-notif .lkn-body{ font-size:14.5px; color:rgba(255,255,255,.94); line-height:1.42; margin-top:1px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+/* v120: quick buttons at the real lock-screen station — centres
+   ~69pt from the edges, floating above the home-indicator zone,
+   glassier material and a press shrink */
+.lock-quick{ display:flex; justify-content:space-between; padding:0 34px; margin-top:auto; margin-bottom:8px; }
 #lockFlash{ position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; transition:opacity .45s ease; z-index:40; }
-.lock-quick span{ width:50px; height:50px; border-radius:50%; background:rgba(22,22,26,.45); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); display:grid; place-items:center; cursor:pointer; }
+.lock-quick span{ width:50px; height:50px; border-radius:50%; background:rgba(26,26,32,.42); backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4); box-shadow:inset 0 0 0 .5px rgba(255,255,255,.10), 0 2px 10px rgba(0,0,0,.16); display:grid; place-items:center; cursor:pointer; transition:transform .15s ease-out; }
+.lock-quick span:active{ transform:scale(.88); }
 /* ---- home screen ---- */
 #homeScreen{ z-index:45; display:flex; flex-direction:column; color:#fff; transition:transform .34s cubic-bezier(.22,.9,.28,1), opacity .3s cubic-bezier(.22,.9,.28,1); }
 #homeScreen.gone{ display:none; }
@@ -823,7 +837,11 @@ input[type=range]{ cursor:pointer; }
 #pushBanner .p-title{ font-size:14.5px; font-weight:600; margin-top:2px; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 #pushBanner .p-body{ font-size:13.5px; color:#3a3a3c; line-height:1.4; margin-top:1px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 /* ---- home bar ---- */
-#homeBar{ position:fixed; bottom:var(--app-b); left:calc(var(--app-l) + var(--app-w)/2); transform:translateX(-50%); width:220px; height:calc(20px + env(safe-area-inset-bottom)); z-index:124; display:grid; place-items:end center; padding-bottom:calc(6px + env(safe-area-inset-bottom)); background:none; }
+/* v120: z 131 — above the lock screen (130), so the home indicator
+   shows on the lock screen like the real phone (it was buried under
+   the lock layer at 124 and never visible there); still below the
+   Dynamic Island (132) and the lock-customise sheet (145) */
+#homeBar{ position:fixed; bottom:var(--app-b); left:calc(var(--app-l) + var(--app-w)/2); transform:translateX(-50%); width:220px; height:calc(20px + env(safe-area-inset-bottom)); z-index:131; display:grid; place-items:end center; padding-bottom:calc(6px + env(safe-area-inset-bottom)); background:none; }
 #homeBar i{ width:134px; height:5px; border-radius:3px; background:#fff; mix-blend-mode:difference; display:block; box-shadow:0 0 3px rgba(0,0,0,.25); }
 /* ---- mini apps ---- */
 #miniApp{ z-index:96; background:#f2f2f7; color:#1c1c1e; display:none; flex-direction:column; }
@@ -1124,9 +1142,12 @@ button.igx-story{ background:none; font-family:inherit; cursor:pointer; }
 .lnplace .lp-body h3{ font-size:21px; margin:0 0 6px; color:#1c1c1e; }
 .lnplace .lp-body p{ font-size:14px; color:#6b6b70; margin:0 0 4px; line-height:1.6; }
 .lnplace .lp-body .lp-st{ display:inline-block; margin-top:10px; font-size:12.5px; font-weight:700; color:#06c755; background:rgba(6,199,85,.10); padding:6px 12px; border-radius:999px; }
-.lock-np{ margin-top:10px; background:rgba(28,28,32,.55); backdrop-filter:blur(24px) saturate(1.6); -webkit-backdrop-filter:blur(24px) saturate(1.6); border-radius:26px; padding:13px 16px 9px; color:#fff; box-shadow:0 10px 28px rgba(0,0,0,.22); animation:lockIn .4s ease-out both; }
+/* v120: same frosted material as the notifications, same light
+   shadow scheme — the NP card now sits above the notifications,
+   directly under the clock, as on the real lock screen */
+.lock-np{ margin-top:12px; background:rgba(34,34,40,.47); backdrop-filter:blur(28px) saturate(1.7); -webkit-backdrop-filter:blur(28px) saturate(1.7); border-radius:26px; padding:14px 16px 10px; color:#fff; box-shadow:0 3px 14px rgba(0,0,0,.14), inset 0 0 0 .5px rgba(255,255,255,.10), inset 0 1px 0 rgba(255,255,255,.05); animation:lockIn .4s ease-out both; }
 .lock-np .np-top{ display:flex; gap:11px; align-items:center; }
-.lock-np .np-art{ width:44px; height:44px; border-radius:9px; overflow:hidden; flex:none; display:grid; place-items:center; color:rgba(255,255,255,.85); }
+.lock-np .np-art{ width:46px; height:46px; border-radius:10px; overflow:hidden; flex:none; display:grid; place-items:center; color:rgba(255,255,255,.85); }
 .lock-np .np-art img{ width:100%; height:100%; object-fit:cover; display:block; }
 .lock-np .np-artg{ width:100%; height:100%; display:grid; place-items:center; }
 .lock-np .np-tx{ flex:1; min-width:0; }
@@ -1346,7 +1367,7 @@ button.igx-story:active,.match-circle:active{ transform:scale(.96); }
 /* ===== v23: lock notification stacks / photos viewer / calendar event
    dots / music play-pause cross-fade ===== */
 .lock-stack{ position:relative; padding-bottom:13px; animation:lockIn .4s ease-out both; }
-.lock-stack-behind{ position:absolute; left:7px; right:7px; top:0; height:calc(100% - 13px); background:rgba(30,30,34,.52); border-radius:26px; }
+.lock-stack-behind{ position:absolute; left:7px; right:7px; top:0; height:calc(100% - 13px); background:rgba(34,34,40,.47); border-radius:26px; box-shadow:inset 0 0 0 .5px rgba(255,255,255,.08); }
 .lock-stack-behind.b1{ transform:translateY(7px) scale(.965); opacity:.75; }
 .lock-stack-behind.b2{ transform:translateY(13px) scale(.93); opacity:.5; }
 .lock-stack .lock-notif{ position:relative; z-index:2; }
@@ -2529,15 +2550,16 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
   <div class="p-wall" role="img" aria-label="夕景のポートレート壁紙"></div>
     <div class="p-status"><span data-clock style="visibility:hidden">--:--</span><span class="p-sicons"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".4"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4a10 10 0 0 1 13 0"/><path d="M4 6.8a6.4 6.4 0 0 1 8 0"/><circle cx="8" cy="9.9" r="1.2" fill="currentColor" stroke="none"/></svg><span class="p-batt">72<span class="box"><span class="fill"></span></span></span></span></div>
   <div class="lock-inner">
-    <div class="lock-pad"><svg width="17" height="17" viewBox="0 0 24 24"><path fill="#fff" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg></div>
+    <div class="lock-pad"><svg width="15" height="15" viewBox="0 0 24 24"><path fill="#fff" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg></div>
     <div class="lock-date" data-lockdate>—</div>
-    <div class="lock-time" data-clock>--:--</div>
+    <!-- v120: iOS order — date, widgets, clock, Now Playing, then notifications -->
     <div class="lock-widgets" id="lockWidgets"></div>
-    <div class="lock-notifs" id="lockNotifs"></div>
+    <div class="lock-time" data-clock>--:--</div>
     <div class="lock-np" id="lockNP" style="display:none"></div>
+    <div class="lock-notifs" id="lockNotifs"></div>
     <div class="lock-quick">
-      <span data-lq="flash"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M18 2H6v4.3c0 .2.1.4.2.5L8 8.6V20c0 1.1.9 2 2 2h4c1.1 0 2-.9 2-2V8.6l1.8-1.8c.1-.1.2-.3.2-.5V2zM7.5 4h9v1.5h-9V4zM12 18.2a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z" fill-rule="evenodd"/></svg></span>
-      <span data-lq="cam"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M4 7h3l2-2.5h6L17 7h3a1.5 1.5 0 0 1 1.5 1.5V18A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V8.5A1.5 1.5 0 0 1 4 7zm8 3.2A3.6 3.6 0 1 0 12 17.4a3.6 3.6 0 0 0 0-7.2z"/></svg></span>
+      <span data-lq="flash"><svg width="23" height="23" viewBox="0 0 24 24" fill="#fff"><path d="M10.05 2h3.9c.45 0 .85.28 1.01.7l.86 2.58c.11.32.03.67-.2.92L14.2 7.85c-.13.15-.2.33-.2.53V20a2 2 0 0 1-2 2h0a2 2 0 0 1-2-2V8.38c0-.2-.07-.38-.2-.53L8.38 6.2a1.05 1.05 0 0 1-.2-.92l.86-2.58c.16-.42.56-.7 1.01-.7z"/><rect x="11.1" y="10.6" width="1.8" height="3.8" rx=".9" fill="rgba(24,24,28,.55)"/></svg></span>
+      <span data-lq="cam"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path fill-rule="evenodd" d="M9.4 5.35 10.66 3.7c.21-.28.55-.44.91-.44h.06c.36 0 .7.16.91.44L14.2 5.35c.21.28.55.44.91.44h3.17c1.27 0 2.3 1.03 2.3 2.3v8.12c0 1.27-1.03 2.3-2.3 2.3H5.72a2.3 2.3 0 0 1-2.3-2.3V8.09c0-1.27 1.03-2.3 2.3-2.3h3.17c.36 0 .7-.16.91-.44zM12 15.95a3.95 3.95 0 1 0 0-7.9 3.95 3.95 0 0 0 0 7.9zm0-1.95a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></span>
     </div>
   </div>
   <div id="lockFlash"></div>
@@ -5825,7 +5847,7 @@ function unlockPhone(){ var l=$("#lockScreen"); if(!l || l.classList.contains("g
   islandFace(); /* v100: Face ID lives in the island, like the real phone */
   buzzVib(12); /* v98: Face ID's light haptic — and no sound, like the real phone */
   var pad=l.querySelector(".lock-pad");
-  if(pad) pad.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5" fill="#fff" stroke="none"/><path class="lk-shackle" d="M8.2 10.5V7.6a3.8 3.8 0 0 1 7.5-.8"/></svg>';
+  if(pad) pad.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5" fill="#fff" stroke="none"/><path class="lk-shackle" d="M8.2 10.5V7.6a3.8 3.8 0 0 1 7.5-.8"/></svg>';
   phone.lockExpanded={}; phone.layer="home";
   var h=$("#homeScreen"); h.classList.remove("enter"); void h.offsetWidth; h.classList.add("enter");
   setTimeout(function(){ l.classList.add("away"); setTimeout(function(){ l.classList.add("gone"); },430); },390);
