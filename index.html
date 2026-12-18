@@ -5438,7 +5438,7 @@ function updatePhoneUI(){
   if((hw=$("#hwUnread"))) hw.textContent=un+"件";
   if((hw=$("#hwLikes"))) hw.textContent=pend+"件";
   if((hw=$("#hwCalDow"))){ var _sd=storyToday(); hw.textContent="日月火水木金土".charAt(_sd.getDay())+"曜日"; var _cn=$("#hwCalNum"); if(_cn) _cn.textContent=_sd.getDate()+"日"; var _ce=$("#hwCalEv"); if(_ce){ var _evs=calEventsFor(_sd); _ce.textContent= _evs.length? _evs.slice(0,2).map(function(e){ return e.t; }).join(" ・ ") : "今日の予定はなし"; } }
-  if((hw=$("#hwMuTitle"))){ var _mq=phone.music.queue[phone.music.qi]; var _ms=_mq? muSong(_mq):null; hw.textContent= _ms? _ms.t : "最近聴いた曲はまだない"; var _mu2=$("#hwMuSub"); if(_mu2) _mu2.textContent= _ms? (_ms.a+" ・ "+(phone.music.playing? "再生中":"タップで開く")) : "タップで開く"; var _ma=$("#hwMuArt"); if(_ma && _ms && _ms.g) _ma.style.background=_ms.g; var _eq=$("#hwEq"); if(_eq) _eq.classList.toggle("on", !!phone.music.playing); }
+  if((hw=$("#hwMuTitle"))){ var _mq=phone.music.queue[phone.music.qi]; var _ms=_mq? muSong(_mq):null; hw.textContent= _ms? _ms.t : "最近聴いた曲はまだない"; var _mu2=$("#hwMuSub"); if(_mu2) _mu2.textContent= _ms? (_ms.a+" ・ "+(_ms.al || (phone.music.playing? "再生中":"タップで開く"))) : "タップで開く"; var _ma=$("#hwMuArt"); if(_ma && _ms && _ms.g) _ma.style.background=_ms.g; var _eq=$("#hwEq"); if(_eq) _eq.classList.toggle("on", !!phone.music.playing); }
   /* v98: the widget stack's memory page rotates with the story day */
   var _mi=$("#hwMemImg");
   if(_mi){ var _mem=HW_MEM[(state.day||0)%HW_MEM.length]; if(_mi.getAttribute("src")!==_mem.src){ _mi.src=_mem.src; var _mc=$("#hwMemCap"); if(_mc) _mc.textContent=_mem.cap; } }
