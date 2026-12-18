@@ -2467,7 +2467,11 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
         <div class="w-title" style="color:#ffb340">次の予定</div>
         <div id="hwCalList"></div>
       </div>
-      <div class="hw-dots"><i class="on" id="hwDot0"></i><i id="hwDot1"></i><i id="hwDot2"></i></div>
+      <div id="hwPageOshi" hidden>
+        <div class="w-title" style="color:#ff5a76">いちばん近い人</div>
+        <div class="hw-oshi"><img id="hwOshiImg" alt=""><span class="hw-oshi-tx"><b id="hwOshiName">まだマッチがいないよ</b><span id="hwOshiOne">flatmatchで探してみて</span><span class="hw-oshi-h" id="hwOshiHeart"></span></span></div>
+      </div>
+      <div class="hw-dots"><i class="on" id="hwDot0"></i><i id="hwDot1"></i><i id="hwDot2"></i><i id="hwDot3"></i></div>
     </div>
     <div class="p-widgetrow">
       <button class="p-widget sm" data-hwapp="calendar" aria-label="カレンダーウィジェット">
@@ -2556,6 +2560,7 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
     <div class="ln-rhead"><button class="ln-back" id="lnRoomBack" aria-label="トーク一覧へ戻る">‹</button><button id="lnProfBtn" style="display:flex;gap:8px;align-items:center;background:none;border:none;cursor:pointer;text-align:left;padding:0;font-family:inherit;min-width:0"><img class="ava" id="lnRoomAva" width="32" height="32" alt="" style="width:32px;height:32px"><span style="min-width:0"><span class="ln-rtitle" id="lnRoomName" style="display:block">—</span><span id="lnRoomSub" style="font-size:10.5px;color:#5b7a9e;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px"></span></span></button><span class="ln-head-ic"><span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><button id="lnCallBtn" aria-label="無料通話" style="background:none;border:none;cursor:pointer;padding:0;color:inherit;display:flex"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></button><button id="lnMenuBtn" aria-label="トークメニュー" style="background:none;border:none;cursor:pointer;padding:0;color:inherit;display:flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></span></div>
     <div class="ln-scroll" id="lnScroll"></div>
     <div class="ln-quote-bar" id="lnQuoteBar" hidden><span class="qb-t"><b id="lnQuoteName"></b><span id="lnQuoteText"></span></span><button id="lnQuoteX" aria-label="引用をやめる"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="ln-find" id="lnFindBar" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="lnFindInput" placeholder="トーク内を検索" autocomplete="off" aria-label="トーク内を検索"><span class="ln-find-n" id="lnFindN"></span><button id="lnFindPrev" aria-label="前の結果"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 6-6 6 6"/></svg></button><button id="lnFindNext" aria-label="次の結果"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 10 6 6 6-6"/></svg></button><button id="lnFindX" aria-label="検索を閉じる"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
     <div class="ln-typing" id="lnTyping"><i></i><i></i><i></i></div>
     <div class="ln-choices" id="lnChoices"></div>
     <div class="ln-plus" id="lnPlus">
@@ -2598,6 +2603,7 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
     <button class="ln-mrow" id="lnMenuWp"><span class="sw" id="lnMenuWpSw"></span>背景<span class="val" id="lnMenuWpVal"></span><span class="chev">›</span></button>
     <button class="ln-mrow" id="lnMenuPhoto"><span class="sw" style="background:#eef6ee;display:grid;place-items:center;color:#05a847"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>写真を送る<span class="chev">›</span></button>
     <button class="ln-mrow" id="lnMenuCall"><span class="sw" style="background:#e8f8ee;display:grid;place-items:center;color:#05a847"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>無料通話<span class="chev">›</span></button>
+    <button class="ln-mrow" id="lnMenuFind"><span class="sw" style="background:#eef1f6;display:grid;place-items:center;color:#3a3a3c"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>トーク内検索<span class="chev">›</span></button>
     <button class="done" id="lnMenuDone">閉じる</button>
   </div>
   <div class="ln-sheet" id="lnWpSheet" role="dialog" aria-label="背景の変更">
@@ -5081,7 +5087,7 @@ function resetFilters(){
 
 /* ============ SAVE CODE ============ */
 function buildSaveCode(){
-  var d={ v:1, deck:state.deck, filteredOut:state.filteredOut, history:state.history, matches:state.matches, chats:state.chats, totalLikes:state.totalLikes, totalPass:state.totalPass, likedOnce:state.likedOnce, passedOnce:state.passedOnce, superLeft:state.superLeft, rewindLeft:state.rewindLeft, boostLeft:state.boostLeft, photoIdx:state.photoIdx, storySeen:state.storySeen, favs:state.favs, sound:state.sound, setAir:!!state.setAir, setNotif:state.setNotif!==false, setVib:state.setVib!==false, day:state.day, day0:state.day0, seq:state.seq, introSeen:!!state.introSeen, xOwn:state.xOwn, xAct:state.xAct||{}, newsLike:state.newsLike, newsSaved:state.newsSaved, ig:state.ig, muFav:state.muFav||{}, phShared:state.phShared||[], lockWp:state.lockWp||null, lnWp:state.lnWp||null, lnNotes:state.lnNotes||null };
+  var d={ v:1, deck:state.deck, filteredOut:state.filteredOut, history:state.history, matches:state.matches, chats:state.chats, totalLikes:state.totalLikes, totalPass:state.totalPass, likedOnce:state.likedOnce, passedOnce:state.passedOnce, superLeft:state.superLeft, rewindLeft:state.rewindLeft, boostLeft:state.boostLeft, photoIdx:state.photoIdx, storySeen:state.storySeen, favs:state.favs, sound:state.sound, setAir:!!state.setAir, setNotif:state.setNotif!==false, setVib:state.setVib!==false, day:state.day, day0:state.day0, seq:state.seq, introSeen:!!state.introSeen, xOwn:state.xOwn, xAct:state.xAct||{}, newsLike:state.newsLike, newsSaved:state.newsSaved, ig:state.ig, muFav:state.muFav||{}, phShared:state.phShared||[], lockWp:state.lockWp||null, lnWp:state.lnWp||null, lnNotes:state.lnNotes||null, lastOpen: state.lastOpen||0 };
   return btoa(unescape(encodeURIComponent(JSON.stringify(d))));
 }
 function applySaveCode(code){
@@ -5108,6 +5114,8 @@ function applySaveCode(code){
   state.lockWp=d.lockWp||null; /* v103: chosen lock-screen wallpaper (additive; old codes keep the default) */
   state.lnWp=d.lnWp||null; /* v104: per-room LINE wallpapers (additive; old codes start all-default) */
   state.lnNotes=d.lnNotes||null; /* v108: per-room LINE notes (additive; old codes start empty) */
+  state.lastOpen=d.lastOpen||0; /* v114: real-time stamp of her last session (additive; old codes start at 0) */
+  window.__wbGap = Date.now() - (d.lastOpen||Date.now()); /* v114: how long she has been away — the first unlock after boot checks it */
   if(typeof applyLockWp==="function") applyLockWp();
   /* v88: held lines belong to the progress that queued them — a
      manually loaded code starts with an empty hold queue, while the
@@ -5130,7 +5138,7 @@ var autoSaveFound=false, startHandled=false, autoSaveBlocked=false, autoSaveTime
 function hasProgress(){ return ((state.totalLikes||0)+(state.totalPass||0))>0 || (state.day||0)>0 || Object.keys(state.matches||{}).length>0; }
 function autoSaveNow(){
   if(autoSaveBlocked) return;
-  try{ if(hasProgress()) localStorage.setItem(AUTO_KEY, buildSaveCode()); }catch(e){}
+  try{ if(hasProgress()){ state.lastOpen=Date.now(); localStorage.setItem(AUTO_KEY, buildSaveCode()); } }catch(e){}
 }
 function scheduleAutoSave(){
   if(autoSaveTimer) return;
@@ -5454,6 +5462,17 @@ function updatePhoneUI(){
       main.textContent= matchedIds().length? "マッチした人とのトークが進んでいるよ" : "まずは flatmatch を開いてみて";
     }
   }
+  /* v114: the stack's fourth page — the closest person right now,
+     his face, his public-face status line and the closeness meter */
+  var _op=$("#hwPageOshi");
+  if(_op){
+    var _best=null, _bh=-1;
+    matchedIds().forEach(function(id){ var c=state.chats[id]; var h=c? (c.heart||0):0; if(h>_bh){ _bh=h; _best=id; } });
+    window.__hwOshi=_best;
+    var _oi=$("#hwOshiImg"), _on=$("#hwOshiName"), _oo=$("#hwOshiOne"), _oh=$("#hwOshiHeart");
+    if(_best){ var _pp=byId(_best); if(_oi && _oi.getAttribute("src")!==_pp.photos[0].src) _oi.src=_pp.photos[0].src; if(_on) _on.textContent=_pp.name+"、"+_pp.age; if(_oo) _oo.textContent=_pp.one||""; if(_oh) _oh.textContent="仲良し度 "+Math.min(100,_bh)+"%"; }
+    else { if(_oi) _oi.removeAttribute("src"); if(_on) _on.textContent="まだマッチがいないよ"; if(_oo) _oo.textContent="flatmatchで探してみて"; if(_oh) _oh.textContent=""; }
+  }
   var _cl=$("#hwCalList");
   if(_cl){ var _items=[]; for(var _k=0; _k<14 && _items.length<3; _k++){ var _dt=storyDateOf((state.day||0)+_k); calEventsFor(_dt).forEach(function(e){ if(_items.length<3) _items.push({d: _k===0? "今日" : (_dt.getMonth()+1)+"/"+_dt.getDate(), e:e}); }); }
     _cl.innerHTML= _items.length? _items.map(function(it){ return '<div class="hw-ev"><b>'+it.d+'</b><span>'+esc(it.e.t)+'</span></div>'; }).join("") : '<div class="hw-ev"><span>近い予定はないよ</span></div>'; }
@@ -5746,7 +5765,11 @@ function unlockPhone(){ var l=$("#lockScreen"); if(!l || l.classList.contains("g
   phone.lockExpanded={}; phone.layer="home";
   var h=$("#homeScreen"); h.classList.remove("enter"); void h.offsetWidth; h.classList.add("enter");
   setTimeout(function(){ l.classList.add("away"); setTimeout(function(){ l.classList.add("gone"); },430); },390);
-  updatePhoneUI(); }
+  updatePhoneUI();
+  /* v114: she has been away a while — his waited-for-you lines land
+     shortly after the unlock, the way a real phone catches up */
+  if(window.__wbBoot){ window.__wbBoot=false; var _wbg=window.__wbGap||0; window.__wbGap=0; if(_wbg>=3*3600*1000) setTimeout(function(){ if(typeof maybeWelcomeBack==="function") maybeWelcomeBack(); }, 1400); }
+}
 function goHomeNow(){
   closeSheets();
   if($("#viewer").classList.contains("open")) closeViewer();
@@ -8994,7 +9017,7 @@ function renderXProfile(handle){
   }
   var html='<div class="xprof">'
     +'<div class="xp-banner" style="background:'+pr.banner+'"></div>'
-    +'<div class="xp-head">'+(String(handle).replace("@","")==="nao_days"? '<span class="xp-ava" style="overflow:hidden"><img src="'+NAO_ICON+'" alt="なおのアイコン"></span><button class="xp-follow">プロフィールを編集</button>' : pr.img? '<span class="xp-ava" style="overflow:hidden"><img src="'+pr.img+'" alt=""></span><button class="xp-follow" data-xfol="'+esc(handle)+'">'+(xFolState[handle]===false? "フォローする":"フォロー中")+'</button>' : '<span class="xp-ava" style="background:'+pr.color+'">'+esc(pr.name.slice(0,1))+'</span><button class="xp-follow" data-xfol="'+esc(handle)+'">'+(xFolState[handle]===false? "フォローする":"フォロー中")+'</button>')+'</div>'
+    +'<div class="xp-head">'+(String(handle).replace("@","")==="nao_days"? '<span class="xp-ava" style="overflow:hidden"><img src="'+NAO_ICON+'" alt="なおのアイコン"></span><span style="display:flex;gap:8px;align-items:center"><button class="xp-follow" data-xbm="1">ブックマーク</button><button class="xp-follow">プロフィールを編集</button></span>' : pr.img? '<span class="xp-ava" style="overflow:hidden"><img src="'+pr.img+'" alt=""></span><button class="xp-follow" data-xfol="'+esc(handle)+'">'+(xFolState[handle]===false? "フォローする":"フォロー中")+'</button>' : '<span class="xp-ava" style="background:'+pr.color+'">'+esc(pr.name.slice(0,1))+'</span><button class="xp-follow" data-xfol="'+esc(handle)+'">'+(xFolState[handle]===false? "フォローする":"フォロー中")+'</button>')+'</div>'
     +'<div class="xp-name">'+esc(pr.name)+(pr.verified? VERIFIED_SVG : "")+'</div>'
     +'<div class="xp-handle">'+esc(handle)+'</div>'
     +'<div class="xp-bio">'+esc(pr.bio)+'</div>'
@@ -9007,6 +9030,7 @@ function renderXProfile(handle){
   if(_xnew) subAnim();
   body.style.paddingBottom="96px";
   body.querySelectorAll("[data-xptab]").forEach(function(b){ b.addEventListener("click", function(){ phone.xprofTab=this.getAttribute("data-xptab"); renderXProfile(handle); }); });
+  var _xbm=body.querySelector("[data-xbm]"); if(_xbm) _xbm.addEventListener("click", function(){ renderXBookmarks(); });
   body.querySelectorAll("[data-xfol]").forEach(function(b){ b.addEventListener("click", function(){ var h=this.getAttribute("data-xfol"); xFolState[h]= (xFolState[h]===false)? true : false; renderXProfile(handle); }); });
   xWireActs(body);
   xTabBar(handle==="@nao_days"? "me" : "");
@@ -10298,6 +10322,7 @@ function renderIgxTab(){
   else if(igxView.tab==="bcast"){ renderIgxBcast(body); return; }
   else if(igxView.tab==="fol"){ renderIgxFol(body); return; }
   else if(igxView.tab==="edit"){ renderIgxEdit(body); return; }
+  else if(igxView.tab==="hledit"){ renderIgxHlEdit(body); return; }
   else { /* profile */
     igEnsure();
     var scs2=NAO_POSTS;
@@ -10314,7 +10339,8 @@ function renderIgxTab(){
       + '<div class="igx-bio">'+esc(bio)+'</div>'
       + '<div class="igx-profbtns"><span data-igedit="1" style="cursor:pointer">プロフィールを編集</span><span data-igshare="1" style="cursor:pointer">プロフィールをシェア</span></div>'
       + '<div class="igx-stories" style="padding-top:14px">'
-      + [["hl_gohan","ごはん"],["hl_cafe","カフェ"],["hl_yoru","夜景"],["hl_tabiji","旅の記録"]].map(function(hl){ var st=STORIES[hl[0]]; return '<button class="igx-story" data-story="'+hl[0]+'"><div class="igx-ring hl"><img src="'+st.frames[0].src+'" alt=""></div><p>'+hl[1]+'</p></button>'; }).join("")
+      + '<button class="igx-story" data-hlnew="1"><div class="igx-ring plain hl-new"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div><p>新規</p></button>'
+      + igHlList().map(function(h){ return '<button class="igx-story" data-story="'+h.key+'" data-hl="'+h.key+'"><div class="igx-ring hl"><img src="'+h.cover+'" alt=""></div><p>'+esc(h.title)+'</p></button>'; }).join("")
       + '</div>'
       + '<div class="igx-gridtabs"><button data-igptab="posts" class="'+(pt==="posts"? "on":"")+'" aria-label="投稿">'+IGX_SVG.grid+'</button><button data-igptab="reels" class="'+(pt==="reels"? "on":"")+'" aria-label="リール">'+IGX_SVG.reel+'</button><button data-igptab="saved" class="'+(pt==="saved"? "on":"")+'" aria-label="保存済み">'+IGX_SVG.save+'</button></div>';
     if(pt==="reels"){
@@ -10813,7 +10839,7 @@ function lnMsgHTML(m, p, isNew, o){
   else if(m.file) inner='<span class="ln-card"><span class="ci">'+ico('file',26)+'</span><span><b>'+esc(m.file)+'</b><span>ファイル</span></span></span>';
   else inner='<span class="ln-bub">'+esc(m.text)+'</span>';
   var tm= o.hideTime? "" : esc(m.time||"");
-  if(m.from==="me") return '<div class="ln-msg me'+nw+'"><span class="ln-meta">'+(m.read? "既読"+(tm? "<br>":""):"")+tm+'</span><span class="ln-mwrap">'+(m.quote? '<span class="ln-qblock"><b>'+esc(m.quote.name)+'</b><i>'+esc(m.quote.text)+'</i></span>' : "")+inner+(m.react? lnReactHTML(m):"")+'</span></div>';
+  if(m.from==="me") return '<div class="ln-msg me'+nw+'" data-lnmsg="'+(o.idx!=null? o.idx:"")+'"><span class="ln-meta">'+(m.read? "既読"+(tm? "<br>":""):"")+tm+'</span><span class="ln-mwrap">'+(m.quote? '<span class="ln-qblock"><b>'+esc(m.quote.name)+'</b><i>'+esc(m.quote.text)+'</i></span>' : "")+inner+(m.react? lnReactHTML(m):"")+'</span></div>';
   var ava= o.cont? '<img class="ava" style="visibility:hidden" src="'+p.photos[0].src+'" alt="">' : '<img class="ava" loading="lazy" src="'+p.photos[0].src+'" alt="">';
   var who= o.cont? "" : '<div class="who">'+esc(p.name)+'</div>';
   return '<div class="ln-msg him'+nw+(o.cont? " cont":"")+'">'+ava+'<span>'+who+'<span class="ln-himwrap" data-lnmsg="'+(o.idx!=null? o.idx:"")+'">'+inner+(m.myReact? lnMyReactHTML(m):"")+'</span></span><span class="ln-meta">'+tm+'</span></div>';
@@ -11107,6 +11133,7 @@ function openLineRoom(id){
   var c=state.chats[id]; if(!c || !lineUnlocked(c)) return;
   var p=byId(id); var L=lineOf(c); var T=LINETALK[p.style]; if(!T) return;
   lnCurrent=id; lnLastId=id; L.unread=0; lnClearQuote();
+  if(typeof lnFindClose==="function") lnFindClose(); /* v114: a search never leaks into another room */
   lnSeen[id]=L.msgs.length; /* history opens still; only fresh arrivals animate */
   maybeLineEvents(id);
   if(typeof maybeLnInc==="function") maybeLnInc(id); /* v102: his one incoming call, once the 90% night is behind them */
@@ -11637,14 +11664,18 @@ function initPhone(){
      tap opens the Photos app, the way the real stack behaves */
   var _hws=$("#hwStack");
   if(_hws) _hws.addEventListener("click", function(e){
-    var pages=[$("#hwPageMain"), $("#hwPageMem"), $("#hwPageCal")];
+    var pages=[$("#hwPageMain"), $("#hwPageMem"), $("#hwPageCal"), $("#hwPageOshi")];
     if(!pages[0] || !pages[1]) return;
     var cur=0; pages.forEach(function(pg, i){ if(pg && !pg.hidden) cur=i; });
     if(cur===1 && e.target.closest(".hw-mem-ph")){ openPhoneApp("photos"); return; }
-    if(cur===2){ openPhoneApp("calendar"); return; }
-    var nx=(cur+1)%3;
+    /* v114: content taps open the app, the rest of the card turns
+       the page — with a fourth page in the stack, a whole-card
+       open on the calendar page would have walled it off */
+    if(cur===2 && e.target.closest(".hw-ev")){ openPhoneApp("calendar"); return; }
+    if(cur===3 && e.target.closest(".hw-oshi")){ if(window.__hwOshi && state.chats[window.__hwOshi]){ launchApp(); openChat(window.__hwOshi); } else launchApp(); return; }
+    var nx=(cur+1)%4;
     pages.forEach(function(pg, i){ if(pg) pg.hidden= (i!==nx); });
-    [0,1,2].forEach(function(i){ var d=$("#hwDot"+i); if(d) d.classList.toggle("on", i===nx); });
+    [0,1,2,3].forEach(function(i){ var d=$("#hwDot"+i); if(d) d.classList.toggle("on", i===nx); });
   });
   $("#lockScreen").addEventListener("click", function(){ if(window.__lockWpHold) return; unlockPhone(); });
   document.querySelectorAll(".lock-quick [data-lq]").forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation();
@@ -11697,6 +11728,7 @@ function initPhone(){
   var _wd=$("#lnWpDone"); if(_wd) _wd.addEventListener("click", function(){ lnSheetClose(); });
   var _mp=$("#lnMenuPhoto"); if(_mp) _mp.addEventListener("click", function(){ lnSheetClose(); lnBuildAlbum(); lnPanels($("#lnAlbum").classList.contains("on")? null : "#lnAlbum"); });
   var _mc=$("#lnMenuCall"); if(_mc) _mc.addEventListener("click", function(){ lnSheetClose(); var cb=$("#lnCallBtn"); if(cb) cb.click(); });
+  var _mf=$("#lnMenuFind"); if(_mf) _mf.addEventListener("click", function(){ lnSheetClose(); if(typeof lnFindOpen==="function") lnFindOpen(); });
   document.querySelectorAll("[data-lntab]").forEach(function(b){ b.addEventListener("click", function(){ var t=this.getAttribute("data-lntab"); if(t==="news"){ closeLineApp(); openPhoneApp("news"); return; } lnTab=t; renderLineList(); }); });
   $("#lnPlusBtn").addEventListener("click", function(){ lnPanels($("#lnPlus").classList.contains("on")? null : "#lnPlus"); });
   document.querySelectorAll("[data-lnplus]").forEach(function(b){ b.addEventListener("click", function(){ lnPlusAction(this.getAttribute("data-lnplus")); }); });
@@ -11974,6 +12006,7 @@ try{
   autoSaveFound=false;
   try{ localStorage.removeItem(AUTO_KEY); localStorage.removeItem("flatmatch.hold.v1"); }catch(e2){}
 }
+if(autoSaveFound) window.__wbBoot=true; /* v114: only a boot-time restore arms the welcome-back check */
 renderStack(); renderMatches(); renderStats(); updateNavBadge(); updateCounts();
 initPhone();
 </script>
@@ -12067,7 +12100,7 @@ lnMsgHTML=function(m, p, isNew, o){
   var inner= (m.song!=null)? lnSongCardInner(m) : lnIgCardInner(m);
   var nw= isNew? " new":"";
   var tm= o.hideTime? "" : esc(m.time||"");
-  if(m.from==="me") return '<div class="ln-msg me'+nw+'"><span class="ln-meta">'+(m.read? "既読"+(tm? "<br>":""):"")+tm+'</span><span class="ln-mwrap">'+(m.quote? '<span class="ln-qblock"><b>'+esc(m.quote.name)+'</b><i>'+esc(m.quote.text)+'</i></span>' : "")+inner+(m.react? lnReactHTML(m):"")+'</span></div>';
+  if(m.from==="me") return '<div class="ln-msg me'+nw+'" data-lnmsg="'+(o.idx!=null? o.idx:"")+'"><span class="ln-meta">'+(m.read? "既読"+(tm? "<br>":""):"")+tm+'</span><span class="ln-mwrap">'+(m.quote? '<span class="ln-qblock"><b>'+esc(m.quote.name)+'</b><i>'+esc(m.quote.text)+'</i></span>' : "")+inner+(m.react? lnReactHTML(m):"")+'</span></div>';
   var ava= o.cont? '<img class="ava" style="visibility:hidden" src="'+p.photos[0].src+'" alt="">' : '<img class="ava" loading="lazy" src="'+p.photos[0].src+'" alt="">';
   var who= o.cont? "" : '<div class="who">'+esc(p.name)+'</div>';
   return '<div class="ln-msg him'+nw+(o.cont? " cont":"")+'">'+ava+'<span>'+who+'<span class="ln-himwrap" data-lnmsg="'+(o.idx!=null? o.idx:"")+'">'+inner+(m.myReact? lnMyReactHTML(m):"")+'</span></span><span class="ln-meta">'+tm+'</span></div>';
@@ -12316,6 +12349,279 @@ renderMatches=function(){
     if(firedFor){ var r=e.target.closest("[data-open]"); if(r && r.getAttribute("data-open")===firedFor){ e.stopPropagation(); e.preventDefault(); firedFor=null; } }
   }, true);
   list.addEventListener("contextmenu", function(e){ if(e.target.closest("[data-open]")) e.preventDefault(); });
+})();
+</script>
+<style>
+/* ==== v114: LINE in-room search ==== */
+.ln-find{ display:flex; align-items:center; gap:6px; padding:7px 10px; background:#fff; border-bottom:1px solid #e5e5ea; color:#8e8e93; }
+.ln-find[hidden]{ display:none; }
+.ln-find input{ flex:1; min-width:0; border:none; outline:none; background:#f2f2f7; border-radius:9px; padding:7px 10px; font-size:13.5px; font-family:inherit; color:#111; }
+.ln-find button{ flex:none; width:30px; height:30px; border:none; background:none; color:#3a3a3c; display:grid; place-items:center; cursor:pointer; border-radius:8px; }
+.ln-find button:active{ background:#f2f2f7; }
+.ln-find-n{ flex:none; font-size:11.5px; color:#8e8e93; min-width:34px; text-align:center; }
+@keyframes lnFindFlash{ 0%{ box-shadow:0 0 0 3px rgba(6,199,85,.0);} 25%{ box-shadow:0 0 0 3px rgba(6,199,85,.9);} 100%{ box-shadow:0 0 0 3px rgba(6,199,85,0);} }
+.ln-find-hit{ animation:lnFindFlash 1.1s ease-in-out 2; border-radius:14px; }
+/* ==== v114: home widget page 4 — the closest person ==== */
+.hw-oshi{ display:flex; align-items:center; gap:11px; margin-top:9px; }
+.hw-oshi img{ width:54px; height:54px; border-radius:50%; object-fit:cover; flex:none; background:rgba(255,255,255,.25); }
+.hw-oshi-tx{ display:flex; flex-direction:column; gap:1px; min-width:0; }
+.hw-oshi-tx b{ font-size:15.5px; color:#fff; }
+.hw-oshi-tx span{ font-size:11.5px; color:#e8eaf1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.hw-oshi-tx .hw-oshi-h{ color:#ffb3c0; font-weight:700; }
+/* ==== v114: IG highlight create / edit ==== */
+.igx-ring.hl-new{ display:grid; place-items:center; color:#262626; background:#fafafa; }
+.hle-wrap{ padding:14px 16px 30px; }
+.hle-row{ margin-bottom:16px; }
+.hle-row label{ display:block; font-size:12.5px; font-weight:700; color:#8e8e93; margin-bottom:7px; }
+.hle-row input{ width:100%; border:1px solid #dbdbdb; border-radius:10px; padding:10px 12px; font-size:14.5px; font-family:inherit; outline:none; }
+.hle-frames{ display:flex; gap:10px; overflow-x:auto; padding:4px 2px 8px; }
+.hle-fr{ position:relative; flex:none; width:64px; }
+.hle-fr img{ width:64px; height:64px; border-radius:12px; object-fit:cover; display:block; cursor:pointer; }
+.hle-fr.iscover img{ outline:3px solid #0095f6; outline-offset:1px; }
+.hle-fr .cov{ position:absolute; left:0; right:0; bottom:-2px; text-align:center; font-size:9.5px; font-weight:700; color:#0095f6; }
+.hle-fr .rm{ position:absolute; top:-6px; right:-6px; width:20px; height:20px; border-radius:50%; border:none; background:#262626; color:#fff; font-size:12px; line-height:1; display:grid; place-items:center; cursor:pointer; }
+.hle-pool{ display:grid; grid-template-columns:repeat(4,1fr); gap:3px; }
+.hle-pool button{ border:none; padding:0; background:none; cursor:pointer; position:relative; }
+.hle-pool img{ width:100%; aspect-ratio:1; object-fit:cover; display:block; border-radius:4px; }
+.hle-pool button.in img{ outline:3px solid #0095f6; outline-offset:-3px; }
+.hle-save{ width:100%; border:none; border-radius:11px; background:#0095f6; color:#fff; font-size:14.5px; font-weight:700; padding:12px; cursor:pointer; font-family:inherit; }
+.hle-save:active{ opacity:.85; }
+.hle-del{ width:100%; border:none; background:none; color:#ed4956; font-size:14px; font-weight:600; padding:12px; cursor:pointer; font-family:inherit; margin-top:6px; }
+.hle-note{ font-size:11.5px; color:#8e8e93; line-height:1.6; }
+</style>
+<script>
+/* ================================================================
+   v114 — grade-up round 13
+   1) His waited-for-you lines: when she comes back after hours
+      away (real time, measured by the save's lastOpen stamp), the
+      closest partners have a line waiting — warm with having
+      waited. Once per partner per real day, never into a held
+      talk (pending event / bridge / offer / flame window), never
+      more than two people, delivered through deliverThem so the
+      LINE/app routing, unread counts and banners stay the app's
+      own manners.
+   2) X bookmarks screen (own profile → ブックマーク).
+   3) LINE in-room search with hit jumping.
+   4) IG highlights: create / rename / cover / delete, persisted
+      in state.ig.hl (additive; null keeps the built-in four).
+   ================================================================ */
+var WAITED = {
+  hiroto:["…起きてる？ 返事ない間、画面ばっかり見てたわ","待つの下手やねん、俺。…なおは平気なん？"],
+  sion:["おかえりなさい。…待っていました","返信のない時間、長く感じます。…声、聞かせてください"],
+  yushi:["…あ、来てくれた。ずっと待ってました","なおさんがいない間、画面ばかり見てました"],
+  jaehee:["なおさん！ 待ってました！ ずっとスマホ見てたんです！","来てくれた…！ 会いたかったです、ほんとに！"],
+  riku:["遅い。…待ってたんやけどな","返事ない間、何回も開いたわ。…会いたいわ"],
+  ryo:["なおさん、待ってました。…長かったです","来てくれましたね。リョウ、ずっと画面見てました"],
+  sakuya:["…待ってました","なおさんがいない時間、長かったです。…次の言葉、ください"]
+};
+var wbDone=false;
+function maybeWelcomeBack(){
+  if(wbDone) return; wbDone=true;
+  if(!hasProgress()) return;
+  var now=new Date();
+  var dkey=now.getFullYear()+"-"+(now.getMonth()+1)+"-"+now.getDate();
+  var cands=matchedIds().filter(function(id){
+    var c=state.chats[id]; if(!c) return false;
+    if(c.waitedDay===dkey) return false;
+    if((c.heart||0)<25) return false;
+    if(pendingEventKey(id)) return false;
+    var p=byId(id); if(p && bridgeOf(p, c)) return false;
+    if(c.offerPending) return false;
+    if(c.flameReady && !c.flameDone) return false;
+    return true;
+  }).sort(function(a,b){ return (state.chats[b].heart||0)-(state.chats[a].heart||0); }).slice(0,2);
+  cands.forEach(function(id, ix){
+    var c=state.chats[id]; var p=byId(id); var pool=WAITED[p.style]||[];
+    if(!pool.length) return;
+    c.waitedDay=dkey;
+    var lines=pool.slice(0, ix===0? 2:1);
+    lines.forEach(function(t, li){
+      setTimeout(function(){ deliverThem(id, t); if(typeof updatePhoneUI==="function") updatePhoneUI(); }, 400+ix*3200+li*1700);
+    });
+  });
+  if(cands.length) setTimeout(function(){ if(typeof autoSaveNow==="function") autoSaveNow(); }, 8000);
+}
+
+/* ---- v114: X bookmarks — the posts she bookmarked, in one list.
+   Un-bookmarking inside the list removes the row, like the real
+   app; the header back and the shell back both return to her
+   profile. ---- */
+function renderXBookmarks(){
+  var body=$("#miniBody"); if(!body) return;
+  phone.xprof=null;
+  miniSubBack=function(){ renderXProfile("@nao_days"); };
+  var seenK={}, list=[];
+  xFeedAll().forEach(function(pt){ var k=xKeyOf(pt); if(state.xAct && state.xAct[k] && state.xAct[k].b && !seenK[k]){ seenK[k]=1; list.push(pt); } });
+  var html='<div class="xth-head"><button id="xBmBack" aria-label="戻る">‹</button> ブックマーク</div>'
+    + (list.length? '<div class="xth-list">'+list.map(function(pt,i){ return bzPostHTML(pt, i, "x"); }).join("")+'</div>'
+      : '<div style="padding:26px 18px;color:#536471;font-size:13.5px;line-height:1.7">ブックマークしたポストはまだありません。<br>ポストの右下のブックマークアイコンから保存できます。</div>');
+  body.innerHTML=html; body.scrollTop=0; body.style.paddingBottom="96px";
+  subAnim();
+  $("#xBmBack").addEventListener("click", function(){ miniSubBack=null; renderXProfile("@nao_days"); });
+  xWireActs(body);
+  xTabBar("me");
+  body.querySelectorAll('[data-xact="b"]').forEach(function(b){ b.addEventListener("click", function(){ setTimeout(renderXBookmarks, 380); }); });
+}
+
+/* ---- v114: LINE in-room search — find a word in this room and
+   jump hit by hit, the way the real LINE's in-talk search does.
+   Matches ride lnQuoteTextOf, so photos / voices / songs match
+   by their summary words too. ---- */
+var lnFind={ hits:[], cur:-1 };
+function lnFindClose(){
+  var bar=$("#lnFindBar"); if(bar) bar.hidden=true;
+  var inp=$("#lnFindInput"); if(inp) inp.value="";
+  lnFind={ hits:[], cur:-1 };
+  var n=$("#lnFindN"); if(n) n.textContent="";
+}
+function lnFindOpen(){
+  var bar=$("#lnFindBar"); if(!bar) return;
+  bar.hidden=false;
+  var inp=$("#lnFindInput"); if(inp) setTimeout(function(){ inp.focus(); }, 60);
+}
+function lnFindJump(){
+  if(!lnFind.hits.length) return;
+  var idx=lnFind.hits[lnFind.cur];
+  var n=$("#lnFindN"); if(n) n.textContent=(lnFind.cur+1)+"/"+lnFind.hits.length;
+  renderLineRoom();
+  var sc=$("#lnScroll"); if(!sc) return;
+  var el=sc.querySelector('[data-lnmsg="'+idx+'"]');
+  if(el){ el.scrollIntoView({block:"center"}); el.classList.add("ln-find-hit"); setTimeout(function(){ el.classList.remove("ln-find-hit"); }, 2400); }
+}
+function lnFindRun(){
+  var inp=$("#lnFindInput"); var q=inp? inp.value.trim() : "";
+  var n=$("#lnFindN");
+  if(!q || !lnCurrent){ lnFind={ hits:[], cur:-1 }; if(n) n.textContent=""; return; }
+  var c=state.chats[lnCurrent]; if(!c) return;
+  var L=lineOf(c); var hits=[];
+  L.msgs.forEach(function(m, mi){ if(m.from!=="sys" && lnQuoteTextOf(m).indexOf(q)>=0) hits.push(mi); });
+  lnFind={ hits:hits, cur: hits.length? 0 : -1 };
+  if(!hits.length){ if(n) n.textContent="0件"; return; }
+  lnFindJump();
+}
+(function(){
+  var inp=$("#lnFindInput"); if(!inp) return;
+  var deb=null;
+  inp.addEventListener("input", function(){ if(deb) clearTimeout(deb); deb=setTimeout(lnFindRun, 220); });
+  inp.addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); if(lnFind.hits.length){ lnFind.cur=(lnFind.cur+1)%lnFind.hits.length; lnFindJump(); } } });
+  $("#lnFindPrev").addEventListener("click", function(){ if(lnFind.hits.length){ lnFind.cur=(lnFind.cur-1+lnFind.hits.length)%lnFind.hits.length; lnFindJump(); } });
+  $("#lnFindNext").addEventListener("click", function(){ if(lnFind.hits.length){ lnFind.cur=(lnFind.cur+1)%lnFind.hits.length; lnFindJump(); } });
+  $("#lnFindX").addEventListener("click", function(){ lnFindClose(); });
+})();
+
+/* ---- v114: her IG highlights, editable at last. state.ig.hl
+   stays null until she touches one; from then on the list is
+   hers (title / cover / frames), ridden through the save code
+   inside state.ig like every other IG field. ---- */
+var IG_HL_DEF=[["hl_gohan","ごはん"],["hl_cafe","カフェ"],["hl_yoru","夜景"],["hl_tabiji","旅の記録"]];
+function igHlList(){
+  if(state.ig && state.ig.hl){
+    return state.ig.hl.map(function(h, i){
+      var key="hlc"+i;
+      STORIES[key]={ name:"nao_days", frames:h.frames };
+      return { key:key, title:h.t, cover:h.cover||(h.frames[0]||{}).src||"", idx:i };
+    });
+  }
+  return IG_HL_DEF.map(function(d){ return { key:d[0], title:d[1], cover:STORIES[d[0]].frames[0].src, idx:-1 }; });
+}
+function igHlMaterialize(){
+  if(!(state.ig && state.ig.hl)){
+    if(!state.ig) state.ig={};
+    state.ig.hl=IG_HL_DEF.map(function(d){
+      return { t:d[1], cover:null, frames:STORIES[d[0]].frames.map(function(f){ return { src:f.src, cap:f.cap||"", time:"ハイライト" }; }) };
+    });
+  }
+  return state.ig.hl;
+}
+var igHlEdit=null;
+function igHlStartEdit(idx){
+  var list=igHlList();
+  if(idx>=0){ var h=list[idx]; var src=(state.ig&&state.ig.hl)? state.ig.hl[idx] : null;
+    igHlEdit={ idx:idx, title:h.title, cover:h.cover, sel:(src? src.frames : STORIES[h.key].frames).map(function(f){ return f.src; }) };
+  } else {
+    igHlEdit={ idx:-1, title:"", cover:null, sel:[] };
+  }
+  igxView.tab="hledit"; igxView.single=null; renderIgxTab();
+}
+function renderIgxHlEdit(body){
+  if(!igHlEdit){ igxView.tab="profile"; renderIgxTab(); return; }
+  var E=igHlEdit;
+  var isNew=E.idx<0;
+  var strip= E.sel.length? '<div class="hle-frames">'+E.sel.map(function(s, i){
+      var cov=(E.cover||E.sel[0])===s;
+      return '<div class="hle-fr'+(cov? " iscover":"")+'"><img src="'+s+'" alt="" data-hlecov="'+i+'"><button class="rm" data-hlerm="'+i+'" aria-label="外す">×</button>'+(cov? '<span class="cov">カバー</span>':"")+'</div>';
+    }).join("")+'</div><p class="hle-note">写真をタップするとカバーになります。</p>'
+    : '<p class="hle-note">まだ写真が選ばれていません。下の写真から追加してね。</p>';
+  var pool='<div class="hle-pool">'+NAO_PHOTO_POOL.map(function(s){
+      var used=E.sel.indexOf(s)>=0;
+      return '<button data-hleadd="'+esc(s)+'" class="'+(used? "in":"")+'" aria-label="写真を追加"><img loading="lazy" src="'+s+'" alt=""></button>';
+    }).join("")+'</div>';
+  var html='<div class="igx"><button class="igx-back" id="hleBack"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg>'+(isNew? "新規ハイライト":"ハイライトを編集")+'</button>'
+    + '<div class="hle-wrap">'
+    + '<div class="hle-row"><label>タイトル</label><input id="hleTitle" value="'+esc(E.title)+'" placeholder="タイトル" aria-label="タイトル"></div>'
+    + '<div class="hle-row"><label>写真</label>'+strip+'</div>'
+    + '<div class="hle-row"><label>写真を追加</label>'+pool+'</div>'
+    + '<button class="hle-save" id="hleSave">'+(isNew? "作成する":"保存する")+'</button>'
+    + (isNew? "" : '<button class="hle-del" id="hleDel">このハイライトを削除</button>')
+    + '</div></div>';
+  body.innerHTML=html; body.scrollTop=0;
+  $("#hleBack").addEventListener("click", function(){ igHlEdit=null; igxView.tab="profile"; renderIgxTab(); });
+  $("#hleTitle").addEventListener("input", function(){ igHlEdit.title=this.value; });
+  body.querySelectorAll("[data-hlecov]").forEach(function(im){ im.addEventListener("click", function(){ igHlEdit.cover=igHlEdit.sel[parseInt(this.getAttribute("data-hlecov"),10)]; renderIgxTab(); }); });
+  body.querySelectorAll("[data-hlerm]").forEach(function(b){ b.addEventListener("click", function(){
+    var i=parseInt(this.getAttribute("data-hlerm"),10); var gone=igHlEdit.sel.splice(i,1)[0];
+    if(igHlEdit.cover===gone) igHlEdit.cover=igHlEdit.sel[0]||null;
+    renderIgxTab();
+  }); });
+  body.querySelectorAll("[data-hleadd]").forEach(function(b){ b.addEventListener("click", function(){
+    var s=this.getAttribute("data-hleadd");
+    var ix=igHlEdit.sel.indexOf(s);
+    if(ix>=0){ igHlEdit.sel.splice(ix,1); if(igHlEdit.cover===s) igHlEdit.cover=igHlEdit.sel[0]||null; }
+    else igHlEdit.sel.push(s);
+    renderIgxTab();
+  }); });
+  $("#hleSave").addEventListener("click", function(){
+    if(!igHlEdit.sel.length){ toast("写真を1枚以上選んでね"); return; }
+    var list=igHlMaterialize();
+    var item={ t:(igHlEdit.title||"").trim()||"ハイライト", cover:igHlEdit.cover||igHlEdit.sel[0],
+      frames:igHlEdit.sel.map(function(s){ return { src:s, cap:"", time:"ハイライト" }; }) };
+    if(igHlEdit.idx>=0) list[igHlEdit.idx]=item; else list.push(item);
+    igHlEdit=null; igxView.tab="profile"; renderIgxTab(); updatePhoneUI();
+    toast("ハイライトを保存しました");
+  });
+  var del=$("#hleDel");
+  if(del) del.addEventListener("click", function(){
+    var list=igHlMaterialize(); list.splice(igHlEdit.idx,1);
+    igHlEdit=null; igxView.tab="profile"; renderIgxTab(); updatePhoneUI();
+    toast("ハイライトを削除しました");
+  });
+}
+/* long-press a highlight on her profile → edit / delete sheet.
+   The tap that follows a long-press is swallowed at document
+   capture so the story viewer never opens underneath. */
+(function(){
+  var timer=null, swUntil=0;
+  document.addEventListener("pointerdown", function(e){
+    var b=e.target.closest && e.target.closest("[data-hl]");
+    if(!b) return;
+    var key=b.getAttribute("data-hl");
+    timer=setTimeout(function(){
+      timer=null; swUntil=Date.now()+900; buzzVib(12);
+      var list=igHlList(); var ix=list.map(function(h){ return h.key; }).indexOf(key);
+      if(ix<0) return;
+      openMiniSheet([
+        { label:"ハイライトを編集", fn:function(){ igHlStartEdit(ix); } },
+        { label:"削除する", fn:function(){ var l=igHlMaterialize(); l.splice(ix,1); igxView.tab="profile"; renderIgxTab(); updatePhoneUI(); toast("ハイライトを削除しました"); } }
+      ]);
+    }, 520);
+  }, true);
+  ["pointerup","pointercancel"].forEach(function(ev){ document.addEventListener(ev, function(){ if(timer){ clearTimeout(timer); timer=null; } }, true); });
+  document.addEventListener("pointermove", function(){ if(timer){ clearTimeout(timer); timer=null; } }, true);
+  document.addEventListener("click", function(e){
+    if(Date.now()<swUntil && e.target.closest && e.target.closest("[data-hl]")){ e.stopPropagation(); e.preventDefault(); swUntil=0; }
+    var nb=e.target.closest && e.target.closest("[data-hlnew]");
+    if(nb){ igHlEdit={ idx:-1, title:"", cover:null, sel:[] }; igxView.tab="hledit"; igxView.single=null; renderIgxTab(); }
+  }, true);
 })();
 </script>
 </body>
