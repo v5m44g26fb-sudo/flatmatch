@@ -2150,6 +2150,22 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
 .cls-prog{ height:3.5px; background:rgba(255,255,255,.22); border-radius:99px; margin-top:9px; overflow:hidden; }
 .cls-prog i{ display:block; height:100%; background:#fff; border-radius:99px; width:0; }
 .cls-times{ display:flex; justify-content:space-between; font-size:10.5px; color:rgba(255,255,255,.55); margin-top:4px; }
+/* v119: live drift — numbers that keep breathing while she sits in
+   X / IG, replies that land in an open thread, badges that pop when
+   they grow, a lock card that slides in when a notification really
+   is new, and the home Music widget's own progress hairline */
+@keyframes numPop{ 0%{ transform:scale(1); } 40%{ transform:scale(1.22); } 100%{ transform:scale(1); } }
+.xnum.pop{ animation:numPop .45s ease; display:inline-block; }
+.igx-likes.pop{ animation:numPop .45s ease; transform-origin:left center; }
+@keyframes xArrive{ from{ opacity:0; transform:translateY(-8px); } to{ opacity:1; transform:none; } }
+.xpost.x-arrive{ animation:xArrive .5s ease; }
+@keyframes lockArrive{ from{ opacity:0; transform:translateY(-10px) scale(.98); } to{ opacity:1; transform:none; } }
+.lock-notif.arrive{ animation:lockArrive .5s ease; }
+@keyframes badgePop{ 0%{ transform:scale(1); } 40%{ transform:scale(1.4); } 100%{ transform:scale(1); } }
+.p-badge.pop{ animation:badgePop .45s ease; }
+.hw-mu-bar{ display:block; height:3px; background:rgba(255,255,255,.25); border-radius:2px; margin-top:5px; overflow:hidden; }
+.hw-mu-bar i{ display:block; height:100%; width:0%; background:#fc3c44; border-radius:2px; transition:width .6s linear; }
+#hwMemImg{ transition:opacity .35s ease; }
 </style>
 </head>
 <body>
@@ -2487,7 +2503,7 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
         <div class="hw-mu-row">
           <span class="hw-mu-art" id="hwMuArt"><svg width="17" height="17" viewBox="0 0 24 24" fill="#fff"><path d="M9 18.6A2.6 2.6 0 1 1 6.4 16c.55 0 1.07.17 1.5.47V5.2L19 3v11.6a2.6 2.6 0 1 1-2-2.5V6.6L9 8.4v10.2z"/></svg><span class="hw-eq" id="hwEq"><i></i><i></i><i></i></span></span>
           <span class="hw-mu-tx"><span class="w-main" id="hwMuTitle" style="font-size:13.5px;margin-top:0">最近聴いた曲はまだない</span>
-          <span class="w-ev" id="hwMuSub" style="display:block">タップで開く</span></span>
+          <span class="w-ev" id="hwMuSub" style="display:block">タップで開く</span><span class="hw-mu-bar"><i id="hwMuProgFl"></i></span></span>
         </div>
       </button>
     </div>
@@ -3584,6 +3600,13 @@ function xFlameBoost(post){
   for(var i=0;i<ids.length;i++){ var p=byId(ids[i]); if(p && X_HANDLE_OF[p.id]===post[1]) return {lk:1.6, rt:1.8, vw:3}; }
   return one;
 }
+/* v119: session-only live drift for X — while she sits in the app,
+   counts keep creeping (and an open thread can gain a reply). The
+   drift rides a runtime map keyed exactly like the stats seeds, so
+   every surface that re-renders the post agrees within the session;
+   nothing is saved, and a reload returns to the day-derived numbers */
+var XDRIFT={};
+var XLIVE_EXTRA={};
 function xStats(post, ctx){
   var key=xKeyOf(post), h=xHashStr(key);
   var rp0=xParseNum(post[3]), rt0=xParseNum(post[4]), lk0=xParseNum(post[5]);
@@ -3628,6 +3651,8 @@ function xStats(post, ctx){
     var fb=xFlameBoost(post);
     if(fb.lk>1){ lk=Math.round(lk*fb.lk); rt=Math.round(rt*fb.rt); vw=Math.round(vw*fb.vw); rp=Math.round(rp*1.7); }
   }
+  var xd=XDRIFT[key];
+  if(xd){ lk+=xd.lk; rt+=xd.rt; rp+=xd.rp; vw+=xd.vw; }
   return { rp:rp, rt:rt, lk:lk, vw:vw };
 }
 function bzPostHTML(post, i, ctx){
@@ -4962,7 +4987,12 @@ function arcFollowUps(id, answeredTopic){
   }
 }
 function gotoLineRoom(id){
-  goHome();
+  /* v119 fix: goHome() defers its close by 185ms when the app-zoom-out
+     applies, and the deferred goHomeNow() then closed the LINE app
+     this routing had just opened — the 「LINEで続きを話す」 button
+     landed on the home screen instead. This is in-app routing, which
+     the v102 zoom note already exempts from the zoom; close instantly. */
+  goHomeNow();
   openLineApp();
   openLineRoom(id);
 }
@@ -5326,7 +5356,7 @@ function flameTargetId(){ var ids=flameIds(); if(!ids.length) return null;
   ids.sort(function(a,b){ var ca=state.chats[a], cb=state.chats[b]; return ((cb.flameReady&&!cb.flameDone)?1:0)-((ca.flameReady&&!ca.flameDone)?1:0); }); return ids[0]; }
 function latestUnreadId(){ var best=null, bs=-1; matchedIds().forEach(function(id){ var c=state.chats[id]; if(c&&c.unread>0 && (c.seq||0)>bs){ bs=c.seq||0; best=id; } }); return best; }
 function lastThemText(c){ if(!c || !c.msgs) return ""; for(var i=c.msgs.length-1;i>=0;i--){ var m=c.msgs[i]; if(m && m.from==="them" && m.text) return m.text; } return ""; }
-function setBadge(sel,n){ var b=$(sel); if(!b) return; if(n>0){ b.textContent=n; b.classList.add("on"); } else b.classList.remove("on"); }
+function setBadge(sel,n){ var b=$(sel); if(!b) return; if(!window.__bdPrev) window.__bdPrev={}; var pv=window.__bdPrev[sel]; if(n>0){ b.textContent=n; b.classList.add("on"); if(typeof pv==="number" && n>pv){ b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); } } else b.classList.remove("on"); window.__bdPrev[sel]=n; }
 function cloneIcon(key,size){
   var src=document.querySelector('#homeGrid [data-app="'+key+'"] .ic') || document.querySelector('.p-dock [data-app="'+key+'"] .ic');
   var n=src? src.cloneNode(true) : document.createElement("span");
@@ -5472,7 +5502,7 @@ function updatePhoneUI(){
   if((hw=$("#hwMuTitle"))){ var _mq=phone.music.queue[phone.music.qi]; var _ms=_mq? muSong(_mq):null; hw.textContent= _ms? _ms.t : "最近聴いた曲はまだない"; var _mu2=$("#hwMuSub"); if(_mu2) _mu2.textContent= _ms? (_ms.a+" ・ "+(_ms.al || (phone.music.playing? "再生中":"タップで開く"))) : "タップで開く"; var _ma=$("#hwMuArt"); if(_ma && _ms && _ms.g) _ma.style.background=_ms.g; var _eq=$("#hwEq"); if(_eq) _eq.classList.toggle("on", !!phone.music.playing); }
   /* v98: the widget stack's memory page rotates with the story day */
   var _mi=$("#hwMemImg");
-  if(_mi){ var _mem=HW_MEM[(state.day||0)%HW_MEM.length]; if(_mi.getAttribute("src")!==_mem.src){ _mi.src=_mem.src; var _mc=$("#hwMemCap"); if(_mc) _mc.textContent=_mem.cap; } }
+  if(_mi){ var _mem=HW_MEM[((state.day||0)+(window.__hwMemOff||0))%HW_MEM.length]; if(_mi.getAttribute("src")!==_mem.src){ _mi.src=_mem.src; var _mc=$("#hwMemCap"); if(_mc) _mc.textContent=_mem.cap; } }
   var meter=$("#hwMeter"), label=$("#hwFlameLabel"), main=$("#hwMain");
   if(meter && label && main){
     if(fl.length){ var p=byId(fl[0]); var done=state.chats[fl[0]].flameDone;
@@ -5556,9 +5586,19 @@ function lockNotifCard(it){
 }
 function renderLockNotifs(){
   var box=$("#lockNotifs"); if(!box) return;
-  if(state.setAir || state.setNotif===false){ box.innerHTML=""; return; } /* v44: toggles respected */
+  if(state.setAir || state.setNotif===false){ box.innerHTML=""; window.__lockSig=null; return; } /* v44: toggles respected */
   if(!phone.lockExpanded) phone.lockExpanded={};
   var items=lockNotifItems();
+  /* v119: signature cache — updatePhoneUI calls this on every
+     state touch, and rebuilding identical cards each time made
+     the stack feel dead (and re-bound every listener). Rebuild
+     only when the items or the fold state actually change; when
+     they change while she is looking at the lock screen, the top
+     card arrives with the iOS slide-in */
+  var sig=JSON.stringify(items)+"|"+JSON.stringify(phone.lockExpanded);
+  var arrive = !!(window.__lockSig && window.__lockSig!==sig && phone.layer==="lock");
+  if(sig===window.__lockSig && box.innerHTML) return;
+  window.__lockSig=sig;
   var order=[], byApp={};
   items.forEach(function(it){ if(!byApp[it.app]){ byApp[it.app]=[]; order.push(it.app); } byApp[it.app].push(it); });
   box.innerHTML=order.map(function(app){
@@ -5571,6 +5611,7 @@ function renderLockNotifs(){
     var top=lockNotifCard(g[0]).replace('data-ln="'+g[0].act+'"', 'data-lnexpand="'+app+'"');
     return '<div class="lock-stack"><div class="lock-stack-behind b2"></div><div class="lock-stack-behind b1"></div>'+top+'</div>';
   }).join("");
+  if(arrive){ var _fc=box.querySelector(".lock-notif"); if(_fc) _fc.classList.add("arrive"); }
   box.querySelectorAll("[data-ic36]").forEach(function(el){ el.appendChild(cloneIcon(el.getAttribute("data-ic36"),38)); });
   box.querySelectorAll("[data-ln]").forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation(); unlockPhone(); routeLockAction(this.getAttribute("data-ln")); }); });
   box.querySelectorAll("[data-lnexpand]").forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation(); phone.lockExpanded[this.getAttribute("data-lnexpand")]=true; renderLockNotifs(); }); });
@@ -6503,6 +6544,7 @@ function muDrawLive(){
   var ma=$("#muMiniA"); if(ma) ma.textContent=s.a;
   var mart=$("#muMiniArt"); if(mart){ mart.style.background=s.g; }
   var mp=$("#muMiniProg"); if(mp) mp.style.width=(m.pos/s.dur*100)+"%";
+  var hwp=$("#hwMuProgFl"); if(hwp) hwp.style.width=(m.pos/s.dur*100)+"%"; /* v119: the home widget's hairline rides the same tick */
   var mpl=$("#muMiniPlay"); if(mpl) mpl.innerHTML= m.playing? MU_SVG.pauseS:MU_SVG.playS;
   var fl=$("#muSeekFl"); if(fl) fl.style.width=(m.pos/s.dur*100)+"%";
   var kb=$("#muSeekKb"); if(kb) kb.style.left=(m.pos/s.dur*100)+"%";
@@ -8374,6 +8416,9 @@ function igxReelLikesOf(r, i){
 }
 function igxReelLikesFmt(n){ return (n>=10000 && n%1000===0)? String(n/10000).replace(/\.0$/,"")+"万" : igxFmt(n); }
 var igxcPost = null;
+/* v119: session-only live drift for IG likes — same manners as the
+   X drift: runtime only, keyed by post id, never saved */
+var IGDRIFT={};
 function igxLikesOf(post){
   var n = typeof post.likes==="number"? post.likes : parseInt(String(post.likes).replace(/,/g,""),10)||0;
   /* v97: a dated post does not sit at its final number from the
@@ -8390,6 +8435,7 @@ function igxLikesOf(post){
     var creep=1+(0.02+(hh%5)/100)*Math.min(Math.max(0, age-2), 10);
     n=Math.round(n*f*creep);
   }
+  if(IGDRIFT[post.id]) n+=IGDRIFT[post.id];
   if(state.ig && state.ig.liked[post.id]) n+=1;
   return n;
 }
@@ -8671,6 +8717,140 @@ function igxRefreshPostCards(post){
     b.addEventListener("click", function(){ openIgxComments(post); });
   });
 }
+
+/* ============ v119: live drift engine — while she sits inside X
+   or IG, the apps keep breathing the way the real ones do: counts
+   on visible posts creep up in place (with a small pop), an open
+   X thread can gain a fresh fan reply that slides in, and an IG
+   post can receive a fan comment while she watches the feed (it
+   rides the existing saved state.ig.added field, so it is still
+   there when she opens the comments). The home widget stack's
+   memory page also turns over on its own while she is home.
+   Everything here is runtime-only except the IG comments, which
+   use the pre-existing added-comments field — no new save fields,
+   no structure changes. ============ */
+var IG_LIVE_FAN=[
+ ["wish_daily","今日も投稿ありがとうございます！",null],
+ ["wish_kr_gram","오늘 무대도 최고였어요","今日のステージも最高でした"],
+ ["wish_mom_jp","お疲れさまです。ゆっくり休んでくださいね",null],
+ ["wish_kr_gram","사진 올라올 때마다 저장 중이에요","写真が上がるたびに保存しています"],
+ ["wish_daily","この雰囲気、ずっと見ていたいです",null],
+ ["wish_kr_gram","내일 무대도 응원할게요!","明日のステージも応援します！"]];
+var liveTickN=0, liveThreadKey=null, liveThreadAt=0, liveIgCmt={};
+function livePulse(el){ if(!el) return; el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+function xLiveAddReply(key){
+  var post=xThreadPost; if(!post) return false;
+  var cur=xThreadReplies(post);
+  var seen={}; cur.forEach(function(r){ seen[r[1]+"|"+String(r[2]).slice(0,20)]=1; });
+  var fids=[]; try{ fids=flameIds(); }catch(e){}
+  var hot=fids.length>0 && (post[1]==="@net_matome" || fids.some(function(id){ var p=byId(id); return p && X_HANDLE_OF[p.id]===post[1]; }));
+  var pools=[];
+  if(hot) pools=pools.concat(X_FLAME_REPLIES);
+  if(X_FAN_BY_HANDLE[post[1]]) pools=pools.concat(X_FAN_BY_HANDLE[post[1]]);
+  var tp=xTopicPool(post[2]); if(tp) pools=pools.concat(tp);
+  pools=pools.concat(X_FAN_GENERIC);
+  var cand=pools.filter(function(r){ return !seen[r[1]+"|"+String(r[2]).slice(0,20)]; });
+  if(!cand.length) return false;
+  var ex=XLIVE_EXTRA[key]||(XLIVE_EXTRA[key]=[]);
+  var pick=cand[xHashStr(key+":"+ex.length)%cand.length];
+  var st=xStats(post,"x");
+  var factor=Math.max(0.25, Math.min(5, st.lk/9000));
+  var r=pick.slice(); var hh=xHashStr(r[1]+String(r[2]).slice(0,16));
+  r[3]=String(Math.max(0, Math.round(xParseNum(r[3])*factor*0.7)));
+  r[4]=String(Math.max(0, Math.round(xParseNum(r[4])*factor*0.8)));
+  r[5]=String(Math.max(1, Math.round(xParseNum(r[5])*factor*(0.7+(hh%60)/100))));
+  r[7]="・今"; r[8]=(typeof post[8]==="number")? post[8] : ((typeof state!=="undefined"&&state)? (state.day||0):0); r[9]="reply";
+  ex.push(r);
+  var d=XDRIFT[key]||(XDRIFT[key]={lk:0,rt:0,rp:0,vw:0}); d.rp+=1;
+  var list=$("#miniBody .xth-list");
+  if(list){
+    var tmp=document.createElement("div"); tmp.innerHTML=bzPostHTML(r, cur.length+1, "x");
+    var node=tmp.firstChild;
+    if(node){ node.classList.add("x-arrive"); list.appendChild(node); xWireActs(node); }
+  }
+  var parent=$("#miniBody .xth-parent .xpost");
+  if(parent){ var rpEl=parent.querySelector(".xm-c .xnum"); if(rpEl){ rpEl.textContent=xFmtX(xParseNum(rpEl.textContent)+1); livePulse(rpEl); } }
+  return true;
+}
+function xLiveTick(){
+  var body=$("#miniBody"); if(!body) return;
+  if(xThreadPost){
+    var key=xKeyOf(xThreadPost);
+    if(key!==liveThreadKey){ liveThreadKey=key; liveThreadAt=Date.now(); }
+    var ex=XLIVE_EXTRA[key]||[];
+    if(ex.length<3 && Date.now()-liveThreadAt>14000 && Math.random()<0.55 && xLiveAddReply(key)) return;
+    var parent=body.querySelector(".xth-parent .xpost");
+    if(parent){
+      var d=XDRIFT[key]||(XDRIFT[key]={lk:0,rt:0,rp:0,vw:0});
+      var inc=2+Math.floor(Math.random()*7), vinc=inc*(6+Math.floor(Math.random()*9));
+      d.lk+=inc; d.vw+=vinc;
+      var lkBtn=parent.querySelector(".xm-l"), lkEl=parent.querySelector(".xm-l .xnum"), vwEl=parent.querySelector(".xm-v .xnum");
+      if(lkBtn) lkBtn.setAttribute("data-xbase", String((parseInt(lkBtn.getAttribute("data-xbase"),10)||0)+inc));
+      if(lkEl){ lkEl.textContent=xFmtX(xParseNum(lkEl.textContent)+inc); livePulse(lkEl); }
+      if(vwEl) vwEl.textContent=xFmtX(xParseNum(vwEl.textContent)+vinc);
+    }
+    return;
+  }
+  liveThreadKey=null;
+  if(xTab!=="tl") return;
+  var posts=body.querySelectorAll(".xpost"); if(!posts.length) return;
+  var el=posts[Math.floor(Math.random()*Math.min(posts.length,8))];
+  var lkBtn=el.querySelector(".xm-l"); if(!lkBtn) return;
+  var key=lkBtn.getAttribute("data-xkey"); if(!key) return;
+  var d2=XDRIFT[key]||(XDRIFT[key]={lk:0,rt:0,rp:0,vw:0});
+  var base=parseInt(lkBtn.getAttribute("data-xbase"),10)||0;
+  var inc2= base>20000? 3+Math.floor(Math.random()*12) : 1+Math.floor(Math.random()*4);
+  var vinc2=inc2*(6+Math.floor(Math.random()*9));
+  d2.lk+=inc2; d2.vw+=vinc2;
+  lkBtn.setAttribute("data-xbase", String(base+inc2));
+  var lkEl2=lkBtn.querySelector(".xnum"); if(lkEl2){ lkEl2.textContent=xFmtX(xParseNum(lkEl2.textContent)+inc2); livePulse(lkEl2); }
+  var vwEl2=el.querySelector(".xm-v .xnum"); if(vwEl2) vwEl2.textContent=xFmtX(xParseNum(vwEl2.textContent)+vinc2);
+}
+function igLiveTick(){
+  var body=$("#miniBody"); if(!body) return;
+  var cards=body.querySelectorAll(".igx-post"); if(!cards.length) return;
+  if(liveTickN%4===3){
+    var done=false;
+    for(var i=0;i<cards.length && !done;i++){
+      var pid=cards[i].getAttribute("data-igpost"); var post=igxFindPost(pid); if(!post) continue;
+      if(post.user==="nao_days" || pid.indexOf("bz:")===0) continue;
+      if((liveIgCmt[pid]||0)>=2) continue;
+      var added=(state.ig && state.ig.added && state.ig.added[pid])||[];
+      var pick=IG_LIVE_FAN[(xHashStr("igl:"+pid)+added.length)%IG_LIVE_FAN.length];
+      if(added.some(function(a){ return a.u===pick[0] && a.t===pick[1]; })) continue;
+      igEnsure();
+      if(!state.ig.added[pid]) state.ig.added[pid]=[];
+      state.ig.added[pid].push({ u:pick[0], t:pick[1], tj:pick[2] });
+      liveIgCmt[pid]=(liveIgCmt[pid]||0)+1;
+      if(typeof scheduleAutoSave==="function") scheduleAutoSave();
+      igxRefreshPostCards(post);
+      done=true;
+    }
+    if(done) return;
+  }
+  var el=cards[Math.floor(Math.random()*cards.length)];
+  var pid2=el.getAttribute("data-igpost"); var post2=igxFindPost(pid2); if(!post2) return;
+  var base2=typeof post2.likes==="number"? post2.likes : parseInt(String(post2.likes||"0").replace(/,/g,""),10)||0;
+  var inc= base2>30000? 2+Math.floor(Math.random()*8) : 1+Math.floor(Math.random()*4);
+  IGDRIFT[pid2]=(IGDRIFT[pid2]||0)+inc;
+  var lk=el.querySelector(".igx-likes"); if(lk){ lk.textContent="いいね！"+igxFmt(igxLikesOf(post2))+"件"; livePulse(lk); }
+}
+setInterval(function(){
+  if(document.hidden) return;
+  if(!window.__phoneInit || typeof state==="undefined" || !state) return;
+  liveTickN++;
+  var ma=$("#miniApp");
+  if(ma && ma.classList.contains("open")){
+    if(phone.mini==="x") xLiveTick();
+    else if(phone.mini==="ig" && typeof igxView!=="undefined" && igxView.tab==="home" && !igxcPost && !(typeof igl!=="undefined" && igl) && !$("#igxReels").classList.contains("open")) igLiveTick();
+  }
+  if(phone.layer==="home" && liveTickN%3===0){
+    window.__hwMemOff=(window.__hwMemOff||0)+1;
+    var img=$("#hwMemImg");
+    if(img){ img.style.opacity="0"; setTimeout(function(){ updatePhoneUI(); var im2=$("#hwMemImg"); if(im2) im2.style.opacity="1"; }, 380); }
+    else updatePhoneUI();
+  }
+}, 5200);
 
 /* ============ v22: stories + X profiles ============
    Daily Instagram stories: tap a ring for the fullscreen viewer
@@ -9290,7 +9470,8 @@ function xThreadReplies(post){
     r[8]=baseDay; r[9]="reply";
     return r;
   });
-  return base.concat(fan);
+  var ex=XLIVE_EXTRA[xKeyOf(post)]||[];
+  return base.concat(fan).concat(ex);
 }
 function xFeedAll(){
   /* v37: own posts, then the idol layer (newest story day first; the
@@ -11429,14 +11610,15 @@ function lnProfOpen(id){
   prof.querySelectorAll("[data-lnpphoto]").forEach(function(im){ im.addEventListener("click", function(){ var i=parseInt(this.getAttribute("data-lnpphoto"),10); prof.classList.remove("open"); state.photoIdx[id]=i; openViewer(id); }); });
 }
 var lnCall={ id:null, sec:0, timer:null, phase:"idle", t1:null };
+var lnPickupN={}; /* v119: per-person outgoing-call count (session only) */
 var LN_CALL_LINES={
- hiroto:["…なおの声、聞きたかってん。","マロンも聞いてるで。…なあ、次いつ会える？"],
- sion:["…声が聞けて、安心しました。","無理のない時間に、また話しましょう"],
- yushi:["…声、聞けて嬉しい。","…今日の話、もう少しだけ続けたいな"],
- jaehee:["声聞けた！ 今日はいい日ですね","次の休み、ほんまに決めましょうね"],
- riku:["声、聞きたかったんや。","…今度は、隣で聞かせて"],
- ryo:["声、聞けました！ 嬉しいです","映画の続き、今度は隣で話したいです"],
- sakuya:["…声が聞けて、嬉しいです","今日の言葉、ノートに書いておきます"] };
+ hiroto:["…なおの声、聞きたかってん。","マロンも聞いてるで。…なあ、次いつ会える？","…マロン、今は静かに。……大事な電話中や","切るの、惜しいな。…もうちょいだけ、ええか"],
+ sion:["…声が聞けて、安心しました。","無理のない時間に、また話しましょう","…少し、声が近くなった気がします","切る前に。…今日は、ありがとうございました"],
+ yushi:["…声、聞けて嬉しい。","…今日の話、もう少しだけ続けたいな","…電話だと、近くに感じるね","…切るの、ちょっと寂しいな"],
+ jaehee:["声聞けた！ 今日はいい日ですね","次の休み、ほんまに決めましょうね","声だけでも、近くに感じますね！","切るの名残惜しいです…また明日も話せますか"],
+ riku:["声、聞きたかったんや。","…今度は、隣で聞かせて","…電話越しでも、悪くないやろ","切る前にな。…次は隣で聞くわ"],
+ ryo:["声、聞けました！ 嬉しいです","映画の続き、今度は隣で話したいです","電話だと、ドキドキしますね","…切るの、もうちょっとだけ待ってください"],
+ sakuya:["…声が聞けて、嬉しいです","今日の言葉、ノートに書いておきます","…声、ノートに残せないのが残念です","切る前に。…今日の声、覚えておきます"] };
 function lnCallFmt(s){ return (s<10? "0":"")+Math.floor(s/60)+":"+(s%60<10? "0":"")+(s%60); }
 function lnCallStart(id, liveNow){
   var p=byId(id); if(!p || lnCall.phase!=="idle") return;
@@ -11462,15 +11644,23 @@ function lnCallStart(id, liveNow){
       renderIsland(); /* v100: island timer, updated in place */
       clShareTick(); /* v103: the shared song's progress rides the same tick */
       if(lnCall.sec===25) $("#clSub").textContent=lines[1]||lines[0];
+      if(lnCall.sec===55 && lines[2]) $("#clSub").textContent=lines[2];
+      if(lnCall.sec===95 && lines[3]) $("#clSub").textContent=lines[3];
     },1000);
   };
   /* v102: answering his incoming call skips the outgoing ring —
      the call screen opens already live, with his late-night lines */
   if(liveNow){ beginLive(); return; }
+  /* v119: pickup speed is part of his character — Jaehee answers
+     almost before it rings, Sion takes his time, and the wait
+     wobbles a little from call to call like a real person's does */
+  var PK={ hiroto:1700, sion:3600, yushi:1500, jaehee:900, riku:2100, ryo:1200, sakuya:2700 };
+  lnPickupN[id]=(lnPickupN[id]||0)+1;
+  var pkDelay=Math.max(700, (PK[p.style]||1600) + ((xHashStr(id+":"+lnPickupN[id])%5)-2)*180);
   lnCall.t1=setTimeout(function(){
     if(lnCall.phase!=="ringing") return;
     beginLive();
-  }, 1600);
+  }, pkDelay);
 }
 function lnCallEnd(){
   if(lnCall.phase==="idle") return;
@@ -11488,6 +11678,7 @@ function lnCallEnd(){
     if(lnCurrent===id) renderLineRoom();
     renderLineList(); updatePhoneUI();
   }
+  if(wasLive && dur>=45 && id) lnCallAfter(id); /* v119: a long call earns his after-call message */
   /* v44: hanging up while it is still ringing posts the cancel record,
      like the real LINE — silence used to swallow the attempt entirely */
   else if(!wasLive && id && state.chats[id]){
@@ -11596,12 +11787,45 @@ function clShareTick(){
    additive L.callInDone, so old saves simply have not had it yet. */
 var LN_INCALL={
  hiroto:{ open:["…起こした？ 声、聞きたくなってん","寝る前の最後は、俺の声がええやろ"], miss:["出えへんかったな","…寝てたらごめん。声聞きたかっただけや"] },
- sion:{ open:["…起こしましたか。声が、聞きたくて","もう少しだけ、起きてていいですか"], miss:["出ませんでしたね","…夜分に、すみません。声が聞きたかっただけです"] },
+ sion:{ open:["…起こしましたか。声が、聞きたくて","もう少しだけ、起きてていいですか"], miss:["出ませんでしたね","…夜分に、すみません。声が聞きたかっただけです"], missVoice:8 },
  yushi:{ open:["…起きてた？ 声、聞きたくて","もう少しだけ、話したいな"], miss:["出なかったね","…寝てたかな。ごめん、声聞きたかっただけ"] },
  jaehee:{ open:["起きてましたか！ 声聞きたくなっちゃって","もうちょっとだけ、話せますか"], miss:["あれ、出ませんでしたね","寝てました？ ごめん、声聞きたかったんです"] },
  riku:{ open:["…起きてたか。声、聞きたくて","寝る前、ちょっとだけな"], miss:["出んかったな","寝てたか。…声、聞きたかっただけや"] },
- ryo:{ open:["起きてました？ リョウ、声聞きたくて","もう少し、話せますか"], miss:["あれ、電話出なかったですね","…寝てましたか。リョウ、声聞きたかっただけです"] },
- sakuya:{ open:["…声、聞きたくて","少しだけ、起きててください"], miss:["出なかったですね","…寝てたなら、ごめんなさい。声が聞きたかっただけです"] } };
+ ryo:{ open:["起きてました？ リョウ、声聞きたくて","もう少し、話せますか"], miss:["あれ、電話出なかったですね","…寝てましたか。リョウ、声聞きたかっただけです"], missVoice:7 },
+ sakuya:{ open:["…声、聞きたくて","少しだけ、起きててください"], miss:["出なかったですね","…寝てたなら、ごめんなさい。声が聞きたかっただけです"], missVoice:6 } };
+/* v119: after a real conversation (45s+), hanging up is not the
+   end — a little later he texts the room the way people actually
+   do after a call. One short line in his voice, rotating per call,
+   delivered live if she is sitting in his room and quietly (with
+   the unread badge) if she is not; the hold model still wins —
+   nothing lands while an event is waiting for him. */
+var LN_CALL_AFTER={
+ hiroto:["さっきの声、まだ耳に残ってるわ","切ったあとも、しばらく画面見てたわ"],
+ sion:["さっきは、ありがとうございました","声、聞けてよかったです"],
+ yushi:["さっきの電話、嬉しかった…","また声、聞かせてね"],
+ jaehee:["さっきの電話、楽しかったです！","声聞いたら、もっと会いたくなりました"],
+ riku:["さっきの、悪くなかったやろ","次は電話やなくて、隣でな"],
+ ryo:["さっきの電話、嬉しかったです！","リョウ、また電話したいです"],
+ sakuya:["…さっきの声、残ってます","また、聞かせてください"] };
+var lnCallAfterN={};
+function lnCallAfter(id){
+  var p=byId(id); if(!p) return;
+  var pool=LN_CALL_AFTER[p.style]; if(!pool) return;
+  setTimeout(function(){
+    if(!state.chats[id] || lnCall.phase!=="idle" || lnInc.active || state.ep) return;
+    if(typeof pendingEventKey==="function" && pendingEventKey(id)) return;
+    var c=state.chats[id]; var L=lineOf(c); if(!L) return;
+    var n=lnCallAfterN[id]=(lnCallAfterN[id]||0)+1;
+    var txt=pool[(n-1)%pool.length];
+    if(lnCurrent===id && $("#lineApp").classList.contains("open") && !lnBusy && !$("#episode").classList.contains("open")){
+      lnDeliver([txt], function(){ if(lnCurrent===id) lnShowChoices(); });
+    } else {
+      L.msgs.push({from:"them", text:txt, time:nowTime()});
+      L.last=txt; L.lastTime="今"; L.unread=(L.unread||0)+1; touchL(L);
+      renderLineList(); updatePhoneUI();
+    }
+  }, 6000);
+}
 var lnInc={ id:null, active:false, ringT:null, toneT:null, vibT:null };
 function lnRingStart(){
   lnRingStop();
@@ -11653,13 +11877,17 @@ function lnIncFinish(answered){
   L.last="不在着信"; L.lastTime="今"; touchL(L);
   if(lnCurrent===id) renderLineRoom(); else L.unread=(L.unread||0)+1;
   renderLineList(); updatePhoneUI();
+  /* v119: for the quiet ones (Sion / Ryo / Sakuya) the last of the
+     follow-ups comes as a voice message instead of text — saying
+     it out loud is the whole point of the call he just missed */
+  var missItems=D.miss.map(function(t,i){ return (D.missVoice && i===D.miss.length-1)? {voice:D.missVoice} : t; });
   setTimeout(function(){
     if(!state.chats[id]) return;
     if(lnCurrent===id && $("#lineApp").classList.contains("open") && !lnBusy && lnCall.phase==="idle"){
-      lnDeliver(D.miss.slice(), function(){ if(lnCurrent===id) lnShowChoices(); });
+      lnDeliver(missItems, function(){ if(lnCurrent===id) lnShowChoices(); });
     } else {
-      D.miss.forEach(function(t){ L.msgs.push({from:"them", text:t, time:nowTime()}); });
-      L.last=D.miss[D.miss.length-1]; L.lastTime="今"; L.unread=(L.unread||0)+D.miss.length; touchL(L);
+      missItems.forEach(function(it){ if(typeof it==="string") L.msgs.push({from:"them", text:it, time:nowTime()}); else L.msgs.push({from:"them", voice:it.voice, time:nowTime()}); });
+      L.last= D.missVoice? "ボイスメッセージ" : D.miss[D.miss.length-1]; L.lastTime="今"; L.unread=(L.unread||0)+missItems.length; touchL(L);
       renderLineList(); updatePhoneUI();
     }
   }, 5000);
