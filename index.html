@@ -4187,7 +4187,13 @@ function doMatch(p, isSuper){ buzzVib([20,40,20]);
     var c=state.chats[p.id]; if(!c) return;
     var op=p.openers[Math.floor(Math.random()*p.openers.length)];
     var ago=5+Math.floor(Math.random()*35);
-    c.msgs.push({from:"them", text:op, time:timeAt(-ago), d:(state.day||0)}); if(state.currentChat!==p.id) c.unread++; c.lastTime=ago+"分前"; touchC(c);
+    var opMsg={from:"them", text:op, time:timeAt(-ago), d:(state.day||0)};
+    /* the opener is backdated ("sent minutes ago"), so if the player opened
+       the chat before this timer fired and scene lines already landed, the
+       greeting must go to the head of the thread — pushing it here would
+       interleave a backdated stamp between newer messages */
+    if(c.msgs.length){ c.msgs.unshift(opMsg); } else { c.msgs.push(opMsg); }
+    if(state.currentChat!==p.id) c.unread++; c.lastTime=ago+"分前"; touchC(c);
     updateNavBadge(); renderMatches();
     if(state.currentChat===p.id){ renderChatBody(); sfx("recv"); }
   }, 1600);
@@ -8927,6 +8933,7 @@ var XPROFILES={
  yuna_dalme:{ name:"ユナ", bio:"DALMÉのリーダー、ユナです。メインボーカル。よろしくお願いします", loc:"ソウル", since:"2023年5月", following:38, followers:"19.7万", color:"#5B8DEF", img:"assets/ava/face-yuna.webp", banner:"linear-gradient(120deg,#5b8def,#74c0fc)", verified:true, pinned:"声で覚えてもらえるように、一曲ずつ大切に歌います", extra:[["ユナ","@yuna_dalme","リハ終わり。今日のハモリ、自分でも好きな感じでした","64","388","4,208"]] }
 };
 function renderXProfile(handle){
+  handle="@"+String(handle).replace(/^@/,""); /* normalize: post arrays and xFolState keys expect the "@…" form; a bare handle would render the profile's own posts with a generated avatar and a handle line missing the @ */
   var pr=XPROFILES[String(handle).replace("@","")]; if(!pr) return;
   if(phone.xprof!==handle){ phone.xprof=handle; phone.xprofTab="post"; var _xnew=true; }
   var tab=phone.xprofTab||"post";
