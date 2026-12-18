@@ -1525,6 +1525,9 @@ button.igx-story:active,.match-circle:active{ transform:scale(.96); }
 .mu-bigart{ width:min(76vw,296px); aspect-ratio:1; margin:8px auto 0; border-radius:14px; box-shadow:0 18px 36px rgba(0,0,0,.30); display:grid; place-items:center; color:rgba(255,255,255,.94); overflow:hidden; background-size:cover; background-position:center; transition:transform .45s cubic-bezier(.22,.9,.28,1); }
 .mu-bigart img{ width:100%; height:100%; object-fit:cover; }
 .mu-bigart.paused{ transform:scale(.84); }
+.mu-radtag{ display:inline-block; font-size:11px; font-weight:800; letter-spacing:.08em; color:#fa2d48; border:1.5px solid #fa2d48; border-radius:6px; padding:2.5px 7px; margin-top:18px; }
+.mu-radiogo{ flex:none; width:34px; height:34px; border-radius:50%; background:#fa2d48; color:#fff; display:flex; align-items:center; justify-content:center; }
+.mu-radiogo svg{ width:16px; height:16px; }
 .mu-ttrow{ display:flex; align-items:flex-end; gap:10px; margin-top:20px; }
 .mu-ttrow .tt{ flex:1; min-width:0; }
 .mu-ttrow .tt b{ display:block; font-size:19.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -5993,6 +5996,61 @@ var MU_PLAYLISTS=[
  {id:"pl-mix3", t:"帰り道のプレイリスト", by:"ミックス", desc:"ゆっくりしたい夜に", g:"linear-gradient(140deg,#f2994a,#eb5757)", songs:["free","still3pm","rusu","likeadream"]},
  {id:"pl-mix4", t:"サウナ帰り", by:"ミックス", desc:"整ったあとの一曲", g:"linear-gradient(140deg,#56ccf2,#2f80ed)", songs:["ameagari","surf","waltz","madobe"]}
 ];
+/* ============ v115: radio — the way the real app is actually
+   listened to. A station is not a playlist: it starts from an
+   artist (or her own pre-show list) and never ends, because the
+   queue grows itself. Generation is weighted (the station's
+   artists first, its seed playlists next, the whole catalogue
+   underneath), deduplicated against the queue's tail so the same
+   song never comes straight back. Radio state is session-only —
+   phone.music is not part of the save — so the save format is
+   untouched. Starting any normal queue clears the station. ==== */
+var MU_STATIONS=[
+ {id:"st-wish", t:"NCT WISH ラジオ", desc:"WISHの曲から始まる、終わらない流れ", g:"linear-gradient(140deg,#457b9d,#a8dadc)", artists:["NCT WISH"], pls:["pl-set"]},
+ {id:"st-dalme", t:"DALMÉ ラジオ", desc:"DALMÉとヒロトを中心に広がる", g:"linear-gradient(140deg,#8f1d56,#e64980)", artists:["DALMÉ","ヒロト"], pls:["pl-nao"]},
+ {id:"st-nao", t:"なおの気分ラジオ", desc:"本番前のプレイリストから広がる", g:"linear-gradient(140deg,#f2994a,#eb5757)", artists:[], pls:["pl-nao","pl-mix3"]},
+ {id:"st-chill", t:"深夜チル ラジオ", desc:"夜に沈むための、静かな流れ", g:"linear-gradient(140deg,#5b6b7c,#2f3b4c)", artists:["ミッドナイトカフェ","aoi"], pls:["pl-mix2"]}
+];
+function muStation(id){ for(var i=0;i<MU_STATIONS.length;i++) if(MU_STATIONS[i].id===id) return MU_STATIONS[i]; return null; }
+function muRadioPool(st){
+  var pool=[];
+  function add(id, w){ if(!muSong(id)) return; for(var k=0;k<w;k++) pool.push(id); }
+  MU_SONGS.forEach(function(s){ if(st.artists && st.artists.indexOf(s.a)>=0) add(s.id, 4); });
+  (st.pls||[]).forEach(function(pid){ var pl=muPl(pid); if(pl) pl.songs.forEach(function(id){ add(id, 2); }); });
+  MU_SONGS.forEach(function(s){ add(s.id, 1); });
+  return pool;
+}
+function muRadioPick(st, avoid, n){
+  var pool=muRadioPool(st), out=[], guard=0;
+  while(out.length<n && guard++<500){
+    var id=pool[Math.floor(Math.random()*pool.length)];
+    if(!id) break;
+    if(out.indexOf(id)>=0) continue;
+    if(avoid && avoid.indexOf(id)>=0) continue;
+    out.push(id);
+  }
+  return out;
+}
+function muPlayRadio(id){
+  var st=muStation(id); if(!st) return;
+  var first=null;
+  if(st.artists && st.artists.length){
+    var as=MU_SONGS.filter(function(s){ return st.artists.indexOf(s.a)>=0; });
+    if(as.length) first=as[Math.floor(Math.random()*as.length)].id;
+  }
+  var ids=muRadioPick(st, first? [first]:[], 17);
+  if(first) ids.unshift(first);
+  if(!ids.length) return;
+  muPlayQueue(ids, 0);
+  phone.music.radio=id;
+  toast(st.t+" を再生中");
+}
+function muRadioExtend(){
+  var m=phone.music, st=m.radio? muStation(m.radio):null; if(!st) return;
+  var avoid=m.queue.slice(Math.max(0, m.queue.length-6));
+  var more=muRadioPick(st, avoid, 8);
+  if(more.length) m.queue=m.queue.concat(more);
+}
 function muSong(id){ for(var i=0;i<MU_SONGS.length;i++) if(MU_SONGS[i].id===id) return MU_SONGS[i]; return null; }
 function muPl(id){ for(var i=0;i<MU_PLAYLISTS.length;i++) if(MU_PLAYLISTS[i].id===id) return MU_PLAYLISTS[i]; return null; }
 function muAl(id){ for(var i=0;i<MU_ALBUMS.length;i++) if(MU_ALBUMS[i].id===id) return MU_ALBUMS[i]; return null; }
@@ -6122,10 +6180,11 @@ var MU_SVG={
  home:'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 3.5"/></svg>',
  lib:'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="13" height="13" rx="2.5"/><path d="M15.5 8.5v-2A2.5 2.5 0 0 0 13 4H5.5A2.5 2.5 0 0 0 3 6.5v8A2.5 2.5 0 0 0 5.5 17h3"/></svg>',
  mic:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.8 11.5a6.2 6.2 0 0 0 12.4 0"/><path d="M12 17.7V21"/></svg>',
- disc:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/></svg>'
+ disc:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/></svg>',
+ radio:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.6 5.6a9.2 9.2 0 0 0 0 12.8M18.4 5.6a9.2 9.2 0 0 1 0 12.8"/></svg>'
 };
 var MU_ARTIST_IMG={ "NCT WISH":"assets/sns/sns-wish-group-stage.webp", "ヒロト":"assets/hiroto-1.webp", "DALMÉ":"assets/nao-icon.webp" };
-phone.music={ queue:MU_PLAYLISTS[0].songs.slice(), qi:0, pos:0, playing:false, timer:null, shuffle:false, repeat:0, vol:.75, mode:"art", recent:["poppop","cola","syrup"], _lyr:-1 };
+phone.music={ queue:MU_PLAYLISTS[0].songs.slice(), qi:0, pos:0, playing:false, timer:null, shuffle:false, repeat:0, vol:.75, mode:"art", recent:["poppop","cola","syrup"], _lyr:-1, radio:null };
 phone.mu={ tab:"home", scr:{k:"root"}, hist:[] };
 function muFmt(s){ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+":"+(s%60<10?"0":"")+(s%60); }
 function muCurSong(){ var id=phone.music.queue[phone.music.qi]; return id? muSong(id): null; }
@@ -6152,6 +6211,9 @@ function muOnTrackEnd(){
 }
 function muAdvance(dir){
   var m=phone.music, n=m.queue.length; if(!n) return false;
+  /* v115: on a station the queue grows itself at the edge, so
+     "next" never runs out — the radio just keeps coming */
+  if(m.radio && dir>0 && m.qi>=n-1){ muRadioExtend(); n=m.queue.length; }
   var nq=m.qi;
   if(m.shuffle && dir>0 && n>1){ do{ nq=Math.floor(Math.random()*n); }while(nq===m.qi); }
   else nq=m.qi+dir;
@@ -6171,6 +6233,7 @@ function muPushRecent(){
 function muPlayQueue(ids, idx){
   if(!ids || !ids.length) return;
   var m=phone.music;
+  m.radio=null; /* v115: any hand-picked queue ends the station */
   m.queue=ids.slice(); m.qi=Math.max(0,Math.min(idx||0, ids.length-1)); m.pos=0; m._lyr=-1;
   m.playing=true; phone.playing=true;
   muPushRecent(); muStartTimer(); muDrawLive();
@@ -6226,6 +6289,10 @@ function muHomeHTML(){
   var memberPls=MU_PLAYLISTS.filter(function(p){ return ["pl-hiroto","pl-sion","pl-yushi","pl-jaehee","pl-riku","pl-ryo","pl-sakuya"].indexOf(p.id)>=0; });
   h+='<div class="mu-sec"><b>メンバーのプレイリスト</b></div><div class="mu-hrow">'
     + memberPls.map(function(p){ return '<button class="mu-card2 wide" data-mupl="'+p.id+'">'+muArtHTML(p)+'<b>'+esc(p.t)+'</b><span>'+esc(p.by)+'</span></button>'; }).join("") + '</div>';
+  /* v115: stations lead the home screen's second half — the
+     endless way to listen, one tap from the home tab */
+  h+='<div class="mu-sec"><b>ステーション</b><span data-mulib="stations">すべて見る</span></div><div class="mu-hrow">'
+    + MU_STATIONS.map(function(st){ return '<button class="mu-card2 wide" data-muradio="'+st.id+'">'+muArtHTML(st)+'<b>'+esc(st.t)+'</b><span>'+esc(st.desc)+'</span></button>'; }).join("") + '</div>';
   h+='<div class="mu-sec"><b>あなたへのおすすめ</b></div>'
     + [muPl("pl-set"), muPl("pl-nao"), muPl("pl-mix1"), muPl("pl-mix2")].map(muPlRowHTML).join("");
   h+='<div class="mu-sec"><b>アルバム</b><span data-mulib="albums">すべて見る</span></div><div class="mu-hrow">'
@@ -6243,6 +6310,7 @@ function muLibHTML(){
   var favN=Object.keys(muFavMap()).length;
   function row(ic, label, key, n){ return '<button class="mu-librow" data-mulib="'+key+'"><span class="li">'+ic+'</span><b>'+label+'</b>'+(n!=null? '<span class="n">'+n+'</span>':"")+'<span class="chev">›</span></button>'; }
   var h='<div class="mu-h1">ライブラリ</div>';
+  h+= row(MU_SVG.radio,"ステーション","stations", MU_STATIONS.length);
   h+= row(MU_SVG.list,"プレイリスト","playlists", MU_PLAYLISTS.length);
   h+= row(MU_SVG.mic,"アーティスト","artists", muArtists().length);
   h+= row(MU_SVG.disc,"アルバム","albums", MU_ALBUMS.length);
@@ -6294,6 +6362,10 @@ function muPlRowHTML_AL(a){
     + '<span style="flex:1;min-width:0"><b>'+esc(a.t)+'</b><span>'+a.yr+' ・ '+a.songs.length+'曲</span></span><span class="chev">›</span></button>';
 }
 function muListHTML(kind){
+  if(kind==="stations") return muBackRow("ライブラリ")+'<div class="mu-h1">ステーション</div>'
+    + MU_STATIONS.map(function(st){ return '<button class="mu-plrow" data-muradio="'+st.id+'">'+muArtHTML(st)
+      + '<span style="flex:1;min-width:0"><b>'+esc(st.t)+'</b><span>'+esc(st.desc)+'</span></span><span class="mu-radiogo">'+MU_SVG.playS+'</span></button>'; }).join("")
+    + '<div class="mu-meta">ステーションは終わりません。次の曲は自動で足されます</div>';
   if(kind==="playlists") return muBackRow("ライブラリ")+'<div class="mu-h1">プレイリスト</div>'+MU_PLAYLISTS.map(muPlRowHTML).join("");
   if(kind==="albums") return muBackRow("ライブラリ")+'<div class="mu-h1">アルバム</div>'+MU_ALBUMS.map(muPlRowHTML_AL).join("");
   if(kind==="artists"){
@@ -6339,7 +6411,7 @@ function muNowHTML(){
   } else if(m.mode==="que"){
     h+='<div class="mu-qhead">再生中</div>'
       + '<div class="mu-qrow cur">'+muArtHTML(s)+'<span class="tt"><b>'+esc(s.t)+'</b><span>'+esc(s.a)+'</span></span>'+muEqHTML(s.id)+'</div>'
-      + '<div class="mu-qhead">次に再生</div>';
+      + '<div class="mu-qhead">次に再生'+(m.radio? ' ・ ラジオが自動で足します':"")+'</div>';
     if(m.queue.length<=1) h+='<div class="mu-empty">キューは空だよ。</div>';
     for(var i=m.qi+1;i<m.queue.length;i++){
       var qs=muSong(m.queue[i]); if(!qs) continue;
@@ -6349,6 +6421,7 @@ function muNowHTML(){
   } else {
     h+='<div class="mu-bigart'+(m.playing? "":" paused")+'" id="muBigArt" style="background:'+s.g+'">'+MU_SVG.note.replace('width="34" height="34"','width="86" height="86"')+'</div>';
   }
+  if(m.radio && muStation(m.radio)) h+='<div class="mu-radtag">'+esc(muStation(m.radio).t)+'</div>';
   h+='<div class="mu-ttrow"><span class="tt"><b>'+esc(s.t)+'</b><span>'+esc(s.a)+'</span></span>'
     + '<button class="mu-favbtn'+(fav? " on":"")+'" data-mufav="'+s.id+'" aria-label="お気に入り" style="width:38px;height:38px">'+(fav? MU_SVG.heartF:MU_SVG.heart)+'</button></div>'
     + '<div class="mu-seek" id="muSeek"><div class="tr"></div><div class="fl" id="muSeekFl"></div><div class="kb" id="muSeekKb"></div></div>'
@@ -6523,6 +6596,8 @@ function miniMusic(){
       if(tb){ phone.mu.tab=tb.getAttribute("data-mutab"); phone.mu.scr={k:"root"}; phone.mu.hist=[]; muRender(); return; }
       var lb=e.target.closest("[data-mulib]");
       if(lb){ muGo({k:"list", id:lb.getAttribute("data-mulib")}); return; }
+      var rd=e.target.closest("[data-muradio]");
+      if(rd){ muPlayRadio(rd.getAttribute("data-muradio")); muGo({k:"now"}); return; }
       var pr=e.target.closest("[data-mupl]");
       if(pr){ muGo({k:"pl", id:pr.getAttribute("data-mupl")}); return; }
       var al=e.target.closest("[data-mual]");
@@ -6786,7 +6861,17 @@ var SHARED_PHOTOS=[
  { src:"assets/sns/shared-sea.webp", by:"sea_dalme", day:6, cap:"ダンスブレイク、ここまで来た", faces:["sea_dalme"],
    comments:[["yuna_dalme","おつかれさま。無理しないでね"],["nao_days","セアのダンス、今日もキレてた"]] },
  { src:"assets/sns/shared-mio.webp", by:"mio_dalme", day:11, cap:"差し入れのパン、確保しました", faces:["mio_dalme"],
-   comments:[["nao_days","ありがとう、助かる…！"],["yuna_dalme","ミオ、いつもありがとう"]] } ];
+   comments:[["nao_days","ありがとう、助かる…！"],["yuna_dalme","ミオ、いつもありがとう"]] },
+ /* v115: the album starts holding the shared workplace, too. At the
+   year-end special both acts were in the same building, and Yuna —
+   who has every right to be in that corridor — dropped the WISH
+   trio's backstage selfie in; Mio followed with the stage shot she
+   watched from the wings. He never joins the album himself: the
+   photos arrive through the members, the way they really would. */
+ { src:"assets/sns/sns-collab-trio.webp", by:"yuna_dalme", day:15, cap:"特番の楽屋で、撮らせてもらった3人", faces:["jaehee_kim","riku_maeda","yushi_tokuno"],
+   comments:[["sea_dalme","楽屋、賑やかだったね"],["mio_dalme","みなさん、優しかったです"]] },
+ { src:"assets/sns/sns-wish-group-stage.webp", by:"mio_dalme", day:20, cap:"特番のステージ、袖から見てた", faces:["sion_oh","yushi_tokuno","jaehee_kim","riku_maeda","ryo_hirose","sakuya_fujinaga"],
+   comments:[["yuna_dalme","袖からでも迫力すごかった"],["nao_days","同じステージに立ててよかった"]] } ];
 function openPhAdd(){
   var grid=$("#phAddGrid"); if(!grid) return;
   grid.innerHTML=NAO_PHOTO_POOL.map(function(src, i){ return '<button data-phadd="'+i+'"><img loading="lazy" src="'+src+'" alt="追加する写真"></button>'; }).join("");
@@ -9675,7 +9760,28 @@ var IG_LIVES=[
    lines:[[6,"来てくれてありがとう。今日はゆるくいくで"],[30,"マロン？ 後ろで寝てるわ。静かにしたってな"],[55,"リクエスト読むで。…お、懐かしい曲"],[80,"そろそろ終わるわ。来てくれた人、ありがとうな"]],
    fanX:[["hiroto_ouen_jp","待ってました！"],["maron_fan_jp","マロンくん、映ってますか？"],["hiroto_hiroto_jp","声聞けるだけで元気出ます"]],
    chips:["待ってました！","声、聞けて嬉しい","マロンも見たい"],
-   archCap:"夜のトーク配信のアーカイブ。来てくれてありがとうございました" } ];
+   archCap:"夜のトーク配信のアーカイブ。来てくれてありがとうございました" },
+ /* v115: two more of the seven host their own lives, on the same
+   anonymous-viewer terms as Hiroto's — she is one fan in the room,
+   his lines face the fans only and nothing in them can place her.
+   Riku talks about nothing but films (his real axis), in the short
+   Kansai declaratives that are his voice; Yushi does a late-night
+   spicy-cooking talk in his soft keigo. Staggered days (21 / 24)
+   keep the feed bar and the tray rings from crowding. */
+ { key:"live-riku", user:"riku_maeda", host:"リク", day:21, dur:90, base:35600,
+   title:"映画の話だけする配信", img:"assets/riku-2.webp",
+   pin:"映画の話だけします。それ以外は、また今度で",
+   lines:[[6,"来てくれてありがとう。今日は映画の話だけやで"],[28,"最近観たやつ、話すわ。ネタバレはせん"],[54,"その映画、観た人おる？ 席は端が好きやねん"],[78,"そろそろ終わる。次は新作の週にな"]],
+   fanX:[["eiga_joren","リクくんの映画トーク待ってました"],["cinephile_jp","おすすめ聞きたいです"],["wish_ouen","声が落ち着く…"]],
+   chips:["映画の話、好きです","おすすめ聞きたい","新作、楽しみです"],
+   archCap:"映画の話だけする配信、アーカイブです。来てくれてありがとうございました" },
+ { key:"live-yushi", user:"yushi_tokuno", host:"ユウシ", day:24, dur:90, base:41800,
+   title:"夜食の時間 — 激辛、作ります", img:"assets/sns/sns-yushi-selfie.webp",
+   pin:"夜食を作りながら話します。辛いもの好きな人、どうぞ",
+   lines:[[6,"こんばんは。来てくれてありがとうございます"],[30,"今日は激辛にします。汗かいても、負けません"],[56,"辛いのが苦手な人は、見てるだけでも大丈夫です"],[80,"そろそろ食べます。来てくれて、嬉しかったです"]],
+   fanX:[["geki_kara_fan","激辛チャレンジ応援してます"],["yoru_syoku","夜食テロだ…"],["wish_ouen","ユウシくんの声、癒されます"]],
+   chips:["激辛、応援してます","美味しそうです","夜食テロです"],
+   archCap:"夜食ライブのアーカイブ。激辛、完食しました。来てくれてありがとうございました" } ];
 var IGL_FANS=[["wish_ouen","かっこいい！"],["nao_ouen_jp","応援してます！"],["wish_mom_jp","今日も素敵です"],["nao_rap_ouen","待ってました！"],["wish_kr_home","최고예요!"],["busan_nao_fan","雰囲気、すごく好きです"],["wish_new2026","はじめまして、応援してます"],["stage_cam_jp","画質いいですね"],["dalme_fan_jp","大好きです"],["wish_hako2","コメント読んでくれて嬉しい"]];
 function igLiveState(){ igEnsure(); if(!state.ig.live) state.ig.live={}; return state.ig.live; }
 function igLiveDef(key){ for(var i=0;i<IG_LIVES.length;i++) if(IG_LIVES[i].key===key) return IG_LIVES[i]; return null; }
