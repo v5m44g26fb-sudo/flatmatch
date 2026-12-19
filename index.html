@@ -758,6 +758,10 @@ input[type=range]{ cursor:pointer; }
 #lineApp.closing{ display:flex; animation:ovOut .21s ease-in both; }
 @keyframes subPush{ from{ opacity:.3; transform:translateX(24px);} to{ opacity:1; transform:none;} }
 @keyframes subPop{ from{ opacity:.3; transform:translateX(-18px);} to{ opacity:1; transform:none;} }
+/* v123: month changes in Calendar slide with the direction of
+   travel instead of swapping instantly (the real app pages over). */
+@keyframes calNext{ from{ opacity:.3; transform:translateX(30px);} to{ opacity:1; transform:none;} }
+@keyframes calPrev{ from{ opacity:.3; transform:translateX(-30px);} to{ opacity:1; transform:none;} }
 #miniBody.subpush > *{ animation:subPush .26s cubic-bezier(.22,.9,.28,1); }
 #miniBody.subpop > *{ animation:subPop .24s cubic-bezier(.22,.9,.28,1); }
 #homeScreen.enter{ animation:ovView .34s cubic-bezier(.22,.9,.28,1); }
@@ -1541,6 +1545,11 @@ button.igx-story:active,.match-circle:active{ transform:scale(.96); }
 .mu-tabs button:active{ transform:scale(.92); }
 .mu-tabs button.on{ color:#fa2d48; }
 .mu-now{ animation:muUp .38s cubic-bezier(.22,.9,.28,1); padding:2px 22px 10px; }
+/* v123: Music's inner screens (playlist / album / artist / list)
+   swapped instantly while every other mini app pushes with subPush.
+   muGo/muBack now slide #muScroll's children the same way. */
+#muScroll.mupush > *{ animation:subPush .26s cubic-bezier(.22,.9,.28,1); }
+#muScroll.mupop > *{ animation:subPop .24s cubic-bezier(.22,.9,.28,1); }
 @keyframes muUp{ from{ transform:translateY(28px); opacity:.35; } to{ transform:none; opacity:1; } }
 .mu-grab{ width:38px; height:5px; border-radius:99px; background:#d9d9de; margin:2px auto 8px; }
 .mu-bigart{ width:min(76vw,296px); aspect-ratio:1; margin:8px auto 0; border-radius:14px; box-shadow:0 18px 36px rgba(0,0,0,.30); display:grid; place-items:center; color:rgba(255,255,255,.94); overflow:hidden; background-size:cover; background-position:center; transition:transform .45s cubic-bezier(.22,.9,.28,1); }
@@ -6174,6 +6183,22 @@ var NEWS_ARTS=[
  { tag:"エンタメ", title:"DALMÉ、新曲『シグナル』をリリース　ショーケースで初披露", meta:"本日配信 · エンタメニュース", img:null, body:"ガールズグループDALMÉが、新曲『シグナル』をリリースした。ティーザー公開時から話題だったラップパートは、ラップ担当・なお本人が作詞に参加したパートで、ショーケースの配信では初披露の瞬間にコメントが大きく沸いたという。\n\nリーダーのユナは「なおのラップは、隣で育ってきた言葉。その強さがこの曲の中心です」とコメント。音源は同日から配信が始まっており、音楽番組でのステージも今週から始まる。" },
  { tag:"エンタメ", title:"年末の音楽特番が放送　若手の共演ステージに大きな反響", meta:"本日配信 · エンタメニュース", img:null, body:"年末の音楽特番が放送され、出演ラインナップ発表の時点から注目されていた若手同士の共演ステージが大きな反響を呼んだ。NCT WISHの揃ったフォーメーションと、ソロで出演したヒロトのステージは、放送直後からSNSのトレンド上位に入った。\n\nDALMÉは新曲『シグナル』をテレビ初披露。なおの作詞パートでは会場の歓声が一段と大きくなったといい、番組の公式アカウントが公開した舞台裏の投稿も伸び続けている。" }
 ];
+/* v123: entertainment articles land when the story reaches them.
+   The 『シグナル』 release piece is the comeback day's news (story
+   day 10, the same day the calendar marks カムバック当日), and the
+   year-end pieces belong to December — before that they sat in the
+   day-0 list marked 本日配信, ahead of the events they report.
+   Indices never move (saved-article and like keys ride them); the
+   gate only filters what the list and related rows may show. An
+   article she already saved stays reachable from the saved shelf. */
+function newsArtVisible(i){
+  if(!NEWS_ARTS[i]) return false;
+  if(i===9) return (state.day||0)>=10;
+  var mo=storyToday().getMonth(), dd=storyToday().getDate();
+  if(i===10) return (mo===11 && dd>=31) || mo===0;
+  if(i===6 || i===7) return mo===11 || mo===0;
+  return true;
+}
 /* v32: article comments with そう思う counts + saved articles, ported
    from the Tinder version's news (.ycmt rows, renderSaved). Comments
    are flatmatch's own; like/bookmark state rides the save code. */
@@ -6199,7 +6224,7 @@ function miniNewsView(i){
     +'<h3 class="ncm-head">コメント <span>'+cmts.length+'件</span></h3>'
     + cmts.map(function(cm, ci){ var key=i+":"+ci; var on=!!state.newsLike[key]; var n=cm[3]+(on? 1:0);
       return '<div class="ncm"><div class="yh"><span class="ncm-ava"><img src="'+avaGenFor(cm[0])+'" alt=""></span> '+esc(cm[0])+'さん</div><div class="yt">'+esc(cm[2])+'</div><div class="yb"><button class="like-btn" data-nlike="'+ci+'">'+icoF('thumb',12)+' そう思う '+n+'</button><span>返信</span></div></div>'; }).join("")
-    + (function(){ var rel=[]; for(var k2=1;k2<NEWS_ARTS.length && rel.length<2;k2++){ var j=(i+k2)%NEWS_ARTS.length; if(j!==i) rel.push(j); }
+    + (function(){ var rel=[]; for(var k2=1;k2<NEWS_ARTS.length && rel.length<2;k2++){ var j=(i+k2)%NEWS_ARTS.length; if(j!==i && newsArtVisible(j)) rel.push(j); }
         return rel.length? '<h3 class="ncm-head">関連記事</h3>'+ rel.map(function(j){ var ra=NEWS_ARTS[j]; return '<div class="newsrow" data-newsrel="'+j+'" style="cursor:pointer"><img src="'+sceneSrcs()[ra.img||1].src+'" alt=""><div><div class="h">'+esc(ra.title)+'</div><div class="m">'+esc(ra.meta)+'</div></div></div>'; }).join("") : ""; })();
   body.scrollTop=0;
   miniSubBack=function(){ renderMini("news"); };
@@ -6572,15 +6597,16 @@ function muRender(){
   muWireNow();
   muDrawLive();
 }
+function muSlide(back){ var sc=$("#muScroll"); if(!sc) return; sc.classList.remove("mupush","mupop"); void sc.offsetWidth; sc.classList.add(back? "mupop":"mupush"); }
 function muGo(scr){
   phone.mu.hist.push(phone.mu.scr);
-  phone.mu.scr=scr; muRender();
+  phone.mu.scr=scr; muRender(); muSlide(false);
 }
 function muBack(){
   var prev=phone.mu.hist.pop();
   phone.mu.scr= prev||{k:"root"};
   if(phone.mu.scr.k==="now") phone.mu.scr={k:"root"};
-  muRender();
+  muRender(); muSlide(true);
 }
 function muDrawLive(){
   var m=phone.music, s=muCurSong(); if(!s) return;
@@ -6736,11 +6762,11 @@ function calEventsFor(dt){
   var IDOL_EV={1:[["ダンスレッスン","13:00〜 スタジオ・振り入れ"]],2:[["韓国語レッスン","10:00〜 会話中心"],["ラップレッスン","15:00〜 録音ブース"]],3:[["ボーカルレッスン","11:00〜 ボイトレ"],["音楽番組の収録","午前入り・事前収録"]],4:[["DALMÉ リハーサル","13:00〜 フォーメーション確認"],["衣装フィッティング","リハ後・衣装室"]],5:[["音楽番組の収録","夕方から・生放送の日"]]};
   if(IDOL_EV[dow]) IDOL_EV[dow].forEach(function(e){ ev.push({t:e[0], s:e[1]}); });
   matchedIds().forEach(function(id){ var c=state.chats[id]; if(!c) return; var nm=byId(id).name;
-    if(c.matchDay===idx) ev.push({t:nm+"さんとマッチした日", s:"flatmatch"});
+    if(c.matchDay===idx) ev.push({t:nm+"とマッチした日", s:"flatmatch"});
     if(c.dateDay!=null){ var pd=c.dateDay+((7-storyDateOf(c.dateDay).getDay())%7||7); if(pd===idx) ev.push({t:nm+"と会う約束", s:"flatmatchで決めた予定"}); }
-    if(c.flameDay===idx) ev.push({t:"写真が出回った日", s:nm+"さんとの件"});
-    if(c.epd2Day!=null && c.epd2Day===idx) ev.push({t:nm+"さんと2回目の約束", s:"flatmatch"});
-    if(c.after2Day===idx) ev.push({t:"その後の日常", s:nm+"さんと"});
+    if(c.flameDay===idx) ev.push({t:"写真が出回った日", s:nm+"との件"});
+    if(c.epd2Day!=null && c.epd2Day===idx) ev.push({t:nm+"と2回目の約束", s:"flatmatch"});
+    if(c.after2Day===idx) ev.push({t:"その後の日常", s:nm+"と"});
   });
   return ev;
 }
@@ -6751,6 +6777,7 @@ var MINI_FLUSH={ photos:1, x:1, ig:1, news:1, memo:1, calendar:1 };
    closing the app, so no screen needs its own back-link row. */
 var miniSubBack=null;
 var calOff=0;
+var calSlideDir=0; /* v123: set by the month nav, consumed by the render */
 function renderMini(key){
   if(key==="x" || key==="ig" || key==="news"){ /* v97: opening the app is what clears its flame badge */
     if(!window.__flameSeen) window.__flameSeen={};
@@ -6781,7 +6808,8 @@ function renderMini(key){
     html='<div class="m-cal"><div class="cm"><span class="cm-t">'+y+'年'+(mo+1)+'月</span><span class="cm-nav"><button class="cal-nav" data-calnav="-1" aria-label="前の月">‹</button><button class="cal-nav" data-calnav="1" aria-label="次の月">›</button></span></div><table><tr>'+all+'</tr>'+rows+'</table></div>'
       +'<div class="m-card" id="calDetail"></div>';
     body.innerHTML=html;
-    body.querySelectorAll("[data-calnav]").forEach(function(b){ b.addEventListener("click", function(){ calOff=(calOff||0)+parseInt(this.getAttribute("data-calnav"),10); renderMini("calendar"); }); });
+    if(calSlideDir){ var _mc=body.querySelector(".m-cal"); if(_mc) _mc.style.animation=(calSlideDir>0? "calNext":"calPrev")+" .28s cubic-bezier(.22,.9,.28,1)"; calSlideDir=0; }
+    body.querySelectorAll("[data-calnav]").forEach(function(b){ b.addEventListener("click", function(){ var _cd=parseInt(this.getAttribute("data-calnav"),10); calSlideDir=_cd; calOff=(calOff||0)+_cd; renderMini("calendar"); }); });
     function drawCal(dd){
       var ev=evFor(dd); var dow=new Date(y,mo,dd).getDay();
       $("#calDetail").innerHTML='<div class="cal-dhead">'+(mo+1)+'月'+dd+'日（'+dows[dow]+'）</div>'
@@ -6836,7 +6864,7 @@ function renderMini(key){
       +'<div class="n-sec">地域の話題</div>'
       +[["人気パン屋の新作まとめ、大阪のベーカリー特集","2時間前",19,2],["大阪の海鮮カウンター特集、行列のできる店","5時間前",1,3],["映画館の週末イベント、レイトショー特集","8時間前",16,4]].map(function(r){ return '<div class="newsrow" data-news="'+r[3]+'" style="cursor:pointer"><img src="'+sceneSrcs()[r[2]].src+'" alt=""><div><div class="h">'+r[0]+'</div><div class="m">地域ニュース · '+r[1]+'</div></div></div>'; }).join("")
       +'<div class="n-sec">エンタメ・新着</div>'
-      +[[5,2],[6,5],[7,8],[8,11],[9,14],[10,17]].map(function(r){ var sa=NEWS_ARTS[r[0]]; return sa? '<div class="newsrow" data-news="'+r[0]+'" style="cursor:pointer"><img src="'+sceneSrcs()[r[1]].src+'" alt=""><div><div class="h">'+esc(sa.title)+'</div><div class="m">'+esc(sa.meta)+'</div></div></div>' : ""; }).join("");
+      +[[5,2],[6,5],[7,8],[8,11],[9,14],[10,17]].filter(function(r){ return newsArtVisible(r[0]); }).map(function(r){ var sa=NEWS_ARTS[r[0]]; return sa? '<div class="newsrow" data-news="'+r[0]+'" style="cursor:pointer"><img src="'+sceneSrcs()[r[1]].src+'" alt=""><div><div class="h">'+esc(sa.title)+'</div><div class="m">'+esc(sa.meta)+'</div></div></div>' : ""; }).join("");
     body.innerHTML=html;
     body.querySelectorAll("[data-news]").forEach(function(el){ el.addEventListener("click", function(){ miniNewsView(parseInt(this.getAttribute("data-news"),10)); }); });
     body.querySelectorAll("[data-flamenews]").forEach(function(el){ el.addEventListener("click", function(){ miniNewsFlame(this.getAttribute("data-flamenews")); }); });
@@ -6850,12 +6878,26 @@ var MEMOS=[
   { t:"韓国語フレーズ", w:"一昨日", d:"・お疲れ様でした ＝ 수고하셨습니다\n・少し待ってください ＝ 잠깐만 기다려 주세요\n・今日の収録、よろしくお願いします\n発音はユナに聞くこと" },
   { t:"カムバ準備リスト", w:"3日前", d:"・タイトル曲、2番のラップの歌詞を直す\n・振り入れは来週から\n・コンセプト写真は3案目の衣装が好き\n・ティーザーの公開日を確認" },
   { t:"お礼を言う人", w:"先週", d:"・差し入れのケーキ：スタッフさん全員に一言\n・振付のミカさん：お礼の連絡\n・衣装のリンさん：サイズ直しありがとう" },
-  { t:"カムバ当日の持ち物", w:"今日", d:"・喉のケア（はちみつ、のど飴）\n・ショーケースの台本、最終版\n・作詞ノート（『シグナル』の直しメモ）\n・終わったらメンバーで打ち上げ" },
- { t:"年末特番メモ", w:"一昨日", d:"・リハは30日、本番は31日の生放送\n・共演ステージの立ち位置を再確認\n・舞台裏で会ったら挨拶： WISHの楽屋は3階" },
- { t:"クリスマスの差し入れ", w:"今日", d:"・メンバーとスタッフさんへ： 小さめのお菓子を人数分\n・カードは手書きで一言ずつ\n・自分の分はエビの形のやつ" },
- { t:"年越しと初詣", w:"昨日", d:"・大晦日は本番。終わったら実家に電話\n・元日はオフ。初詣は2日の朝、メンバーと\n・おみくじは結ばずに持ち帰る派" },
- { t:"帰国便と買い物", w:"先週", d:"・帰国便は夕方の便に変更済み\n・釜山で買う：カンジャンセウ、オリヤンのストック\n・お土産は実家分だけ" }
+  { t:"カムバ当日の持ち物", w:"今日", g:{day:10}, d:"・喉のケア（はちみつ、のど飴）\n・ショーケースの台本、最終版\n・作詞ノート（『シグナル』の直しメモ）\n・終わったらメンバーで打ち上げ" },
+ { t:"年末特番メモ", w:"一昨日", g:{mo:11,dd:27,jan:1}, d:"・リハは30日、本番は31日の生放送\n・共演ステージの立ち位置を再確認\n・舞台裏で会ったら挨拶： WISHの楽屋は3階" },
+ { t:"クリスマスの差し入れ", w:"今日", g:{mo:11,dd:20,jan:1}, d:"・メンバーとスタッフさんへ： 小さめのお菓子を人数分\n・カードは手書きで一言ずつ\n・自分の分はエビの形のやつ" },
+ { t:"年越しと初詣", w:"昨日", g:{mo:11,dd:29,jan:1}, d:"・大晦日は本番。終わったら実家に電話\n・元日はオフ。初詣は2日の朝、メンバーと\n・おみくじは結ばずに持ち帰る派" },
+ { t:"帰国便と買い物", w:"先週", d:"・帰国便は夕方の便に変更済み\n・釜山で買う：カンジャンセウ、オリヤンのストック\n・お土産は実家分だけ" },
+ { t:"カムバ翌日のメモ", w:"今日", g:{day:11}, d:"・初ステージの反響をチェック（ラップの所が伸びてる）\n・次の音楽番組の台本と立ち位置を確認\n・作詞ノート、直したい所に付箋\n・メンバーとお疲れさま会の約束" }
 ];
+/* v123: memos accumulate with the story like the other apps do —
+   the comeback-day kit list, the Christmas and year-end notes sat
+   in the day-0 list next to today's shopping. A memo with a `g`
+   gate appears only once the story reaches it (story day, or a
+   story-calendar date); indices never move, and the list, the
+   count and Spotlight all read through this one check. */
+function memoVisible(m){
+  if(!m || !m.g) return true;
+  if(m.g.day!=null) return (state.day||0)>=m.g.day;
+  var t=storyToday();
+  if(m.g.jan && t.getMonth()===0) return true;
+  return t.getMonth()===(m.g.mo||0) && t.getDate()>=(m.g.dd||1);
+}
 function miniMemoList(){
   var body=$("#miniBody");
   function openMemo(i){
@@ -6865,10 +6907,10 @@ function miniMemoList(){
     subAnim();
   }
   function draw(q){
-    var list=MEMOS.map(function(m,i){ return i; }).filter(function(i){ return !q || (MEMOS[i].t+" "+MEMOS[i].d).indexOf(q)>=0; });
+    var list=MEMOS.map(function(m,i){ return i; }).filter(function(i){ return memoVisible(MEMOS[i]) && (!q || (MEMOS[i].t+" "+MEMOS[i].d).indexOf(q)>=0); });
     body.innerHTML='<div class="mm-search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="mmQ" placeholder="検索" autocomplete="off" aria-label="メモを検索" value="'+esc(q||"")+'"></div>'
       + (list.length? list.map(function(i){ var m=MEMOS[i]; return '<button class="m-row m-note" data-memo="'+i+'"><span style="flex:1"><b>'+esc(m.t)+'</b><span>'+m.w+' ・ '+esc(m.d.split("\n")[0].replace(/^・/,""))+'</span></span></button>'; }).join("") : '<div class="mm-none">メモがありません</div>')
-      + '<div class="mm-count">'+MEMOS.length+'件のメモ</div>';
+      + '<div class="mm-count">'+MEMOS.filter(memoVisible).length+'件のメモ</div>';
     body.querySelectorAll("[data-memo]").forEach(function(b){ b.addEventListener("click", function(){ openMemo(parseInt(this.getAttribute("data-memo"),10)); }); });
     var inp=$("#mmQ");
     if(inp) inp.addEventListener("input", function(){ var v=this.value, pos=this.selectionStart; draw(v); var n=$("#mmQ"); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} } });
@@ -12416,6 +12458,7 @@ function spotRender(){
     (c.msgs||[]).forEach(function(m){ if(m.text && m.text.indexOf(q)>=0) out.push({ sec:"flatmatch", title:p.realName, sub:m.text, img:p.photos[0].src, fn:function(){ spotClose(); launchApp(); openChat(p.id); } }); });
   });
   MEMOS.forEach(function(m, i){
+    if(!memoVisible(m)) return;
     if((m.t+" "+m.d).indexOf(q)>=0) out.push({ sec:"メモ", title:m.t, sub:m.d.split("\n")[0].replace(/^・/,""), fn:function(){ spotClose(); openMini("memo"); setTimeout(function(){ var b=document.querySelector('[data-memo="'+i+'"]'); if(b) b.click(); }, 400); } });
   });
   MU_SONGS.forEach(function(s){
