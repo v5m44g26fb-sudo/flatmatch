@@ -9097,14 +9097,18 @@ var STORIES = {
    the same point he asks to move to LINE), so the ring itself is
    a quiet progress signal. The frame is warmer than his public
    story but still a broadcast to a list, never a message to her. */
+/* v132: CF frames get dedicated photos — previously each CF frame
+   reused a photo from his own public story (for 5 of the 7 it was
+   literally the previous frame). New cf-<name>.webp shots are
+   home/off-duty scenes matched to each CF caption. */
 var CF_FRAMES={
- hiroto_ikumi:{src:"assets/sns/sns-hiroto-selfie.webp", cap:"ここだけの話、今日ちょっと疲れた。…でも、ええ一日やった", time:"3時間前", cf:true},
- sion_oh:{src:"assets/sns/sns-sion-selfie.webp", cap:"친한 사람들한테만. 오늘은 조금 쉬고 싶어요", time:"2時間前", cf:true},
- yushi_tokuno:{src:"assets/sns/sns-yushi-practice.webp", cap:"親しい人だけに。…今日は、よく頑張ったと思う", time:"4時間前", cf:true},
- jaehee_kim:{src:"assets/sns/sns-jaehee-selfie.webp", cap:"親しい人だけ！からあげ、食べすぎました…", time:"1時間前", cf:true},
- riku_maeda:{src:"assets/sns/sns-riku-selfie.webp", cap:"ここだけやで。帰り道のおにぎり、うまかった", time:"2時間前", cf:true},
- ryo_hirose:{src:"assets/sns/sns-ryo-selfie.webp", cap:"リョウの親しい人だけに。映画、泣きました", time:"5時間前", cf:true},
- sakuya_fujinaga:{src:"assets/sns/sns-sakuya-selfie.webp", cap:"親しい人へ。今日の言葉は、内緒です", time:"3時間前", cf:true} };
+ hiroto_ikumi:{src:"assets/sns/cf-hiroto.webp", cap:"ここだけの話、今日ちょっと疲れた。…でも、ええ一日やった", time:"3時間前", cf:true},
+ sion_oh:{src:"assets/sns/cf-sion.webp", cap:"친한 사람들한테만. 오늘은 조금 쉬고 싶어요", time:"2時間前", cf:true},
+ yushi_tokuno:{src:"assets/sns/cf-yushi.webp", cap:"親しい人だけに。…今日は、よく頑張ったと思う", time:"4時間前", cf:true},
+ jaehee_kim:{src:"assets/sns/cf-jaehee.webp", cap:"親しい人だけ！からあげ、食べすぎました…", time:"1時間前", cf:true},
+ riku_maeda:{src:"assets/sns/cf-riku.webp", cap:"ここだけやで。帰り道のおにぎり、うまかった", time:"2時間前", cf:true},
+ ryo_hirose:{src:"assets/sns/cf-ryo.webp", cap:"リョウの親しい人だけに。映画、泣きました", time:"5時間前", cf:true},
+ sakuya_fujinaga:{src:"assets/sns/cf-sakuya.webp", cap:"親しい人へ。今日の言葉は、内緒です", time:"3時間前", cf:true} };
 Object.keys(CF_FRAMES).forEach(function(k){ if(STORIES[k]) STORIES[k].frames.push(CF_FRAMES[k]); });
 function cfUnlocked(key){
   var pid=null;
