@@ -13199,7 +13199,10 @@ function renderIgxHlEdit(body){
 /* v127: real voice for Hiroto's key lines only (irodori-cpu v0.2.1 Fast
    Decoder + hiroto voice from AnyVoice). Additions only: a runtime DOM
    hook that finds bubbles whose exact text is a key line and attaches a
-   play button. Nothing is saved, no data / save format is touched. */
+   play button. Nothing is saved, no data / save format is touched.
+   v128: three more key lines get the same treatment — Hiroto's whisper
+   beats (EPD2_HOT close, EP90 possessive ask, AFTER play invitation),
+   audio generated from the exact display text, h07-h09. */
 (function(){
  var FMV={
   '軽い気持ちで始めたはずやねん。最初は体が先に反応してた。それが今は、本気や':'assets/voice/h01.mp3',
@@ -13207,7 +13210,10 @@ function renderIgxHlEdit(body){
   '今日から、俺の彼女やな。言ってみたかったわ、その言葉。何回も練習したねん、実は':'assets/voice/h03.mp3',
   'なおの手、握ってええ？ 離したくないねん、今':'assets/voice/h04.mp3',
   'なおの声、聞きたかってん。':'assets/voice/h05.mp3',
-  '一ヶ月やな。まだ始まったばっかやけど。手、繋いでもええ？ 繋いだら離さんけどな':'assets/voice/h06.mp3'};
+  '一ヶ月やな。まだ始まったばっかやけど。手、繋いでもええ？ 繋いだら離さんけどな':'assets/voice/h06.mp3',
+  '今日、このまま帰したくないわ。…理由、言わんでも分かるやろ':'assets/voice/h07.mp3',
+  'なあ、なお。なおのこと俺だけ見てたい、て思ったら重い？':'assets/voice/h08.mp3',
+  '誘うで、夜でも急でも。断るなよ。断られたら拗ねるけどな':'assets/voice/h09.mp3'};
  var au=null, auBtn=null;
  function stop(){ if(au){ try{au.pause();}catch(e){} au=null; } if(auBtn){ auBtn.textContent='▶ ボイス'; auBtn=null; } }
  window.fmPlayVoice=function(src, btn){
