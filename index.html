@@ -13190,5 +13190,50 @@ function renderIgxHlEdit(body){
   }, true);
 })();
 </script>
+<style>
+.fmv-btn{ display:inline-flex; align-items:center; gap:4px; margin-top:6px; padding:3px 10px; border-radius:999px; border:1px solid rgba(0,0,0,.14); background:rgba(255,255,255,.78); color:#E8552F; font-size:11px; font-weight:600; cursor:pointer; }
+.fmv-btn:active{ transform:scale(.96); }
+#clSub .fmv-btn{ margin-top:4px; background:rgba(255,255,255,.16); color:#fff; border-color:rgba(255,255,255,.35); }
+</style>
+<script>
+/* v127: real voice for Hiroto's key lines only (irodori-cpu v0.2.1 Fast
+   Decoder + hiroto voice from AnyVoice). Additions only: a runtime DOM
+   hook that finds bubbles whose exact text is a key line and attaches a
+   play button. Nothing is saved, no data / save format is touched. */
+(function(){
+ var FMV={
+  '軽い気持ちで始めたはずやねん。最初は体が先に反応してた。それが今は、本気や':'assets/voice/h01.mp3',
+  'どうなりたいか、決めたい。俺はなおが欲しい。なおは、どうしたい？':'assets/voice/h02.mp3',
+  '今日から、俺の彼女やな。言ってみたかったわ、その言葉。何回も練習したねん、実は':'assets/voice/h03.mp3',
+  'なおの手、握ってええ？ 離したくないねん、今':'assets/voice/h04.mp3',
+  'なおの声、聞きたかってん。':'assets/voice/h05.mp3',
+  '一ヶ月やな。まだ始まったばっかやけど。手、繋いでもええ？ 繋いだら離さんけどな':'assets/voice/h06.mp3'};
+ var au=null, auBtn=null;
+ function stop(){ if(au){ try{au.pause();}catch(e){} au=null; } if(auBtn){ auBtn.textContent='▶ ボイス'; auBtn=null; } }
+ window.fmPlayVoice=function(src, btn){
+   if(typeof state!=='undefined' && state.sound===false) return;
+   if(au && auBtn===btn){ stop(); return; }
+   stop();
+   au=new Audio(src); auBtn=btn; if(btn) btn.textContent='⏸ ボイス';
+   au.addEventListener('ended', stop);
+   var pr=au.play(); if(pr && pr.catch) pr.catch(function(){ stop(); });
+ };
+ function scan(root){
+   if(!root || !root.querySelectorAll) return;
+   root.querySelectorAll('.msg.them, .ln-bub, .ep-line, #clSub').forEach(function(el){
+     if(el.dataset && el.dataset.fmv) return;
+     var src=FMV[(el.textContent||'').trim()]; if(!src) return;
+     el.dataset.fmv='1';
+     var b=document.createElement('button');
+     b.className='fmv-btn'; b.type='button'; b.textContent='▶ ボイス';
+     b.addEventListener('click', function(ev){ ev.stopPropagation(); window.fmPlayVoice(src, b); });
+     el.appendChild(document.createElement('br')); el.appendChild(b);
+   });
+ }
+ var pend=false;
+ new MutationObserver(function(){ if(pend) return; pend=true; setTimeout(function(){ pend=false; scan(document); }, 250); }).observe(document.body, {childList:true, subtree:true});
+ scan(document);
+})();
+</script>
 </body>
 </html>
