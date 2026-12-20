@@ -3522,7 +3522,7 @@ function igniteFlame(id){
   deliverThem(id, A.flameLead);
   if(typeof maybeLineEvents==="function") maybeLineEvents(id);
   if(typeof updatePhoneUI==="function") updatePhoneUI();
-  phonePush("news", p.name+"さんとの目撃写真が拡散中", "SNSで目撃情報の投稿が増えています", id);
+  phonePush("news", p.name+"さんとの目撃写真が拡散中", (function(){ try{ var B=BUZZ[p.style] && BUZZ[p.style][state.chats[id].route||"love"]; return (B && B.trendSub)? B.trendSub : "SNSで目撃情報の投稿が増えています"; }catch(e){ return "SNSで目撃情報の投稿が増えています"; } })(), id);
   renderMatches();
   if(lnCurrent===id){ renderLineRoom(); if(typeof lnShowChoices==="function") lnShowChoices(); }
   else if(state.currentChat===id && !talkMoved(c)) renderChatBody();
@@ -3800,6 +3800,15 @@ function xFlamePosts(){
    saves / added comments in state.ig keep matching old saves) and
    registered for the shared IG engine. The Instagram app's feed and
    comment screen render it natively. */
+var IG_FLAME_FAN_REPLY={
+ _def:[["fan_account_h","同じ気持ちの人、多いと思います"],["news_hunter_jp","そういう声、増えてきています"]],
+ hiroto:[["fan_account_h","ソロの彼のこと、静かに見守りたい人、多いと思います"],["news_hunter_jp","練習生時代からの関係、という声が増えてきています"]],
+ sion:[["fan_account_s","リーダーのこと、心配で見守ってる人、多いと思います"],["news_hunter_jp","祝福の声が目立つ報道になっています"]],
+ yushi:[["fan_account_y","静かに見守りたい、って声が大半です"],["news_hunter_jp","応援の声が中心の、珍しい空気になっています"]],
+ jaehee:[["fan_account_j","彼の笑顔を心配する声、すごく多いです"],["news_hunter_jp","応援の声が殺到しています"]],
+ riku:[["fan_account_r","今の彼を見て判断したい、って声が増えてきています"],["news_hunter_jp","擁護と厳しい目が半々、という状況です"]],
+ ryo:[["fan_account_ry","年下の彼を心配する声、多いです"],["news_hunter_jp","年齢に触れない応援の声が増えてきています"]],
+ sakuya:[["fan_account_sa","末っ子のこと、静かに見守りたい人が多いです"],["news_hunter_jp","ほのぼのした目撃談ばかり、という声が目立っています"]] };
 function igxFlamePost(id){
   var p=byId(id); var c=state.chats[id]; if(!p||!c) return null;
   var B=BUZZ[p.style] && BUZZ[p.style][c.route||"love"]; if(!B) return null;
@@ -3810,7 +3819,7 @@ function igxFlamePost(id){
   if(!window.__igxDyn) window.__igxDyn={};
   var post = { id:"bz:"+id, user:B.igUser, loc:"大阪", img:img, likes:parseInt(String(B.igLikes).replace(/,/g,""),10)||0, time:"5時間前", cap:B.igCap,
     comments: cmts.map(function(cm,i){ return [cm[0], cm[1], Math.max(1, 14-i*3)]; }),
-    choices:[ {me:"…見守るしかできない", reply:["fan_account_h","同じ気持ちの人、多いと思います"]}, {me:"二人が幸せなら、それでいい", reply:["news_hunter_jp","そういう声、増えてきています"]} ] };
+    choices:(function(){ var fr=IG_FLAME_FAN_REPLY[p.style]||IG_FLAME_FAN_REPLY._def; return [ {me:"…見守るしかできない", reply:fr[0]}, {me:"二人が幸せなら、それでいい", reply:fr[1]} ]; })() };
   window.__igxDyn[post.id]=post;
   return post;
 }
@@ -5607,7 +5616,7 @@ function updatePhoneUI(){
   renderIsland();
   if(phone.layer==="home"){
     if(phone.prevUnread>=0 && un>phone.prevUnread){ var nid=latestUnreadId(); if(nid){ var pp=byId(nid); phonePush("flatmatch", pp.name+"、"+pp.age, lastThemText(state.chats[nid]) || "新しいメッセージが届いています", null); } }
-    if(phone.prevFlame>=0 && fl.length>phone.prevFlame){ var fid=flameTargetId(); var fpp=fid? byId(fid):null; phonePush("news", fpp? fpp.name+"さんとの目撃写真が拡散中" : "目撃写真が拡散中", "SNSで目撃情報の投稿が増えています", fid); }
+    if(phone.prevFlame>=0 && fl.length>phone.prevFlame){ var fid=flameTargetId(); var fpp=fid? byId(fid):null; phonePush("news", fpp? fpp.name+"さんとの目撃写真が拡散中" : "目撃写真が拡散中", (function(){ try{ var cc=state.chats[fid]; var B=(fpp && cc)? (BUZZ[fpp.style] && BUZZ[fpp.style][cc.route||"love"]) : null; return (B && B.trendSub)? B.trendSub : "SNSで目撃情報の投稿が増えています"; }catch(e){ return "SNSで目撃情報の投稿が増えています"; } })(), fid); }
   }
   phone.prevUnread=un; phone.prevFlame=fl.length;
 }
@@ -5632,7 +5641,7 @@ function lockWhen(dayIdx, timeStr){
 }
 function lockNotifItems(){
   var items=[]; var fl=flameIds();
-  if(fl.length){ var p=byId(fl[0]); var fc=state.chats[fl[0]]; items.push({app:"news", appName:"ニュース", title:p.name+"さんとの目撃写真、拡散中", body:"目撃情報の投稿がSNSで増えています", when:lockWhen(fc? fc.flameDay : null, null), act:"news:"+fl[0]}); }
+  if(fl.length){ var p=byId(fl[0]); var fc=state.chats[fl[0]]; items.push({app:"news", appName:"ニュース", title:p.name+"さんとの目撃写真、拡散中", body:(function(){ try{ var B=BUZZ[p.style] && BUZZ[p.style][fc.route||"love"]; return (B && B.trendSub)? B.trendSub : "目撃情報の投稿がSNSで増えています"; }catch(e){ return "目撃情報の投稿がSNSで増えています"; } })(), when:lockWhen(fc? fc.flameDay : null, null), act:"news:"+fl[0]}); }
   var lun=(typeof lineUnreadTotal==="function")? lineUnreadTotal():0;
   if(lun>0){
     var lid=null, lbs=-1, lsenders=0; matchedIds().forEach(function(id){ var c=state.chats[id]; if(c && c.line && (c.line.unread||0)>0){ lsenders++; if((c.line.seq||0)>lbs){ lbs=c.line.seq||0; lid=id; } } });
@@ -6271,14 +6280,61 @@ var NEWS_FLAME_CMTS_AFTER={
  solid:[["ファン歴3年","#B26BFF","落ち着いてよかった。静かに見守ります",31],["通りすがり","#43A673","二人の今の様子が答えだと思う",12]],
  cool:[["しょんぼり担当","#E8871E","心配は続くけど、信じて待つしかない",14],["ファン歴3年","#B26BFF","距離を置くのも守り方の一つだよね",19]],
  secret:[["考察勢","#5B6B7C","表向き静かなのが一番の答え合わせかも",8],["通りすがり","#43A673","続報がないのが、むしろ順調な証拠では",10]] };
+
+/* v131: the firestorm's PUBLIC reactions are now split per partner
+   (user instruction 2026-12-20 — "炎上の時、一般人の反応が相手ごとに
+   変わるように"). The previously target-blind pools (X_FLAME_REPLIES,
+   NEWS_FLAME_CMTS / _AFTER, X_PAR_FUTAGO_REPLIES, X_PAR_LABEL_REPLIES
+   and the IG flame post's fan replies) stay as fallbacks; the _BY maps
+   below key the same surfaces by the flame target's style, and the
+   lock/push subtitle now reuses the target's own BUZZ trendSub. No
+   structure or save changes: helpers resolve the style from
+   flameTargetId() at render time. */
+var NEWS_FLAME_CMTS_BY={
+ hiroto:{ love:[["目撃した人","#5B8DEF","同じ店にいました。彼女の皿にエビを剥いて置いてて、あれは付き合ってる人の手つきでした",21],["ファン歴8年","#B26BFF","練習生の頃から見てるけど、この人の恋愛を初めて見た気がします。静かに見守ります",47],["通りすがり","#43A673","ソロの人だから、グループの時みたいな燃え方とは違う感じがする",9]],
+ play:[["目撃した人","#5B8DEF","時間帯が時間帯だけに擁護しきれないけど、写真の彼は遊びの顔じゃなかった",13],["ファン歴8年","#B26BFF","ソロで全部一人で決めてきた人。相手の子のことも、ちゃんと考えてほしい",29],["考察勢","#E8871E","行きつけの店ばかりなのが気になる。隠す気がないなら話は別では",11]] },
+ sion:{ love:[["目撃した人","#5B8DEF","カフェで見ました。彼女のために練習したラテ、少し歪んでて、二人で笑ってました",24],["ファン歴3年","#B26BFF","リーダーが選んだ人です。軽いはずがない。応援します",51],["通りすがり","#43A673","批判が少ない熱愛報道って珍しい。人柄なんだろうな",8]],
+ play:[["目撃した人","#5B8DEF","彼の顔が寂しそうだったのが気になります。形のない関係は彼には重そう",15],["ファン歴3年","#B26BFF","誠実な人ほど苦しむやつだと思う。相手の人も分かってあげて",33],["考察勢","#E8871E","温度差の写真、という読みが広がってる。本人たちの言葉が聞きたい",10]] },
+ yushi:{ love:[["目撃した人","#5B8DEF","図書館で見ました。静かな二人で、周りもそっと見守る空気でした",19],["ファン歴6年","#B26BFF","練習生時代が長かった人。やっと掴んだ幸せだと思うと泣けてくる",55],["通りすがり","#43A673","袖を掴む仕草に全部出てる気がした",12]],
+ play:[["目撃した人","#5B8DEF","彼は俯きがちで、笑ってるのは彼女だけでした。心配になります",14],["ファン歴6年","#B26BFF","『特別』という言葉に一番弱い人です。軽く扱わないでほしい",37],["考察勢","#E8871E","静かな人ほど深くなる構図、という指摘が多いですね",8]] },
+ jaehee:{ love:[["目撃した人","#5B8DEF","カラオケの帰り、手を繋いでました。あの笑顔は演技じゃないです",26],["ファン歴3年","#B26BFF","隠せないのがジェヒらしい。幸せなら全力で応援する",58],["通りすがり","#43A673","彼女のために選んだ曲を歌った日らしい。青春すぎる",11]],
+ play:[["目撃した人","#5B8DEF","笑顔がいつもと違いました。無理してる感じがして心配です",16],["ファン歴3年","#B26BFF","明るい子が曇るのが一番つらい。相手の人、気づいてあげて",39],["考察勢","#E8871E","好物を全部分けてた目撃と合わせると、本気の線が濃い",9]] },
+ riku:{ love:[["目撃した人","#5B8DEF","映画館で見ました。一人で観るはずの作品を彼女と。常連の間でも話題でした",17],["ファン歴4年","#B26BFF","過去のイメージで叩くのは簡単。でも今の行動を見てほしい",44],["通りすがり","#43A673","福井から応援してる人たちの声が温かい",7]],
+ play:[["目撃した人","#5B8DEF","終電間際、彼は楽しそうじゃなかった。そこだけが気になります",13],["ファン歴4年","#B26BFF","過去がある分、彼は一番厳しく見られる。相手の子のことも考えてほしい",31],["考察勢","#E8871E","『また』という言葉の燃え方が今回最大級",12]] },
+ ryo:{ love:[["目撃した人","#5B8DEF","映画館の端の席でした。終わった後も話し込んでて、距離が近かったです",15],["ファン歴2年","#B26BFF","年下でも本気は本気です。背伸びして守ろうとする姿に泣いた",36],["通りすがり","#43A673","年齢で面白がるコメントは見てて辛い",9]],
+ play:[["目撃した人","#5B8DEF","『年下が遊ばれている』という書き方をされてて、彼が気の毒でした",12],["ファン歴2年","#B26BFF","末っ子ラインの子です。大人の側が静かにしてあげてほしい",28],["考察勢","#E8871E","感想戦の相手、という過去の発言との突き合わせが始まっている",10]] },
+ sakuya:{ love:[["目撃した人","#5B8DEF","朝のパン屋で見ました。同じクロワッサンを指さして笑う、平和な二人でした",22],["ファン歴2年","#B26BFF","言葉を選ぶ人が選んだ相手です。末っ子の初恋みたいで、見守りたい",41],["通りすがり","#43A673","目撃談が全部ほのぼのしてるの、この人だけでは",13]],
+ play:[["目撃した人","#5B8DEF","『ただの遊び』と書かれてて、彼のファンが一番怒ってました",11],["ファン歴2年","#B26BFF","彼は最初から遊びじゃなかったと思う。言葉が全部そう言ってる",30],["考察勢","#E8871E","言い回しが似てきた説、ファンの間で検証が進んでいる",8]] } };
+var NEWS_FLAME_CMTS_AFTER_BY={
+ hiroto:{ solid:[["ファン歴8年","#B26BFF","二人で向き合うって決めた顔してた。ソロの人の覚悟、応援する",38],["通りすがり","#43A673","練習生時代からの二人だもんな、と今は思える",14]],
+ cool:[["しょんぼり担当","#E8871E","距離を置くのも、彼の守り方なんだろうな",13],["ファン歴8年","#B26BFF","彼のダンスだけは変わらず全力だった。それが答えだと思う",22]],
+ secret:[["通りすがり","#43A673","表では何もなし。でも配信の顔が穏やかなのが答えでは",10],["考察勢","#E8871E","隠し通す選択も、二人で決めたなら尊重したい",12]] },
+ sion:{ solid:[["ファン歴3年","#B26BFF","リーダーが隣に立つと決めた。グループごと応援したい",44],["通りすがり","#43A673","誠実な人の選んだ結末だと思う",15]],
+ cool:[["しょんぼり担当","#E8871E","離れるのも守るため、って彼らしいけど切ない",17],["ファン歴3年","#B26BFF","連絡は続けるって。彼の言葉は信じられる",21]],
+ secret:[["通りすがり","#43A673","表向き今まで通り。それが一番彼らしい落としどころ",11],["考察勢","#E8871E","否定しない沈黙が、かえって本気に見える",13]] },
+ yushi:{ solid:[["ファン歴6年","#B26BFF","長い練習生時代を経た人の、やっと掴んだ幸せ。守られてほしい",49],["通りすがり","#43A673","静かな二人のまま、静かに続いてほしい",13]],
+ cool:[["しょんぼり担当","#E8871E","連絡だけは許して、の彼の言葉が残る…",16],["ファン歴6年","#B26BFF","彼のペースで大丈夫。待ちます",24]],
+ secret:[["通りすがり","#43A673","知らない人同士のふり、二人には辛いだろうけど",10],["考察勢","#E8871E","穏やかな目撃しかない二人。騒ぎも穏やかに終わりそう",9]] },
+ jaehee:{ solid:[["ファン歴3年","#B26BFF","歌で証明するって言った彼、絶対やる。応援する",46],["通りすがり","#43A673","彼の笑顔が戻ってた。それで十分",16]],
+ cool:[["しょんぼり担当","#E8871E","元気に言えない彼、初めて見た。心配は続く",15],["ファン歴3年","#B26BFF","連絡していいか聞くところがジェヒらしい。待つよ",23]],
+ secret:[["通りすがり","#43A673","知らないふり、彼にできるのか…という心配だけある",12],["考察勢","#E8871E","隠すのが下手な人の沈黙は、逆に目立つかも",8]] },
+ riku:{ solid:[["ファン歴4年","#B26BFF","過去じゃなく今を見せるって決めた彼、信じたい",35],["通りすがり","#43A673","映画を彼女と観続ける男は本気、という結論で落ち着いてる",14]],
+ cool:[["しょんぼり担当","#E8871E","『絶対する』って言った連絡、彼なら本当にすると思う",18],["ファン歴4年","#B26BFF","守るための距離なら、福井から見守る",20]],
+ secret:[["通りすがり","#43A673","表では他人。それでも二人の時間は続くんだろうな",11],["考察勢","#E8871E","隠すのが得意なはずの人の下手さが、逆に本気の証拠という声",13]] },
+ ryo:{ solid:[["ファン歴2年","#B26BFF","年下でも守る側に立つって言った彼、堂々としてた",33],["通りすがり","#43A673","年齢で笑う声より、二人の覚悟の方が大きかった",12]],
+ cool:[["しょんぼり担当","#E8871E","声だけでも、って彼の言葉が切ない",14],["ファン歴2年","#B26BFF","末っ子ラインの初恋、静かに見守りたい",19]],
+ secret:[["通りすがり","#43A673","絵に残ってるって言った彼らしい結末",10],["考察勢","#E8871E","知らないふりは辛いだろうけど、二人で決めたなら",9]] },
+ sakuya:{ solid:[["ファン歴2年","#B26BFF","『逃げなかった日』って書いた彼の言葉が全てだと思う",37],["通りすがり","#43A673","末っ子の覚悟、大人たちが静かに見守る空気でよかった",13]],
+ cool:[["しょんぼり担当","#E8871E","空白のページ、いつか続きが書けますように",15],["ファン歴2年","#B26BFF","書けない日も大事にする人。待ちます",18]],
+ secret:[["通りすがり","#43A673","ノートの中だけ二人のまま、って彼らしい",11],["考察勢","#E8871E","言葉は消せないと言った人の沈黙は重い",10]] } };
 function miniNewsFlame(id){
   var c=state.chats[id]; if(!c) return; var p=byId(id); var body=$("#miniBody");
   if(!state.newsLike) state.newsLike={};
   var title, meta, paras, cmts, rel=null;
   var ba=(c.flameDone && typeof BUZZ_AFTER!=="undefined" && BUZZ_AFTER[p.style])? BUZZ_AFTER[p.style][c.ending] : null;
-  if(ba){ title=ba.news; meta="芸能ニュース · "+relDayLabel(c.flameDay); paras=[ba.newsBody]; cmts=NEWS_FLAME_CMTS_AFTER[c.ending]||[]; }
+  if(ba){ title=ba.news; meta="芸能ニュース · "+relDayLabel(c.flameDay); paras=[ba.newsBody]; cmts=(NEWS_FLAME_CMTS_AFTER_BY[p.style] && NEWS_FLAME_CMTS_AFTER_BY[p.style][c.ending]) || NEWS_FLAME_CMTS_AFTER[c.ending] || []; }
   else { var fz=(typeof BUZZ!=="undefined" && BUZZ[p.style])? BUZZ[p.style][c.route||"love"] : null; if(!fz) return;
-    title=fz.newsHead; meta=fz.newsMeta+" · 芸能ニュース"; paras=fz.newsBody; rel=fz.newsRel; cmts=NEWS_FLAME_CMTS[c.route||"love"]||[];
+    title=fz.newsHead; meta=fz.newsMeta+" · 芸能ニュース"; paras=fz.newsBody; rel=fz.newsRel; cmts=(NEWS_FLAME_CMTS_BY[p.style] && NEWS_FLAME_CMTS_BY[p.style][c.route||"love"]) || NEWS_FLAME_CMTS[c.route||"love"] || [];
     if(typeof parBuzzNews==="function"){ var pnw=parBuzzNews(p.style, c, id); if(pnw) paras=paras.concat(pnw.map(function(n){ return n.body; })); }
     if(typeof parNewsCmts==="function"){ var pnc=parNewsCmts(p.style, c, id); if(pnc.length) cmts=cmts.concat(pnc); } }
   var chN=(typeof chalBuzzNews==="function")? chalBuzzNews(p.style, c) : null;
@@ -8868,7 +8924,7 @@ function xLiveAddReply(key){
   var fids=[]; try{ fids=flameIds(); }catch(e){}
   var hot=fids.length>0 && (post[1]==="@net_matome" || fids.some(function(id){ var p=byId(id); return p && X_HANDLE_OF[p.id]===post[1]; }));
   var pools=[];
-  if(hot) pools=pools.concat(X_FLAME_REPLIES);
+  if(hot) pools=pools.concat(xFlameRepliesFor());
   if(X_FAN_BY_HANDLE[post[1]]) pools=pools.concat(X_FAN_BY_HANDLE[post[1]]);
   var tp=xTopicPool(post[2]); if(tp) pools=pools.concat(tp);
   pools=pools.concat(X_FAN_GENERIC);
@@ -9569,6 +9625,35 @@ var X_FAN_PRACTICE=[["練習室の住人","@renshu_junin","鏡の前の一人反
 var X_FAN_FOOD=[["差し入れ研究会","@sashiire_lab","食べ物の話してる時が一番楽しそうで、こっちまで幸せになります","2","12","356"],["グルメなファン","@gourmet_fan_jp","その組み合わせ、今度真似します","0","5","148"],["差し入れ研究会","@sashiire_lab","差し入れのセンス、毎回勉強になります","3","14","401"],["グルメなファン","@gourmet_fan_jp","瓶コーラ派の人、初めて見ました。即フォロー","1","7","233"],["改善提案の人","@kaizen_love","その店、週末は予約した方が確実です。人気出てきてます","0","4","129"],["カフェの娘","@cafe_musume","看板猫のカフェ、聖地巡礼してきました。膝、占領されました","2","10","318"]];
 var X_FAN_GENERIC=[["ウィシズニ2年生","@wishini_2","毎日投稿ありがとうございます。それだけで頑張れる","3","14","389"],["新規参入組","@wish_newcomer","最近沼に入りました。過去の投稿遡ってます、全部いい","1","6","203"],["global wishzen","@wishzen_global","your stage today was insane. thank you for always giving 100%","5","23","618"],["古参の余裕","@wish_kosama","古参です。新規さんが増えてて嬉しい、現場で会いましょう","2","9","276"],["雪国のウィシズニ","@wish_snow_jp","雪国から応援してます。配信組だけど気持ちは現場","4","17","445"],["집에서 응원 중","@wish_kr_home","오늘도 방구석 1열에서 응원 중이에요","3","15","402"],["2列目の住人","@wish_2nd_row","2列目から見た推し、近すぎて記憶が飛びました","6","21","587"],["新規参入組","@wish_newcomer","沼が深い。過去のステージ動画、全部遡りました","2","8","264"],["ウィシズニ2年生","@wishini_2","推しの言葉をメモする癖がつきました。ノート2冊目","5","19","503"]];
 var X_FLAME_REPLIES=[["心配なファン","@shinpai_fan","本人たちから何か出るまでは、憶測で叩かないでほしい","12","48","1,204"],["擁護したい人","@yougo_shitai","目撃だけで全部決めつけるのは違うと思う。幸せならそれでいい","9","37","986"],["憶測まとめ観察","@okusoku_watch","写真の時系列、前に出てた話と合わない気がするんだけど","21","86","1,587"],["しんぱい組","@sinpai_gumi","お相手の子への攻撃だけはやめて…どっちのファンも冷静に","15","52","1,342"],["冷静な古参","@reisei_kosama","事務所のコメント出るまで待ちましょう。今までも誠実だった人たちです","18","64","1,468"],["한국 위시즈니","@wishzen_kr_home","사진만으로 단정하지 마세요. 두 사람 다 소중한 사람들이에요","14","45","1,120"],["global wishzen","@wishzen_global","please don't spread unconfirmed photos. wait for the official statement","8","31","764"]];
+
+var X_FLAME_REPLIES_BY={
+ hiroto:[["心配なファン","@shinpai_fan","ヒロトはソロでずっと一人で背負ってきた人。憶測で叩く前に、本人の言葉を待ってほしい","14","52","1,286"],["練習生時代からの古参","@renkei_kosama","練習生の頃から二人を見てきた側からすると、今さら何を、という気持ち。ずっと特別だったよ、あの二人","26","98","1,842"],["ダンス動画の住人","@dance_junin","WISHのファンとは層が違うから荒れ方が読めない…頼むからダンスの話に戻らせて","11","43","967"],["擁護したい人","@yougo_shitai","ソロで立つ人の恋愛まで管理しろって言うの、さすがに無理があると思う","9","38","1,024"],["憶測まとめ観察","@okusoku_watch","目撃場所が彼の行きつけばかりなのが逆に気になる。隠す気ないなら、それはそれで答えでは","19","77","1,433"],["global fan","@global_fan_en","he's a solo artist, not in a group. please stop treating this like a group scandal","7","29","689"]],
+ sion:[["心配なファン","@shinpai_fan","リーダーが、ですよ。いつも全体を見てる人が選んだ相手。軽い気持ちのはずがない","16","58","1,356"],["冷静な古参","@reisei_kosama","最年長でリーダー。責任感で潰れてきた人です。コメント出るまで待ちましょう","21","73","1,590"],["しんぱい組","@sinpai_gumi","シオンへの言葉が一番心配…どうかグループごと責めないで","13","47","1,198"],["擁護したい人","@yougo_shitai","車道側に回るような人のすること、信じてあげたい","10","41","1,057"],["한국 위시즈니","@wishzen_kr_home","리더라서 더 마음이 아파요. 두 사람 다 지켜주세요","15","49","1,176"],["global wishzen","@wishzen_global","he's the leader and the oldest. this was never going to be casual for him","9","34","812"]],
+ yushi:[["心配なファン","@shinpai_fan","練習生期間、あんなに長かった人だよ。やっと自分の幸せを選んだなら、叩かないで","18","66","1,472"],["古参の見守り","@mamori_kosama","デビューまで何年待ったと思ってるの。その人が勇気出した相手だよ","24","89","1,715"],["擁護したい人","@yougo_shitai","静かな人が改札で袖掴むって、どれだけのことか分かってほしい","12","45","1,089"],["憶測まとめ観察","@okusoku_watch","目撃場所が図書館と猫カフェだけなの、逆に信憑性がすごい","17","71","1,388"],["한국 위시즈니","@wishzen_kr_home","오랜 연습생 시간을 견딘 사람이에요. 행복할 자격 있어요","13","44","1,093"],["しんぱい組","@sinpai_gumi","ユウシが傷つく言葉だけは見たくない…静かに見守って","11","39","964"]],
+ jaehee:[["心配なファン","@shinpai_fan","ジェヒの笑顔が曇るのだけは見たくない。誰か、あの子の元気、守って","19","71","1,523"],["擁護したい人","@yougo_shitai","気持ちが顔に出る人が隠せてなかった時点で、答えは出てると思う","13","48","1,134"],["しんぱい組","@sinpai_gumi","明るい子ほど一人で抱えるから…大邱の実家のお母さん、見てるかな","12","44","1,076"],["憶測まとめ観察","@okusoku_watch","カラオケの目撃、歌ってた曲の話まで出てるの草。でも本人たち幸せそうなんだよな","16","63","1,291"],["한국 위시즈니","@wishzen_kr_home","재희 웃음이 사라지지 않게 해주세요. 그게 제일 무서워요","17","56","1,264"],["global wishzen","@wishzen_global","his smile is literally his job. please be kind, he's the softest one","10","37","845"]],
+ riku:[["辛口コメント屋","@karakuchi_c","過去のイメージがある分、彼は一番厳しく見られる。それでも今の行動で判断したい、とは思う","23","84","1,618"],["心配なファン","@shinpai_fan","福井から出てきて頑張ってる子だよ。過去だけで切り捨てないで","11","42","1,012"],["擁護したい人","@yougo_shitai","一人で観るはずの映画を彼女と観た、って目撃が全てだと思う","15","57","1,247"],["憶測まとめ観察","@okusoku_watch","映画館の目撃談、常連の証言が具体的すぎて逆に信じてしまう","14","51","1,158"],["しんぱい組","@sinpai_gumi","リクより相手の子への言葉が心配。どっちも守られてほしい","10","36","921"],["global wishzen","@wishzen_global","people keep judging him by his past. watch what he does now","8","31","733"]],
+ ryo:[["心配なファン","@shinpai_fan","年下の子が背伸びして守ろうとしてるの見ると、叩く気になれない…","17","62","1,398"],["年下組の母心","@wish_mother","リョウは末っ子ラインの子です。どうか大人の側が静かに見守って","20","75","1,556"],["擁護したい人","@yougo_shitai","年齢のことを一番面白がる書き方、それだけはやめてほしい","12","46","1,071"],["憶測まとめ観察","@okusoku_watch","映画館の端の席、感想戦の相手って言ってた子では、という話が回ってる","15","55","1,203"],["한국 위시즈니","@wishzen_kr_home","막내 라인이에요. 나이로 놀리지 말아주세요","11","40","987"],["global wishzen","@wishzen_global","he's the young one in this story. the age jokes are not funny","7","28","654"]],
+ sakuya:[["心配なファン","@shinpai_fan","末っ子だよ、サクヤは。言葉を選びすぎる子が選んだ相手なんだから、静かに見守りたい","18","68","1,489"],["言葉集めの人","@kotoba_hiroi","彼の言葉が荒れる日が来ませんように。それだけが心配","13","49","1,126"],["擁護したい人","@yougo_shitai","パン屋の目撃談、幸せそうすぎて叩く空気にならないの、いいと思う","11","43","1,045"],["憶測まとめ観察","@okusoku_watch","朝のパン屋でクロワッサン、って情報の解像度が高すぎる。でも平和な目撃でよかった","16","60","1,274"],["한국 위시즈니","@wishzen_kr_home","막내예요. 상처받는 말만은 하지 말아주세요","14","47","1,132"],["global wishzen","@wishzen_global","he's the youngest. protect his quiet little world, please","9","33","798"]] };
+var X_PAR_FUTAGO_BY={
+ hiroto:[["突き合わせ班","@tsukiawase_b","ヒロトの行きつけ目撃と、もう一人との目撃、同じ週に重なってるんだよね","18","72","1,340"],["練習生時代からの古参","@renkei_kosama","二人とも練習生時代から知る顔ぶれなのが辛い。誰も悪者にしたくない","21","80","1,472"],["心配なファン","@shinpai_fan","ソロの彼まで巻き込む書き方はやめて。決めつけは違う","14","53","1,102"],["憶測まとめ観察","@okusoku_watch","もう一人の方も本気の目撃ばかりなのが、逆に混乱する","22","88","1,476"],["しんぱい組","@sinpai_gumi","どっちの彼も、彼女も、誰も傷ついてほしくない…","16","49","1,208"]],
+ sion:[["突き合わせ班","@tsukiawase_b","リーダーの目撃と同じ週に、もう一人との目撃もあるらしい。時系列が重なってる","18","72","1,340"],["心配なファン","@shinpai_fan","シオンが一番傷つく形になってる気がして、見てられない","15","57","1,188"],["冷静な古参","@reisei_kosama","リーダーの責任感に付け込むような書き方はやめましょう。コメントを待つべき","19","61","1,389"],["憶測まとめ観察","@okusoku_watch","もう一人の方も穏やかな目撃ばかりで、余計に混乱する","22","88","1,476"],["しんぱい組","@sinpai_gumi","グループごと責めるのだけは違うと思う…","13","45","1,096"]],
+ yushi:[["突き合わせ班","@tsukiawase_b","ユウシの図書館の目撃と、もう一人との目撃、同じ週なんだよね","18","72","1,340"],["古参の見守り","@mamori_kosama","長い練習生時代を支えてきた側として、彼だけは悪く言わないでほしい","23","85","1,603"],["心配なファン","@shinpai_fan","静かな人が一番深く傷つく構図になってる気がする","16","59","1,231"],["憶測まとめ観察","@okusoku_watch","もう一人の方の目撃も穏やかで、本気の空気しかないのが辛い","22","88","1,476"],["しんぱい組","@sinpai_gumi","三人とも、静かに見守ってあげてほしい","16","49","1,208"]],
+ jaehee:[["突き合わせ班","@tsukiawase_b","ジェヒのカラオケ目撃と、もう一人との目撃、時系列が重なってる","18","72","1,340"],["心配なファン","@shinpai_fan","ジェヒの笑顔、二人分の騒ぎで消えないでほしい","17","64","1,355"],["憶測まとめ観察","@okusoku_watch","もう一人の方も本気の目撃ばかりで、どっちが本命か読めない","22","88","1,476"],["しんぱい組","@sinpai_gumi","明るい子が一番静かに傷つくやつだと思う…","14","51","1,142"],["global wishzen","@wishzen_global","please don't turn this into a game of picking sides. they're all people","8","30","701"]],
+ riku:[["突き合わせ班","@tsukiawase_b","リクの映画館目撃と、もう一人との目撃、同じ週に重なってる","18","72","1,340"],["辛口コメント屋","@karakuchi_c","過去のイメージで一番損するのは彼。二股の決めつけは一番乱暴だと思う","20","69","1,402"],["心配なファン","@shinpai_fan","福井の子だよ。本人たちの言葉が出るまで待とう","12","46","1,058"],["憶測まとめ観察","@okusoku_watch","もう一人の方の目撃も真剣なものばかりで、軽い話に見えない","22","88","1,476"],["しんぱい組","@sinpai_gumi","誰か一人でも欠けたら、って話じゃない。みんな守られて","16","49","1,208"]],
+ ryo:[["突き合わせ班","@tsukiawase_b","リョウの映画館目撃と、もう一人との目撃、時系列が重なってるらしい","18","72","1,340"],["年下組の母心","@wish_mother","年下の子が二股の構図に置かれるの、見てて一番辛い","19","70","1,438"],["心配なファン","@shinpai_fan","リョウの気持ちだけは大人の側が守ってあげて","15","55","1,176"],["憶測まとめ観察","@okusoku_watch","もう一人の方の目撃も本気のものばかりで、誰も遊びに見えない","22","88","1,476"],["しんぱい組","@sinpai_gumi","誰も傷ついてほしくない…本当に","16","49","1,208"]],
+ sakuya:[["突き合わせ班","@tsukiawase_b","サクヤのパン屋目撃と、もう一人との目撃、同じ週なんだよね","18","72","1,340"],["心配なファン","@shinpai_fan","末っ子が二股の真ん中にいる構図、言葉にしたくないくらい辛い","17","63","1,347"],["言葉集めの人","@kotoba_hiroi","彼の言葉がこの件で荒れませんように。それだけ","12","44","1,089"],["憶測まとめ観察","@okusoku_watch","もう一人の方の目撃も静かで本気のものばかり、というのが余計に重い","22","88","1,476"],["しんぱい組","@sinpai_gumi","三人とも、どうか穏やかに終わってほしい","16","49","1,208"]] };
+var X_PAR_LABEL_BY={
+ hiroto:[["擁護したい人","@yougo_shitai","レッテル貼りが一番軽い行為だと思う。形の話は当人同士の問題でしょ","17","66","1,512"],["練習生時代からの古参","@renkei_kosama","彼女のことも彼のことも昔から見てる。レッテルで終わらせる話じゃない","22","79","1,588"],["辛口コメント屋","@karakuchi_c","複数と形なしの組み合わせは、正直印象が悪い。それは事実としてある","21","58","1,190"],["なお応援垢","@nao_ouen_jp","彼女のラップも見ずにレッテル貼る人たち、まずステージ見てから言って","24","91","1,764"],["しんぱい組","@sinpai_gumi","叩かれてるのは彼女ばかり。ソロの彼の方にも責任の話はあるはずなのに","15","57","1,296"]],
+ sion:[["擁護したい人","@yougo_shitai","レッテルを貼られてるのは彼女だけど、一番苦しいのはリーダーの方だと思う","16","61","1,447"],["冷静な古参","@reisei_kosama","風評で人を終わらせるのは簡単。でも簡単な方が正しいとは限らない","18","63","1,401"],["辛口コメント屋","@karakuchi_c","形なしが複数、という事実の並びは厳しい。でも言葉の暴力は別問題","19","55","1,213"],["なお応援垢","@nao_ouen_jp","彼女のラップ、現場で聴いたことある？ レッテルより先に音楽だと思う","24","91","1,764"],["しんぱい組","@sinpai_gumi","彼女だけが悪者にされる構図、ずっとおかしいと思ってる","15","57","1,296"]],
+ yushi:[["擁護したい人","@yougo_shitai","『軽い』の一言で片付けられる関係じゃなかったはず。彼の顔がそう言ってた","15","58","1,376"],["古参の見守り","@mamori_kosama","長い時間待った人の気持ちまで、レッテルで消さないで","20","72","1,489"],["辛口コメント屋","@karakuchi_c","複数と形なしは印象が悪い。それでも、彼女一人に全部背負わせるのは違う","18","54","1,198"],["なお応援垢","@nao_ouen_jp","彼女のステージも見ずにレッテル貼る人たち、まず音楽聴いてから言って","24","91","1,764"],["しんぱい組","@sinpai_gumi","静かな彼が一番傷ついてる気がして、それが一番心配","14","52","1,233"]],
+ jaehee:[["擁護したい人","@yougo_shitai","レッテルの陰で、彼の笑顔が消えてることにも気づいてほしい","16","60","1,421"],["辛口コメント屋","@karakuchi_c","複数と形なし、という並び自体が厳しいのは認める。でも言い方ってものがある","21","58","1,190"],["なお応援垢","@nao_ouen_jp","彼女のラップの本気度、知りもしないでレッテル貼るのは違う","22","84","1,655"],["しんぱい組","@sinpai_gumi","叩かれてるのは彼女ばかりなの、おかしいと思う。相手の男たちにも責任はあるはず","15","57","1,296"],["global wishzen","@wishzen_global","the label says more about the people using it than about her","9","35","768"]],
+ riku:[["辛口コメント屋","@karakuchi_c","複数と形なしは印象が悪い。でも彼の過去まで掘り返して叩くのは、もう別の話だ","22","76","1,534"],["擁護したい人","@yougo_shitai","『軽い女』ってレッテルが一番軽いと思う。形の話は当人同士の問題でしょ","17","66","1,512"],["なお応援垢","@nao_ouen_jp","彼女のラップ、現場で聴いたら黙ると思う。まず音楽から入って","24","91","1,764"],["しんぱい組","@sinpai_gumi","彼女も彼も、過去と今で二重に裁かれてる気がする","14","53","1,219"],["福井の星を応援","@fukui_star_jp","地元の子が悪く言われるの辛い。彼女のことも、決めつけはやめて","11","41","987"]],
+ ryo:[["年下組の母心","@wish_mother","年下の子まで『その一人』に数える書き方、大人の側が止めてほしい","18","67","1,463"],["擁護したい人","@yougo_shitai","レッテルは彼女に、責任は全員に、が本当のところでしょ","15","59","1,388"],["辛口コメント屋","@karakuchi_c","複数と形なしは印象が悪い。それでも年下の子を面白がるのは最低だと思う","20","62","1,301"],["なお応援垢","@nao_ouen_jp","彼女のラップ、ちゃんと聴いた人の言葉だけ聞きたい","21","80","1,590"],["しんぱい組","@sinpai_gumi","彼女ばかり叩かれるのおかしい。相手の男たちにも責任はあるはず","15","57","1,296"]],
+ sakuya:[["言葉集めの人","@kotoba_hiroi","レッテルという一番雑な言葉で、彼の選んだ言葉まで消さないで","16","61","1,429"],["擁護したい人","@yougo_shitai","レッテルを貼る側の言葉が、一番軽いと思う","17","66","1,512"],["辛口コメント屋","@karakuchi_c","複数と形なしは印象が悪い。でも末っ子への言葉まで荒れるのは見てられない","19","56","1,244"],["なお応援垢","@nao_ouen_jp","彼女のステージ、ちゃんと見たことある人だけ口出してほしい","24","91","1,764"],["しんぱい組","@sinpai_gumi","彼女だけが悪者で、末っ子が傷つく構図。それが一番おかしい","14","54","1,251"]] };
+function xFlameTargetStyle(){ var fid=null; try{ fid=flameTargetId(); }catch(e){} var p=fid? byId(fid):null; return p? p.style : null; }
+function xFlameRepliesFor(){ var st=xFlameTargetStyle(); return (st && X_FLAME_REPLIES_BY[st])? X_FLAME_REPLIES_BY[st] : X_FLAME_REPLIES; }
+function xParFutagoFor(){ var st=xFlameTargetStyle(); return (st && X_PAR_FUTAGO_BY[st])? X_PAR_FUTAGO_BY[st] : X_PAR_FUTAGO_REPLIES; }
+function xParLabelFor(){ var st=xFlameTargetStyle(); return (st && X_PAR_LABEL_BY[st])? X_PAR_LABEL_BY[st] : X_PAR_LABEL_REPLIES; }
 function xTopicPool(text){
   text=String(text||"");
   if(/激辛|辛い|辛さ|カレー/.test(text)) return X_FAN_SPICY;
@@ -9593,11 +9678,11 @@ function xThreadReplies(post){
   else if(kind==="own") slots=1+Math.min(3, Math.floor(age));
   if(slots<=0) return base;
   var pools=[];
-  if(hot) pools=pools.concat(X_FLAME_REPLIES);
+  if(hot) pools=pools.concat(xFlameRepliesFor());
   if(hot && typeof parInfo==="function"){
     var pinf4=null; try{ var ft4=flameTargetId(); if(ft4) pinf4=parInfo(ft4); }catch(e){}
-    if(pinf4) pools=pools.concat(X_PAR_FUTAGO_REPLIES);
-    if(pinf4 && pinf4.labelLv>0) pools=pools.concat(X_PAR_LABEL_REPLIES);
+    if(pinf4) pools=pools.concat(xParFutagoFor());
+    if(pinf4 && pinf4.labelLv>0) pools=pools.concat(xParLabelFor());
   }
   if(X_FAN_BY_HANDLE[post[1]]) pools=pools.concat(X_FAN_BY_HANDLE[post[1]]);
   var tp=xTopicPool(post[2]); if(tp) pools=pools.concat(tp);
