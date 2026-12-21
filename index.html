@@ -908,7 +908,13 @@ input[type=range]{ cursor:pointer; }
 button.igx-story{ background:none; font-family:inherit; cursor:pointer; }
 #storyView{ position:fixed; top:var(--app-t); left:calc(var(--app-l) + max(0px, (var(--app-w) - 440px)/2)); width:min(var(--app-w),440px); height:var(--app-h); background:#000; z-index:99; display:none; flex-direction:column; overflow:hidden; }
 #storyView.open{ display:flex; }
-.sv-segs{ display:flex; gap:4px; padding:calc(10px + env(safe-area-inset-top)) 12px 0; flex:none; }
+/* v135: the segs row used to start at 10px, directly under the fixed
+   Dynamic Island (#dynIsland, z-132, top:10, 30px tall / 40 in alert
+   state), so the island pill ate the middle segments and clipped the
+   top of the Close Friends badge in the head row below (real-device
+   report 2026-12-21). Start the header below the phone's 52px status
+   zone instead, like the IG LIVE viewer (.igl-top, 50px) does. */
+.sv-segs{ display:flex; gap:4px; padding:calc(54px + env(safe-area-inset-top)) 12px 0; flex:none; }
 .sv-segs span{ flex:1; height:2.5px; border-radius:99px; background:rgba(255,255,255,.35); overflow:hidden; }
 .sv-segs span i{ display:block; height:100%; width:0; background:#fff; border-radius:99px; }
 .sv-segs span.done i{ width:100%; }
