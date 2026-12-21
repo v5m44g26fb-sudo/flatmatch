@@ -13298,7 +13298,12 @@ function renderIgxHlEdit(body){
    play button. Nothing is saved, no data / save format is touched.
    v128: three more key lines get the same treatment — Hiroto's whisper
    beats (EPD2_HOT close, EP90 possessive ask, AFTER play invitation),
-   audio generated from the exact display text, h07-h09. */
+   audio generated from the exact display text, h07-h09.
+   v134: Sakuya's key lines get the same treatment — six beats (AFTER
+   choice ask + confession reply, AFTER love declaration + hand ask,
+   call close, EPD2_HOT close), audio generated from the exact display
+   text with the Sakuya voice built from his real voice sample
+   (irodori-cpu v0.2.1 Fast Decoder, same method as LASTART v59), s01-s06. */
 (function(){
  var FMV={
   '軽い気持ちで始めたはずやねん。最初は体が先に反応してた。それが今は、本気や':'assets/voice/h01.mp3',
@@ -13309,7 +13314,13 @@ function renderIgxHlEdit(body){
   '一ヶ月やな。まだ始まったばっかやけど。手、繋いでもええ？ 繋いだら離さんけどな':'assets/voice/h06.mp3',
   '今日、このまま帰したくないわ。…理由、言わんでも分かるやろ':'assets/voice/h07.mp3',
   'なあ、なお。なおのこと俺だけ見てたい、て思ったら重い？':'assets/voice/h08.mp3',
-  '誘うで、夜でも急でも。断るなよ。断られたら拗ねるけどな':'assets/voice/h09.mp3'};
+  '誘うで、夜でも急でも。断るなよ。断られたら拗ねるけどな':'assets/voice/h09.mp3',
+  '形を決めたいんです。曖昧な隣は、もう書けなくて':'assets/voice/s02.mp3',
+  'ありがとうございます。じゃあ今日渡します。好きです、なおさん。ずっと大事にします。離しません':'assets/voice/s01.mp3',
+  '今日から、なおさんは僕の彼女です。やっと渡せる言葉、全部渡します':'assets/voice/s03.mp3',
+  '次の休み、手を繋いでもいいですか。今度は聞かずに繋ぎます。繋いだら離しません':'assets/voice/s04.mp3',
+  '切る前に。…今日の声、覚えておきます':'assets/voice/s05.mp3',
+  '今日の続き、書いていいですか。なおさんのページ、増やしたいんです':'assets/voice/s06.mp3'};
  var au=null, auBtn=null;
  function stop(){ if(au){ try{au.pause();}catch(e){} au=null; } if(auBtn){ auBtn.textContent='▶ ボイス'; auBtn=null; } }
  window.fmPlayVoice=function(src, btn){
