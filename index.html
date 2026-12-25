@@ -2056,6 +2056,12 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
 .ncm .yb .like-btn{ color:#0f6fd6; background:none; border:none; font:inherit; cursor:pointer; padding:0; }
 .ncm-head{ font-size:15.5px; font-weight:800; margin:20px 0 2px; }
 .ncm-head span{ color:#8e8e93; font-size:12.5px; font-weight:600; }
+/* v138: reply threads under news comments */
+.ncm .yb .rep-btn{ background:none; border:none; font:inherit; color:#536471; cursor:pointer; padding:0; }
+.ncm-reps{ margin:4px 0 2px 17px; border-left:2px solid #EFE8ED; padding-left:15px; }
+.ncm.rep{ border-top:none; padding:7px 0 3px; }
+.ncm.rep .yh .ncm-ava{ width:22px; height:22px; }
+.ncm.rep .yt{ font-size:13.5px; }
 .news-bm{ margin-left:auto; background:#f2f2f7; border:none; border-radius:999px; padding:7px 13px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; color:#111; display:inline-flex; align-items:center; gap:5px; }
 .news-bm.on{ background:#111; color:#fff; }
 /* v82: news article page — the article sits flat on the page surface
@@ -6311,11 +6317,13 @@ function miniNewsView(i){
   if(!state.newsLike) state.newsLike={}; if(!state.newsSaved) state.newsSaved=[];
   var saved=state.newsSaved.indexOf(i)>=0;
   var cmts=NEWS_CMTS[i]||[];
+  var repN=(NEWS_CMTS_R[i]||[]).reduce(function(s,r){ return s+(r? r.length:0); },0);
   body.innerHTML=(a.img!=null? '<img class="news-hero-img" src="'+sceneSrcs()[a.img].src+'" alt="">':"")
     +'<div class="newsart"><div class="n-cat">'+esc(a.tag)+'</div><h3>'+esc(a.title)+'</h3><div class="n-meta"><span>'+esc(a.meta)+'</span><button class="news-bm sm'+(saved? " on":"")+'" id="newsBm">'+ico('bookmark',13)+' '+(saved? "保存済み":"保存")+'</button></div>'+ a.body.split("\n\n").map(function(pp){ return '<p>'+esc(pp)+'</p>'; }).join("") +'</div>'
-    +'<h3 class="ncm-head">コメント <span>'+cmts.length+'件</span></h3>'
+    +'<h3 class="ncm-head">コメント <span>'+cmts.length+'件'+(repN? ' ・ 返信'+repN+'件':"")+'</span></h3>'
     + cmts.map(function(cm, ci){ var key=i+":"+ci; var on=!!state.newsLike[key]; var n=cm[3]+(on? 1:0);
-      return '<div class="ncm"><div class="yh"><span class="ncm-ava"><img src="'+avaGenFor(cm[0])+'" alt=""></span> '+esc(cm[0])+'さん</div><div class="yt">'+esc(cm[2])+'</div><div class="yb"><button class="like-btn" data-nlike="'+ci+'">'+icoF('thumb',12)+' そう思う '+n+'</button><span>返信</span></div></div>'; }).join("")
+      var th=newsThreadHtml((NEWS_CMTS_R[i]||[])[ci], key);
+      return '<div class="ncm"><div class="yh"><span class="ncm-ava"><img src="'+avaGenFor(cm[0])+'" alt=""></span> '+esc(cm[0])+'さん</div><div class="yt">'+esc(cm[2])+'</div><div class="yb"><button class="like-btn" data-nlike="'+ci+'">'+icoF('thumb',12)+' そう思う '+n+'</button>'+th.btn+'</div>'+th.html+'</div>'; }).join("")
     + (function(){ var rel=[]; for(var k2=1;k2<NEWS_ARTS.length && rel.length<2;k2++){ var j=(i+k2)%NEWS_ARTS.length; if(j!==i && newsArtVisible(j)) rel.push(j); }
         return rel.length? '<h3 class="ncm-head">関連記事</h3>'+ rel.map(function(j){ var ra=NEWS_ARTS[j]; return '<div class="newsrow" data-newsrel="'+j+'" style="cursor:pointer"><img src="'+sceneSrcs()[ra.img||1].src+'" alt=""><div><div class="h">'+esc(ra.title)+'</div><div class="m">'+esc(ra.meta)+'</div></div></div>'; }).join("") : ""; })();
   body.scrollTop=0;
@@ -6332,6 +6340,7 @@ function miniNewsView(i){
     miniNewsView(i);
   }); });
   body.querySelectorAll("[data-newsrel]").forEach(function(b){ b.addEventListener("click", function(){ miniNewsView(parseInt(this.getAttribute("data-newsrel"),10)); }); });
+  bindNewsReps(body, function(){ miniNewsView(i); });
 }
 /* ---- v43: the News mini app follows the firestorm. When a flame is
    live (or its aftermath has landed), the matching BUZZ gossip article
@@ -6391,27 +6400,204 @@ var NEWS_FLAME_CMTS_AFTER_BY={
  sakuya:{ solid:[["ファン歴2年","#B26BFF","『逃げなかった日』って書いた彼の言葉が全てだと思う",37],["通りすがり","#43A673","末っ子の覚悟、大人たちが静かに見守る空気でよかった",13]],
  cool:[["しょんぼり担当","#E8871E","空白のページ、いつか続きが書けますように",15],["ファン歴2年","#B26BFF","書けない日も大事にする人。待ちます",18]],
  secret:[["通りすがり","#43A673","ノートの中だけ二人のまま、って彼らしい",11],["考察勢","#E8871E","言葉は消せないと言った人の沈黙は重い",10]] } };
+/* v138: news comments grow reply threads (user instruction 2026-12-25
+   — "ニュース記事のコメント・返信"). Comments already existed on both
+   news surfaces, but the 返信 label was inert decoration. Every comment
+   now carries a reply thread: pre-written replies matched to the
+   article (normal news) or to the flame target + route/ending (gossip
+   news), so the temperature differs between a quiet news day and a
+   firestorm, and the firestorm replies are written per partner like
+   the v131 comment pools — no text is reused across threads. Replies
+   are display-only: like state rides the existing state.newsLike map
+   (keys "<base>:r<n>"), thread open/closed is runtime-only, and
+   nothing new is written into the save. */
+var newsRepOpen={};
+function newsThreadHtml(reps, keyBase){
+  if(!reps || !reps.length) return { btn:"", html:"" };
+  var open=newsRepOpen[keyBase]!==false;
+  var btn='<button class="rep-btn" data-reptgl="'+keyBase+'">返信 '+reps.length+'件'+(open? " ▾":" ▸")+'</button>';
+  var html='<div class="ncm-reps" data-reps="'+keyBase+'"'+(open? "":' style="display:none"')+'>'
+    + reps.map(function(rp, ri){ var key=keyBase+":r"+ri; var on=!!state.newsLike[key]; var n=rp[3]+(on? 1:0);
+      return '<div class="ncm rep"><div class="yh"><span class="ncm-ava"><img src="'+avaGenFor(rp[0])+'" alt=""></span> '+esc(rp[0])+'さん</div><div class="yt">'+esc(rp[2])+'</div><div class="yb"><button class="like-btn" data-nrlike="'+key+'">'+icoF('thumb',12)+' そう思う '+n+'</button></div></div>'; }).join("") +'</div>';
+  return { btn:btn, html:html };
+}
+function bindNewsReps(body, rerender){
+  body.querySelectorAll("[data-nrlike]").forEach(function(b){ b.addEventListener("click", function(){
+    var key=this.getAttribute("data-nrlike");
+    if(state.newsLike[key]) delete state.newsLike[key]; else state.newsLike[key]=true;
+    rerender();
+  }); });
+  body.querySelectorAll("[data-reptgl]").forEach(function(b){ b.addEventListener("click", function(){
+    var kb=this.getAttribute("data-reptgl"); var now=newsRepOpen[kb]!==false; newsRepOpen[kb]=!now;
+    var box=body.querySelector('[data-reps="'+kb+'"]'); if(box) box.style.display=now? "none":"";
+    this.textContent='返信 '+(box? box.children.length:0)+'件'+(!now? " ▾":" ▸");
+  }); });
+}
+var NEWS_CMTS_R=[
+ [[["海鮮好きの常連","#43A673","開店前に並ぶなら、端の席が空いてることが多いですよ",4]],
+  [["大阪グルメメモ","#43A673","分かります。包丁さばき見てるだけで一品分得した気分",3]]],
+ [[["おでかけ記録","#E8871E","行楽日和とも書いてありましたね。洗濯終わったら出かけます",2]]],
+ [[["朝活の記録","#B26BFF","店主さん直々！ 8時ちょうどに行きます",6]],
+  [["パン好きの近所の人","#5B8DEF","先週食べました。層がすごくて、音がするやつです",5]]],
+ [[["初めて行った人","#E8871E","この記事で知って行きました。緊張したけど大将が優しかった",3]]],
+ [[["映画好きのつぶやき","#B26BFF","旧作と新作の並べ方、確かに今年は変則的で面白い",2]],
+  [["レイトショー派","#5B6B7C","金曜の回はまだ余裕ありましたよ",1]]],
+ [[["カムバ待ち組","#43A673","『言葉が立つ』、まさにそれ。音より先に意味が届く",9]],
+  [["DALMÉ箱推し","#B26BFF","海外の反応動画も増えてますよね。このまま本編まで走ってほしい",7]],
+  [["考察班","#E8871E","最後の3秒のカット、本編のサビ前と繋がってましたね",4]]],
+ [[["本番見た組","#B26BFF","予想スレ、私もいました。半分当たって半分裏切られた",3]],
+  [["特番楽しみ勢","#5B8DEF","舞台裏の写真、公式が小出しにするのがずるい",2]]],
+ [[["大阪おでかけ記録","#E8871E","点灯の瞬間、周りから小さい歓声が上がるのが好き",5]],
+  [["夜景カメラ部","#5B8DEF","風のない日が狙い目です。水面が鏡になります",4]]],
+ [[["韓国旅行メモ","#5B8DEF","漬けすぎないからエビの甘さが残るんですよね",4]]],
+ [[["DALMÉ箱推し","#B26BFF","現地組ですが、配信のカメラワークも良かったと聞いて二度嬉しい",6]],
+  [["カムバ待ち組","#43A673","自分の言葉で書いてる人の強さが出てました",8]],
+  [["ショーケース組","#E8871E","あのMCは現場も静まり返ってました",5]]],
+ [[["特番楽しみ勢","#5B8DEF","違うグループ同士の声の混ざり方が新鮮でした",4]],
+  [["本番見た組","#B26BFF","年明けまで余韻が続く特番、久しぶりでした",3]]] ];
+var NEWS_FLAME_CMTS_R={
+ love:[[["地元の常連","#43A673","その店、芸能人が来ても騒がないのが暗黙のルールなんです",6]],
+  [["ファン歴5年","#B26BFF","叩いてる人ほど記事しか見てない。本人たちの言葉を待ちたい",15]],
+  [["考察勢","#E8871E","関係者の『ノーコメント』が一番長引かせるやつ",3]]],
+ play:[[["通りすがり","#43A673","擁護も否定も、写真一枚じゃ決めきれないですね",4]],
+  [["ファン歴1年","#B26BFF","決めるのは本人たち、でも相手の子のファンの気持ちも置いていかないでほしい",9]],
+  [["写真検証班","#5B8DEF","距離感だけで断定は危ない。角度で変わります",5]]] };
+var NEWS_FLAME_CMTS_AFTER_R={
+ solid:[[["通りすがり","#43A673","騒ぎの終わり方まで静かだったのが印象的",5]],
+  [["ファン歴5年","#B26BFF","様子が答え、というのが一番しっくりくる",6]]],
+ cool:[[["ファン歴2年","#B26BFF","信じて待つ、と決めたら意外と穏やかでいられる",4]],
+  [["しょんぼり担当","#E8871E","守り方の一つ、と割り切れるまで時間はかかりそう",3]]],
+ secret:[[["通りすがり","#43A673","続報を出さない編集部側の判断もありそう",2]],
+  [["考察勢","#5B6B7C","燃える材料がない、というのが一番の平和",3]]] };
+var NEWS_FLAME_CMTS_BY_R={
+ hiroto:{ love:[[["店の近所の人","#43A673","あの店でエビ剥いてる姿、地元では前から有名でした",8]],
+   [["ファン歴6年","#B26BFF","練習生時代を知る人ほど、今回の静けさが分かる気がする",17]],
+   [["考察勢","#E8871E","ソロだと事務所の盾も薄い分、本人の言葉の重みが違う",4]]],
+  play:[[["ファン歴8年","#B26BFF","遊びの顔じゃない、という目撃が複数あるのが気になる",6]],
+   [["通りすがり","#43A673","一人で決めてきた人だからこそ、相手への責任も一人で背負いそうで心配",9]],
+   [["目撃した人","#5B8DEF","行きつけ＝隠す気なし、と読むか、油断と読むかで割れてますね",5]]] },
+ sion:{ love:[[["カフェの常連","#43A673","歪んだハートが逆に本物っぽい、と店でも話題でした",9]],
+   [["ファン歴4年","#B26BFF","リーダーの覚悟はグループ全体の空気まで変えると思う",19]],
+   [["考察勢","#E8871E","批判が少ないのは、目撃談が全部穏やかなせいでしょうね",3]]],
+  play:[[["ファン歴3年","#B26BFF","寂しそうな顔の写真、私も見ました。何もなければいいけど",7]],
+   [["通りすがり","#43A673","誠実な人ほど、形がない状態に自分を責めるんですよね",11]],
+   [["ファン歴5年","#B26BFF","本人たちの言葉が出るまで、写真の解釈合戦は不毛だと思う",4]]] },
+ yushi:{ love:[[["図書館の常連","#43A673","あの席、いつも静かな二人が座ってました",6]],
+   [["ファン歴4年","#B26BFF","長い下積みを知ってると、この幸せは特別に見えます",21]],
+   [["ファン歴6年","#B26BFF","袖を掴む、という小ささが彼らしくて泣ける",8]]],
+  play:[[["ファン歴6年","#B26BFF","笑ってるのが彼女だけ、という写真の切り取り方が意地悪だと思う",5]],
+   [["考察勢","#E8871E","『特別』と言われた側の重さは、言った側には分からないのかも",9]],
+   [["通りすがり","#43A673","静かな人ほど深い、は褒め言葉のようで呪いでもある",3]]] },
+ jaehee:{ love:[[["カラオケ店の近所の人","#43A673","出てきた時から二人ともずっと笑ってましたよ",10]],
+   [["ファン歴2年","#B26BFF","隠せない明るさが、逆に一番の誠実さだと思う",22]],
+   [["ファン歴3年","#B26BFF","彼女に歌う曲を用意する男、青春映画すぎる",6]]],
+  play:[[["ファン歴3年","#B26BFF","いつもの笑顔と違う、とファンが一番先に気づくんですよね",8]],
+   [["通りすがり","#43A673","曇った顔のままステージに立つ日が来ないといいけど",10]],
+   [["目撃した人","#5B8DEF","好物を全部分ける、は彼の通常運転でもあるんですよね",4]]] },
+ riku:{ love:[[["映画館の常連","#43A673","一人で来るはずの常連さんが二人で来たら、そりゃ話題になります",5]],
+   [["通りすがり","#43A673","今の行動を見て、をファンが言える空気になってきたのは良い変化",12]],
+   [["ファン歴4年","#B26BFF","福井の応援の温かさ、彼の人柄の証拠だと思う",3]]],
+  play:[[["ファン歴4年","#B26BFF","楽しそうじゃなかった、の一言が一番重く響く",6]],
+   [["考察勢","#E8871E","過去で判断される苦しさは本人にしか分からない",8]],
+   [["通りすがり","#43A673","『また』の一言で空気が決まるのは、彼にとって一番きついと思う",4]]] },
+ ryo:{ love:[[["映画好きの常連","#43A673","上映後も話し込む二人、感想戦が本番だったみたいです",4]],
+   [["通りすがり","#43A673","背伸びして守ろうとする姿、年齢関係なく本気の顔でした",11]],
+   [["ファン歴2年","#B26BFF","年齢で面白がる声より、見守る声の方が多くなってきてる",5]]],
+  play:[[["ファン歴2年","#B26BFF","『遊ばれている』という決めつけが、彼を一番傷つけると思う",5]],
+   [["考察勢","#E8871E","大人の側が静かに、という呼びかけに同意しかない",7]],
+   [["通りすがり","#43A673","過去の発言の掘り起こしが始まると、止めるのは難しい",3]]] },
+ sakuya:{ love:[[["パン屋の常連","#43A673","同じクロワッサンを指さす二人、店員さんも笑ってました",7]],
+   [["ファン歴3年","#B26BFF","言葉を選ぶ人の選んだ相手、という信頼感がすごい",15]],
+   [["考察勢","#E8871E","目撃談が全部ほのぼの、は彼の普段の行いの反映でしょうね",5]]],
+  play:[[["ファン歴2年","#B26BFF","『ただの遊び』という書き方に怒るファンの気持ち、分かります",4]],
+   [["通りすがり","#43A673","言葉が全部そう言ってる、というファンの読みは深い",8]],
+   [["ファン歴1年","#B26BFF","言い回しが似てきた説、検証スレ私も追ってます",3]]] } };
+var NEWS_FLAME_CMTS_AFTER_BY_R={
+ hiroto:{ solid:[[["通りすがり","#43A673","覚悟の顔、という表現が一番合う",9]],
+   [["ファン歴8年","#B26BFF","練習生時代からの二人、と言われると納得しかない",6]]],
+  cool:[[["ファン歴8年","#B26BFF","守り方、と分かっていても切ないものは切ない",4]],
+   [["考察勢","#E8871E","ダンスだけは変わらず全力、というのが彼の答え合わせ",7]]],
+  secret:[[["考察勢","#E8871E","配信の顔が穏やか、という観察が一番当たってそう",3]],
+   [["ファン歴8年","#B26BFF","二人で決めたなら、という結論に落ち着くファンが多い",5]]] },
+ sion:{ solid:[[["通りすがり","#43A673","グループごと応援、と言えるファンの強さ",13]],
+   [["ファン歴3年","#B26BFF","誠実な人の結末、という言葉に尽きる",6]]],
+  cool:[[["ファン歴3年","#B26BFF","彼らしいけど切ない、の両立がしんどい",5]],
+   [["しょんぼり担当","#E8871E","連絡は続ける、の言葉だけが支え",6]]],
+  secret:[[["考察勢","#E8871E","今まで通り、を貫けるのが彼の強さでもある",4]],
+   [["通りすがり","#43A673","否定しない沈黙、確かに本気の人ほどそうなる",5]]] },
+ yushi:{ solid:[[["通りすがり","#43A673","やっと掴んだ幸せ、という言葉に全てが詰まってる",14]],
+   [["ファン歴6年","#B26BFF","静かな二人のまま、が一番の願い",6]]],
+  cool:[[["ファン歴6年","#B26BFF","あの言葉、何度思い出しても残ります",5]],
+   [["しょんぼり担当","#E8871E","彼のペース、を待てるファンでいたい",7]]],
+  secret:[[["考察勢","#E8871E","知らない人同士のふり、想像するだけで辛い",3]],
+   [["通りすがり","#43A673","騒ぎも穏やかに終わる二人、らしい結末",4]]] },
+ jaehee:{ solid:[[["通りすがり","#43A673","歌で証明する、と言い切れるのが彼らしい",12]],
+   [["ファン歴3年","#B26BFF","笑顔が戻ってた、の一報で十分すぎる",7]]],
+  cool:[[["ファン歴3年","#B26BFF","元気に言えない彼、というのが一番の異常事態",4]],
+   [["しょんぼり担当","#E8871E","連絡していいか聞く丁寧さ、待つ理由になる",6]]],
+  secret:[[["考察勢","#E8871E","知らないふりができるか問題、ファンの総意だと思う",5]],
+   [["通りすがり","#43A673","バレないでほしい、と願うしかできないのがもどかしい",3]]] },
+ riku:{ solid:[[["通りすがり","#43A673","今を見せる、と決めた人を信じる側に回りたい",9]],
+   [["ファン歴4年","#B26BFF","映画を一緒に観続ける、という結論スレ笑ったけど納得",5]]],
+  cool:[[["ファン歴4年","#B26BFF","『絶対する』の連絡、本当に来たと聞きたい",5]],
+   [["しょんぼり担当","#E8871E","福井から見守る、という距離感が温かい",6]]],
+  secret:[[["考察勢","#E8871E","表では他人、という割り切りの強さも彼らしい",4]],
+   [["通りすがり","#43A673","下手さが本気の証拠、という声には頷ける",5]]] },
+ ryo:{ solid:[[["通りすがり","#43A673","守る側に立つ、と言った年下の覚悟は本物だった",8]],
+   [["ファン歴2年","#B26BFF","二人の覚悟の方が大きかった、で締まるのが良い結末",4]]],
+  cool:[[["ファン歴2年","#B26BFF","声だけでも、の一言がずっと残ってる",4]],
+   [["しょんぼり担当","#E8871E","末っ子ラインの初恋、静かに見守りたいに尽きる",5]]],
+  secret:[[["考察勢","#E8871E","絵に残ってる、という彼らしい残し方",3]],
+   [["通りすがり","#43A673","二人で決めたなら、の結論しか出ない",3]]] },
+ sakuya:{ solid:[[["通りすがり","#43A673","『逃げなかった日』、彼の言葉の重みが全然違う",10]],
+   [["ファン歴2年","#B26BFF","大人たちが静かに見守る空気、理想的な終わり方",5]]],
+  cool:[[["ファン歴2年","#B26BFF","空白のページ、という表現まで彼らしい",4]],
+   [["しょんぼり担当","#E8871E","書けない日も大事にする、待てる理由がそれ",5]]],
+  secret:[[["考察勢","#E8871E","ノートの中だけ二人、というのが一番彼らしい結末",4]],
+   [["通りすがり","#43A673","言葉は消せないと言った人の沈黙、確かに重い",3]]] } };
+var NEWS_PAR_CMTS_R={
+ hiroto:[[["ファン歴8年","#B26BFF","時期の重なりだけで二股と決めるのは早いと思う",5]],
+  [["通りすがり","#43A673","本人たちにしか分からない、が結局一番正しい",7]]],
+ sion:[[["ファン歴3年","#B26BFF","誠実なイメージへの動揺、という記事の書き方も煽りすぎでは",4]],
+  [["考察勢","#E8871E","決めつけはしたくない、に尽きる。続報待ち",6]]],
+ yushi:[[["ファン歴6年","#B26BFF","静かな彼を案じる声の方が、疑惑より大きく聞こえる",5]],
+  [["通りすがり","#43A673","決めつけは違う、という空気が保たれてるのが救い",6]]],
+ jaehee:[[["ファン歴3年","#B26BFF","まっすぐな彼に二股という言葉が一番似合わない",6]],
+  [["考察勢","#E8871E","決めつけはしたくない、ファンの総意だと思う",5]]],
+ riku:[[["ファン歴4年","#B26BFF","過去の蒸し返しと疑惑は分けて考えたい",7]],
+  [["通りすがり","#43A673","彼の変化を信じたい、という声が増えてるのは事実",6]]],
+ ryo:[[["ファン歴2年","#B26BFF","年下の彼を案じる声が先に立つのは、彼の人柄だと思う",4]],
+  [["考察勢","#E8871E","決めつけは違う、で止まれるファンダムでありたい",5]]],
+ sakuya:[[["ファン歴2年","#B26BFF","言葉を案じる声、という表現が彼のファンらしい",4]],
+  [["通りすがり","#43A673","静かな彼を思うと複雑、でも決めつけは違う、に同意",5]]] };
+
 function miniNewsFlame(id){
   var c=state.chats[id]; if(!c) return; var p=byId(id); var body=$("#miniBody");
   if(!state.newsLike) state.newsLike={};
-  var title, meta, paras, cmts, rel=null;
+  var title, meta, paras, cmts, rel=null, repSrc=[];
   var ba=(c.flameDone && typeof BUZZ_AFTER!=="undefined" && BUZZ_AFTER[p.style])? BUZZ_AFTER[p.style][c.ending] : null;
-  if(ba){ title=ba.news; meta="芸能ニュース · "+relDayLabel(c.flameDay); paras=[ba.newsBody]; cmts=(NEWS_FLAME_CMTS_AFTER_BY[p.style] && NEWS_FLAME_CMTS_AFTER_BY[p.style][c.ending]) || NEWS_FLAME_CMTS_AFTER[c.ending] || []; }
+  if(ba){ title=ba.news; meta="芸能ニュース · "+relDayLabel(c.flameDay); paras=[ba.newsBody]; cmts=(NEWS_FLAME_CMTS_AFTER_BY[p.style] && NEWS_FLAME_CMTS_AFTER_BY[p.style][c.ending]) || NEWS_FLAME_CMTS_AFTER[c.ending] || [];
+    var poolRA=(NEWS_FLAME_CMTS_AFTER_BY_R[p.style] && NEWS_FLAME_CMTS_AFTER_BY_R[p.style][c.ending]) || NEWS_FLAME_CMTS_AFTER_R[c.ending] || [];
+    repSrc=cmts.map(function(_,ci){ return poolRA[ci]||null; }); }
   else { var fz=(typeof BUZZ!=="undefined" && BUZZ[p.style])? BUZZ[p.style][c.route||"love"] : null; if(!fz) return;
     title=fz.newsHead; meta=fz.newsMeta+" · 芸能ニュース"; paras=fz.newsBody; rel=fz.newsRel; cmts=(NEWS_FLAME_CMTS_BY[p.style] && NEWS_FLAME_CMTS_BY[p.style][c.route||"love"]) || NEWS_FLAME_CMTS[c.route||"love"] || [];
+    var poolRL=(NEWS_FLAME_CMTS_BY_R[p.style] && NEWS_FLAME_CMTS_BY_R[p.style][c.route||"love"]) || NEWS_FLAME_CMTS_R[c.route||"love"] || [];
+    repSrc=cmts.map(function(_,ci){ return poolRL[ci]||null; });
     if(typeof parBuzzNews==="function"){ var pnw=parBuzzNews(p.style, c, id); if(pnw) paras=paras.concat(pnw.map(function(n){ return n.body; })); }
-    if(typeof parNewsCmts==="function"){ var pnc=parNewsCmts(p.style, c, id); if(pnc.length) cmts=cmts.concat(pnc); } }
+    if(typeof parNewsCmts==="function"){ var pnc=parNewsCmts(p.style, c, id); if(pnc.length){ cmts=cmts.concat(pnc); repSrc=repSrc.concat((NEWS_PAR_CMTS_R[p.style]||[]).slice(0, pnc.length)); } } }
   var chN=(typeof chalBuzzNews==="function")? chalBuzzNews(p.style, c) : null;
   var chHtml = chN? '<div class="newsart"><div class="n-cat" style="color:#FF3B30">続報・掘り返し</div><h3>'+esc(chN.head)+'</h3><div class="n-meta"><span>ダンスチャレンジ動画の再拡散を受けて</span></div><p>'+esc(chN.body)+'</p></div>' : "";
+  var repN=repSrc.reduce(function(s,r){ return s+(r? r.length:0); },0);
   body.innerHTML='<img class="news-hero-img" src="'+sceneSrcs()[PEOPLE.indexOf(p)*3+2].src+'" alt="">'
     +'<div class="newsart"><div class="n-cat" style="color:#FF3B30">芸能</div><h3>'+esc(title)+'</h3><div class="n-meta"><span>'+esc(meta)+'</span></div>'
     + paras.map(function(t){ return '<p>'+esc(t)+'</p>'; }).join("") +'</div>'
     + chHtml
     +(rel? '<div class="bz-note">— 関連記事 —</div>'+ rel.map(function(r){ return '<div class="newsrow"><div><div class="h" style="font-size:14px">'+esc(r)+'</div><div class="m">芸能ニュース</div></div></div>'; }).join("") : "")
     +'<button id="newsToX" style="display:block;width:calc(100% - 32px);margin:12px 16px 0;padding:12px;border:1px solid #E7DFE5;border-radius:12px;background:#fff;font-size:13.5px;font-weight:700;color:#1d9bf0">Xで反応を見る</button>'
-    +'<h3 class="ncm-head">コメント <span>'+cmts.length+'件</span></h3>'
+    +'<h3 class="ncm-head">コメント <span>'+cmts.length+'件'+(repN? ' ・ 返信'+repN+'件':"")+'</span></h3>'
     + cmts.map(function(cm, ci){ var key="fz:"+id+":"+ci; var on=!!state.newsLike[key]; var n=cm[3]+(on? 1:0);
-      return '<div class="ncm"><div class="yh"><span class="ncm-ava"><img src="'+avaGenFor(cm[0])+'" alt=""></span> '+esc(cm[0])+'さん</div><div class="yt">'+esc(cm[2])+'</div><div class="yb"><button class="like-btn" data-fnlike="'+ci+'">'+icoF('thumb',12)+' そう思う '+n+'</button><span>返信</span></div></div>'; }).join("");
+      var th=newsThreadHtml(repSrc[ci], key);
+      return '<div class="ncm"><div class="yh"><span class="ncm-ava"><img src="'+avaGenFor(cm[0])+'" alt=""></span> '+esc(cm[0])+'さん</div><div class="yt">'+esc(cm[2])+'</div><div class="yb"><button class="like-btn" data-fnlike="'+ci+'">'+icoF('thumb',12)+' そう思う '+n+'</button>'+th.btn+'</div>'+th.html+'</div>'; }).join("");
   body.scrollTop=0;
   miniSubBack=function(){ renderMini("news"); };
   subAnim();
@@ -6421,6 +6607,7 @@ function miniNewsFlame(id){
     if(state.newsLike[key]) delete state.newsLike[key]; else state.newsLike[key]=true;
     miniNewsFlame(id);
   }); });
+  bindNewsReps(body, function(){ miniNewsFlame(id); });
 }
 /* ---- v40 music: queue-based playback engine + Apple-Music-style UI.
    The progress is timer-driven like before (the v23 engine), but the
