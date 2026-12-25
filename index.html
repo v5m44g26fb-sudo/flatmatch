@@ -13848,6 +13848,14 @@ function renderIgxHlEdit(body){
    text with the Sakuya voice built from his real voice sample
    (irodori-cpu v0.2.1 Fast Decoder, same method as LASTART v59), s01-s06. */
 (function(){
+ /* v141: call-line voices for the other five members — the pickup
+   (lines[0]) and closing (lines[3]) lines of LN_CALL_LINES for
+   Sion / Yushi / Jaehee / Riku / Ryo, generated locally with
+   irodori from their existing voice files only (no paid
+   generation), every take transcription-checked with
+   faster-whisper (differences were homophone-level only).
+   Hiroto lines[0] (h05) and Sakuya lines[3] (s05) were already
+   in FMV. Display texts unchanged. */
  var FMV={
   '軽い気持ちで始めたはずやねん。最初は体が先に反応してた。それが今は、本気や':'assets/voice/h01.mp3',
   'どうなりたいか、決めたい。俺はなおが欲しい。なおは、どうしたい？':'assets/voice/h02.mp3',
@@ -13863,7 +13871,17 @@ function renderIgxHlEdit(body){
   '今日から、なおさんは僕の彼女です。やっと渡せる言葉、全部渡します':'assets/voice/s03.mp3',
   '次の休み、手を繋いでもいいですか。今度は聞かずに繋ぎます。繋いだら離しません':'assets/voice/s04.mp3',
   '切る前に。…今日の声、覚えておきます':'assets/voice/s05.mp3',
-  '今日の続き、書いていいですか。なおさんのページ、増やしたいんです':'assets/voice/s06.mp3'};
+  '今日の続き、書いていいですか。なおさんのページ、増やしたいんです':'assets/voice/s06.mp3',
+  '声が聞けて、安心しました。':'assets/voice/c-sion0.mp3',
+  '切る前に。…今日は、ありがとうございました':'assets/voice/c-sion3.mp3',
+  '声、聞けて嬉しいです。':'assets/voice/c-yushi0.mp3',
+  '切るの、ちょっと寂しいです':'assets/voice/c-yushi3.mp3',
+  '声聞けた！ 今日はいい日ですね':'assets/voice/c-jaehee0.mp3',
+  '切るの名残惜しいです…また明日も話せますか':'assets/voice/c-jaehee3.mp3',
+  '声、聞きたかったんや。':'assets/voice/c-riku0.mp3',
+  '切る前にな。…次は隣で聞くわ':'assets/voice/c-riku3.mp3',
+  '声、聞けました！ 嬉しいです':'assets/voice/c-ryo0.mp3',
+  '切るの、もうちょっとだけ待ってください':'assets/voice/c-ryo3.mp3'};
  var au=null, auBtn=null;
  function stop(){ if(au){ try{au.pause();}catch(e){} au=null; } if(auBtn){ auBtn.textContent='▶ ボイス'; auBtn=null; } }
  window.fmPlayVoice=function(src, btn){
