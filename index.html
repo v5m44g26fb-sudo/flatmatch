@@ -2998,7 +2998,39 @@ LOOP.ryo.push(["あのチャレンジ、練習してから行ったの、バレ�
 LOOP.sakuya.push(["『夏の輪郭』、言葉みたいなダンスって言われたやつやよね","言葉みたいなダンス、って言われたやつです。なおさんとだからああなりました",7]);
 /* people who already liked you / who viewed your profile (fiction, same for everyone) */
 var LIKED_YOU = ["jaehee","sakuya","hiroto"];
-var FOOTPRINTS = [{id:"sion",when:"12分前"},{id:"riku",when:"1時間前"},{id:"yushi",when:"3時間前"},{id:"ryo",when:"昨日"}];
+/* v137: footprints and the like times are derived at render time
+   from the story day and how far the seq counter has run, so the
+   lists breathe with her progress instead of showing the same
+   members at the same fixed times forever. Runtime-derived only —
+   nothing new is written into the save. Someone she actually
+   talked with today always leaves a fresh footprint; the rest
+   rotate by hash, and a few of yesterday's visitors linger. */
+function socialBucket(){ return (state.day||0)*1000 + Math.floor((state.seq||0)/10); }
+function relMinLabel(min){ if(min<60) return Math.max(1,Math.round(min))+"分前"; if(min<60*24) return Math.floor(min/60)+"時間前"; return "昨日"; }
+function footprintsNow(){
+  var b=socialBucket(), out=[], seen={};
+  PEOPLE.forEach(function(p){
+    var c=state.chats[p.id];
+    var talkedToday=!!(c && c.lastDay===(state.day||0) && (c.msgs||[]).length);
+    var h=xHashStr("foot:"+p.id+":"+b);
+    if(!talkedToday && h%10>=6) return;
+    var min=talkedToday? 3+(h%40) : 8+(h%620);
+    seen[p.id]=1;
+    out.push({ id:p.id, min:min, when:relMinLabel(min), today:true });
+  });
+  PEOPLE.forEach(function(p){
+    if(seen[p.id]) return;
+    var h2=xHashStr("footy:"+p.id+":"+b);
+    if(h2%10>=3) return;
+    out.push({ id:p.id, min:60*24+(h2%600), when:"昨日", today:false });
+  });
+  out.sort(function(x,y){ return x.min-y.min; });
+  return out.slice(0,7);
+}
+function likeWhen(id){
+  var h=xHashStr("like:"+id+":"+socialBucket());
+  return relMinLabel(25+(h%900));
+}
 
 /* ============ STAGED REPLIES — conversation deepens with closeness =====
    stage 1: everyday depth (30%+) / stage 2: a step closer (60%+) /
@@ -4434,7 +4466,7 @@ function renderSocial(){
   }
   var foot=$("#footList");
   if(foot){
-    foot.innerHTML = FOOTPRINTS.map(function(f){ var p=byId(f.id); if(!p) return "";
+    foot.innerHTML = footprintsNow().map(function(f){ var p=byId(f.id); if(!p) return "";
       return '<button class="foot-row" data-detailopen="'+f.id+'"><img loading="lazy" decoding="async" src="'+p.photos[0].src+'" alt="'+esc(p.name)+'"><span class="mid"><b>'+esc(p.name)+'、'+p.age+'</b><p>あなたのプロフィールを見ました ・ '+esc(f.when)+'</p></span></button>';
     }).join("");
   }
@@ -4451,7 +4483,7 @@ function restoreToDeck(id){
 }
 function renderStats(){
   var _pb=$("#myPreviewBio"); if(_pb) _pb.textContent=ME.bio; /* the preview card must never drift from the bio the detail sheet (and partners) actually show */
-  var _ft=$("#footToday"); if(_ft){ var _td=FOOTPRINTS.filter(function(f){ return f.when!=="昨日"; }).length; _ft.textContent="今日 "+_td+"件"; }
+  var _ft=$("#footToday"); if(_ft){ var _td=footprintsNow().filter(function(f){ return f.today; }).length; _ft.textContent="今日 "+_td+"件"; }
   var _fc=$("#favCount"); if(_fc){ var _n=0; for(var _k in (state.favs||{})) if(state.favs[_k]) _n++; _fc.textContent=_n? _n+"件":"—"; }
   var _ns=$("#notifState"); if(_ns) _ns.textContent= state.setNotif===false? "オフ（設定で変更）":"マッチ・メッセージ ON";
   var m=matchedIds().length;
@@ -5391,9 +5423,9 @@ $("#startWipe").addEventListener("click", function(){
 });
 function renderNotifs(){
   var items=[];
-  LIKED_YOU.forEach(function(id){ if(!state.matches[id]){ var p=byId(id); items.push({id:id, kind:"like", title:p.name+"、"+p.age, text:"あなたに「いいね」を送りました", when:"2時間前"}); } });
+  LIKED_YOU.forEach(function(id){ if(!state.matches[id]){ var p=byId(id); items.push({id:id, kind:"like", title:p.name+"、"+p.age, text:"あなたに「いいね」を送りました", when:likeWhen(id)}); } });
   matchedIds().forEach(function(id){ var p=byId(id); var c=state.chats[id]; items.push({id:id, kind:"match", title:p.name+"、"+p.age, text:(c&&c.unread>0)? "新しいメッセージが "+c.unread+" 件あります" : "マッチしました。トークを始めよう", when:(c? chatWhen(c) : "今")}); });
-  FOOTPRINTS.forEach(function(f){ var p=byId(f.id); if(p) items.push({id:f.id, kind:"foot", title:p.name+"、"+p.age, text:"あなたのプロフィールを見ました", when:f.when}); });
+  footprintsNow().forEach(function(f){ var p=byId(f.id); if(p) items.push({id:f.id, kind:"foot", title:p.name+"、"+p.age, text:"あなたのプロフィールを見ました", when:f.when}); });
   var body=$("#notifBody"); if(!body) return;
   if(!items.length){ body.innerHTML='<p style="color:var(--ink2); font-size:13px; padding:6px 2px;">新しい通知はないよ。スワイプを続けると、ここに届くようになるよ。</p>'; return; }
   body.innerHTML=items.map(function(it){ var p=byId(it.id);
@@ -5415,7 +5447,19 @@ $("#mmChat").addEventListener("click", function(){
   if(last) openChat(last);
 });
 $("#crBack").addEventListener("click", closeChat);
-$("#crCall").addEventListener("click", function(){ toast("通話はメッセージを重ねてから解放されるよ"); });
+/* v137: the main-talk call button is real now — once they have
+   actually talked (10+ exchanged messages, heart 30+, or LINE
+   already exchanged) it starts the same call experience the LINE
+   side has, hosted inside the chat room; before that it keeps the
+   old locked toast. */
+$("#crCall").addEventListener("click", function(){
+  var id=state.currentChat; if(!id) return;
+  var c=state.chats[id]; if(!c) return;
+  var n=0; (c.msgs||[]).forEach(function(m){ if(m.from==="them"||m.from==="me") n++; });
+  var unlocked = n>=10 || (c.heart||0)>=30 || !!(c.line && c.line.started);
+  if(!unlocked){ toast("通話はメッセージを重ねてから解放されるよ"); return; }
+  if(typeof fmCallStart==="function") fmCallStart(id);
+});
 /* Native HTML5 image drag fires pointercancel and kills the card swipe
    (found in real mouse driving) — block it for every image in the app. */
 document.addEventListener("dragstart", function(e){ if(e.target && e.target.tagName==="IMG") e.preventDefault(); });
@@ -5678,7 +5722,7 @@ function lockNotifItems(){
   var fresh=matchedIds().filter(function(id){ var c=state.chats[id]; return c && (!c.msgs || !c.msgs.length) && !c.flameDone; });
   if(fresh.length){ var fp=byId(fresh[0]); items.push({app:"flatmatch", appName:"flatmatch", title:fp.name+"、"+fp.age, body:"マッチしました。トークを始めよう"+(fresh.length>1? "（他にも"+(fresh.length-1)+"件の新しいマッチ）":""), when:relDayLabel(state.chats[fresh[0]]? state.chats[fresh[0]].matchDay : null), act:"chat:"+fresh[0]}); }
   var pend=LIKED_YOU.filter(function(id){ return !state.matches[id]; });
-  if(pend.length && !un && !fresh.length){ var kp=byId(pend[0]); items.push({app:"flatmatch", appName:"flatmatch", title:kp.name+"、"+kp.age, body:"あなたに「いいね」を送りました"+(pend.length>1? " 他にも"+(pend.length-1)+"件届いています":""), when:"1時間前", act:"fm"}); }
+  if(pend.length && !un && !fresh.length){ var kp=byId(pend[0]); items.push({app:"flatmatch", appName:"flatmatch", title:kp.name+"、"+kp.age, body:"あなたに「いいね」を送りました"+(pend.length>1? " 他にも"+(pend.length-1)+"件届いています":""), when:likeWhen(pend[0]), act:"fm"}); }
   if(!items.length) items.push({app:"calendar", appName:"カレンダー", title:"カレンダー", body:"今日の予定を確認しましょう", when:"今", act:"mini:calendar"});
   return items.slice(0,5);
 }
@@ -11876,7 +11920,7 @@ function lnProfOpen(id){
   $("#lnpCall").addEventListener("click", function(){ prof.classList.remove("open"); lnCallStart(id); });
   prof.querySelectorAll("[data-lnpphoto]").forEach(function(im){ im.addEventListener("click", function(){ var i=parseInt(this.getAttribute("data-lnpphoto"),10); prof.classList.remove("open"); state.photoIdx[id]=i; openViewer(id); }); });
 }
-var lnCall={ id:null, sec:0, timer:null, phase:"idle", t1:null };
+var lnCall={ id:null, sec:0, timer:null, phase:"idle", t1:null, fromMain:false, homeParent:null, homeNext:null };
 var lnPickupN={}; /* v119: per-person outgoing-call count (session only) */
 var LN_CALL_LINES={
  hiroto:["なおの声、聞きたかってん。","マロンも聞いてるで。…なあ、次いつ会える？","マロン、今は静かに。大事な電話中や","切るの、惜しいな。…もうちょいだけ、ええか"],
@@ -11887,6 +11931,38 @@ var LN_CALL_LINES={
  ryo:["声、聞けました！ 嬉しいです","映画の続き、今度は隣で話したいです","電話だと、ドキドキしますね","切るの、もうちょっとだけ待ってください"],
  sakuya:["…声が聞けて、嬉しいです","今日の言葉、ノートに書いておきます","…声、ノートに残せないのが残念です","切る前に。…今日の声、覚えておきます"] };
 function lnCallFmt(s){ return (s<10? "0":"")+Math.floor(s/60)+":"+(s%60<10? "0":"")+(s%60); }
+/* v137: main-talk calls — the flatmatch chat room hosts the very
+   same call screen the LINE side uses: the overlay node moves into
+   #chatRoom for the duration and moves home on hang-up, the record
+   and his after-call line land in the main talk instead of LINE,
+   and the voice hook on #clSub keeps working (it scans by id, so
+   the voiced call lines play from here too). Runtime only — the
+   fromMain flag never touches the save. */
+function fmCallStart(id){
+  if(lnCall.phase!=="idle") return;
+  var ov=$("#lnCall"), room=$("#chatRoom");
+  if(!ov || !room) return;
+  if(ov.parentNode!==room){ lnCall.homeNext=ov.nextSibling; lnCall.homeParent=ov.parentNode; room.appendChild(ov); }
+  lnCall.fromMain=true;
+  lnCallStart(id);
+}
+var fmCallAfterN={};
+function fmCallAfter(id){
+  var p=byId(id); if(!p) return;
+  var pool=LN_CALL_AFTER[p.style]; if(!pool) return;
+  setTimeout(function(){
+    if(!state.chats[id] || lnCall.phase!=="idle" || state.ep) return;
+    if(typeof pendingEventKey==="function" && pendingEventKey(id)) return;
+    var c=state.chats[id];
+    var n=fmCallAfterN[id]=(fmCallAfterN[id]||0)+1;
+    var txt=pool[(n-1)%pool.length];
+    c.msgs.push({from:"them", text:txt, time:nowTime(), d:(state.day||0)});
+    c.lastTime="今"; touchC(c);
+    if(state.currentChat===id){ sfx("recv"); renderChatBody(); }
+    else { c.unread=(c.unread||0)+1; updateNavBadge(); }
+    renderMatches();
+  }, 6000);
+}
 function lnCallStart(id, liveNow){
   var p=byId(id); if(!p || lnCall.phase!=="idle") return;
   var ov=$("#lnCall"); if(!ov) return;
@@ -11931,29 +12007,55 @@ function lnCallStart(id, liveNow){
 }
 function lnCallEnd(){
   if(lnCall.phase==="idle") return;
-  var id=lnCall.id, dur=lnCall.sec, wasLive=lnCall.phase==="live";
+  var id=lnCall.id, dur=lnCall.sec, wasLive=lnCall.phase==="live", fromMain=!!lnCall.fromMain;
+  lnCall.fromMain=false;
   if(lnCall.t1){ clearTimeout(lnCall.t1); lnCall.t1=null; }
   if(lnCall.timer){ clearInterval(lnCall.timer); lnCall.timer=null; }
   lnCall.phase="idle"; lnCall.id=null; lnCall.sec=0; lnCall.minimized=false;
   var _shp2=$("#clShareP"); if(_shp2) _shp2.hidden=true; var _shb2=$("#clShare"); if(_shb2) _shb2.classList.remove("on"); clShare.on=false; /* v103: the session UI goes with the call; the song itself keeps playing in Music, like the real thing */
   var ov=$("#lnCall"); if(ov){ ov.classList.remove("open"); ov.classList.remove("ringing"); ov.classList.remove("video"); }
   renderIsland();
-  if(wasLive && dur>=1 && id && state.chats[id]){
+  if(!fromMain && wasLive && dur>=1 && id && state.chats[id]){
     var c=state.chats[id]; var L=lineOf(c);
     L.msgs.push({from:"sys", text:"通話 "+lnCallFmt(dur), time:nowTime()});
     L.last="通話 "+lnCallFmt(dur); L.lastTime="今"; touchL(L);
     if(lnCurrent===id) renderLineRoom();
     renderLineList(); updatePhoneUI();
   }
-  if(wasLive && dur>=45 && id) lnCallAfter(id); /* v119: a long call earns his after-call message */
+  /* v137: a main-talk call leaves its record in the main talk */
+  if(fromMain && wasLive && dur>=1 && id && state.chats[id]){
+    var cm=state.chats[id];
+    cm.msgs.push({from:"sys", text:"通話 "+lnCallFmt(dur), time:nowTime(), d:(state.day||0)});
+    cm.lastTime="今"; touchC(cm);
+    if(state.currentChat===id) renderChatBody();
+    renderMatches(); updateNavBadge();
+  }
+  if(wasLive && dur>=45 && id){ if(fromMain) fmCallAfter(id); else lnCallAfter(id); } /* v119: a long call earns his after-call message */
   /* v44: hanging up while it is still ringing posts the cancel record,
      like the real LINE — silence used to swallow the attempt entirely */
   else if(!wasLive && id && state.chats[id]){
-    var c2=state.chats[id]; var L2=lineOf(c2);
-    L2.msgs.push({from:"sys", text:"通話をキャンセルしました", time:nowTime()});
-    L2.last="通話をキャンセルしました"; L2.lastTime="今"; touchL(L2);
-    if(lnCurrent===id) renderLineRoom();
-    renderLineList(); updatePhoneUI();
+    if(fromMain){
+      var cm2=state.chats[id];
+      cm2.msgs.push({from:"sys", text:"通話をキャンセルしました", time:nowTime(), d:(state.day||0)});
+      cm2.lastTime="今"; touchC(cm2);
+      if(state.currentChat===id) renderChatBody();
+      renderMatches(); updateNavBadge();
+    } else {
+      var c2=state.chats[id]; var L2=lineOf(c2);
+      L2.msgs.push({from:"sys", text:"通話をキャンセルしました", time:nowTime()});
+      L2.last="通話をキャンセルしました"; L2.lastTime="今"; touchL(L2);
+      if(lnCurrent===id) renderLineRoom();
+      renderLineList(); updatePhoneUI();
+    }
+  }
+  /* v137: the call screen goes home to the LINE layer */
+  if(fromMain){
+    var ovh=$("#lnCall");
+    if(ovh && lnCall.homeParent){
+      if(lnCall.homeNext && lnCall.homeNext.parentNode===lnCall.homeParent) lnCall.homeParent.insertBefore(ovh, lnCall.homeNext);
+      else lnCall.homeParent.appendChild(ovh);
+    }
+    lnCall.homeParent=null; lnCall.homeNext=null;
   }
 }
 (function(){
@@ -12481,6 +12583,7 @@ function initPhone(){
     if(kind==="call" && typeof lnCall!=="undefined" && lnCall.phase!=="idle"){
       var ov=$("#lnCall");
       if(ov && ov.classList.contains("open")){ ov.classList.remove("open"); lnCall.minimized=true; toast("通話は続いているよ。島をタップで戻れる"); }
+      else if(lnCall.fromMain){ if(lnCall.id && state.currentChat!==lnCall.id) openChat(lnCall.id); if(ov) ov.classList.add("open"); lnCall.minimized=false; } /* v137: a main-talk call restores into its chat room, not into LINE */
       else { openLineApp(); if(ov) ov.classList.add("open"); lnCall.minimized=false; }
       return;
     }
