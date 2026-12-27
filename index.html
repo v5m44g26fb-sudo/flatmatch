@@ -2375,7 +2375,6 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
       <div id="menuFoot" style="cursor:pointer">足あと<span id="footToday">—</span></div>
       <div id="menuFav" style="cursor:pointer">お気に入り<span id="favCount">—</span></div>
       <div>芸能人認証・本人確認<span>完了 <svg width="13" height="13" viewBox="0 0 24 24" style="vertical-align:-2px"><circle cx="12" cy="12" r="9.4" fill="#0AA5FF"/><path d="m8.2 12.4 2.6 2.6 5-5.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div id="menuNotif" style="cursor:pointer">通知設定<span id="notifState">マッチ・メッセージ ON</span></div>
       <div id="menuAbout">このアプリについて<span>業界内限定・非公開</span></div>
     </div>
     <div id="myPreviewCard" style="background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:16px; margin-top:12px; cursor:pointer;">
@@ -2655,7 +2654,6 @@ textarea, input{ -webkit-user-select:text; user-select:text; -webkit-touch-callo
       <button class="p-icon" data-app="photos"><span class="ic ic-photo"><svg width="34" height="34" viewBox="0 0 60 60"><g fill-opacity=".55"><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#f7c948"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#f2994a" transform="rotate(45 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#eb5757" transform="rotate(90 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#bb6bd9" transform="rotate(135 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#2f80ed" transform="rotate(180 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#56ccf2" transform="rotate(225 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#219653" transform="rotate(270 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#6fcf97" transform="rotate(315 30 30)"/></g></svg></span><span class="lb">写真</span></button>
       <button class="p-icon" data-app="calendar"><span class="ic ic-cal"><span class="dow" data-cal-dow>—</span><span class="dnum" data-cal-num>—</span></span><span class="lb">カレンダー</span></button>
       <button class="p-icon" data-app="memo"><span class="ic ic-memo"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a8a29a" stroke-width="2" stroke-linecap="round"><path d="M5 8.5h14M5 12.5h14M5 16.5h9"/></svg></span><span class="lb">メモ</span></button>
-      <button class="p-icon" data-app="settings"><span class="ic ic-settings"><svg width="34" height="34" viewBox="0 0 48 48" fill="#7d7d87"><g><rect x="20.8" y="3.2" width="6.4" height="9.2" rx="2.8"/><rect x="20.8" y="3.2" width="6.4" height="9.2" rx="2.8" transform="rotate(45 24 24)"/><rect x="20.8" y="3.2" width="6.4" height="9.2" rx="2.8" transform="rotate(90 24 24)"/><rect x="20.8" y="3.2" width="6.4" height="9.2" rx="2.8" transform="rotate(135 24 24)"/><rect x="20.8" y="3.2" width="6.4" height="9.2" rx="2.8" transform="rotate(180 24 24)"/><rect x="20.8" y="3.2" width="6.4" height="9.2" rx="2.8" transform="rotate(225 24 24)"/><rect x="20.8" y="3.2" width="6.4" height="9.2" rx="2.8" transform="rotate(270 24 24)"/><rect x="20.8" y="3.2" width="6.4" height="9.2" rx="2.8" transform="rotate(315 24 24)"/></g><circle cx="24" cy="24" r="11.4" fill="#7d7d87"/><circle cx="24" cy="24" r="5.8" fill="#dbdbe0"/></svg></span><span class="lb">設定</span></button>
     </div>
     <div class="p-pages"><i class="on"></i><i></i><span class="p-search"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>検索</span></div>
     <div class="p-dock">
@@ -5510,7 +5508,6 @@ var _mf=$("#menuFoot"); if(_mf) _mf.addEventListener("click", function(){ switch
 var _mver=$("#menuVerify"); if(_mver) _mver.addEventListener("click", function(){ openSheet($("#verifySheet")); });
 var _vok=$("#verifyOk"); if(_vok) _vok.addEventListener("click", function(){ closeSheets(); });
 var _mv=$("#menuFav"); if(_mv) _mv.addEventListener("click", function(){ showHome(); openMini("photos"); setTimeout(function(){ miniPhotos("fav"); }, 60); });
-var _mn=$("#menuNotif"); if(_mn) _mn.addEventListener("click", function(){ showHome(); openMini("settings"); });
 $("#btnSave").addEventListener("click", function(){ var code=buildSaveCode(); $("#saveCodeArea").value=code; var sl=$("#saveLen"); if(sl) sl.textContent="コードの長さ："+code.length+"文字 — 途中で切れると復元できないので、全文をそのままコピーしてね。タップで全選択できるよ。"; openSheet($("#saveSheet")); });
 $("#saveCodeArea").addEventListener("click", function(){ this.select(); });
 $("#saveCopy").addEventListener("click", function(){
@@ -5613,7 +5610,7 @@ document.addEventListener("keydown", function(e){
    X / Instagram / news apps themselves (v66), and the chat carries
    one entry card per app. No TikTok-style app exists on this phone. */
 var phone={ layer:"lock", mini:null, prevUnread:-1, prevFlame:-1, pushTimer:null, pushTarget:null, pushApp:null, playing:false };
-var MINI_TITLES={ photos:"写真", calendar:"カレンダー", memo:"メモ", settings:"設定", music:"ミュージック", x:"X", ig:"Instagram", news:"ニュース" };
+var MINI_TITLES={ photos:"写真", calendar:"カレンダー", memo:"メモ", music:"ミュージック", x:"X", ig:"Instagram", news:"ニュース" };
 function totalUnread(){ var t=0; matchedIds().forEach(function(id){ t+=(state.chats[id]?(state.chats[id].unread||0):0); }); return t; }
 function flameIds(){ return matchedIds().filter(function(id){ var c=state.chats[id]; return c && c.route && (c.flameReady||c.flameDone); }); }
 function flameTargetId(){ var ids=flameIds(); if(!ids.length) return null;
@@ -7263,28 +7260,6 @@ function renderMini(key){
     }); });
   }
   else if(key==="memo"){ miniMemoList(); }
-  else if(key==="settings"){
-    html='<div class="m-group"><button class="m-row"><img src="'+NAO_ICON+'" style="width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 22%" alt="なお"><span style="flex:1"><b style="font-size:16.5px">なお</b><span>Appleアカウント ・ この電話の持ち主</span></span><span class="chev">›</span></button></div>'
-      +'<div class="m-group"><div class="m-row"><span class="mr-ic" style="background:#ff9500"><b>'+icoF('plane',16)+'</b></span><span style="flex:1"><b>機内モード</b></span><button class="m-toggle" data-tgl="air" aria-label="機内モードの切り替え"><i></i></button></div>'
-      +'<button class="m-row"><span class="mr-ic" style="background:#007aff"><b>'+ico('wifi',17)+'</b></span><span style="flex:1"><b>Wi-Fi</b><span data-wifisub>osaka-home-5g</span></span><span class="chev">›</span></button>'
-      +'<button class="m-row"><span class="mr-ic" style="background:#007aff"><b>ᛒ</b></span><span style="flex:1"><b>Bluetooth</b><span>オン</span></span><span class="chev">›</span></button>'
-      +'<button class="m-row"><span class="mr-ic" style="background:#34c759"><b>'+icoF('signal',15)+'</b></span><span style="flex:1"><b>モバイル通信</b><span data-connsub>楽天モバイル</span></span><span class="chev">›</span></button></div>'
-      +'<div class="m-group">'+[["通知","マッチ・メッセージ・速報を受け取る","notif",state.setNotif!==false],["サウンド","メッセージやマッチの効果音","sound",state.sound!==false],["バイブレーション","通知のときに震える","vib",state.setVib!==false]].map(function(r){ return '<div class="m-row"><span style="flex:1"><b>'+r[0]+'</b><span>'+r[1]+'</span></span><button class="m-toggle'+(r[3]?" on":"")+'" data-tgl="'+r[2]+'" aria-label="'+r[0]+'の切り替え"><i></i></button></div>'; }).join("")+'</div>'
-      +'<div class="m-group"><button class="m-row"><span style="flex:1"><b>壁紙</b><span>夕景 ・ ポートレート</span></span><span class="chev">›</span></button>'
-      +'<button class="m-row"><span style="flex:1"><b>バッテリー</b><span>72% ・ 省電力モード オフ</span></span><span class="chev">›</span></button>'
-      +'<button class="m-row"><span style="flex:1"><b>この電話について</b><span>体感フォン ・ バージョン 17.0</span></span><span class="chev">›</span></button></div>';
-    body.innerHTML=html;
-    var airB=body.querySelector('[data-tgl="air"]'); if(airB) airB.classList.toggle("on", !!state.setAir);
-    var wSub=body.querySelector("[data-wifisub]"); if(wSub) wSub.textContent= state.setAir? "オフ（機内モード）":"osaka-home-5g";
-    var cSub=body.querySelector("[data-connsub]"); if(cSub) cSub.textContent= state.setAir? "オフ（機内モード）":"楽天モバイル";
-    body.querySelectorAll("[data-tgl]").forEach(function(b){ b.addEventListener("click", function(){
-      var k=this.getAttribute("data-tgl"); this.classList.toggle("on"); var on=this.classList.contains("on");
-      if(k==="sound"){ state.sound=on; if(on) sfx("recv"); }
-      else if(k==="air"){ state.setAir=on; applyConnState(); renderLockNotifs(); if(wSub) wSub.textContent= on? "オフ（機内モード）":"osaka-home-5g"; if(cSub) cSub.textContent= on? "オフ（機内モード）":"楽天モバイル"; toast(on? "機内モードをオンにしました":"機内モードをオフにしました"); }
-      else if(k==="notif"){ state.setNotif=on; renderLockNotifs(); toast(on? "通知をオンにしました":"通知をオフにしました"); }
-      else if(k==="vib"){ state.setVib=on; if(on) buzzVib(40); toast(on? "バイブレーションをオンにしました":"バイブレーションをオフにしました"); }
-    }); });
-  }
   else if(key==="music"){ miniMusic(); }
   else if(key==="x"){ renderXMini(); }
   else if(key==="ig"){ miniIg(); }
@@ -12780,8 +12755,7 @@ function initPhone(){
     calendar:[["カレンダーを開く","check",function(){ openMini("calendar"); }]],
     memo:[["メモを開く","menu",function(){ openMini("memo"); }]],
     music:[["再生／一時停止","music",function(){ muTogglePlay(); }],
-           ["次の曲へ","send",function(){ muAdvance(1); }]],
-    settings:[["設定を開く","gear",function(){ openMini("settings"); }]] };
+           ["次の曲へ","send",function(){ muAdvance(1); }]] };
   var homeLP={ timer:null, fired:false };
   function qaClose(){ var m=$("#qaMenu"); if(m) m.classList.remove("on"); }
   function jiggleStart(){ qaClose(); var hs=$("#homeScreen"); if(hs) hs.classList.add("jiggling"); var d=$("#jigDone"); if(d) d.classList.add("on"); buzzVib(10); }
@@ -13088,7 +13062,7 @@ function spotRender(){
   var body=$("#spotBody"); if(!body) return;
   var q=($("#spotInput").value||"").trim();
   if(!q){
-    var apps=[["flatmatch","flatmatch"],["messages","LINE"],["x","X"],["ig","Instagram"],["news","ニュース"],["photos","写真"],["calendar","カレンダー"],["memo","メモ"],["music","ミュージック"],["settings","設定"]];
+    var apps=[["flatmatch","flatmatch"],["messages","LINE"],["x","X"],["ig","Instagram"],["news","ニュース"],["photos","写真"],["calendar","カレンダー"],["memo","メモ"],["music","ミュージック"]];
     body.innerHTML='<div class="spot-sec">アプリの提案</div><div class="spot-apps">'
       + apps.map(function(a){ return '<button data-spotapp="'+a[0]+'"><span class="sic"></span>'+a[1]+'</button>'; }).join("") + '</div>';
     body.querySelectorAll(".spot-apps button").forEach(function(b, i){
@@ -13848,6 +13822,15 @@ function renderIgxHlEdit(body){
    text with the Sakuya voice built from his real voice sample
    (irodori-cpu v0.2.1 Fast Decoder, same method as LASTART v59), s01-s06. */
 (function(){
+ /* v143: the settings mini-app is retired (user decision 2026-12-27) —
+   its renderMini branch, the My Page gear button, the 通知設定 menu row,
+   the lock long-press entry, the home-search listing and the
+   MINI_TITLES entry are all removed. The toggles that lived only
+   there (airplane mode / notifications / sound / vibration) and the
+   info rows are gone with it; their state keys stay in the save with
+   their current values and are still read with safe defaults.
+   はじめから / つづきから are untouched: both already live outside
+   settings (the start sheet over the autosave). Save data unchanged. */
  /* v142: Ryo's four voice assets (VMV ry1/ry2, FMV c-ryo0/c-ryo3)
    regenerated with ryo-voice-v3.gguf — the voice file built from
    the reference video the user herself provided on 2026-12-26
