@@ -3952,14 +3952,14 @@ function xFlamePosts(){
    registered for the shared IG engine. The Instagram app's feed and
    comment screen render it natively. */
 var IG_FLAME_FAN_REPLY={
- _def:[["fan_account_h","同じ気持ちの人、多いと思います"],["news_hunter_jp","そういう声、増えてきています"]],
- hiroto:[["fan_account_h","ソロの彼のこと、静かに見守りたい人、多いと思います"],["news_hunter_jp","練習生時代からの関係、という声が増えてきています"]],
- sion:[["fan_account_s","リーダーのこと、心配で見守ってる人、多いと思います"],["news_hunter_jp","祝福の声が目立つ報道になっています"]],
- yushi:[["fan_account_y","静かに見守りたい、って声が大半です"],["news_hunter_jp","応援の声が中心の、珍しい空気になっています"]],
- jaehee:[["fan_account_j","彼の笑顔を心配する声、すごく多いです"],["news_hunter_jp","応援の声が殺到しています"]],
- riku:[["fan_account_r","今の彼を見て判断したい、って声が増えてきています"],["news_hunter_jp","擁護と厳しい目が半々、という状況です"]],
- ryo:[["fan_account_ry","年下の彼を心配する声、多いです"],["news_hunter_jp","年齢に触れない応援の声が増えてきています"]],
- sakuya:[["fan_account_sa","末っ子のこと、静かに見守りたい人が多いです"],["news_hunter_jp","ほのぼのした目撃談ばかり、という声が目立っています"]] };
+ _def:[["fan_account_h","本人たちの言葉が出るまで、決めつけたくないです"],["news_hunter_jp","現時点で公式発表はありません。続報を待ちます"]],
+ hiroto:[["fan_account_h","ソロ活動への影響は心配。でも、本人が選んだことなら見守りたい"],["news_hunter_jp","目撃情報が相次いでいますが、交際と断定できる材料は出ていません"]],
+ sion:[["fan_account_s","リーダーとしての責任を問う声も出てる。仕事への影響が心配です"],["news_hunter_jp","交際説をめぐり、祝福する投稿とプライバシーへの配慮を求める投稿が広がっています。現時点で公式発表はありません"]],
+ yushi:[["fan_account_y","本人の意思を尊重したいです。過剰な詮索は嫌です"],["news_hunter_jp","応援の声と、真偽を確認したいという声が混ざっています"]],
+ jaehee:[["fan_account_j","年下だからって過保護に扱うのは違うと思う。本人の言葉を聞きたい"],["news_hunter_jp","彼の笑顔を心配する投稿が目立ちます。一方で、仕事と私生活は別という意見も広がっています"]],
+ riku:[["fan_account_r","本人の行動を見て判断したい人と、厳しい目で見る人、半々くらいです"],["news_hunter_jp","擁護と批判が割れています。公式な説明はまだありません"]],
+ ryo:[["fan_account_ry","年齢だけで判断するのはやめてほしい。本人の意思を尊重する声もあります"],["news_hunter_jp","年齢に触れる投稿と、プライバシーを守るべきだという投稿が並んでいます"]],
+ sakuya:[["fan_account_sa","末っ子扱いで何でも許すのも違うと思う。でも、プライバシーは守ってあげたい"],["news_hunter_jp","目撃情報が広がっていますが、公式発表はなく、ファンの見方は割れています"]] };
 function igxFlamePost(id){
   var p=byId(id); var c=state.chats[id]; if(!p||!c) return null;
   var B=BUZZ[p.style] && BUZZ[p.style][c.route||"love"]; if(!B) return null;
@@ -8054,13 +8054,13 @@ var IG_OWN_CMT1={
  ryo_hirose:"写真見ました！めっちゃいいですね、さすがです",
  sakuya_fujinaga:"いい写真。言葉にできない感じ、伝わりました" };
 var IG_OWN_CMT2={
- hiroto_ikumi:"何回も見てまうわ。…次の現場で会えたらええな",
- sion_oh:"何度も見返しています。…次の現場でも、よろしくお願いします",
- yushi_tokuno:"また見に来ました。…やっぱり、好きな写真です",
- jaehee_kim:"また見ちゃいました！なおさんの写真、いつも楽しみなんです",
- riku_maeda:"また開いてもた。ええ写真は、何回でも見れるな",
- ryo_hirose:"また見に来ました。リョウ、この写真ほんまに好きです",
- sakuya_fujinaga:"また、見に来ました。…この一枚、残しておきたいです" };
+ hiroto_ikumi:"次の現場でも、その顔見せてな",
+ sion_oh:"この写真、構図がいいですね。光の入り方も好きです",
+ yushi_tokuno:"……保存してもいいですか。個人的に好きなので",
+ jaehee_kim:"次は僕も一緒に写真撮りたいです！",
+ riku_maeda:"これ、ええな。なんか目に残るわ",
+ ryo_hirose:"この写真、待ち受けにしたら怒られます？笑",
+ sakuya_fujinaga:"この一枚に合う言葉、まだ見つかっていません" };
 var IG_OWN_MEMBER=[["yuna_dalme","おつかれさま！この写真すき"],["sea_dalme","いいじゃん、この感じ出てる"],["mio_dalme","なおさん、かわいいです…！"]];
 var IG_OWN_FAN=[["nao_ouen_jp","なおちゃんの写真、いつも楽しみにしてます！"],["nao_rap_ouen","ラップ担当のなおさん、今日も最高です"],["busan_nao_fan","写真の雰囲気、すごく好きです"]];
 function igReactPartner(){
@@ -8265,7 +8265,7 @@ var IGX_POSTS = [
  { id:"igp-sakuya-bakery", user:"sakuya_fujinaga", loc:"朝のパン屋さん", img:"assets/sns/sns-sakuya-selfie.webp", likes:33972, time:"5時間前", day:1, ago:"5時間前",
    cap:"クロワッサンは「層の本」。チーズケーキは「静かなケーキ」。今日の言葉と、朝の収穫です",
    comments:[["ryo_hirose","層の本、読んでみたい",356],["mio_dalme","「層の本」って表現、私も使いたいです",187]],
-   choices:[ {me:"「層の本」、好きな表現です", reply:["sakuya_fujinaga","伝わりましたか。…嬉しいです"]}, {me:"チーズケーキも正解でしたか", reply:["sakuya_fujinaga","静かに、でも確実に美味しいケーキでした"]} ] },
+   choices:[ {me:"「層の本」、好きな表現です", reply:["sakuya_fujinaga","伝わりましたか。…嬉しいです"]}, {me:"チーズケーキも正解でしたか", reply:["sakuya_fujinaga","はい。甘さが強すぎなくて、最後までゆっくり食べられました"]} ] },
  { id:"igp-hiroto-stage", user:"hiroto_ikumi", loc:"音楽番組ステージ", img:"assets/sns/sns-hiroto-stage.webp", imgs:["assets/sns/sns-hiroto-stage.webp","assets/sns/sns-hiroto-backstage.webp","assets/sns/sns-hiroto-selfie.webp"], likes:29486, time:"6時間前", day:1, ago:"6時間前",
    cap:"本番終わり。足の裏の熱が、今日も正直でした",
    comments:[["sakuya_fujinaga","ダンスブレイク、鳥肌でした",428],["wish_daily","ソロの存在感、すごかったです",176],["wish_global_fan","his stage presence is on another level",154]],
@@ -8274,12 +8274,12 @@ var IGX_POSTS = [
    cap:"오늘 무대. 아쉬운 점은 제 안에 담아두고, 다음으로 이어가겠습니다. 응원 감사합니다",
    capJa:"今日のステージ。反省点は自分の中にしまって、次に繋げます。応援ありがとうございました",
    comments:[["riku_maeda","リーダー、お疲れさま。今日の締め、完璧だった",693],["yushi_tokuno","お疲れさま。…かっこよかった",402]],
-   choices:[ {me:"お疲れさまでした", reply:["sion_oh","감사합니다. 그 한마디로 충분해요","ありがとうございます。その一言で十分です"]}, {me:"締めのポーズ、決まってました", reply:["sion_oh","봐 주셔서 감사합니다","見ていてくれて、ありがとうございます"]} ] },
+   choices:[ {me:"お疲れさまでした", reply:["sion_oh","감사합니다. 그 한마디로 충분해요","ありがとうございます。その一言で十分です"]}, {me:"締めのポーズ、決まってました", reply:["sion_oh","봐 주셔서 감사합니다. 다음엔 더 좋은 모습으로","見ていてくれて、ありがとうございます。次はもっと良い姿で"]} ] },
  { id:"igp-jaehee-booth", user:"jaehee_kim", loc:"レコーディングスタジオ", img:"assets/sns/sns-jaehee-booth.webp", likes:41280, time:"2時間前", day:8, ago:"2時間前",
    cap:"가사 파일 들고, 부스에서 한 컷. 오늘 녹음, 드디어 끝났어요!",
    capJa:"歌詞ファイルを持って、ブースで一枚。今日のレコーディング、やっと終わりました！",
    comments:[["ryo_hirose","お疲れさま！その曲、早く聴きたいです",512],["wish_daily","ジェヒのレコーディング姿、レアですね",238]],
-   choices:[ {me:"お疲れさま。声、枯れてない？", reply:["jaehee_kim","大丈夫です！なおさんに聴かせたい一心でした！"]}, {me:"バインダーの中身、気になる", reply:["jaehee_kim","完成したら、一番最初になおさんです。約束です！"]} ] },
+   choices:[ {me:"お疲れさま。声、枯れてない？", reply:["jaehee_kim","大丈夫です！今日はサビの録り直しが多くて。でも最後は納得できました！"]}, {me:"バインダーの中身、気になる", reply:["jaehee_kim","完成したら聴いてほしいです。なおさんの感想、気になるので！"]} ] },
  { id:"igp-ryo-cinema", user:"ryo_hirose", loc:"映画館", img:"assets/sns/sns-ryo-cinema.webp", likes:23840, time:"3時間前", day:11, ago:"3時間前",
    cap:"レイトショー。ポップコーンは、もちろん大きい方。エンドロールまでが本編です",
    comments:[["riku_maeda","分かる。席立つ人、信じられへん",386],["wish_global_fan","popcorn size is a personality trait",142]],
@@ -8292,7 +8292,7 @@ var IGX_POSTS = [
  { id:"igp-ryo-practice", user:"ryo_hirose", loc:"練習室", img:"assets/sns/sns-ryo-practice.webp", likes:28935, time:"3時間前", day:2, ago:"3時間前",
    cap:"間違えた瞬間、笑ってしまった。悔しいより先に楽しいが来る日もある",
    comments:[["jaehee_kim","웃는 사진, 좋네!",445,"笑ってる写真、いいね！"],["sion_oh","다음엔 틀리지 않게. …그래도 즐거워 보여서 다행이야",297,"次は間違えないように。…でも、楽しそうで何より"]],
-   choices:[ {me:"楽しそうな練習室ですね", reply:["ryo_hirose","笑いながら覚えるのが一番早いんです"]}, {me:"間違えたとこ、気になります", reply:["ryo_hirose","内緒です。次は完璧にします"]} ] },
+   choices:[ {me:"楽しそうな練習室ですね", reply:["ryo_hirose","笑いながら覚えるのが一番早いんです"]}, {me:"間違えたとこ、気になります", reply:["ryo_hirose","そこは動画に残ってないので、僕の中だけの秘密です。次はちゃんと成功させます！"]} ] },
  { id:"igp-trio", user:"sion_oh", loc:"控え室", img:"assets/sns/sns-collab-trio.webp", likes:83754, time:"1時間前", day:2, ago:"1時間前",
    cap:"대기실에서. 리쿠랑 재희랑. 본방 전의, 늘 있는 풍경입니다",
    capJa:"控え室にて。リクとジェヒと。本番前の、いつもの景色です",
@@ -8314,15 +8314,15 @@ var IGX_POSTS = [
  { id:"igp-sakuya-stage", user:"sakuya_fujinaga", loc:"音楽番組ステージ", img:"assets/sns/sns-sakuya-stage.webp", likes:37620, time:"3時間前", day:4, ago:"3時間前",
    cap:"本番終わり。今日置いてきた言葉が、誰かのところに届いていますように",
    comments:[["hiroto_ikumi","低音、効いてたで",463],["riku_maeda","ラップ組、今日は特に良かった",371],["wish_daily","サクヤの言葉、現場でも刺さりました",203]],
-   choices:[ {me:"言葉の置き方、素敵です", reply:["sakuya_fujinaga","…届いたなら、それで十分です"]}, {me:"ラップ、低く響いてました", reply:["sakuya_fujinaga","床まで届いたなら、本望です"]} ] },
+   choices:[ {me:"言葉の置き方、素敵です", reply:["sakuya_fujinaga","…届いたなら、それで十分です"]}, {me:"ラップ、低く響いてました", reply:["sakuya_fujinaga","低いところまで聴いてくれたんですね。そこ、今日いちばん意識した部分です"]} ] },
  { id:"igp-ryo-movie", user:"ryo_hirose", loc:"映画館", img:"assets/sns/sns-ryo-selfie.webp", likes:23164, time:"4時間前", day:5, ago:"4時間前",
    cap:"ポップコーンとマンゴースムージー。予告編の時点で、今日は当たりの日です",
    comments:[["sea_dalme","予告編で当たりがわかる感覚、あります",245],["jaehee_kim","망고, 나도 좋아해",198,"マンゴー、僕も好き"],["wish_daily","映画館の組み合わせ、私も同じです",132]],
    choices:[ {me:"映画館の組み合わせ、完璧ですね", reply:["ryo_hirose","この2つがないと始まらないんです"]}, {me:"当たりの日でよかったですね", reply:["ryo_hirose","本編も当たりでした！ ネタバレはしません"]} ] },
  { id:"igp-collab-dance", user:"hiroto_ikumi", loc:"ダンススタジオ", img:"assets/sns/sns-collab-hiroto-sakuya.webp", likes:44927, time:"2時間前", day:5, ago:"2時間前",
-   cap:"サクヤとの合わせ練。鏡の中で息が揃う瞬間が増えてきた",
+   cap:"サクヤとの振り合わせ。何度も確認したところが、今日は一発で揃った",
    comments:[["sakuya_fujinaga","合わせ、ありがとうございました。息が合ってきました",502],["wish_daily","このコラボ、待ってました",267],["wish_global_fan","the sync in the mirror is unreal",176]],
-   choices:[ {me:"息の合ったダンス、見たいです", reply:["hiroto_ikumi","…見せられる日が来たら、最初に言うわ"]}, {me:"鏡の前の2人、絵になります", reply:["hiroto_ikumi","練習中は、だいたいこんな感じやで"]} ] },
+   choices:[ {me:"息の合ったダンス、見たいです", reply:["hiroto_ikumi","まだ合わせている途中やけど、完成したら見てほしいわ"]}, {me:"鏡の前の2人、絵になります", reply:["hiroto_ikumi","練習中は、だいたいこんな感じやで"]} ] },
  { id:"igp-yuna-practice", user:"yuna_dalme", loc:"練習室", img:"assets/sns/sns-yuna-story.webp", likes:15234, time:"6時間前", day:6, ago:"6時間前",
    cap:"カムバまであと少し。フォーメーション、今日は全員で揃いました。リーダーの仕事は、最後まで空気を作ること",
    comments:[["mio_dalme","ユナさんのカウントで全員揃うの、ほんとにすごい",214],["sea_dalme","揃った瞬間、鳥肌だった",167]],
@@ -8347,32 +8347,32 @@ var IGX_POSTS = [
    cap:"라테아트, 하트가 조금씩 나아지고 있어요. 연습은 배신하지 않네요",
    capJa:"ラテアート、ハートが少しずつ上手くなってきました。練習は裏切りませんね",
    comments:[["jaehee_kim","내 것도 만들어 줘!",688,"僕のも作って！"],["riku_maeda","上達してる。リーダーの本気やな",402]],
-   choices:[ {me:"ハート、上手くなってますね", reply:["sion_oh","감사합니다. 다음엔 더 예쁘게","ありがとうございます。次はもっと綺麗に"]}, {me:"練習は裏切らない、同感です", reply:["sion_oh","그 말이 제일 힘이 돼요","その言葉が一番力になります"]} ] },
+   choices:[ {me:"ハート、上手くなってますね", reply:["sion_oh","감사합니다. 다음엔 더 예쁘게","ありがとうございます。次はもっと綺麗に"]}, {me:"練習は裏切らない、同感です", reply:["sion_oh","감사합니다. 다음엔 조금 더 모양을 다듬어 볼게요","ありがとうございます。次は、もう少し形を整えてみます"]} ] },
  { id:"igp-sakuya-note", user:"sakuya_fujinaga", loc:"カフェ", img:"assets/sakuya-3.webp", likes:30417, time:"6時間前", day:9, ago:"6時間前",
    cap:"言葉のノート、今日の分。『焼きたての匂いは、朝の挨拶』。…悪くない",
    comments:[["ryo_hirose","その言葉、リョウも使いたい",289],["mio_dalme","言葉集め、私も始めたいです",156]],
-   choices:[ {me:"今日の言葉も、いいですね", reply:["sakuya_fujinaga","…届いたなら、十分です"]}, {me:"ノート、続いてますね", reply:["sakuya_fujinaga","言葉は、選んで残すものですから"]} ] },
+   choices:[ {me:"今日の言葉も、いいですね", reply:["sakuya_fujinaga","…届いたなら、十分です"]}, {me:"ノート、続いてますね", reply:["sakuya_fujinaga","今日は、パン屋の店員さんの言い方が気に入ったんです。忘れないうちに書きました"]} ] },
  { id:"igp-dalme-release", user:"dalme_official", loc:"LUMENエンターテインメント", img:"assets/sns/sns-dalme-story.webp", likes:92468, time:"3時間前", day:10, ago:"3時間前",
    cap:"DALMÉ、新曲『シグナル』をリリースしました。なおのラップパートは、本人が作詞に参加しています。本日19時、ショーケース配信でお会いしましょう",
-   comments:[["yuna_dalme","ついに今日。よろしくお願いします",1204],["wish_daily","ティーザーの伸び方、史上最速でした",863],["nao_ouen_jp","なおの作詞パート、待ってました",745]],
-   choices:[ {me:"リリースおめでとうございます", reply:["dalme_official","ありがとうございます。ショーケースでお会いしましょう"]}, {me:"作詞パート、楽しみです", reply:["dalme_official","なおの言葉、ぜひ聴いてください"]} ] },
+   comments:[["yuna_dalme","ついに今日。よろしくお願いします",1204],["wish_daily","ティーザーの伸び方、DALMÉ史上最速でした",863],["nao_ouen_jp","なおの作詞パート、待ってました",745]],
+   choices:[ {me:"リリースおめでとうございます", reply:["dalme_official","ありがとうございます。ショーケースでお会いしましょう"]}, {me:"自分で書いた言葉が、どんなふうに届くのか楽しみです", reply:["dalme_official","なおが作詞に参加したパートにも、ぜひご注目ください"]} ] },
  { id:"igp-jaehee-rehearsal", user:"jaehee_kim", loc:"リハーサル会場", img:"assets/jaehee-1.webp", likes:41973, time:"5時間前", day:11, ago:"5時間前",
    cap:"연말 특집 리허설! 큰 무대라 더 신나게 준비 중이에요",
    capJa:"年末特番リハーサル！ 大きな舞台だから、もっと楽しく準備中です",
    comments:[["ryo_hirose","リハから全力なの、ジェヒらしい",534],["sion_oh","본방까지 컨디션 관리 잘해",421,"本番まで体調管理しっかりね"]],
-   choices:[ {me:"リハから楽しそうですね", reply:["jaehee_kim","큰 무대는 역시 설레요!","大きな舞台はやっぱりワクワクします！"]}, {me:"本番、楽しみにしています", reply:["jaehee_kim","본방에서 꼭 만나요","本番で必ず会いましょう"]} ] },
+   choices:[ {me:"リハから楽しそうですね", reply:["jaehee_kim","큰 무대라서 그런지 리허설부터 신나요!","大きな舞台だからか、リハーサルから楽しいです！"]}, {me:"本番、楽しみにしています", reply:["jaehee_kim","본방도 기대해 주세요!","本番も楽しみにしていてください！"]} ] },
  { id:"igp-hiroto-special", user:"hiroto_ikumi", loc:"ダンススタジオ", img:"assets/hiroto-1.webp", likes:33754, time:"7時間前", day:12, ago:"7時間前",
    cap:"年末特番の合わせ、始まった。ソロで立つ分、全部自分で背負う",
    comments:[["sakuya_fujinaga","ソロの合わせ、見学したいです",467],["jaehee_kim","혼자 서는 무대, 응원해요",358,"一人で立つ舞台、応援してます"]],
-   choices:[ {me:"ソロの舞台、楽しみです", reply:["hiroto_ikumi","見ててくれたら、それで十分や"]}, {me:"背負うって言葉、重いですね", reply:["hiroto_ikumi","重い分、本気になれるんやと思う"]} ] }
+   choices:[ {me:"ソロの舞台、楽しみです", reply:["hiroto_ikumi","見ててくれたら、それで十分や"]}, {me:"背負うって言葉、重いですね", reply:["hiroto_ikumi","一人やと誤魔化しもきかへんからな。せやから、ちゃんと仕上げたいねん"]} ] }
 ];
 var IGX_REELS = [
  { user:"riku_maeda", img:"assets/sns/sns-riku-stage.webp", likes:"18.2万", cmts:"1,204", cap:"ラップパート、本番の一発。紫の照明の日", song:"Purple Line ・ Riku Maeda" },
- { user:"hiroto_ikumi", img:"assets/sns/sns-hiroto-stage.webp", likes:"24.6万", cmts:"1,893", cap:"ダンスブレイク。足の裏が熱い日", song:"Heat Step ・ Hiroto Ikumi" },
- { user:"yushi_tokuno", img:"assets/sns/sns-yushi-practice.webp", likes:"9.8万", cmts:"642", cap:"深夜練の鏡撮り。もう少しだけ、の記録", song:"Mirror Practice ・ Yushi Tokuno" },
- { user:"sakuya_fujinaga", img:"assets/sns/sns-sakuya-stage.webp", likes:"12.4万", cmts:"758", cap:"ラップパート。言葉は届くところに", song:"Low Word ・ Sakuya Fujinaga" },
+ { user:"hiroto_ikumi", img:"assets/sns/sns-hiroto-stage.webp", likes:"24.6万", cmts:"1,893", cap:"ダンスブレイク。最後の一歩まで踏み切れた日", song:"Heat Step ・ Hiroto Ikumi" },
+ { user:"yushi_tokuno", img:"assets/sns/sns-yushi-practice.webp", likes:"9.8万", cmts:"642", cap:"深夜練の鏡撮り。最後の8カウント、まだ詰めてます", song:"Mirror Practice ・ Yushi Tokuno" },
+ { user:"sakuya_fujinaga", img:"assets/sns/sns-sakuya-stage.webp", likes:"12.4万", cmts:"758", cap:"ラップパート。言葉の一つひとつまで、ちゃんと届けたい", song:"Low Word ・ Sakuya Fujinaga" },
  { user:"mio_dalme", img:"assets/sns/sns-mio-karaoke.webp", likes:"1.2万", cmts:"214", cap:"カラオケのからあげ盛り、破壊力。衣サクサク、歌う前から勝ち", song:"からあげロック ・ Karaage Band" },
- { user:"dalme_official", img:"assets/scenes/scene-hiroto90.webp", likes:"8,431", cmts:"96", cap:"本日のステージ、ありがとうございました。会場の余韻まで届けます", song:"Midnight Drive ・ Neon Waves" },
+ { user:"dalme_official", img:"assets/scenes/scene-hiroto90.webp", likes:"8,431", cmts:"96", cap:"本日のステージ映像を公開しました。会場の熱気をぜひご覧ください", song:"Midnight Drive ・ Neon Waves" },
  { user:"sea_dalme", img:"assets/sns/sns-sea-night.webp", likes:"5,214", cmts:"61", cap:"レイトショーの帰り道。エンドロールの余韻と、この静けさが好き", song:"Cinema Rain ・ slow film" }
 ];
 /* ============ v45: the dance-challenge past =======================
@@ -8387,7 +8387,7 @@ var IGX_REELS = [
    no new save fields. ============================================== */
 var CHAL = {
 hiroto:{ user:"hiroto_ikumi", img:"assets/sns/chal-hiroto.webp", song:"ステップ・バイ・ミー ・ ヒロト",
- cap:"DALMÉ なおと『ステップ・バイ・ミー』チャレンジ。合わせ練の延長みたいな空気で撮れたやつ。撮り直し3回、笑いすぎが原因 #ダンスチャレンジ",
+ cap:"DALMÉ なおと『ステップ・バイ・ミー』チャレンジ。振り合わせの延長みたいな空気で撮れたやつ。撮り直し3回、笑いすぎが原因 #ダンスチャレンジ",
  views:1840000, likes:96400, cmts:812, cr:"見てくれたんや。あれ、三回目も笑って止まったやろ。最後、スタッフさんに『もうそのまま撮ります』って言われてん。……今見ると、あの時から楽しそうやな。俺ら",
  calm:[["wish_daily","息の合い方が練習生時代からの仲って感じで最高です",812],["wish_kr_gram","둘이 호흡 미쳤다… 이 조합 또 보고 싶어요",356,"二人の息、すごい…この組み合わせまた見たいです"],["wish_global_fan","the way they keep laughing between takes is everything",289],["mio_dalme","お姉ちゃんのステップ、キレキレでした！",198]],
  flameLove:[["fan_account_h","この頃からだったの…？ 歌詞の『隣でステップ踏んでほしい』、今見ると完全にそのまんまじゃん",1204],["wish_daily","当時は仕事のコラボだと思ってた。…思ってたのに、この距離感、今見ると違って見える",864],["news_hunter_jp","掘り返しが始まってる。この動画、再生数が跳ね上がってます",743],["gachi_love_h","だから何？ 当時から堂々と公開されてたコラボだよ。隠れてないのが証拠",689],["wish_kr_gram","그때도 좋았는데 지금은 의미가 달라 보여요…",402,"あの時も良かったけど、今は意味が違って見えます…"]],
@@ -9319,7 +9319,7 @@ function igxRefreshPostCards(post){
    no structure changes. ============ */
 var IG_LIVE_FAN=[
  ["wish_daily","今日も投稿ありがとうございます！",null],
- ["wish_kr_gram","오늘 무대도 최고였어요","今日のステージも最高でした"],
+ ["wish_kr_gram","이 분위기 너무 좋아요","この雰囲気、すごく好きです"],
  ["wish_mom_jp","お疲れさまです。ゆっくり休んでくださいね",null],
  ["wish_kr_gram","사진 올라올 때마다 저장 중이에요","写真が上がるたびに保存しています"],
  ["wish_daily","この雰囲気、ずっと見ていたいです",null],
@@ -9465,7 +9465,7 @@ var STORIES = {
    {src:"assets/sns/sns-hiroto-selfie.webp", cap:"移動中。コーラは瓶派", time:"1時間前"} ]},
  yushi_tokuno:{ name:"yushi_tokuno", frames:[
    {src:"assets/sns/sns-yushi-practice.webp", cap:"深夜練、終わり", time:"2時間前"},
-   {src:"assets/sns/sns-yushi-selfie.webp", cap:"今日の激辛、完食しました", time:"1時間前"} ]},
+   {src:"assets/sns/sns-yushi-selfie.webp", cap:"練習のあと、コンビニのおにぎり。普通のが一番うまい", time:"1時間前"} ]},
  riku_maeda:{ name:"riku_maeda", frames:[
    {src:"assets/sns/sns-riku-stage.webp", cap:"今日のステージ、出し切った", time:"3時間前"},
    {src:"assets/sns/sns-riku-selfie.webp", cap:"帰り道。おにぎりと和菓子", time:"1時間前"} ]},
@@ -9474,7 +9474,7 @@ var STORIES = {
    {src:"assets/sns/sns-ryo-selfie.webp", cap:"映画の帰り道", time:"2時間前"} ]},
  sakuya_fujinaga:{ name:"sakuya_fujinaga", frames:[
    {src:"assets/sns/sns-sakuya-stage.webp", cap:"本番終わり。言葉、届いてますように", time:"3時間前"},
-   {src:"assets/sns/sns-sakuya-selfie.webp", cap:"朝のパン屋さん。今日の収穫", time:"6時間前"} ]},
+   {src:"assets/sns/sns-sakuya-selfie.webp", cap:"朝のパン屋さん。今日は買いすぎた", time:"6時間前"} ]},
  /* v44: her group's stories join the tray */
  yuna_dalme:{ name:"yuna_dalme", frames:[
    {src:"assets/sns/sns-yuna-story.webp", cap:"今日のステージ、ありがとうございました", time:"2時間前"} ]},
@@ -9801,7 +9801,7 @@ var X_IDOL=[
  {day:2, ago:"3時間", n:"リョウ", h:"@ryo_hirose", t:"練習で間違えて笑ってしまった日。でも、こういう日の方がよく覚えています", img:"assets/sns/sns-ryo-practice.webp", rp:"186", rt:"2,690", lk:"26,540"},
  {day:5, ago:"4時間", n:"リョウ", h:"@ryo_hirose", t:"映画館のポップコーンとマンゴースムージー。予告編の時点で今日は当たりの日です", img:"assets/sns/sns-ryo-selfie.webp", rp:"154", rt:"1,987", lk:"19,873"},
  {day:1, ago:"5時間", n:"サクヤ", h:"@sakuya_fujinaga", t:"朝のパン屋さん。クロワッサンは「層の本」、チーズケーキは「静かなケーキ」でした。どっちも正解", img:"assets/sns/sns-sakuya-selfie.webp", rp:"228", rt:"3,104", lk:"29,466"},
- {day:4, ago:"3時間", n:"サクヤ", h:"@sakuya_fujinaga", t:"今日のラップ、床に低く響いた気がします。言葉は、届くところに置いてきました", img:"assets/sns/sns-sakuya-stage.webp", rp:"257", rt:"3,772", lk:"33,905"},
+ {day:4, ago:"3時間", n:"サクヤ", h:"@sakuya_fujinaga", t:"今日のラップ、床に低く響いた気がします。…悪くない手応えでした", img:"assets/sns/sns-sakuya-stage.webp", rp:"257", rt:"3,772", lk:"33,905"},
  {day:1, ago:"6時間", n:"ヒロト", h:"@hiroto_ikumi", t:"今日のステージ、足の裏がまだ熱い。ダンスは嘘つかへん", img:"assets/sns/sns-hiroto-stage.webp", rp:"176", rt:"2,238", lk:"21,390"},
  {day:3, ago:"48分", n:"ヒロト", h:"@hiroto_ikumi", t:"移動中の車内。コーラは瓶派やねん", img:"assets/sns/sns-hiroto-selfie.webp", rp:"143", rt:"1,764", lk:"17,928"},
  {day:5, ago:"2時間", n:"ヒロト", h:"@hiroto_ikumi", t:"サクヤとダンスコラボの合わせ。合わすたびに楽しくなってくる", img:"assets/sns/sns-collab-hiroto-sakuya.webp", rp:"264", rt:"3,890", lk:"30,214"},
@@ -9820,7 +9820,7 @@ var X_IDOL=[
  {day:6, ago:"5時間", n:"シオン", h:"@sion_oh", t:"밤 드라이브 전에, 달달한 커피 한 잔. 오늘도 고생했어요", tJa:"夜ドライブの前に、甘いコーヒーを一杯。今日もお疲れさまでした", rp:"356", rt:"5,208", lk:"47,655"},
  {day:6, ago:"1時間", n:"リョウ", h:"@ryo_hirose", t:"映画の感想戦、相手募集中。…って言っても、相手は決まってるんですけど", rp:"176", rt:"2,055", lk:"19,842"},
  {day:7, ago:"3時間", n:"DALMÉ 公式", h:"@dalme_official", t:"【お知らせ】DALMÉ新曲ティーザー、公開3日で200万回再生を突破しました。たくさんの反応、ありがとうございます", rp:"486", rt:"8,930", lk:"42,317"},
- {day:8, ago:"7時間", n:"サクヤ", h:"@sakuya_fujinaga", t:"パンの耳は『本の栞』。…今日は、そういう気分です", rp:"244", rt:"3,310", lk:"30,208"},
+ {day:8, ago:"7時間", n:"サクヤ", h:"@sakuya_fujinaga", t:"パンの耳まで食べる派です。今日は塩パンも当たりでした", rp:"244", rt:"3,310", lk:"30,208"},
  {day:9, ago:"4時間", n:"シオン", h:"@sion_oh", t:"연말 특집 리허설이 시작됐습니다. 큰 무대, 긴장되지만 기대돼요", tJa:"年末特番のリハーサルが始まりました。大きな舞台、緊張しますが楽しみです", rp:"428", rt:"6,742", lk:"55,390"},
  {day:10, ago:"2時間", n:"DALMÉ 公式", h:"@dalme_official", t:"【お知らせ】DALMÉ、新曲『シグナル』をリリースしました。本日19時からショーケースを配信します", rp:"923", rt:"21,480", lk:"96,540"},
  {day:10, ago:"1時間", n:"ユナ", h:"@yuna_dalme", t:"ついに今日。なおのラップ、世界に届きますように。リーダーとして、隣で見てきました", rp:"342", rt:"4,865", lk:"31,204"},
@@ -9881,7 +9881,7 @@ var XPROFILES={
  jaehee_kim:{ name:"ジェヒ", bio:"NCT WISHのジェヒです！ キムチチムとからあげとゼロコーラ", loc:"ソウル", since:"2024年2月", following:57, followers:"81.3万", color:"#E8A100", banner:"linear-gradient(120deg,#e8a100,#ffd43b)", verified:true, img:"assets/jaehee-1.webp", pinned:"여러분의 미소가 제 에너지예요", pinnedJa:"みんなの笑顔が僕のエネルギーです", extra:[["ジェヒ","@jaehee_kim","김치찜인 날은 밥이 멈추질 않아요","64","230","4,512"]] },
  riku_maeda:{ name:"リク", bio:"NCT WISHのリクです。福井出身。白いご飯と和菓子", loc:"ソウル", since:"2024年2月", following:44, followers:"77.5万", color:"#7048B6", banner:"linear-gradient(120deg,#7048b6,#b197fc)", verified:true, img:"assets/riku-1.webp", pinned:"ステージの上では誰にも負けません", extra:[["リク","@riku_maeda","今日のどら焼き、皮がふわふわやった","52","176","3,208"]] },
  ryo_hirose:{ name:"リョウ", bio:"NCT WISHのリョウです。映画とマンゴーとマカロン", loc:"ソウル", since:"2024年2月", following:63, followers:"69.8万", color:"#E56B9F", banner:"linear-gradient(120deg,#e56b9f,#ffa8c5)", verified:true, img:"assets/ryo-1.webp", pinned:"気になったことは、とりあえずやってみる派です", extra:[["リョウ","@ryo_hirose","マカロン、新作の味が出てた。即買いでした","39","154","2,967"]] },
- sakuya_fujinaga:{ name:"サクヤ", bio:"NCT WISHのサクヤです。パンとチーズ。言葉を集めています", loc:"ソウル", since:"2024年2月", following:35, followers:"74.2万", color:"#B26BFF", banner:"linear-gradient(120deg,#b26bff,#e599f7)", verified:true, img:"assets/sakuya-1.webp", pinned:"今日の言葉は、投稿の端っこに置いておきます", extra:[["サクヤ","@sakuya_fujinaga","クロワッサンは朝の挨拶。今日もいい挨拶でした","47","189","3,540"]] },
+ sakuya_fujinaga:{ name:"サクヤ", bio:"NCT WISHのサクヤです。パンとチーズ。言葉を集めています", loc:"ソウル", since:"2024年2月", following:35, followers:"74.2万", color:"#B26BFF", banner:"linear-gradient(120deg,#b26bff,#e599f7)", verified:true, img:"assets/sakuya-1.webp", pinned:"今日の言葉は、投稿の端っこに置いておきます", extra:[["サクヤ","@sakuya_fujinaga","今日のクロワッサン、焼き色がきれいでした","47","189","3,540"]] },
  /* v44: her group on X as well - official notice account + leader */
  dalme_official:{ name:"DALMÉ 公式", bio:"ガールズグループDALMÉ（ダルメ）の公式アカウント。お知らせと記録", loc:"ソウル", since:"2023年2月", following:12, followers:"31.2万", color:"#C2255C", img:"assets/ava/logo-dalme.webp", banner:"linear-gradient(120deg,#c2255c,#f06595)", verified:true, pinned:"DALMÉの活動情報はここでお知らせします", extra:[["DALMÉ 公式","@dalme_official","次のカムバックに向けて準備中です。続報をお待ちください","156","1,204","9,842"]] },
  yuna_dalme:{ name:"ユナ", bio:"DALMÉのリーダー、ユナです。メインボーカル。よろしくお願いします", loc:"ソウル", since:"2023年5月", following:38, followers:"19.7万", color:"#5B8DEF", img:"assets/ava/face-yuna.webp", banner:"linear-gradient(120deg,#5b8def,#74c0fc)", verified:true, pinned:"声で覚えてもらえるように、一曲ずつ大切に歌います", extra:[["ユナ","@yuna_dalme","リハ終わり。今日のハモリ、自分でも好きな感じでした","64","388","4,208"]] }
@@ -10371,21 +10371,21 @@ var IGX_ACT=[
  { u:"sea_dalme", txt:"さんがあなたの投稿にいいねしました", time:"昨日", thumb:5 },
  { u:"mio_dalme", txt:"さんがあなたをフォローし始めました", time:"2日前", follow:true } ];
 var IGX_DM={
- yuna_dalme:{ photoReply:"写真ありがとう。その顔、疲れてる。今日は早く休んで", photos:[
-   { src:"assets/nao-3.webp", reply:"写真ありがとう。練習室のその顔、疲れてる。フォーメーションの最後は明日の朝イチで合わせれば大丈夫。今日は早く休んで" },
-   { src:"assets/nao-1.webp", reply:"衣装の写真、助かる。丈が短くなった分、脚のラインがきれいに見えるね。明日のフィッティングで最終確認しよ" },
+ yuna_dalme:{ photoReply:"写真ありがとう。少し疲れて見えるね。今日は早めに休んで、明日に備えよう", photos:[
+   { src:"assets/nao-3.webp", reply:"写真ありがとう。練習室の顔、少し疲れて見える。フォーメーションの最後は明日の朝イチで合わせれば大丈夫。今日は早めに休んで、明日に備えよう" },
+   { src:"assets/nao-1.webp", reply:"衣装の写真、助かる。丈が短くなった分、踊った時のシルエットがきれいに出そう。明日のフィッティングで最終確認しよ" },
    { src:"assets/sns/sns-nao-selfie.webp", reply:"楽屋のその顔、ほっとしてていい。本番前はそれくらい力が抜けてる方が、ステージが決まるよ" },
    { src:"assets/nao-4.webp", reply:"休みの日の写真、いい顔してる。その調子で今日はちゃんとオフにして。カフェオレ、ほどほどにね" } ], steps:[
    { them:["明日のリハ、30分早く来れる？ 最後のフォーメーション、合わせたい"], choices:[
      { me:"大丈夫、合わせよう", reply:["ありがとう。なおがいてくれると、最後の形が決まるんだ"] },
      { me:"何か気になるところある？", reply:["ううん、確認だけ。本番前に固めたくて"] } ] },
-   { them:["今日の衣装、なおの分だけ丈が変わったって。フィッティング、明日でいい？"], choices:[
+   { them:["スタイリストさんから、なおの衣装の丈を調整するって聞いたよ。明日のフィッティングで確認できる？"], choices:[
      { me:"うん、明日やる", reply:["助かる。スタイリストさんに伝えとく"] },
      { me:"丈、どっちに変わったの", reply:["少し短く。踊りやすくなるはず。着たら見せて"] } ] } ],
   loop:[ { me:"おつかれさま", reply:["おつかれ。今日も声、よく出てたよ"] },
          { me:"明日の入り時間は？", reply:["7時。朝ごはん、ちゃんと食べてきてね"] } ] },
  mio_dalme:{ photoReply:"写真きた！ …お姉ちゃん、今日もかわいいです", photos:[
-   { src:"assets/sns/sns-nao-selfie.webp", reply:"写真きた！ …お姉ちゃん、今日もかわいいです。カフェオレ持ってピースしてる顔、楽しそう" },
+   { src:"assets/sns/sns-nao-selfie.webp", reply:"写真きた！ そのカフェオレ、前に話してたお店ですか？ 私も今度行ってみたいです" },
    { src:"assets/nao-2.webp", reply:"わぁ、その衣装のお姉ちゃん、すごく似合ってます…！ ウインク、ずるいです" },
    { src:"assets/nao-4.webp", reply:"その私服、初めて見ました…！ デニムのジャケット、かわいい。今度お買い物、連れてってください" },
    { src:"assets/nao-1.webp", reply:"ステージのお姉ちゃん、かっこよすぎます。ラップのところ、鳥肌でした" } ], steps:[
@@ -10397,11 +10397,11 @@ var IGX_DM={
      { me:"今日は疲れてて…", reply:["分かりました、また誘います。無理しないでくださいね"] } ] } ],
   loop:[ { me:"今日もお疲れさま", reply:["お姉ちゃんも！ 明日も一緒にがんばりましょう"] },
          { me:"新曲の振り、どう？", reply:["サビは覚えました。…間奏がまだ怪しいです"] } ] },
- choreo_mika:{ photoReply:"写真ありがとうございます。その角度、振りの見え方チェックに助かります", photos:[
-   { src:"assets/nao-3.webp", reply:"写真ありがとうございます。練習室のその立ち姿、振りの見え方チェックに助かります" },
-   { src:"assets/sns/sns-nao-stage.webp", reply:"ステージの写真、ありがとうございます。センター移動の大きさ、客席からの見え方まで確認できました" },
-   { src:"assets/nao-1.webp", reply:"衣装での一枚、助かります。丈が短くなっても、振りの邪魔にはならなさそうですね" },
-   { src:"assets/nao-2.webp", reply:"楽屋の写真までありがとうございます。本番前の表情、いい緊張感です。そのまま本番へどうぞ" } ], steps:[
+ choreo_mika:{ photoReply:"その角度だと、腕の軌道が見やすいですね。振りのチェックに助かります", photos:[
+   { src:"assets/nao-3.webp", reply:"練習室の一枚、この角度だと腕の軌道が見やすいですね" },
+   { src:"assets/sns/sns-nao-stage.webp", reply:"ステージの一枚、客席からの見え方も確認できました。センター移動の大きさも、ちょうどいいです" },
+   { src:"assets/nao-1.webp", reply:"衣装での一枚、この丈ならターンの邪魔にはならなさそうです" },
+   { src:"assets/nao-2.webp", reply:"楽屋の一枚、本番前の集中した表情ですね。明日もこの調子で" } ], steps:[
    { them:["間奏の振り、少し変えました。動画送るので確認お願いします"], choices:[
      { me:"見ました。カウント、こっちの方が合います", reply:["よかった。じゃあ明日のリハで全体に落とします"] },
      { me:"前の振りと迷います", reply:["新しい方が、ラップの入りが映えます"] } ] },
@@ -10467,7 +10467,7 @@ var IG_NOTES={
  jaehee_kim:["からあげ補給完了！","ゼロコーラは正義です","今日も笑顔でいきます！"],
  riku_maeda:["映画のあとは和菓子","服はラクなのが一番","ええ曲、見つけた"],
  ryo_hirose:["ポップコーンは大きい方","リョウ、絵を描いてます","マンゴーの季節、まだかな"],
- sakuya_fujinaga:["クロワッサンは層の本","言葉、集めてます","静かなケーキ、見つけました"],
+ sakuya_fujinaga:["クロワッサンは層の本","焼きたての匂いで目が覚めました","今日のパン屋さん、塩パンもおいしかったです"],
  yuna_dalme:["リハ、30分前倒しで","カンジャンセウ行きたい","今日も声、整えてます"],
  sea_dalme:["看板猫に会いたい","本番前は攻める日","充電、大事"],
  mio_dalme:["クロワッサン、私のが一番大きい","ボーカル、褒められた日","お姉ちゃんとごはん行きたい"] };
@@ -10532,7 +10532,7 @@ var BC_POSTS=[
  { day:3, items:[
    { t:"リハーサル3日目。フォーメーション、今日やっと全員の呼吸が合いました", likes:2417 } ] },
  { day:8, items:[
-   { img:"assets/sns/sns-nao-rehearsal.webp", t:"練習室から。あと少しで見せられます", likes:3208 } ] },
+   { img:"assets/sns/sns-nao-rehearsal.webp", t:"『シグナル』のラップパート、最後の一行だけ何度も録り直しています。どのテイクを使うか、まだ迷い中", likes:3208 } ] },
  { day:10, items:[
    { t:"『シグナル』本番当日。このあと生放送です\n画面の前で見守っててください", likes:5236 },
    { poll:{ q:"今日のステージ衣装、どっちがよかった？", opts:[["白×デニム",5312],["ネイビーのセットアップ",4766]] } } ] },
@@ -10614,21 +10614,21 @@ var IG_LIVES=[
  { key:"live-dalme", user:"dalme_official", host:"DALMÉ 公式", day:10, dur:95, base:86400,
    title:"『シグナル』本番直前 — 控え室から", img:"assets/sns/sns-dalme-story.webp",
    pin:"本番直前、少しだけ配信します。応援コメント、待ってます",
-   lines:[[6,"みなさん、来てくれてありがとうございます"],[30,"今日のステージ、4人で全力でいきます"],[58,"コメント、全部読んでます。ありがとう"],[82,"そろそろ本番です。画面の前で見守っててください"]],
+   lines:[[6,"みなさん、来てくれてありがとうございます"],[30,"今日のステージ、4人で全力でいきます"],[58,"コメントたくさん来てますね。ありがとうございます！"],[82,"そろそろ本番です。画面の前で見守っててください"]],
    fanX:[["dalme_fan_jp","本番がんばってください！"],["nao_ouen_jp","シグナル楽しみです！"],["dalme_kr_home","오늘 무대 최고로 기대돼요"]],
    chips:["応援してます！","本番がんばって！","シグナル楽しみです"],
    archCap:"『シグナル』本番直前ライブのアーカイブ。控え室から、少しだけ配信しました" },
  { key:"live-jaehee", user:"jaehee_kim", host:"ジェヒ", day:13, dur:90, base:52100,
    title:"スタジオから、作業の合間に", img:"assets/sns/sns-jaehee-live.webp",
    pin:"作業の合間、少しだけ。リクエストはコメントでどうぞ",
-   lines:[[5,"来てくれてありがとうございます！"],[26,"今、曲の仕上げをしてます。少しだけ聴かせたいくらいです"],[52,"からあげの話は…今日は我慢します"],[76,"そろそろ戻ります。来てくれて嬉しかったです"]],
+   lines:[[5,"来てくれてありがとうございます！"],[26,"今、サビのコーラスを調整してます。いい感じになってきました！"],[52,"からあげの話は…今日は我慢します"],[76,"そろそろ戻ります。来てくれて嬉しかったです"]],
    fanX:[["gachi_love_j","ジェヒくん、作業がんばって！"],["wish_ouen","声聞けるの嬉しいです"],["wish_kr_home","항상 응원해요"]],
    chips:["応援してます！","新曲楽しみです","声、聞かせて"],
    archCap:"スタジオからのゲリラライブ、アーカイブです。来てくれてありがとうございました" },
  { key:"live-yuna", user:"yuna_dalme", host:"ユナ", day:16, dur:90, base:39800,
    title:"ユナの夜ライブ — 質問に答えます", img:"assets/sns/sns-yuna-live.webp",
    pin:"質問はコメントで。答えられる範囲で答えます",
-   lines:[[5,"こんばんは、ユナです。来てくれてありがとう"],[28,"なおのラップですか？ …本番がいちばん伝わると思います"],[55,"次のカムバックも、楽しみにしていてください"],[78,"今日はここまでにします。おやすみなさい"]],
+   lines:[[5,"こんばんは、ユナです。来てくれてありがとう"],[28,"なおのラップですか？ 本人がかなり考えて作ったパートなので、歌詞にも注目して聴いてください"],[55,"次のカムバックも、楽しみにしていてください"],[78,"今日はここまでにします。おやすみなさい"]],
    fanX:[["dalme_fan_jp","ユナさん、質問いいですか"],["nao_rap_ouen","なおさんのラップ、最高でした"],["busan_nao_fan","夜ライブ嬉しいです"]],
    chips:["応援してます！","質問あります","今日も素敵です"],
    archCap:"ユナの夜ライブ、アーカイブ。質問、たくさんありがとうございました" },
@@ -10663,7 +10663,7 @@ var IG_LIVES=[
  { key:"live-yushi", user:"yushi_tokuno", host:"ユウシ", day:24, dur:90, base:41800,
    title:"夜食の時間 — 激辛、作ります", img:"assets/sns/sns-yushi-selfie.webp",
    pin:"夜食を作りながら話します。辛いもの好きな人、どうぞ",
-   lines:[[6,"こんばんは。来てくれてありがとうございます"],[30,"今日は激辛にします。汗かいても、負けません"],[56,"辛いのが苦手な人は、見てるだけでも大丈夫です"],[80,"そろそろ食べます。来てくれて、嬉しかったです"]],
+   lines:[[6,"こんばんは。来てくれてありがとうございます"],[30,"今日はかなり辛いやつにします。……最後まで食べられると思います"],[56,"辛いのが苦手な人は、見てるだけでも大丈夫です"],[80,"そろそろ食べます。来てくれて、嬉しかったです"]],
    fanX:[["geki_kara_fan","激辛チャレンジ応援してます"],["yoru_syoku","夜食テロだ…"],["wish_ouen","ユウシくんの声、癒されます"]],
    chips:["激辛、応援してます","美味しそうです","夜食テロです"],
    archCap:"夜食ライブのアーカイブ。激辛、完食しました。来てくれてありがとうございました" },
@@ -10691,11 +10691,11 @@ var IG_LIVES=[
  { key:"live-sakuya", user:"sakuya_fujinaga", host:"サクヤ", day:33, dur:80, base:32900,
    title:"朝のパン屋さんから", img:"assets/sns/sns-sakuya-selfie.webp",
    pin:"朝のパン屋さん。焼きたての匂いと一緒に",
-   lines:[[6,"おはようございます。朝のパン屋さんです"],[28,"クロワッサンは『層の本』。今日も、いい層でした"],[52,"朝の匂いは、一日の最初の言葉だと思います"],[72,"そろそろ戻ります。いい朝を"]],
+   lines:[[6,"おはようございます。朝のパン屋さんです"],[28,"クロワッサンは『層の本』。今日も、いい層でした"],[52,"パンの焼ける匂いがすると、ちゃんと朝が始まった気がします"],[72,"そろそろ戻ります。いい朝を"]],
    fanX:[["sakuya_words","朝の言葉、今日も素敵です"],["pan_club_jp","クロワッサンの表現、好きです"],["wish_ouen","朝から声聞けるの嬉しい"]],
    chips:["おはようございます","クロワッサン食べたい","朝の言葉、好きです"],
    archCap:"朝のパン屋さんからの配信、アーカイブです。焼きたての匂い、届きましたか" } ];
-var IGL_FANS=[["wish_ouen","かっこいい！"],["nao_ouen_jp","応援してます！"],["wish_mom_jp","今日も素敵です"],["nao_rap_ouen","待ってました！"],["wish_kr_home","최고예요!"],["busan_nao_fan","雰囲気、すごく好きです"],["wish_new2026","はじめまして、応援してます"],["stage_cam_jp","画質いいですね"],["dalme_fan_jp","大好きです"],["wish_hako2","コメント読んでくれて嬉しい"]];
+var IGL_FANS=[["wish_ouen","来ました！"],["nao_ouen_jp","待ってました！"],["wish_mom_jp","お疲れさまです"],["nao_rap_ouen","画質いいですね"],["wish_kr_home","왔어요! 최고예요"],["busan_nao_fan","雰囲気、すごく好きです"],["wish_new2026","はじめまして、応援してます"],["stage_cam_jp","音、よく聞こえます"],["dalme_fan_jp","大好きです"],["wish_hako2","コメント拾ってくれて嬉しい"]];
 function igLiveState(){ igEnsure(); if(!state.ig.live) state.ig.live={}; return state.ig.live; }
 function igLiveDef(key){ for(var i=0;i<IG_LIVES.length;i++) if(IG_LIVES[i].key===key) return IG_LIVES[i]; return null; }
 function igLiveActive(lv){ var S=igLiveState(); return lv && (state.day||0)>=lv.day && !(S[lv.key] && S[lv.key].ended); }
@@ -11261,10 +11261,10 @@ function renderIgxEdit(body){
    so no photo matched its text). Post ids (igx-me<i>) and the like
    counts are unchanged, so saved likes/comments stay attached. */
 var NAO_POSTS=[
- { img:"assets/sns/sns-nao-stage.webp", imgs:["assets/sns/sns-nao-stage.webp","assets/sns/sns-nao-backstage2.webp","assets/sns/sns-nao-rehearsal.webp"], cap:"収録の日のステージ。今日の入り、決まった気がする" },
- { img:"assets/sns/sns-nao-selfie.webp", cap:"楽屋でのオフショット。出番前がいちばん緊張する" },
+ { img:"assets/sns/sns-nao-stage.webp", imgs:["assets/sns/sns-nao-stage.webp","assets/sns/sns-nao-backstage2.webp","assets/sns/sns-nao-rehearsal.webp"], cap:"今日のステージ、入りの一発目は納得できた" },
+ { img:"assets/sns/sns-nao-selfie.webp", cap:"楽屋でのオフショット。出番前。何度経験しても、この時間だけは慣れない" },
  { img:"assets/nao-3.webp", cap:"練習室。フロー詰めの途中、マイクが一番落ち着く" },
- { img:"assets/nao-4.webp", cap:"オフのソウル。カフェオレで充電中" },
+ { img:"assets/nao-4.webp", cap:"ソウルの休日。カフェオレでひと休み" },
  { img:"assets/sns/sns-nao-rehearsal.webp", cap:"リハ終わり。フォーメーション、今日は揃った" },
  { img:"assets/sns/sns-nao-busan.webp", cap:"釜山の下調べ中。食べたいものリストが増えていく" },
  { img:"assets/sns/sns-nao-sky.webp", cap:"帰り道の空。明日も早いけど、悪くない日だった" },
@@ -11272,7 +11272,7 @@ var NAO_POSTS=[
  { img:"assets/nao-2.webp", cap:"衣装合わせの日。鏡の前で最終確認" },
  { img:"assets/sns/sns-nao-morning.webp", cap:"朝の光で撮れた一枚。今日も行ってきます" },
  { img:"assets/sns/sns-nao-review.webp", cap:"振り入れ動画の見返し中。あと少しで体に入る" },
- { img:"assets/sns/sns-nao-nightstudio.webp", cap:"夜のスタジオ。誰もいない時間の集中力" }
+ { img:"assets/sns/sns-nao-nightstudio.webp", cap:"夜のスタジオ。人がいないと、時間を忘れる" }
 ];
 /* v56: photos she can pick when creating a post — her own photos
    only (the picker previously offered the men's episode scenes). */
@@ -13851,6 +13851,40 @@ function renderIgxHlEdit(body){
    text with the Sakuya voice built from his real voice sample
    (irodori-cpu v0.2.1 Fast Decoder, same method as LASTART v59), s01-s06. */
 (function(){
+ /* v155: Grok SNS cross-media audit (IG-centered flight, user-approved
+   in chat). Text-only; no save / number / wiring changes, no voiced
+   lines touched. (1) IG_OWN_CMT2: the second comments on her posts
+   were one shared shape ("kept looking / came back") for all seven —
+   now split by person (Hiroto: next stage, Sion: composition/light,
+   Yushi: short + saving ask, Jaehee: bright question, Riku: blunt,
+   Ryo: wallpaper joke, Sakuya: still searching for the word).
+   (2) IG_FLAME_FAN_REPLY: stances split per person (support /
+   privacy / doubt / fact-checking), Sakuya's "ほのぼのした目撃談
+   ばかり" removed, news_hunter now separates confirmed facts from
+   online reaction. (3) Posts 32-34: official reply no longer calls
+   her "なお" familiarly ("なおが作詞に参加したパートにも、ぜひ
+   ご注目ください"), her own comment is first-person, teaser comment
+   now says DALMÉ史上最速, Jaehee rehearsal replies de-literalised,
+   Hiroto solo reply made concrete. (4) Post fixes 11/13/14/17/22/
+   24/30/31 per audit (Jaehee recording pressure removed, Sakuya
+   "本望" reply, Sion latte reply -> next improvement, collab post
+   合わせ練->振り合わせ). (5) Reels 3/4/6 reworded; Hiroto foot-heat
+   duplication with post 12 resolved on the reel side. (6) Her own
+   posts 1/2/4/12 captions polished. (7) BC day-8 post split from
+   day-3 (rehearsal progress vs production backstage). (8) DM:
+   Yuna costume note now comes via the stylist, her photo replies
+   softened / silhouette-based; Mio gets one concrete-action reply;
+   choreo_mika's four photo replies de-templated (arm line / house
+   view / turn clearance / dressing-room focus). (9) Sakuya's IG
+   notes: 層の本 kept, other two rotated to ordinary lines. (10)
+   Lives: official/Jaehee/Yuna/Yushi/Sakuya lines fixed, shared
+   fan pool de-templated, one IG drift comment's tense fixed.
+   (11) X: Sakuya metaphor density thinned (2 posts), his day-4
+   "届くところに" duplication with reel 4 removed. Checks reported
+   in the flight log: feed is newest-day-first with aging labels;
+   Signal release (day10) -> #1 (day15) consistent across IG/X/BC;
+   Jaehee's "最初に聴く人" story pays off in ARC3/ARC5alt; Jun /
+   KAIRO is an SNS-layer industry account only (no scenario refs). */
  /* v154: Grok call-line audit, MINIMAL scope (user decision: calls get
    only the minimum fixes). Three items only. (1) Voice-duplication
    check: every voiced call / VMV / FMV text occurs in exactly one
