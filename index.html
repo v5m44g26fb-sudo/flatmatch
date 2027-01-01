@@ -6103,7 +6103,7 @@ function applyConnState(){
    memory (place + occasion, never anything about the secret app) */
 var HW_MEM=[
  { src:"assets/daily-maron.webp", cap:"大阪 ・ いつもの散歩道" },
- { src:"assets/daily-cat.webp", cap:"猫カフェ ・ 休日の記録" },
+ { src:"assets/daily-cat.webp", cap:"猫カフェ ・ 休日の午後" },
  { src:"assets/daily-busan.webp", cap:"釜山 ・ 屋台の夜" },
  { src:"assets/nao-4.webp", cap:"おでかけ ・ 休日の記録" },
  { src:"assets/sns/sns-nao-sky.webp", cap:"空の写真 ・ 移動の日" }
@@ -7336,8 +7336,8 @@ var MEMOS=[
  { t:"年末特番メモ", w:"一昨日", g:{mo:11,dd:27,jan:1}, d:"・リハは30日、本番は31日の生放送\n・共演ステージの立ち位置を再確認\n・舞台裏で会ったら挨拶： WISHの楽屋は3階" },
  { t:"クリスマスの差し入れ", w:"今日", g:{mo:11,dd:20,jan:1}, d:"・メンバーとスタッフさんへ： 小さめのお菓子を人数分\n・カードは手書きで一言ずつ\n・自分の分はエビの形のやつ" },
  { t:"年越しと初詣", w:"昨日", g:{mo:11,dd:29,jan:1}, d:"・大晦日は本番。終わったら実家に電話\n・元日はオフ。初詣は2日の朝、メンバーと\n・おみくじは結ばずに持ち帰る派" },
- { t:"帰国便と買い物", w:"先週", d:"・帰国便は夕方の便に変更済み\n・釜山で買う：カンジャンセウ、オリヤンのストック\n・お土産は実家分だけ" },
- { t:"カムバ翌日のメモ", w:"今日", g:{day:11}, d:"・初ステージの反響をチェック（ラップの所が伸びてる）\n・次の音楽番組の台本と立ち位置を確認\n・作詞ノート、直したい所に付箋\n・メンバーとお疲れさま会の約束" }
+ { t:"帰国便と買い物", w:"先週", d:"・帰国便は夕方の便に変更済み\n・釜山で買う：オリヤンのストックと、お土産のお菓子\n・お土産は実家分だけ" },
+ { t:"カムバ翌日のメモ", w:"今日", g:{day:11}, d:"・ショーケースの反響をチェック（ラップの所が伸びてる）\n・今日の音楽番組の台本と立ち位置を確認\n・作詞ノート、直したい所に付箋\n・メンバーとお疲れさま会の約束" }
 ];
 /* v123: memos accumulate with the story like the other apps do —
    the comeback-day kit list, the Christmas and year-end notes sat
@@ -7444,7 +7444,7 @@ function photoList(){
     ["sea_dalme","assets/sns/sns-sea-story.webp","セアのストーリーから"],
     ["sea_dalme","assets/sns/sns-sea-night.webp","セアの夜の記録"],
     ["mio_dalme","assets/sns/sns-mio-story.webp","ミオのストーリーから"],
-    ["mio_dalme","assets/sns/sns-mio-bakery.webp","ミオとパン屋さん"],
+    ["mio_dalme","assets/sns/sns-mio-bakery.webp","パン屋さんでのミオ"],
     ["mio_dalme","assets/sns/sns-mio-karaoke.webp","ミオのカラオケ"] ].forEach(function(m,i){ out.push({src:m[1], cap:m[2], key:"dm:"+m[0]+":"+i, by:m[0], faces:[m[0]]}); });
   return out;
 }
@@ -7465,25 +7465,25 @@ var SHARED_PHOTOS=[
  { src:"assets/sns/shared-dalme.webp", by:"yuna_dalme", day:2, cap:"4人で撮れた、貴重なオフショット", faces:["yuna_dalme","sea_dalme","mio_dalme","nao_days"],
    comments:[["sea_dalme","この日ほんと楽しかった"],["mio_dalme","なおさん、真ん中で笑ってますね"]] },
  { src:"assets/sns/shared-sea.webp", by:"sea_dalme", day:6, cap:"ダンスブレイク、ここまで来た", faces:["sea_dalme"],
-   comments:[["yuna_dalme","おつかれさま。無理しないでね"],["nao_days","セアのダンス、今日もキレてた"]] },
+   comments:[["yuna_dalme","おつかれさま。無理しないでね"],["nao_days","セアのダンス、今日もキレてた"],["mio_dalme","今さら見たけど、セアのダンスブレイク、鳥肌でした"]] },
  { src:"assets/sns/shared-mio.webp", by:"mio_dalme", day:11, cap:"差し入れのパン、確保しました", faces:["mio_dalme"],
-   comments:[["nao_days","ありがとう、助かる…！"],["yuna_dalme","ミオ、いつもありがとう"]] },
+   comments:[["nao_days","ありがとう、助かる…！"]] },
  /* v115: the album starts holding the shared workplace, too. At the
    year-end special both acts were in the same building, and Yuna —
    who has every right to be in that corridor — dropped the WISH
    trio's backstage selfie in; Mio followed with the stage shot she
    watched from the wings. He never joins the album himself: the
    photos arrive through the members, the way they really would. */
- { src:"assets/sns/sns-collab-trio.webp", by:"yuna_dalme", day:15, cap:"特番の楽屋で、撮らせてもらった3人", faces:["jaehee_kim","riku_maeda","yushi_tokuno"],
+ { src:"assets/sns/sns-collab-trio.webp", by:"yuna_dalme", day:15, cap:"特番の楽屋で、撮ってもらった3人", faces:["jaehee_kim","riku_maeda","yushi_tokuno"],
    comments:[["sea_dalme","楽屋、賑やかだったね"],["mio_dalme","みなさん、優しかったです"]] },
- { src:"assets/sns/sns-wish-group-stage.webp", by:"mio_dalme", day:20, cap:"特番のステージ、袖から見てた", faces:["sion_oh","yushi_tokuno","jaehee_kim","riku_maeda","ryo_hirose","sakuya_fujinaga"],
-   comments:[["yuna_dalme","袖からでも迫力すごかった"],["nao_days","同じステージに立ててよかった"]] },
+ { src:"assets/sns/sns-wish-group-stage.webp", by:"mio_dalme", day:20, cap:"特番のステージ、本番の正面から", faces:["sion_oh","yushi_tokuno","jaehee_kim","riku_maeda","ryo_hirose","sakuya_fujinaga"],
+   comments:[["yuna_dalme","袖から見てたけど、正面はこんなに近かったんや"],["nao_days","同じステージに立ててよかった"]] },
  /* v118: the album keeps growing after the special — a night
     street from Sea and the music-show floor from Yuna */
  { src:"assets/sns/sns-sea-night.webp", by:"sea_dalme", day:24, cap:"夜のソウル。練習帰り", faces:["sea_dalme"],
    comments:[["yuna_dalme","おつかれさま。風邪ひくなよ"],["nao_days","セアの夜の顔、好き"]] },
- { src:"assets/sns/sns-dalme-story.webp", by:"yuna_dalme", day:28, cap:"特番のステージ、フロアから", faces:["yuna_dalme","sea_dalme","mio_dalme","nao_days"],
-   comments:[["mio_dalme","フロアからだとこんな感じなんですね"],["sea_dalme","本番もこの景色、見に行こう"]] } ];
+ { src:"assets/sns/sns-dalme-story.webp", by:"yuna_dalme", day:28, cap:"特番のリハ。スタッフさんがフロアから撮ってくれた一枚", faces:["yuna_dalme","sea_dalme","mio_dalme","nao_days"],
+   comments:[["mio_dalme","フロアからだとこんな感じなんですね"],["sea_dalme","本番は、この景色の中に立ってたんやな"]] } ];
 function openPhAdd(){
   var grid=$("#phAddGrid"); if(!grid) return;
   grid.innerHTML=NAO_PHOTO_POOL.map(function(src, i){ return '<button data-phadd="'+i+'"><img loading="lazy" src="'+src+'" alt="追加する写真"></button>'; }).join("");
@@ -7562,9 +7562,9 @@ var phReturnMode="all"; /* v113: the Photos surface the viewer was opened from, 
    closing pauses it again; music she was already playing is left
    alone. Runtime only — nothing here touches the save. ======== */
 var MEM_MOVIES=[
- { id:"mem-osaka", title:"いつもの散歩道", sub:"大阪 ・ 日常の記録", song:"tsukiyo",
+ { id:"mem-osaka", title:"いつもの散歩道", sub:"大阪 ・ 日常の記録", song:"free",
    photos:["assets/daily-maron.webp","assets/daily-cat.webp","assets/nao-4.webp","assets/sns/sns-nao-sky.webp"] },
- { id:"mem-busan", title:"釜山の夜", sub:"釜山 ・ 旅の記録", song:"signal",
+ { id:"mem-busan", title:"釜山の夜", sub:"釜山 ・ 旅の記録", song:"sailkr",
    photos:["assets/daily-busan.webp","assets/sns/sns-nao-busan.webp","assets/sns/sns-nao-nightstudio.webp","assets/sns/sns-nao-cola.webp"] },
  /* v118: a third memory — the stage side of her year, cut from the
     same photos the camera roll already holds */
@@ -13851,6 +13851,42 @@ function renderIgxHlEdit(body){
    text with the Sakuya voice built from his real voice sample
    (irodori-cpu v0.2.1 Fast Decoder, same method as LASTART v59), s01-s06. */
 (function(){
+ /* v158: Grok "other data" audit flight (memos / HW memos / daily
+   and shared photos / memory movies). Text-and-data only, inside
+   those ranges; no save / number / wiring changes, no voiced lines
+   touched. (1) Memo timeline: the day-11 memo now checks the
+   SHOWCASE's reaction (not "初ステージ" — the calendar app calls
+   day 11's music show the first stage) and prepares for TODAY's
+   music show, matching calEventsFor (day 10 showcase, day 11
+   music-show debut). The other gated memos were checked against
+   the calendar app and already agree (year-end memo: rehearsal
+   Dec 30, live show Dec 31; New Year memo: Jan 1 off, hatsumode
+   Jan 2). (2) HW_MEM: the two "休日の記録" captions split — the
+   cat cafe is now "休日の午後", the outing keeps "休日の記録".
+   (3) Shared photos: #4's trio shot is a selfie, so Yuna "撮って
+   もらった" it (she did not take it); #5's stage photo is a
+   frontal shot, not a wing view — caption now says so and Yuna's
+   comment keeps her wing view as a comment; #7 is a rehearsal
+   floor shot taken by staff (all four members are on stage in
+   it) — caption says リハ + staff-shot, and Sea no longer says
+   "let's go watch this view at the real show" (she stood IN
+   that view at the real show). (4) Comment unevenness: Sea's
+   dance photo gains a late third comment from Mio ("今さら見た
+   けど…"), Mio's bread photo keeps only Nao's thanks — the
+   uniform two-comments-everywhere pattern is broken. (5) Memory
+   movies are ungated, so their songs must predate the comeback:
+   mem-osaka tsukiyo -> free and mem-busan signal -> sailkr
+   (both old tracks; the 『シグナル』 album tracks tsukiyo /
+   signal are unreleased until day 10). mem-stage keeps mic
+   (old 『ラップノート』 track). (6) Shrimp: the return-trip
+   memo's buy list no longer repeats the trip wishlist's
+   カンジャンセウ lead; the motif stays where it functions as
+   shared memory (trip wishlist, home-cooking list, the
+   photo-grounded grilled-shrimp caption). [faces] note: the
+   inconsistent markers in the audit dump (【x】 / （訳）x) are
+   dump-generator notation — faces is an internal ID array used
+   only for People-album classification and is never rendered
+   as text in the UI, so there was nothing to unify in the app. */
  /* v157: Grok news-section audit flight (user-approved in chat:
    "ニュース便、このまま進めてええよ"). Text-only; no save / number /
    wiring changes, no voiced lines touched. (1) Flame news comments
